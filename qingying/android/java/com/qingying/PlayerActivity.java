@@ -52,6 +52,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private static final float[] SPEEDS = {0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f};
     /** 长按判定时长。 */
     private static final long LONG_PRESS_MS = 350;
+    /** 播放中每隔多久保存一次进度（毫秒）。 */
+    private static final long SAVE_INTERVAL_MS = 10_000;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -96,6 +98,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private boolean finished;
     private boolean rotationLocked;
     private int lastPosition;
+    /** 已保存进度所在的 10 秒区间，避免每次刷新都写一次记录。 */
+    private long lastSavedBucket = -1;
 
     private float downX;
     private float downY;
@@ -131,6 +135,11 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 if (!scrubbing) {
                     seekBar.setProgress(position);
                     timeView.setText(Fmt.duration(position) + " / " + Fmt.duration(duration));
+                }
+                // 播放中定期保存进度，异常退出也能回到大致位置
+                if (!scrubbing && position / SAVE_INTERVAL_MS != lastSavedBucket) {
+                    lastSavedBucket = position / SAVE_INTERVAL_MS;
+                    recordHistory();
                 }
                 updatePlayIcon();
                 ui.postDelayed(this, 400);
@@ -175,8 +184,11 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         currentId = getIntent().getLongExtra("id", -1);
         bucketId = getIntent().getStringExtra("bucketId");
         String name = getIntent().getStringExtra("name");
-        // 从“最近播放”进入时，恢复到上次观看位置
+        // 无论从哪个入口进入，都恢复到上次观看位置
         lastPosition = (int) getIntent().getLongExtra("startMs", 0);
+        if (lastPosition <= 0 && currentId >= 0) {
+            lastPosition = (int) PlayHistoryStore.position(this, currentId);
+        }
         videoUri = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, currentId);
 
         // 恢复上次的播放倍速与锁定状态
@@ -300,7 +312,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         updateFavoriteIcon();
         prepared = false;
         finished = false;
-        lastPosition = 0;
+        lastPosition = (int) PlayHistoryStore.position(this, currentId);
+        lastSavedBucket = -1;
         releasePlayer();
         seekBar.setProgress(0);
         timeView.setText("00:00 / 00:00");
@@ -504,10 +517,17 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 int duration = Math.max(1, p.getDuration());
                 seekBar.setMax(duration);
                 adjustVideoSize();
-                if (lastPosition > 0 && lastPosition < duration - 2000) seek(lastPosition);
+                lastSavedBucket = -1;
+                boolean resumed = lastPosition > 0 && lastPosition < duration - 2000;
+                if (resumed) {
+                    seek(lastPosition);
+                    // seek 生效前读取到的位置可能还是 0，先占住区间避免覆盖旧进度
+                    lastSavedBucket = lastPosition / SAVE_INTERVAL_MS;
+                    showBadge("已回到上次进度 " + Fmt.duration(lastPosition), 1400);
+                }
                 p.start();
-                // 开始播放就写入记录，即使马上退出也能在最近播放里看到
-                recordHistory();
+                // 新视频开始播放就写入记录，即使马上退出也能在最近播放里看到
+                if (!resumed) recordHistory();
                 finished = false;
                 applySpeed(speed);
                 updatePlayIcon();
