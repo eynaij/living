@@ -1,0 +1,1301 @@
+# compiler: R8
+# compiler_version: 8.13.6
+# min_api: 24
+# common_typos_disable
+# {"id":"com.android.tools.r8.mapping","version":"2.2"}
+# pg_map_id: 111f39043430d9b71f7b8f93463bcfcfb1f2569a9dafb3abb3ef82275a131968
+# pg_map_hash: SHA-256 111f39043430d9b71f7b8f93463bcfcfb1f2569a9dafb3abb3ef82275a131968
+com.qingying.FavoritesStore -> com.qingying.FavoritesStore:
+# {"id":"sourceFile","fileName":"FavoritesStore.java"}
+    1:4:void <init>():15:15 -> <init>
+    1:11:java.util.Set get(android.content.Context):18:18 -> get
+    12:21:java.util.Set get(android.content.Context):19:19 -> get
+    1:13:boolean isFavorite(android.content.Context,long):23:23 -> isFavorite
+    1:4:boolean toggle(android.content.Context,long):28:28 -> toggle
+    5:8:boolean toggle(android.content.Context,long):29:29 -> toggle
+    9:15:boolean toggle(android.content.Context,long):31:31 -> toggle
+    16:20:boolean toggle(android.content.Context,long):32:32 -> toggle
+    21:24:boolean toggle(android.content.Context,long):35:35 -> toggle
+    25:30:boolean toggle(android.content.Context,long):38:38 -> toggle
+    31:44:boolean toggle(android.content.Context,long):39:39 -> toggle
+com.qingying.Fmt -> com.qingying.Fmt:
+# {"id":"sourceFile","fileName":"Fmt.java"}
+    1:4:void <init>():6:6 -> <init>
+    7:11:java.lang.String duration(long):9:9 -> duration
+    12:14:java.lang.String duration(long):10:10 -> duration
+    15:16:java.lang.String duration(long):11:11 -> duration
+    17:21:java.lang.String duration(long):12:12 -> duration
+    22:26:java.lang.String duration(long):13:13 -> duration
+    27:51:java.lang.String duration(long):14:14 -> duration
+    52:72:java.lang.String duration(long):15:15 -> duration
+    7:21:java.lang.String size(long):19:19 -> size
+    22:42:java.lang.String size(long):21:21 -> size
+    43:59:java.lang.String size(long):22:22 -> size
+    60:77:java.lang.String size(long):23:23 -> size
+com.qingying.Folder -> com.qingying.Folder:
+# {"id":"sourceFile","fileName":"Folder.java"}
+    1:4:void <init>():3:3 -> <init>
+com.qingying.MainActivity -> com.qingying.MainActivity:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    1:3:void <init>():28:28 -> <init>
+    4:10:void <init>():32:32 -> <init>
+    11:17:void <init>():33:33 -> <init>
+    1:5:boolean $r8$lambda$1dWY1Sxsq2QXIBCiYYaSVUclaGc(com.qingying.MainActivity,android.widget.AdapterView,android.view.View,int,long):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:3:java.util.List access$100(com.qingying.MainActivity):28:28 -> access$100
+    1:4:void $r8$lambda$_ZSB16uSQJCkjGe4mULmMGml9Wo(com.qingying.MainActivity,android.view.View):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$cQi93LYyNnjPkos4asHWeBicmm8(com.qingying.MainActivity):0:0 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$jybPD3h2isF3g4tcFZ3Zwyk0G8E(com.qingying.MainActivity,java.util.ArrayList,java.util.LinkedHashMap):0:0 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$q06TQZWwbrxSKC5oZRyO7zo3Aoo(com.qingying.MainActivity,android.widget.AdapterView,android.view.View,int,long):0:0 -> e
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:boolean hasPermission():91:91 -> hasPermission
+    9:21:boolean hasPermission():92:92 -> hasPermission
+    22:23:boolean hasPermission():96:96 -> hasPermission
+    24:31:boolean hasPermission():97:97 -> hasPermission
+    32:41:boolean hasPermission():100:100 -> hasPermission
+    1:5:void lambda$loadFolders$3(java.util.List,java.util.Map):203:203 -> lambda$loadFolders$3
+    6:10:void lambda$loadFolders$3(java.util.List,java.util.Map):204:204 -> lambda$loadFolders$3
+    11:15:void lambda$loadFolders$3(java.util.List,java.util.Map):205:205 -> lambda$loadFolders$3
+    16:23:void lambda$loadFolders$3(java.util.List,java.util.Map):206:206 -> lambda$loadFolders$3
+    24:34:void lambda$loadFolders$3(java.util.List,java.util.Map):207:207 -> lambda$loadFolders$3
+    35:40:void lambda$loadFolders$3(java.util.List,java.util.Map):208:208 -> lambda$loadFolders$3
+    41:44:void lambda$loadFolders$3(java.util.List,java.util.Map):207:207 -> lambda$loadFolders$3
+    45:51:void lambda$loadFolders$3(java.util.List,java.util.Map):210:210 -> lambda$loadFolders$3
+    52:80:void lambda$loadFolders$3(java.util.List,java.util.Map):211:211 -> lambda$loadFolders$3
+    3:7:void lambda$loadFolders$4():122:122 -> lambda$loadFolders$4
+    8:9:void lambda$loadFolders$4():123:123 -> lambda$loadFolders$4
+    10:21:void lambda$loadFolders$4():124:124 -> lambda$loadFolders$4
+    22:23:void lambda$loadFolders$4():130:130 -> lambda$loadFolders$4
+    24:35:void lambda$loadFolders$4():132:132 -> lambda$loadFolders$4
+    36:39:void lambda$loadFolders$4():134:134 -> lambda$loadFolders$4
+    40:43:void lambda$loadFolders$4():135:135 -> lambda$loadFolders$4
+    44:47:void lambda$loadFolders$4():136:136 -> lambda$loadFolders$4
+    48:51:void lambda$loadFolders$4():137:137 -> lambda$loadFolders$4
+    52:57:void lambda$loadFolders$4():139:139 -> lambda$loadFolders$4
+    58:61:void lambda$loadFolders$4():140:140 -> lambda$loadFolders$4
+    62:75:void lambda$loadFolders$4():141:141 -> lambda$loadFolders$4
+    76:91:void lambda$loadFolders$4():142:142 -> lambda$loadFolders$4
+    92:104:void lambda$loadFolders$4():143:143 -> lambda$loadFolders$4
+    105:112:void lambda$loadFolders$4():145:145 -> lambda$loadFolders$4
+    113:117:void lambda$loadFolders$4():147:147 -> lambda$loadFolders$4
+    118:121:void lambda$loadFolders$4():148:148 -> lambda$loadFolders$4
+    122:131:void lambda$loadFolders$4():149:149 -> lambda$loadFolders$4
+    132:135:void lambda$loadFolders$4():150:150 -> lambda$loadFolders$4
+    136:137:void lambda$loadFolders$4():151:151 -> lambda$loadFolders$4
+    138:140:void lambda$loadFolders$4():152:152 -> lambda$loadFolders$4
+    141:146:void lambda$loadFolders$4():154:154 -> lambda$loadFolders$4
+    147:156:void lambda$loadFolders$4():155:155 -> lambda$loadFolders$4
+    157:167:void lambda$loadFolders$4():132:132 -> lambda$loadFolders$4
+    168:170:void lambda$loadFolders$4():158:158 -> lambda$loadFolders$4
+    171:175:void lambda$loadFolders$4():162:162 -> lambda$loadFolders$4
+    176:179:void lambda$loadFolders$4():165:165 -> lambda$loadFolders$4
+    180:184:void lambda$loadFolders$4():166:166 -> lambda$loadFolders$4
+    185:188:void lambda$loadFolders$4():167:167 -> lambda$loadFolders$4
+    189:192:void lambda$loadFolders$4():168:168 -> lambda$loadFolders$4
+    193:198:void lambda$loadFolders$4():169:169 -> lambda$loadFolders$4
+    199:205:void lambda$loadFolders$4():170:170 -> lambda$loadFolders$4
+    206:217:void lambda$loadFolders$4():172:172 -> lambda$loadFolders$4
+    218:220:void lambda$loadFolders$4():176:176 -> lambda$loadFolders$4
+    221:225:void lambda$loadFolders$4():179:179 -> lambda$loadFolders$4
+    226:229:void lambda$loadFolders$4():180:180 -> lambda$loadFolders$4
+    230:233:void lambda$loadFolders$4():181:181 -> lambda$loadFolders$4
+    234:245:void lambda$loadFolders$4():182:182 -> lambda$loadFolders$4
+    246:247:void lambda$loadFolders$4():183:183 -> lambda$loadFolders$4
+    248:267:void lambda$loadFolders$4():184:184 -> lambda$loadFolders$4
+    268:273:void lambda$loadFolders$4():186:186 -> lambda$loadFolders$4
+    274:276:void lambda$loadFolders$4():191:191 -> lambda$loadFolders$4
+    277:280:void lambda$loadFolders$4():194:194 -> lambda$loadFolders$4
+    281:300:void lambda$loadFolders$4():195:195 -> lambda$loadFolders$4
+    301:312:void lambda$loadFolders$4():196:196 -> lambda$loadFolders$4
+    313:332:void lambda$loadFolders$4():198:198 -> lambda$loadFolders$4
+    333:344:void lambda$loadFolders$4():199:199 -> lambda$loadFolders$4
+    345:354:void lambda$loadFolders$4():202:202 -> lambda$loadFolders$4
+    1:8:void lambda$onCreate$0(android.widget.AdapterView,android.view.View,int,long):59:59 -> lambda$onCreate$0
+    9:15:void lambda$onCreate$0(android.widget.AdapterView,android.view.View,int,long):60:60 -> lambda$onCreate$0
+    16:22:void lambda$onCreate$0(android.widget.AdapterView,android.view.View,int,long):61:61 -> lambda$onCreate$0
+    23:29:void lambda$onCreate$0(android.widget.AdapterView,android.view.View,int,long):62:62 -> lambda$onCreate$0
+    30:33:void lambda$onCreate$0(android.widget.AdapterView,android.view.View,int,long):63:63 -> lambda$onCreate$0
+    1:4:void lambda$onCreate$1(android.view.View):66:66 -> lambda$onCreate$1
+    1:8:boolean lambda$onCreate$2(android.widget.AdapterView,android.view.View,int,long):69:69 -> lambda$onCreate$2
+    9:23:boolean lambda$onCreate$2(android.widget.AdapterView,android.view.View,int,long):70:70 -> lambda$onCreate$2
+    24:30:boolean lambda$onCreate$2(android.widget.AdapterView,android.view.View,int,long):71:71 -> lambda$onCreate$2
+    31:36:boolean lambda$onCreate$2(android.widget.AdapterView,android.view.View,int,long):72:72 -> lambda$onCreate$2
+    37:69:boolean lambda$onCreate$2(android.widget.AdapterView,android.view.View,int,long):74:74 -> lambda$onCreate$2
+    70:73:boolean lambda$onCreate$2(android.widget.AdapterView,android.view.View,int,long):73:73 -> lambda$onCreate$2
+    74:76:boolean lambda$onCreate$2(android.widget.AdapterView,android.view.View,int,long):75:75 -> lambda$onCreate$2
+    77:80:boolean lambda$onCreate$2(android.widget.AdapterView,android.view.View,int,long):76:76 -> lambda$onCreate$2
+    1:12:void loadFolders():121:121 -> loadFolders
+    1:3:void onCreate(android.os.Bundle):43:43 -> onCreate
+    4:8:void onCreate(android.os.Bundle):44:44 -> onCreate
+    9:14:void onCreate(android.os.Bundle):46:46 -> onCreate
+    15:27:void onCreate(android.os.Bundle):47:47 -> onCreate
+    28:35:void onCreate(android.os.Bundle):50:50 -> onCreate
+    36:45:void onCreate(android.os.Bundle):51:51 -> onCreate
+    46:55:void onCreate(android.os.Bundle):52:52 -> onCreate
+    56:65:void onCreate(android.os.Bundle):53:53 -> onCreate
+    66:75:void onCreate(android.os.Bundle):54:54 -> onCreate
+    76:83:void onCreate(android.os.Bundle):56:56 -> onCreate
+    84:86:void onCreate(android.os.Bundle):57:57 -> onCreate
+    87:95:void onCreate(android.os.Bundle):58:58 -> onCreate
+    96:106:void onCreate(android.os.Bundle):66:66 -> onCreate
+    107:114:void onCreate(android.os.Bundle):68:68 -> onCreate
+    115:124:void onCreate(android.os.Bundle):80:80 -> onCreate
+    125:128:void onCreate(android.os.Bundle):81:81 -> onCreate
+    1:7:void onRequestPermissionsResult(int,java.lang.String[],int[]):113:113 -> onRequestPermissionsResult
+    8:17:void onRequestPermissionsResult(int,java.lang.String[],int[]):115:115 -> onRequestPermissionsResult
+    18:24:void onRequestPermissionsResult(int,java.lang.String[],int[]):116:116 -> onRequestPermissionsResult
+    1:3:void onResume():86:86 -> onResume
+    4:13:void onResume():87:87 -> onResume
+    1:6:void requestPermission():105:105 -> requestPermission
+    7:9:void requestPermission():106:106 -> requestPermission
+    10:11:void requestPermission():107:107 -> requestPermission
+    12:21:void requestPermission():108:108 -> requestPermission
+    1:6:void showEmpty(java.lang.String,boolean):218:218 -> showEmpty
+    7:11:void showEmpty(java.lang.String,boolean):219:219 -> showEmpty
+    12:21:void showEmpty(java.lang.String,boolean):220:220 -> showEmpty
+    22:29:void showEmpty(java.lang.String,boolean):221:221 -> showEmpty
+com.qingying.MainActivity$$ExternalSyntheticLambda0 -> com.qingying.a:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int $r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.MainActivity com.qingying.MainActivity$$InternalSyntheticLambda$1$0ee4aafa96e5c5bda92cec05398cb7ff085ef44e494ac9cdd7c86a9b14854238$0.f$0 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Landroid/app/Activity;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void <init>(android.app.Activity,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:22:void run():0:0 -> run
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.MainActivity$$ExternalSyntheticLambda1 -> com.qingying.b:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int $r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.MainActivity com.qingying.MainActivity$$InternalSyntheticLambda$1$342d7269156b41ff86eedfeb93913b075810aee495ac598d8613073c24f5272c$0.f$0 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Landroid/app/Activity;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void <init>(android.app.Activity,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:44:void onItemClick(android.widget.AdapterView,android.view.View,int,long):0:0 -> onItemClick
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.MainActivity$$ExternalSyntheticLambda2 -> com.qingying.c:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int $r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.MainActivity com.qingying.MainActivity$$InternalSyntheticLambda$1$342d7269156b41ff86eedfeb93913b075810aee495ac598d8613073c24f5272c$1.f$0 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Landroid/app/Activity;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void <init>(android.app.Activity,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:22:void onClick(android.view.View):0:0 -> onClick
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.MainActivity$$ExternalSyntheticLambda3 -> com.qingying.d:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.MainActivity com.qingying.MainActivity$$InternalSyntheticLambda$1$342d7269156b41ff86eedfeb93913b075810aee495ac598d8613073c24f5272c$2.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void <init>(com.qingying.MainActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:11:boolean onItemLongClick(android.widget.AdapterView,android.view.View,int,long):0:0 -> onItemLongClick
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.MainActivity$1 -> com.qingying.MainActivity$1:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+com.qingying.MainActivity$FolderAdapter -> com.qingying.MainActivity$FolderAdapter:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    1:1:void <init>(com.qingying.MainActivity):224:224 -> <init>
+    2:2:void <init>(com.qingying.MainActivity,com.qingying.MainActivity$1):224:224 -> <init>
+    1:11:int getCount():227:227 -> getCount
+    1:11:java.lang.Object getItem(int):232:232 -> getItem
+    1:2:long getItemId(int):0:0 -> getItemId
+    5:16:android.view.View getView(int,android.view.View,android.view.ViewGroup):244:244 -> getView
+    17:28:android.view.View getView(int,android.view.View,android.view.ViewGroup):245:245 -> getView
+    29:41:android.view.View getView(int,android.view.View,android.view.ViewGroup):247:247 -> getView
+    42:60:android.view.View getView(int,android.view.View,android.view.ViewGroup):248:248 -> getView
+    61:74:android.view.View getView(int,android.view.View,android.view.ViewGroup):249:249 -> getView
+    75:76:android.view.View getView(int,android.view.View,android.view.ViewGroup):250:250 -> getView
+    77:110:android.view.View getView(int,android.view.View,android.view.ViewGroup):252:252 -> getView
+    111:121:android.view.View getView(int,android.view.View,android.view.ViewGroup):253:253 -> getView
+    122:127:android.view.View getView(int,android.view.View,android.view.ViewGroup):254:254 -> getView
+    128:131:android.view.View getView(int,android.view.View,android.view.ViewGroup):256:256 -> getView
+    132:141:android.view.View getView(int,android.view.View,android.view.ViewGroup):255:255 -> getView
+    142:150:android.view.View getView(int,android.view.View,android.view.ViewGroup):256:256 -> getView
+    151:153:android.view.View getView(int,android.view.View,android.view.ViewGroup):254:254 -> getView
+    154:159:android.view.View getView(int,android.view.View,android.view.ViewGroup):258:258 -> getView
+    160:175:android.view.View getView(int,android.view.View,android.view.ViewGroup):259:259 -> getView
+    176:185:android.view.View getView(int,android.view.View,android.view.ViewGroup):261:261 -> getView
+    186:195:android.view.View getView(int,android.view.View,android.view.ViewGroup):262:262 -> getView
+    196:199:android.view.View getView(int,android.view.View,android.view.ViewGroup):263:263 -> getView
+com.qingying.PinnedFolders -> com.qingying.PinnedFolders:
+# {"id":"sourceFile","fileName":"PinnedFolders.java"}
+    1:4:void <init>():15:15 -> <init>
+    1:11:java.util.Set get(android.content.Context):18:18 -> get
+    12:21:java.util.Set get(android.content.Context):19:19 -> get
+    1:9:boolean isPinned(android.content.Context,java.lang.String):23:23 -> isPinned
+    1:4:boolean toggle(android.content.Context,java.lang.String):28:28 -> toggle
+    5:11:boolean toggle(android.content.Context,java.lang.String):30:30 -> toggle
+    12:16:boolean toggle(android.content.Context,java.lang.String):31:31 -> toggle
+    17:20:boolean toggle(android.content.Context,java.lang.String):34:34 -> toggle
+    21:26:boolean toggle(android.content.Context,java.lang.String):37:37 -> toggle
+    27:40:boolean toggle(android.content.Context,java.lang.String):38:38 -> toggle
+com.qingying.PlayHistoryStore -> com.qingying.PlayHistoryStore:
+# {"id":"sourceFile","fileName":"PlayHistoryStore.java"}
+    1:4:void <init>():19:19 -> <init>
+    1:5:int $r8$lambda$4wr7VxnKe8yBD7qLBiRRSY0UHJk(org.json.JSONObject,java.lang.String,java.lang.String):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:9:long at(org.json.JSONObject,java.lang.String):65:65 -> at
+    10:16:long at(org.json.JSONObject,java.lang.String):66:66 -> at
+    1:9:int count(android.content.Context):49:49 -> count
+    1:16:long[] info(android.content.Context,long):43:43 -> info
+    17:47:long[] info(android.content.Context,long):45:45 -> info
+    1:13:int lambda$ordered$0(org.json.JSONObject,java.lang.String,java.lang.String):60:60 -> lambda$ordered$0
+    1:5:java.util.List ordered(org.json.JSONObject):58:58 -> ordered
+    6:25:java.util.List ordered(org.json.JSONObject):59:59 -> ordered
+    26:35:java.util.List ordered(org.json.JSONObject):60:60 -> ordered
+    1:9:java.util.List orderedIds(android.content.Context):54:54 -> orderedIds
+    1:10:long position(android.content.Context,long):37:37 -> position
+    11:13:long position(android.content.Context,long):38:38 -> position
+    1:11:org.json.JSONObject read(android.content.Context):71:71 -> read
+    12:15:org.json.JSONObject read(android.content.Context):72:72 -> read
+    16:21:org.json.JSONObject read(android.content.Context):73:73 -> read
+    22:27:org.json.JSONObject read(android.content.Context):75:75 -> read
+    4:7:void record(android.content.Context,long,long,long):23:23 -> record
+    8:12:void record(android.content.Context,long,long,long):24:24 -> record
+    13:17:void record(android.content.Context,long,long,long):25:25 -> record
+    18:22:void record(android.content.Context,long,long,long):26:26 -> record
+    23:31:void record(android.content.Context,long,long,long):27:27 -> record
+    32:38:void record(android.content.Context,long,long,long):28:28 -> record
+    39:41:void record(android.content.Context,long,long,long):29:29 -> record
+    42:48:void record(android.content.Context,long,long,long):30:30 -> record
+    49:67:void record(android.content.Context,long,long,long):31:31 -> record
+    68:69:void record(android.content.Context,long,long,long):32:32 -> record
+    70:71:void record(android.content.Context,long,long,long):34:34 -> record
+    1:6:void trim(org.json.JSONObject):81:81 -> trim
+    7:25:void trim(org.json.JSONObject):82:82 -> trim
+com.qingying.PlayHistoryStore$$ExternalSyntheticLambda0 -> com.qingying.e:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int $r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    org.json.JSONObject com.qingying.PlayHistoryStore$$InternalSyntheticLambda$1$d88fea86ca5e128a9a2b063835e59a55604319ed0031a4b011d145788e3bf70b$0.f$0 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void <init>(java.lang.Object,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:32:int compare(java.lang.Object,java.lang.Object):0:0 -> compare
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity -> com.qingying.PlayerActivity:
+# {"id":"sourceFile","fileName":"PlayerActivity.java"}
+    2:10:void <clinit>():53:53 -> <clinit>
+    1:3:void <init>():48:48 -> <init>
+    4:14:void <init>():59:59 -> <init>
+    15:22:void <init>():60:60 -> <init>
+    23:24:void <init>():78:78 -> <init>
+    25:33:void <init>():84:84 -> <init>
+    34:37:void <init>():90:90 -> <init>
+    38:39:void <init>():103:103 -> <init>
+    40:47:void <init>():125:125 -> <init>
+    48:55:void <init>():127:127 -> <init>
+    56:62:void <init>():134:134 -> <init>
+    63:70:void <init>():156:156 -> <init>
+    71:77:void <init>():165:165 -> <init>
+    78:86:void <init>():175:175 -> <init>
+    1:4:void $r8$lambda$lUz4Iuqk0kjj9L6y8Y6665vnrVo(com.qingying.PlayerActivity,android.media.MediaPlayer,int,int):0:0 -> A
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$lX9jDR69wCc5W1xkThTLL_pGNwI(com.qingying.PlayerActivity,android.view.View):0:0 -> B
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$pDLyyXHPYWf0kKmQhBqYvXd8Vqc(com.qingying.PlayerActivity,android.view.View):0:0 -> C
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$srPvHaRIMHNX7ZKJsW6EOIc3Zl4(com.qingying.PlayerActivity,android.view.View):0:0 -> D
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$xKiDhm4pbvqkvUZa4z170xYuCR4(com.qingying.PlayerActivity,boolean):0:0 -> E
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$yYoihd1bs3t9pCc3TrQ_NyydmFY(com.qingying.PlayerActivity,android.view.View):0:0 -> F
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$0xx9hAY4r-l7UhfOoFqa10rer78(com.qingying.PlayerActivity,android.view.View):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:3:boolean access$000(com.qingying.PlayerActivity):48:48 -> access$000
+    1:3:android.media.MediaPlayer access$100(com.qingying.PlayerActivity):48:48 -> access$100
+    1:4:void access$1000(com.qingying.PlayerActivity,int):48:48 -> access$1000
+    1:3:java.lang.Runnable access$1200(com.qingying.PlayerActivity):48:48 -> access$1200
+    1:4:void access$1300(com.qingying.PlayerActivity,boolean):48:48 -> access$1300
+    1:3:java.util.List access$1400(com.qingying.PlayerActivity):48:48 -> access$1400
+    1:3:int access$1500(com.qingying.PlayerActivity):48:48 -> access$1500
+    1:3:android.widget.SeekBar access$200(com.qingying.PlayerActivity):48:48 -> access$200
+    1:3:boolean access$300(com.qingying.PlayerActivity):48:48 -> access$300
+    1:3:android.widget.TextView access$400(com.qingying.PlayerActivity):48:48 -> access$400
+    1:3:long access$500(com.qingying.PlayerActivity):48:48 -> access$500
+    1:3:long access$502(com.qingying.PlayerActivity,long):48:48 -> access$502
+    1:4:void access$600(com.qingying.PlayerActivity):48:48 -> access$600
+    1:4:void access$700(com.qingying.PlayerActivity):48:48 -> access$700
+    1:3:android.os.Handler access$800(com.qingying.PlayerActivity):48:48 -> access$800
+    1:3:boolean access$900(com.qingying.PlayerActivity):48:48 -> access$900
+    1:5:void adjustVideoSize():573:573 -> adjustVideoSize
+    6:9:void adjustVideoSize():577:577 -> adjustVideoSize
+    10:20:void adjustVideoSize():578:578 -> adjustVideoSize
+    21:28:void adjustVideoSize():584:584 -> adjustVideoSize
+    29:32:void adjustVideoSize():585:585 -> adjustVideoSize
+    33:53:void adjustVideoSize():586:586 -> adjustVideoSize
+    54:59:void adjustVideoSize():597:597 -> adjustVideoSize
+    60:63:void adjustVideoSize():601:601 -> adjustVideoSize
+    64:69:void adjustVideoSize():604:604 -> adjustVideoSize
+    70:77:void adjustVideoSize():605:605 -> adjustVideoSize
+    78:79:void adjustVideoSize():606:606 -> adjustVideoSize
+    80:81:void adjustVideoSize():607:607 -> adjustVideoSize
+    82:87:void adjustVideoSize():608:608 -> adjustVideoSize
+    1:9:void applySpeed(float):709:709 -> applySpeed
+    10:15:void applySpeed(float):711:711 -> applySpeed
+    16:21:void applySpeed(float):712:712 -> applySpeed
+    22:24:void applySpeed(float):713:713 -> applySpeed
+    25:30:void applySpeed(float):714:714 -> applySpeed
+    1:4:void $r8$lambda$0zMRjM1ElBpa8PUPAn0XD0Q1TQ8(com.qingying.PlayerActivity,android.view.View):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$1WF3HdmzcHUbjnZIJXIFdPx-1u0(com.qingying.PlayerActivity,java.lang.String):0:0 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:7:void cancelLongPress():932:932 -> cancelLongPress
+    8:15:void cancelLongPress():933:933 -> cancelLongPress
+    1:4:void cancelPendingTap():914:914 -> cancelPendingTap
+    5:10:void cancelPendingTap():915:915 -> cancelPendingTap
+    11:13:void cancelPendingTap():916:916 -> cancelPendingTap
+    1:10:void captureFrame():417:417 -> captureFrame
+    11:16:void captureFrame():421:421 -> captureFrame
+    17:24:void captureFrame():422:422 -> captureFrame
+    25:33:void captureFrame():424:424 -> captureFrame
+    34:44:void captureFrame():425:425 -> captureFrame
+    45:47:void captureFrame():428:428 -> captureFrame
+    48:57:void captureFrame():429:429 -> captureFrame
+    58:68:void captureFrame():430:430 -> captureFrame
+    69:78:void captureFrame():418:418 -> captureFrame
+    1:6:void cycleSpeed():722:722 -> cycleSpeed
+    7:15:void cycleSpeed():723:723 -> cycleSpeed
+    16:23:void cycleSpeed():724:724 -> cycleSpeed
+    24:28:void cycleSpeed():729:729 -> cycleSpeed
+    29:47:void cycleSpeed():730:730 -> cycleSpeed
+    48:53:void cycleSpeed():736:736 -> cycleSpeed
+    54:56:void cycleSpeed():737:737 -> cycleSpeed
+    57:71:void cycleSpeed():738:738 -> cycleSpeed
+    72:96:void cycleSpeed():739:739 -> cycleSpeed
+    97:99:void cycleSpeed():740:740 -> cycleSpeed
+    100:103:void cycleSpeed():741:741 -> cycleSpeed
+    1:4:void $r8$lambda$1aoBozv7Uhu4j4RLx6RKZn5nsJs(com.qingying.PlayerActivity,android.view.View):0:0 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    3:4:void detectFrameRate():678:678 -> detectFrameRate
+    5:9:void detectFrameRate():679:679 -> detectFrameRate
+    10:16:void detectFrameRate():681:681 -> detectFrameRate
+    17:22:void detectFrameRate():682:682 -> detectFrameRate
+    23:34:void detectFrameRate():684:684 -> detectFrameRate
+    35:49:void detectFrameRate():685:685 -> detectFrameRate
+    50:56:void detectFrameRate():690:690 -> detectFrameRate
+    57:57:void detectFrameRate():693:693 -> detectFrameRate
+    58:61:void detectFrameRate():690:690 -> detectFrameRate
+    1:17:int dp(int):971:971 -> dp
+    1:4:void $r8$lambda$9yCSKvLYZfP0dHOs5EvtXky1ia4(com.qingying.PlayerActivity,android.view.View):0:0 -> e
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$AlLjDhC1Xw8rbm96eGS8Cbah7zM(com.qingying.PlayerActivity,android.view.View):0:0 -> f
+      # {"id":"com.android.tools.r8.synthesized"}
+    2:3:void finishScrub():867:867 -> finishScrub
+    4:8:void finishScrub():868:868 -> finishScrub
+    9:34:void finishScrub():869:869 -> finishScrub
+    35:52:void finishScrub():870:870 -> finishScrub
+    53:54:void finishScrub():871:871 -> finishScrub
+    55:59:void finishScrub():872:872 -> finishScrub
+    60:63:void finishScrub():873:873 -> finishScrub
+    2:3:void finishVolumeGesture():889:889 -> finishVolumeGesture
+    4:10:void finishVolumeGesture():890:890 -> finishVolumeGesture
+    11:25:void finishVolumeGesture():891:891 -> finishVolumeGesture
+    26:50:void finishVolumeGesture():892:892 -> finishVolumeGesture
+    1:4:void $r8$lambda$BjMlxsS3lr0oVWr22vLyClhXHfA(com.qingying.PlayerActivity,java.util.List,java.lang.String):0:0 -> g
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$GvRHwDAirWViKcx8L4hStbQvFJ4(com.qingying.PlayerActivity,android.media.MediaPlayer):0:0 -> h
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void handleTap(boolean):897:897 -> handleTap
+    5:18:void handleTap(boolean):898:898 -> handleTap
+    19:23:void handleTap(boolean):899:899 -> handleTap
+    24:25:void handleTap(boolean):900:900 -> handleTap
+    26:29:void handleTap(boolean):901:901 -> handleTap
+    30:31:void handleTap(boolean):904:904 -> handleTap
+    32:39:void handleTap(boolean):905:905 -> handleTap
+    40:45:void handleTap(boolean):910:910 -> handleTap
+    1:8:void hidePlaylist():351:351 -> hidePlaylist
+    9:12:void hidePlaylist():352:352 -> hidePlaylist
+    1:6:void hideSystemBars():975:975 -> hideSystemBars
+    7:13:void hideSystemBars():976:976 -> hideSystemBars
+    14:23:void hideSystemBars():977:977 -> hideSystemBars
+    24:35:void hideSystemBars():979:979 -> hideSystemBars
+    36:39:void hideSystemBars():980:980 -> hideSystemBars
+    40:53:void hideSystemBars():984:984 -> hideSystemBars
+    1:4:void $r8$lambda$IDYpsbsvEUWjWLT4EYK1LUNbngo(com.qingying.PlayerActivity):0:0 -> i
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:boolean inZone(android.view.View,android.view.MotionEvent,boolean):922:922 -> inZone
+    6:21:boolean inZone(android.view.View,android.view.MotionEvent,boolean):923:923 -> inZone
+    22:25:boolean inZone(android.view.View,android.view.MotionEvent,boolean):925:925 -> inZone
+    26:69:boolean inZone(android.view.View,android.view.MotionEvent,boolean):926:926 -> inZone
+    1:3:void initPlayer(android.view.SurfaceHolder):513:513 -> initPlayer
+    4:10:void initPlayer(android.view.SurfaceHolder):515:515 -> initPlayer
+    11:16:void initPlayer(android.view.SurfaceHolder):516:516 -> initPlayer
+    17:21:void initPlayer(android.view.SurfaceHolder):517:517 -> initPlayer
+    22:25:void initPlayer(android.view.SurfaceHolder):518:518 -> initPlayer
+    26:29:void initPlayer(android.view.SurfaceHolder):519:519 -> initPlayer
+    30:32:void initPlayer(android.view.SurfaceHolder):516:516 -> initPlayer
+    33:37:void initPlayer(android.view.SurfaceHolder):520:520 -> initPlayer
+    38:44:void initPlayer(android.view.SurfaceHolder):521:521 -> initPlayer
+    45:54:void initPlayer(android.view.SurfaceHolder):522:522 -> initPlayer
+    55:64:void initPlayer(android.view.SurfaceHolder):523:523 -> initPlayer
+    65:74:void initPlayer(android.view.SurfaceHolder):545:545 -> initPlayer
+    75:84:void initPlayer(android.view.SurfaceHolder):557:557 -> initPlayer
+    85:90:void initPlayer(android.view.SurfaceHolder):562:562 -> initPlayer
+    91:100:void initPlayer(android.view.SurfaceHolder):564:564 -> initPlayer
+    101:104:void initPlayer(android.view.SurfaceHolder):565:565 -> initPlayer
+    1:4:void $r8$lambda$J2kEBro7PqJSaKF-gFQt51u4Yro(com.qingying.PlayerActivity):0:0 -> j
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:9:void jumpBy(int):645:645 -> jumpBy
+    10:14:void jumpBy(int):646:646 -> jumpBy
+    15:29:void jumpBy(int):647:647 -> jumpBy
+    30:34:void jumpBy(int):648:648 -> jumpBy
+    35:45:void jumpBy(int):649:649 -> jumpBy
+    46:49:void jumpBy(int):650:650 -> jumpBy
+    1:4:void $r8$lambda$LFbqd1-0SNtZOOdwb7Hs0bUYY_g(com.qingying.PlayerActivity,android.view.View):0:0 -> k
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$MDwUQzbr1HCJ2xLK78wKIoFDdiU(com.qingying.PlayerActivity,boolean):0:0 -> l
+      # {"id":"com.android.tools.r8.synthesized"}
+    3:8:void lambda$captureFrame$23(boolean):445:445 -> lambda$captureFrame$23
+    9:12:void lambda$captureFrame$23(boolean):444:444 -> lambda$captureFrame$23
+    13:16:void lambda$captureFrame$23(boolean):445:445 -> lambda$captureFrame$23
+    1:5:void lambda$captureFrame$24(long):432:432 -> lambda$captureFrame$24
+    6:11:void lambda$captureFrame$24(long):434:434 -> lambda$captureFrame$24
+    12:15:void lambda$captureFrame$24(long):435:435 -> lambda$captureFrame$24
+    16:23:void lambda$captureFrame$24(long):439:439 -> lambda$captureFrame$24
+    24:24:void lambda$captureFrame$24(long):442:442 -> lambda$captureFrame$24
+    25:30:void lambda$captureFrame$24(long):439:439 -> lambda$captureFrame$24
+    31:39:void lambda$captureFrame$24(long):443:443 -> lambda$captureFrame$24
+    40:49:void lambda$captureFrame$24(long):444:444 -> lambda$captureFrame$24
+    2:5:void lambda$handleTap$30(boolean):906:906 -> lambda$handleTap$30
+    6:9:void lambda$handleTap$30(boolean):907:907 -> lambda$handleTap$30
+    10:24:void lambda$handleTap$30(boolean):908:908 -> lambda$handleTap$30
+    1:4:void lambda$initPlayer$25(android.media.MediaPlayer,int,int):522:522 -> lambda$initPlayer$25
+    2:3:void lambda$initPlayer$26(android.media.MediaPlayer):524:524 -> lambda$initPlayer$26
+    4:11:void lambda$initPlayer$26(android.media.MediaPlayer):525:525 -> lambda$initPlayer$26
+    12:16:void lambda$initPlayer$26(android.media.MediaPlayer):526:526 -> lambda$initPlayer$26
+    17:21:void lambda$initPlayer$26(android.media.MediaPlayer):527:527 -> lambda$initPlayer$26
+    22:23:void lambda$initPlayer$26(android.media.MediaPlayer):528:528 -> lambda$initPlayer$26
+    24:37:void lambda$initPlayer$26(android.media.MediaPlayer):529:529 -> lambda$initPlayer$26
+    38:40:void lambda$initPlayer$26(android.media.MediaPlayer):531:531 -> lambda$initPlayer$26
+    41:48:void lambda$initPlayer$26(android.media.MediaPlayer):533:533 -> lambda$initPlayer$26
+    49:74:void lambda$initPlayer$26(android.media.MediaPlayer):534:534 -> lambda$initPlayer$26
+    75:79:void lambda$initPlayer$26(android.media.MediaPlayer):536:536 -> lambda$initPlayer$26
+    80:82:void lambda$initPlayer$26(android.media.MediaPlayer):538:538 -> lambda$initPlayer$26
+    83:84:void lambda$initPlayer$26(android.media.MediaPlayer):539:539 -> lambda$initPlayer$26
+    85:89:void lambda$initPlayer$26(android.media.MediaPlayer):540:540 -> lambda$initPlayer$26
+    90:92:void lambda$initPlayer$26(android.media.MediaPlayer):541:541 -> lambda$initPlayer$26
+    93:99:void lambda$initPlayer$26(android.media.MediaPlayer):542:542 -> lambda$initPlayer$26
+    100:103:void lambda$initPlayer$26(android.media.MediaPlayer):543:543 -> lambda$initPlayer$26
+    1:8:void lambda$initPlayer$27():551:551 -> lambda$initPlayer$27
+    2:3:void lambda$initPlayer$28(android.media.MediaPlayer):546:546 -> lambda$initPlayer$28
+    4:6:void lambda$initPlayer$28(android.media.MediaPlayer):547:547 -> lambda$initPlayer$28
+    7:9:void lambda$initPlayer$28(android.media.MediaPlayer):548:548 -> lambda$initPlayer$28
+    10:22:void lambda$initPlayer$28(android.media.MediaPlayer):549:549 -> lambda$initPlayer$28
+    23:27:void lambda$initPlayer$28(android.media.MediaPlayer):550:550 -> lambda$initPlayer$28
+    28:41:void lambda$initPlayer$28(android.media.MediaPlayer):551:551 -> lambda$initPlayer$28
+    42:46:void lambda$initPlayer$28(android.media.MediaPlayer):553:553 -> lambda$initPlayer$28
+    47:50:void lambda$initPlayer$28(android.media.MediaPlayer):555:555 -> lambda$initPlayer$28
+    1:10:boolean lambda$initPlayer$29(android.media.MediaPlayer,int,int):558:558 -> lambda$initPlayer$29
+    11:15:boolean lambda$initPlayer$29(android.media.MediaPlayer,int,int):559:559 -> lambda$initPlayer$29
+    1:5:void lambda$loadPlaylist$21(java.util.List,java.lang.String):288:288 -> lambda$loadPlaylist$21
+    6:11:void lambda$loadPlaylist$21(java.util.List,java.lang.String):289:289 -> lambda$loadPlaylist$21
+    12:15:void lambda$loadPlaylist$21(java.util.List,java.lang.String):290:290 -> lambda$loadPlaylist$21
+    16:23:void lambda$loadPlaylist$21(java.util.List,java.lang.String):291:291 -> lambda$loadPlaylist$21
+    24:39:void lambda$loadPlaylist$21(java.util.List,java.lang.String):292:292 -> lambda$loadPlaylist$21
+    40:45:void lambda$loadPlaylist$21(java.util.List,java.lang.String):293:293 -> lambda$loadPlaylist$21
+    46:49:void lambda$loadPlaylist$21(java.util.List,java.lang.String):297:297 -> lambda$loadPlaylist$21
+    50:54:void lambda$loadPlaylist$21(java.util.List,java.lang.String):299:299 -> lambda$loadPlaylist$21
+    55:61:void lambda$loadPlaylist$21(java.util.List,java.lang.String):300:300 -> lambda$loadPlaylist$21
+    62:65:void lambda$loadPlaylist$21(java.util.List,java.lang.String):301:301 -> lambda$loadPlaylist$21
+    66:70:void lambda$loadPlaylist$21(java.util.List,java.lang.String):302:302 -> lambda$loadPlaylist$21
+    71:72:void lambda$loadPlaylist$21(java.util.List,java.lang.String):303:303 -> lambda$loadPlaylist$21
+    73:77:void lambda$loadPlaylist$21(java.util.List,java.lang.String):305:305 -> lambda$loadPlaylist$21
+    78:81:void lambda$loadPlaylist$21(java.util.List,java.lang.String):306:306 -> lambda$loadPlaylist$21
+    1:6:void lambda$loadPlaylist$22(java.lang.String):286:286 -> lambda$loadPlaylist$22
+    7:15:void lambda$loadPlaylist$22(java.lang.String):287:287 -> lambda$loadPlaylist$22
+    1:8:void lambda$new$0():125:125 -> lambda$new$0
+    1:18:void lambda$new$1():128:128 -> lambda$new$1
+    19:25:void lambda$new$1():129:129 -> lambda$new$1
+    26:31:void lambda$new$1():130:130 -> lambda$new$1
+    1:15:void lambda$new$2():157:157 -> lambda$new$2
+    16:19:void lambda$new$2():158:158 -> lambda$new$2
+    20:23:void lambda$new$2():159:159 -> lambda$new$2
+    24:26:void lambda$new$2():160:160 -> lambda$new$2
+    27:33:void lambda$new$2():161:161 -> lambda$new$2
+    34:41:void lambda$new$2():162:162 -> lambda$new$2
+    1:9:void lambda$new$3():176:176 -> lambda$new$3
+    10:13:void lambda$new$3():177:177 -> lambda$new$3
+    14:15:void lambda$new$3():178:178 -> lambda$new$3
+    16:22:void lambda$new$3():179:179 -> lambda$new$3
+    23:30:void lambda$new$3():180:180 -> lambda$new$3
+    3:6:void lambda$onCreate$10(android.view.View):237:237 -> lambda$onCreate$10
+    2:5:void lambda$onCreate$11(android.view.View):238:238 -> lambda$onCreate$11
+    2:5:void lambda$onCreate$12(android.view.View):239:239 -> lambda$onCreate$12
+    1:8:void lambda$onCreate$13(android.view.View):240:240 -> lambda$onCreate$13
+    1:8:void lambda$onCreate$14(android.view.View):241:241 -> lambda$onCreate$14
+    1:4:void lambda$onCreate$15(android.view.View):242:242 -> lambda$onCreate$15
+    1:4:void lambda$onCreate$16(android.view.View):243:243 -> lambda$onCreate$16
+    1:4:void lambda$onCreate$17(android.view.View):244:244 -> lambda$onCreate$17
+    1:4:void lambda$onCreate$18(android.view.View):245:245 -> lambda$onCreate$18
+    1:3:void lambda$onCreate$19(android.widget.AdapterView,android.view.View,int,long):251:251 -> lambda$onCreate$19
+    4:7:void lambda$onCreate$19(android.widget.AdapterView,android.view.View,int,long):252:252 -> lambda$onCreate$19
+    1:8:void lambda$onCreate$20():278:278 -> lambda$onCreate$20
+    1:4:void lambda$onCreate$4(android.view.View,int,int,int,int,int,int,int,int):230:230 -> lambda$onCreate$4
+    1:4:void lambda$onCreate$5(android.view.View):232:232 -> lambda$onCreate$5
+    1:4:void lambda$onCreate$6(android.view.View):233:233 -> lambda$onCreate$6
+    1:4:void lambda$onCreate$7(android.view.View):234:234 -> lambda$onCreate$7
+    1:5:boolean lambda$onCreate$8(android.view.View):235:235 -> lambda$onCreate$8
+    3:6:void lambda$onCreate$9(android.view.View):236:236 -> lambda$onCreate$9
+    1:12:void loadPlaylist(java.lang.String):285:285 -> loadPlaylist
+    1:4:void $r8$lambda$NL22YvQiUqwHaVdBWNDqmLUeRQI(com.qingying.PlayerActivity,android.view.View,int,int,int,int,int,int,int,int):0:0 -> m
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$OirYsv9xNVk8N1xEZkxcwQpA8ec(com.qingying.PlayerActivity):0:0 -> n
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:boolean $r8$lambda$P4SkbH0QtJIE6_ghfb877Of68nI(com.qingying.PlayerActivity,android.media.MediaPlayer,int,int):0:0 -> o
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:3:void onCreate(android.os.Bundle):185:185 -> onCreate
+    4:12:void onCreate(android.os.Bundle):186:186 -> onCreate
+    13:18:void onCreate(android.os.Bundle):187:187 -> onCreate
+    19:21:void onCreate(android.os.Bundle):188:188 -> onCreate
+    22:31:void onCreate(android.os.Bundle):189:189 -> onCreate
+    32:34:void onCreate(android.os.Bundle):190:190 -> onCreate
+    35:48:void onCreate(android.os.Bundle):192:192 -> onCreate
+    49:60:void onCreate(android.os.Bundle):193:193 -> onCreate
+    61:70:void onCreate(android.os.Bundle):194:194 -> onCreate
+    71:87:void onCreate(android.os.Bundle):196:196 -> onCreate
+    88:93:void onCreate(android.os.Bundle):197:197 -> onCreate
+    94:100:void onCreate(android.os.Bundle):198:198 -> onCreate
+    101:110:void onCreate(android.os.Bundle):200:200 -> onCreate
+    111:119:void onCreate(android.os.Bundle):203:203 -> onCreate
+    120:129:void onCreate(android.os.Bundle):204:204 -> onCreate
+    130:139:void onCreate(android.os.Bundle):205:205 -> onCreate
+    140:149:void onCreate(android.os.Bundle):207:207 -> onCreate
+    150:157:void onCreate(android.os.Bundle):208:208 -> onCreate
+    158:165:void onCreate(android.os.Bundle):209:209 -> onCreate
+    166:175:void onCreate(android.os.Bundle):210:210 -> onCreate
+    176:185:void onCreate(android.os.Bundle):211:211 -> onCreate
+    186:195:void onCreate(android.os.Bundle):212:212 -> onCreate
+    196:205:void onCreate(android.os.Bundle):213:213 -> onCreate
+    206:215:void onCreate(android.os.Bundle):214:214 -> onCreate
+    216:225:void onCreate(android.os.Bundle):215:215 -> onCreate
+    226:235:void onCreate(android.os.Bundle):216:216 -> onCreate
+    236:245:void onCreate(android.os.Bundle):217:217 -> onCreate
+    246:255:void onCreate(android.os.Bundle):218:218 -> onCreate
+    256:265:void onCreate(android.os.Bundle):219:219 -> onCreate
+    266:273:void onCreate(android.os.Bundle):220:220 -> onCreate
+    274:283:void onCreate(android.os.Bundle):221:221 -> onCreate
+    284:294:void onCreate(android.os.Bundle):223:223 -> onCreate
+    295:297:void onCreate(android.os.Bundle):224:224 -> onCreate
+    298:300:void onCreate(android.os.Bundle):225:225 -> onCreate
+    301:309:void onCreate(android.os.Bundle):227:227 -> onCreate
+    310:323:void onCreate(android.os.Bundle):229:229 -> onCreate
+    324:337:void onCreate(android.os.Bundle):231:231 -> onCreate
+    338:352:void onCreate(android.os.Bundle):232:232 -> onCreate
+    353:363:void onCreate(android.os.Bundle):233:233 -> onCreate
+    364:375:void onCreate(android.os.Bundle):234:234 -> onCreate
+    376:385:void onCreate(android.os.Bundle):235:235 -> onCreate
+    386:401:void onCreate(android.os.Bundle):236:236 -> onCreate
+    402:417:void onCreate(android.os.Bundle):237:237 -> onCreate
+    418:433:void onCreate(android.os.Bundle):238:238 -> onCreate
+    434:449:void onCreate(android.os.Bundle):239:239 -> onCreate
+    450:460:void onCreate(android.os.Bundle):240:240 -> onCreate
+    461:471:void onCreate(android.os.Bundle):241:241 -> onCreate
+    472:482:void onCreate(android.os.Bundle):242:242 -> onCreate
+    483:497:void onCreate(android.os.Bundle):243:243 -> onCreate
+    498:508:void onCreate(android.os.Bundle):244:244 -> onCreate
+    509:523:void onCreate(android.os.Bundle):245:245 -> onCreate
+    524:531:void onCreate(android.os.Bundle):247:247 -> onCreate
+    532:539:void onCreate(android.os.Bundle):248:248 -> onCreate
+    540:542:void onCreate(android.os.Bundle):249:249 -> onCreate
+    543:551:void onCreate(android.os.Bundle):250:250 -> onCreate
+    552:561:void onCreate(android.os.Bundle):255:255 -> onCreate
+    562:564:void onCreate(android.os.Bundle):275:275 -> onCreate
+    565:567:void onCreate(android.os.Bundle):276:276 -> onCreate
+    568:580:void onCreate(android.os.Bundle):278:278 -> onCreate
+    581:590:void onCreate(android.os.Bundle):279:279 -> onCreate
+    1:3:void onDestroy():1028:1028 -> onDestroy
+    4:6:void onDestroy():1029:1029 -> onDestroy
+    7:12:void onDestroy():1030:1030 -> onDestroy
+    13:15:void onDestroy():1031:1031 -> onDestroy
+    16:21:void onDestroy():1032:1032 -> onDestroy
+    1:17:boolean onGesture(android.view.View,android.view.MotionEvent):786:786 -> onGesture
+    18:24:boolean onGesture(android.view.View,android.view.MotionEvent):798:798 -> onGesture
+    25:31:boolean onGesture(android.view.View,android.view.MotionEvent):799:799 -> onGesture
+    32:62:boolean onGesture(android.view.View,android.view.MotionEvent):800:800 -> onGesture
+    63:89:boolean onGesture(android.view.View,android.view.MotionEvent):802:802 -> onGesture
+    90:91:boolean onGesture(android.view.View,android.view.MotionEvent):803:803 -> onGesture
+    92:99:boolean onGesture(android.view.View,android.view.MotionEvent):804:804 -> onGesture
+    100:107:boolean onGesture(android.view.View,android.view.MotionEvent):805:805 -> onGesture
+    108:110:boolean onGesture(android.view.View,android.view.MotionEvent):806:806 -> onGesture
+    111:113:boolean onGesture(android.view.View,android.view.MotionEvent):807:807 -> onGesture
+    114:129:boolean onGesture(android.view.View,android.view.MotionEvent):809:809 -> onGesture
+    130:156:boolean onGesture(android.view.View,android.view.MotionEvent):810:810 -> onGesture
+    157:158:boolean onGesture(android.view.View,android.view.MotionEvent):812:812 -> onGesture
+    159:166:boolean onGesture(android.view.View,android.view.MotionEvent):813:813 -> onGesture
+    167:168:boolean onGesture(android.view.View,android.view.MotionEvent):814:814 -> onGesture
+    169:171:boolean onGesture(android.view.View,android.view.MotionEvent):815:815 -> onGesture
+    172:174:boolean onGesture(android.view.View,android.view.MotionEvent):816:816 -> onGesture
+    175:177:boolean onGesture(android.view.View,android.view.MotionEvent):817:817 -> onGesture
+    178:181:boolean onGesture(android.view.View,android.view.MotionEvent):819:819 -> onGesture
+    182:185:boolean onGesture(android.view.View,android.view.MotionEvent):820:820 -> onGesture
+    186:189:boolean onGesture(android.view.View,android.view.MotionEvent):821:821 -> onGesture
+    190:193:boolean onGesture(android.view.View,android.view.MotionEvent):822:822 -> onGesture
+    194:221:boolean onGesture(android.view.View,android.view.MotionEvent):823:823 -> onGesture
+    222:225:boolean onGesture(android.view.View,android.view.MotionEvent):824:824 -> onGesture
+    226:242:boolean onGesture(android.view.View,android.view.MotionEvent):830:830 -> onGesture
+    243:245:boolean onGesture(android.view.View,android.view.MotionEvent):831:831 -> onGesture
+    246:248:boolean onGesture(android.view.View,android.view.MotionEvent):832:832 -> onGesture
+    249:251:boolean onGesture(android.view.View,android.view.MotionEvent):833:833 -> onGesture
+    252:258:boolean onGesture(android.view.View,android.view.MotionEvent):834:834 -> onGesture
+    259:267:boolean onGesture(android.view.View,android.view.MotionEvent):835:835 -> onGesture
+    268:280:boolean onGesture(android.view.View,android.view.MotionEvent):836:836 -> onGesture
+    281:288:boolean onGesture(android.view.View,android.view.MotionEvent):837:837 -> onGesture
+    289:292:boolean onGesture(android.view.View,android.view.MotionEvent):838:838 -> onGesture
+    293:298:boolean onGesture(android.view.View,android.view.MotionEvent):840:840 -> onGesture
+    299:304:boolean onGesture(android.view.View,android.view.MotionEvent):788:788 -> onGesture
+    305:310:boolean onGesture(android.view.View,android.view.MotionEvent):789:789 -> onGesture
+    311:316:boolean onGesture(android.view.View,android.view.MotionEvent):790:790 -> onGesture
+    317:322:boolean onGesture(android.view.View,android.view.MotionEvent):791:791 -> onGesture
+    323:328:boolean onGesture(android.view.View,android.view.MotionEvent):792:792 -> onGesture
+    329:344:boolean onGesture(android.view.View,android.view.MotionEvent):793:793 -> onGesture
+    345:352:boolean onGesture(android.view.View,android.view.MotionEvent):794:794 -> onGesture
+    1:3:void onPause():1016:1016 -> onPause
+    4:11:void onPause():1017:1017 -> onPause
+    12:17:void onPause():1018:1018 -> onPause
+    18:20:void onPause():1019:1019 -> onPause
+    21:33:void onPause():1020:1020 -> onPause
+    34:41:void onPause():1022:1022 -> onPause
+    42:45:void onPause():1023:1023 -> onPause
+    1:3:void onResume():998:998 -> onResume
+    4:25:void onResume():1000:1000 -> onResume
+    26:35:void onResume():1001:1001 -> onResume
+    1:5:boolean $r8$lambda$UDyTBrpr14yhJ1PAV8ZzJht-2qg(com.qingying.PlayerActivity,android.view.View,android.view.MotionEvent):0:0 -> p
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:20:void persistSpeed():760:760 -> persistSpeed
+    3:15:void playAt(int):312:312 -> playAt
+    16:18:void playAt(int):313:313 -> playAt
+    19:20:void playAt(int):314:314 -> playAt
+    21:28:void playAt(int):315:315 -> playAt
+    29:32:void playAt(int):316:316 -> playAt
+    33:40:void playAt(int):317:317 -> playAt
+    41:47:void playAt(int):319:319 -> playAt
+    48:51:void playAt(int):320:320 -> playAt
+    52:53:void playAt(int):321:321 -> playAt
+    54:55:void playAt(int):322:322 -> playAt
+    56:66:void playAt(int):323:323 -> playAt
+    67:68:void playAt(int):324:324 -> playAt
+    69:71:void playAt(int):325:325 -> playAt
+    72:76:void playAt(int):326:326 -> playAt
+    77:83:void playAt(int):327:327 -> playAt
+    84:88:void playAt(int):328:328 -> playAt
+    89:91:void playAt(int):329:329 -> playAt
+    92:107:void playAt(int):330:330 -> playAt
+    108:117:void playAt(int):331:331 -> playAt
+    118:121:void playAt(int):333:333 -> playAt
+    1:4:void $r8$lambda$UK33suZ3wUflImzEwyW34IoVaYA(com.qingying.PlayerActivity,android.view.View):0:0 -> q
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:boolean $r8$lambda$UKOqJTU4TGXOvplOhKIA4uPH3nA(com.qingying.PlayerActivity,android.view.View):0:0 -> r
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:17:void recordHistory():1007:1007 -> recordHistory
+    18:34:void recordHistory():1009:1009 -> recordHistory
+    1:11:void refreshSpeedView():754:754 -> refreshSpeedView
+    12:26:void refreshSpeedView():755:755 -> refreshSpeedView
+    1:7:void releasePlayer():613:613 -> releasePlayer
+    8:10:void releasePlayer():614:614 -> releasePlayer
+    11:13:void releasePlayer():615:615 -> releasePlayer
+    14:16:void releasePlayer():616:616 -> releasePlayer
+    17:20:void releasePlayer():617:617 -> releasePlayer
+    21:24:void releasePlayer():619:619 -> releasePlayer
+    25:27:void releasePlayer():622:622 -> releasePlayer
+    1:4:void $r8$lambda$UhaGcktE-HSMerqNbTeHIpGdB0Q(com.qingying.PlayerActivity,android.view.View):0:0 -> s
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:24:boolean saveFrame(android.graphics.Bitmap):450:450 -> saveFrame
+    25:33:boolean saveFrame(android.graphics.Bitmap):452:452 -> saveFrame
+    34:38:boolean saveFrame(android.graphics.Bitmap):453:453 -> saveFrame
+    39:43:boolean saveFrame(android.graphics.Bitmap):454:454 -> saveFrame
+    44:50:boolean saveFrame(android.graphics.Bitmap):455:455 -> saveFrame
+    51:57:boolean saveFrame(android.graphics.Bitmap):456:456 -> saveFrame
+    58:70:boolean saveFrame(android.graphics.Bitmap):457:457 -> saveFrame
+    71:80:boolean saveFrame(android.graphics.Bitmap):459:459 -> saveFrame
+    81:90:boolean saveFrame(android.graphics.Bitmap):460:460 -> saveFrame
+    91:102:boolean saveFrame(android.graphics.Bitmap):459:459 -> saveFrame
+    103:106:boolean saveFrame(android.graphics.Bitmap):461:461 -> saveFrame
+    107:119:boolean saveFrame(android.graphics.Bitmap):463:463 -> saveFrame
+    120:132:boolean saveFrame(android.graphics.Bitmap):465:465 -> saveFrame
+    133:137:boolean saveFrame(android.graphics.Bitmap):466:466 -> saveFrame
+    138:142:boolean saveFrame(android.graphics.Bitmap):467:467 -> saveFrame
+    143:150:boolean saveFrame(android.graphics.Bitmap):468:468 -> saveFrame
+    151:157:boolean saveFrame(android.graphics.Bitmap):469:469 -> saveFrame
+    158:171:boolean saveFrame(android.graphics.Bitmap):470:470 -> saveFrame
+    172:181:boolean saveFrame(android.graphics.Bitmap):467:467 -> saveFrame
+    1:5:void seek(int):697:697 -> seek
+    6:12:void seek(int):699:699 -> seek
+    13:16:void seek(int):700:700 -> seek
+    17:20:void seek(int):702:702 -> seek
+    7:11:void setControlsVisible(boolean):956:956 -> setControlsVisible
+    12:16:void setControlsVisible(boolean):957:957 -> setControlsVisible
+    17:25:void setControlsVisible(boolean):958:958 -> setControlsVisible
+    26:35:void setControlsVisible(boolean):959:959 -> setControlsVisible
+    1:10:void setupSpeedLockIcon():746:746 -> setupSpeedLockIcon
+    11:14:void setupSpeedLockIcon():747:747 -> setupSpeedLockIcon
+    15:20:void setupSpeedLockIcon():748:748 -> setupSpeedLockIcon
+    21:31:void setupSpeedLockIcon():749:749 -> setupSpeedLockIcon
+    1:6:void showBadge(java.lang.String,long):963:963 -> showBadge
+    7:9:void showBadge(java.lang.String,long):964:964 -> showBadge
+    10:15:void showBadge(java.lang.String,long):965:965 -> showBadge
+    16:28:void showBadge(java.lang.String,long):966:966 -> showBadge
+    29:36:void showBadge(java.lang.String,long):967:967 -> showBadge
+    1:6:void showPlaylist():343:343 -> showPlaylist
+    7:13:void showPlaylist():344:344 -> showPlaylist
+    14:18:void showPlaylist():345:345 -> showPlaylist
+    19:25:void showPlaylist():346:346 -> showPlaylist
+    26:31:void showPlaylist():347:347 -> showPlaylist
+    1:4:java.lang.String speedText(float):773:773 -> speedText
+    5:23:java.lang.String speedText(float):774:774 -> speedText
+    24:41:java.lang.String speedText(float):775:775 -> speedText
+    1:10:void stepFrame(int):655:655 -> stepFrame
+    11:16:void stepFrame(int):656:656 -> stepFrame
+    17:21:void stepFrame(int):657:657 -> stepFrame
+    22:24:void stepFrame(int):658:658 -> stepFrame
+    25:36:void stepFrame(int):660:660 -> stepFrame
+    37:53:void stepFrame(int):661:661 -> stepFrame
+    54:59:void stepFrame(int):663:663 -> stepFrame
+    60:67:void stepFrame(int):664:664 -> stepFrame
+    68:73:void stepFrame(int):666:666 -> stepFrame
+    74:79:void stepFrame(int):670:670 -> stepFrame
+    80:120:void stepFrame(int):671:671 -> stepFrame
+    121:144:void stepFrame(int):672:672 -> stepFrame
+    145:148:void stepFrame(int):673:673 -> stepFrame
+    1:6:void stopBoost():937:937 -> stopBoost
+    7:8:void stopBoost():938:938 -> stopBoost
+    9:15:void stopBoost():939:939 -> stopBoost
+    16:22:void stopBoost():940:940 -> stopBoost
+    23:28:void stopBoost():941:941 -> stopBoost
+    1:6:void stopRewind():945:945 -> stopRewind
+    7:8:void stopRewind():946:946 -> stopRewind
+    9:15:void stopRewind():947:947 -> stopRewind
+    16:22:void stopRewind():948:948 -> stopRewind
+    23:30:void stopRewind():949:949 -> stopRewind
+    1:8:void surfaceChanged(android.view.SurfaceHolder,int,int,int):494:494 -> surfaceChanged
+    9:12:void surfaceChanged(android.view.SurfaceHolder,int,int,int):496:496 -> surfaceChanged
+    1:4:void surfaceCreated(android.view.SurfaceHolder):482:482 -> surfaceCreated
+    5:8:void surfaceCreated(android.view.SurfaceHolder):483:483 -> surfaceCreated
+    9:12:void surfaceCreated(android.view.SurfaceHolder):484:484 -> surfaceCreated
+    13:16:void surfaceCreated(android.view.SurfaceHolder):486:486 -> surfaceCreated
+    1:5:void surfaceDestroyed(android.view.SurfaceHolder):504:504 -> surfaceDestroyed
+    6:9:void surfaceDestroyed(android.view.SurfaceHolder):506:506 -> surfaceDestroyed
+    1:4:void $r8$lambda$V_rxBdjX1EN_H_QZKQrmtRcn6_c(com.qingying.PlayerActivity):0:0 -> t
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void toggleFavorite():389:389 -> toggleFavorite
+    7:11:void toggleFavorite():390:390 -> toggleFavorite
+    12:22:void toggleFavorite():391:391 -> toggleFavorite
+    1:9:void togglePlay():627:627 -> togglePlay
+    10:16:void togglePlay():628:628 -> togglePlay
+    17:21:void togglePlay():629:629 -> togglePlay
+    22:25:void togglePlay():630:630 -> togglePlay
+    26:30:void togglePlay():632:632 -> togglePlay
+    31:33:void togglePlay():633:633 -> togglePlay
+    34:35:void togglePlay():634:634 -> togglePlay
+    36:40:void togglePlay():636:636 -> togglePlay
+    41:45:void togglePlay():637:637 -> togglePlay
+    46:48:void togglePlay():638:638 -> togglePlay
+    49:57:void togglePlay():639:639 -> togglePlay
+    58:61:void togglePlay():641:641 -> togglePlay
+    1:12:void toggleRotationLock():401:401 -> toggleRotationLock
+    13:15:void toggleRotationLock():403:403 -> toggleRotationLock
+    16:22:void toggleRotationLock():404:404 -> toggleRotationLock
+    23:30:void toggleRotationLock():405:405 -> toggleRotationLock
+    31:33:void toggleRotationLock():407:407 -> toggleRotationLock
+    34:40:void toggleRotationLock():408:408 -> toggleRotationLock
+    41:46:void toggleRotationLock():409:409 -> toggleRotationLock
+    1:6:void toggleSpeedLock():765:765 -> toggleSpeedLock
+    7:25:void toggleSpeedLock():766:766 -> toggleSpeedLock
+    26:28:void toggleSpeedLock():767:767 -> toggleSpeedLock
+    29:42:void toggleSpeedLock():768:768 -> toggleSpeedLock
+    43:46:void toggleSpeedLock():769:769 -> toggleSpeedLock
+    1:4:void $r8$lambda$Zs-bUy7nj__oXncaQLIBLdnLYpk(com.qingying.PlayerActivity):0:0 -> u
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void updateFavoriteIcon():395:395 -> updateFavoriteIcon
+    7:18:void updateFavoriteIcon():396:396 -> updateFavoriteIcon
+    19:30:void updateFavoriteIcon():397:397 -> updateFavoriteIcon
+    1:17:void updateNavButtons():337:337 -> updateNavButtons
+    18:35:void updateNavButtons():338:338 -> updateNavButtons
+    36:76:void updateNavButtons():339:339 -> updateNavButtons
+    1:13:void updatePlayIcon():779:779 -> updatePlayIcon
+    14:26:void updatePlayIcon():780:780 -> updatePlayIcon
+    1:5:void updateScrub(android.view.View,float):852:852 -> updateScrub
+    6:14:void updateScrub(android.view.View,float):853:853 -> updateScrub
+    15:25:void updateScrub(android.view.View,float):854:854 -> updateScrub
+    26:45:void updateScrub(android.view.View,float):856:856 -> updateScrub
+    46:62:void updateScrub(android.view.View,float):858:858 -> updateScrub
+    63:71:void updateScrub(android.view.View,float):859:859 -> updateScrub
+    72:76:void updateScrub(android.view.View,float):860:860 -> updateScrub
+    77:105:void updateScrub(android.view.View,float):861:861 -> updateScrub
+    106:128:void updateScrub(android.view.View,float):862:862 -> updateScrub
+    129:132:void updateScrub(android.view.View,float):861:861 -> updateScrub
+    1:6:void updateVolume(android.view.View,float):879:879 -> updateVolume
+    7:21:void updateVolume(android.view.View,float):880:880 -> updateVolume
+    22:29:void updateVolume(android.view.View,float):881:881 -> updateVolume
+    30:43:void updateVolume(android.view.View,float):882:882 -> updateVolume
+    44:49:void updateVolume(android.view.View,float):883:883 -> updateVolume
+    50:55:void updateVolume(android.view.View,float):884:884 -> updateVolume
+    56:92:void updateVolume(android.view.View,float):885:885 -> updateVolume
+    1:4:void $r8$lambda$ap5_zIF6ZmK9LgnG2u_8gSW0Ytc(com.qingying.PlayerActivity,android.widget.AdapterView,android.view.View,int,long):0:0 -> v
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$dOqKPsRSfpmpVK7iB34_rNnL12g(com.qingying.PlayerActivity,android.media.MediaPlayer):0:0 -> w
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$e9Q1EOjDV_-I_mLOZ4MVe21INUs(com.qingying.PlayerActivity):0:0 -> x
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$hcjjOGb6TtEXRKD2wC4V5tzSOss(com.qingying.PlayerActivity,long):0:0 -> y
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$jchezrWlf1zVFDYi8wP79i7fx2Y(com.qingying.PlayerActivity,android.view.View):0:0 -> z
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticApiModelOutline0 -> com.qingying.f:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:5:void m(android.media.MediaPlayer,long):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:void m$1(android.media.MediaPlayer,long):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticApiModelOutline2 -> com.qingying.g:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:5:int m():0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:android.view.WindowInsetsController m(android.view.Window):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:void m(android.view.Window):0:0 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:void m(android.view.WindowInsetsController):0:0 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void m(android.view.WindowInsetsController,int):0:0 -> e
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:int m$1():0:0 -> f
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda10 -> com.qingying.h:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int $r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$29f957fa8d63826e618039157533638045447efdd5f767fe7368310bb7622823$0.f$0 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Landroid/app/Activity;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.lang.String com.qingying.PlayerActivity$$InternalSyntheticLambda$1$29f957fa8d63826e618039157533638045447efdd5f767fe7368310bb7622823$0.f$1 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void <init>(android.app.Activity,java.lang.Object,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:30:void run():0:0 -> run
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda12 -> com.qingying.i:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int $r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$6e34d982f5a519c3553b42575a5b6d22aa6bdaf390efdbfa730be79626ff5e51$0.f$0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void <init>(com.qingying.PlayerActivity,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:42:void run():0:0 -> run
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda17 -> com.qingying.j:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int $r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$bf3de204d788680f2495972e7561e0d0df86e9b15465c18ec48a49a8577f1bb8$0.f$0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    boolean com.qingying.PlayerActivity$$InternalSyntheticLambda$1$bf3de204d788680f2495972e7561e0d0df86e9b15465c18ec48a49a8577f1bb8$0.f$1 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void <init>(com.qingying.PlayerActivity,boolean,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:22:void run():0:0 -> run
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda18 -> com.qingying.k:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$c5ad71ff54e89652675379b8ef59d16a300fa9147ccb9b545b56305f79aaba0b$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void <init>(com.qingying.PlayerActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void onVideoSizeChanged(android.media.MediaPlayer,int,int):0:0 -> onVideoSizeChanged
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda19 -> com.qingying.l:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$c5ad71ff54e89652675379b8ef59d16a300fa9147ccb9b545b56305f79aaba0b$1.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void <init>(com.qingying.PlayerActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void onPrepared(android.media.MediaPlayer):0:0 -> onPrepared
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda20 -> com.qingying.m:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$c5ad71ff54e89652675379b8ef59d16a300fa9147ccb9b545b56305f79aaba0b$2.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void <init>(com.qingying.PlayerActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void onCompletion(android.media.MediaPlayer):0:0 -> onCompletion
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda21 -> com.qingying.n:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$c5ad71ff54e89652675379b8ef59d16a300fa9147ccb9b545b56305f79aaba0b$3.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void <init>(com.qingying.PlayerActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:7:boolean onError(android.media.MediaPlayer,int,int):0:0 -> onError
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda22 -> com.qingying.o:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$fd2cb9a5aa19d8ef0c6c6d8cb39f201f0f5a232cf80566de9a2d5dadfe79b572$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void <init>(com.qingying.PlayerActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:19:void onLayoutChange(android.view.View,int,int,int,int,int,int,int,int):0:0 -> onLayoutChange
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda23 -> com.qingying.p:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int $r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$fd2cb9a5aa19d8ef0c6c6d8cb39f201f0f5a232cf80566de9a2d5dadfe79b572$10.f$0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void <init>(com.qingying.PlayerActivity,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:84:void onClick(android.view.View):0:0 -> onClick
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda31 -> com.qingying.q:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$fd2cb9a5aa19d8ef0c6c6d8cb39f201f0f5a232cf80566de9a2d5dadfe79b572$1.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void <init>(com.qingying.PlayerActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:7:boolean onTouch(android.view.View,android.view.MotionEvent):0:0 -> onTouch
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda35 -> com.qingying.s:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$fd2cb9a5aa19d8ef0c6c6d8cb39f201f0f5a232cf80566de9a2d5dadfe79b572$5.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void <init>(com.qingying.PlayerActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:7:boolean onLongClick(android.view.View):0:0 -> onLongClick
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$$ExternalSyntheticLambda9 -> com.qingying.t:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.PlayerActivity com.qingying.PlayerActivity$$InternalSyntheticLambda$1$27d9eb5537ac9eba6191cecc736a35cb3fccdf0b1809206ae28fa266c9993caf$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    long com.qingying.PlayerActivity$$InternalSyntheticLambda$1$27d9eb5537ac9eba6191cecc736a35cb3fccdf0b1809206ae28fa266c9993caf$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void <init>(com.qingying.PlayerActivity,long):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void run():0:0 -> run
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.PlayerActivity$1 -> com.qingying.PlayerActivity$1:
+# {"id":"sourceFile","fileName":"PlayerActivity.java"}
+    1:6:void <init>(com.qingying.PlayerActivity):134:134 -> <init>
+    1:16:void run():137:137 -> run
+    17:26:void run():138:138 -> run
+    27:41:void run():139:139 -> run
+    42:50:void run():140:140 -> run
+    51:58:void run():141:141 -> run
+    59:67:void run():142:142 -> run
+    68:106:void run():143:143 -> run
+    107:128:void run():146:146 -> run
+    129:133:void run():147:147 -> run
+    134:138:void run():148:148 -> run
+    139:143:void run():150:150 -> run
+    144:155:void run():151:151 -> run
+com.qingying.PlayerActivity$2 -> com.qingying.PlayerActivity$2:
+# {"id":"sourceFile","fileName":"PlayerActivity.java"}
+    1:6:void <init>(com.qingying.PlayerActivity):165:165 -> <init>
+    1:25:void run():168:168 -> run
+    26:35:void run():169:169 -> run
+    36:47:void run():170:170 -> run
+    48:59:void run():171:171 -> run
+com.qingying.PlayerActivity$3 -> com.qingying.PlayerActivity$3:
+# {"id":"sourceFile","fileName":"PlayerActivity.java"}
+    1:6:void <init>(com.qingying.PlayerActivity):255:255 -> <init>
+    3:46:void onProgressChanged(android.widget.SeekBar,int,boolean):259:259 -> onProgressChanged
+    1:16:void onStartTrackingTouch(android.widget.SeekBar):265:265 -> onStartTrackingTouch
+    1:9:void onStopTrackingTouch(android.widget.SeekBar):270:270 -> onStopTrackingTouch
+    10:16:void onStopTrackingTouch(android.widget.SeekBar):271:271 -> onStopTrackingTouch
+com.qingying.PlayerActivity$PlaylistAdapter -> com.qingying.PlayerActivity$PlaylistAdapter:
+# {"id":"sourceFile","fileName":"PlayerActivity.java"}
+    1:1:void <init>(com.qingying.PlayerActivity):355:355 -> <init>
+    2:2:void <init>(com.qingying.PlayerActivity,com.qingying.PlayerActivity$1):355:355 -> <init>
+    1:11:int getCount():358:358 -> getCount
+    1:11:java.lang.Object getItem(int):363:363 -> getItem
+    1:2:long getItemId(int):0:0 -> getItemId
+    5:16:android.view.View getView(int,android.view.View,android.view.ViewGroup):375:375 -> getView
+    17:28:android.view.View getView(int,android.view.View,android.view.ViewGroup):376:376 -> getView
+    29:36:android.view.View getView(int,android.view.View,android.view.ViewGroup):377:377 -> getView
+    37:41:android.view.View getView(int,android.view.View,android.view.ViewGroup):378:378 -> getView
+    42:61:android.view.View getView(int,android.view.View,android.view.ViewGroup):379:379 -> getView
+    62:64:android.view.View getView(int,android.view.View,android.view.ViewGroup):380:380 -> getView
+    65:79:android.view.View getView(int,android.view.View,android.view.ViewGroup):381:381 -> getView
+com.qingying.R -> com.qingying.R:
+    1:4:void <init>():0:0 -> <init>
+com.qingying.R$color -> com.qingying.R$color:
+    1:4:void <init>():0:0 -> <init>
+com.qingying.R$drawable -> com.qingying.R$drawable:
+    1:4:void <init>():0:0 -> <init>
+com.qingying.R$id -> com.qingying.R$id:
+    1:4:void <init>():0:0 -> <init>
+com.qingying.R$layout -> com.qingying.R$layout:
+    1:4:void <init>():0:0 -> <init>
+com.qingying.R$mipmap -> com.qingying.R$mipmap:
+    1:4:void <init>():0:0 -> <init>
+com.qingying.R$string -> com.qingying.R$string:
+    1:4:void <init>():0:0 -> <init>
+com.qingying.R$style -> com.qingying.R$style:
+    1:4:void <init>():0:0 -> <init>
+com.qingying.ThumbLoader -> com.qingying.ThumbLoader:
+# {"id":"sourceFile","fileName":"ThumbLoader.java"}
+    1:10:void <clinit>():21:21 -> <clinit>
+    11:16:void <clinit>():29:29 -> <clinit>
+    17:28:void <clinit>():30:30 -> <clinit>
+    1:4:void <init>():32:32 -> <init>
+    1:4:void $r8$lambda$CNIC_UjcVUKGp2HfdApt7v1vDKM(java.lang.String,android.widget.ImageView,android.graphics.Bitmap):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$jVqshO2GXinAAOF4TBXjDGD2I9I(long,android.content.Context,java.lang.String,android.widget.ImageView):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:12:void lambda$load$0(java.lang.String,android.widget.ImageView,android.graphics.Bitmap):63:63 -> lambda$load$0
+    13:16:void lambda$load$0(java.lang.String,android.widget.ImageView,android.graphics.Bitmap):64:64 -> lambda$load$0
+    2:7:void lambda$load$1(long,android.content.Context,java.lang.String,android.widget.ImageView):49:49 -> lambda$load$1
+    8:13:void lambda$load$1(long,android.content.Context,java.lang.String,android.widget.ImageView):50:50 -> lambda$load$1
+    14:30:void lambda$load$1(long,android.content.Context,java.lang.String,android.widget.ImageView):51:51 -> lambda$load$1
+    31:35:void lambda$load$1(long,android.content.Context,java.lang.String,android.widget.ImageView):54:54 -> lambda$load$1
+    36:42:void lambda$load$1(long,android.content.Context,java.lang.String,android.widget.ImageView):53:53 -> lambda$load$1
+    43:47:void lambda$load$1(long,android.content.Context,java.lang.String,android.widget.ImageView):61:61 -> lambda$load$1
+    48:59:void lambda$load$1(long,android.content.Context,java.lang.String,android.widget.ImageView):62:62 -> lambda$load$1
+    1:4:void load(android.content.Context,android.widget.ImageView,long):35:35 -> load
+    5:7:void load(android.content.Context,android.widget.ImageView,long):36:36 -> load
+    8:17:void load(android.content.Context,android.widget.ImageView,long):38:38 -> load
+    18:21:void load(android.content.Context,android.widget.ImageView,long):40:40 -> load
+    22:26:void load(android.content.Context,android.widget.ImageView,long):43:43 -> load
+    27:30:void load(android.content.Context,android.widget.ImageView,long):45:45 -> load
+    31:43:void load(android.content.Context,android.widget.ImageView,long):46:46 -> load
+com.qingying.ThumbLoader$$ExternalSyntheticApiModelOutline0 -> com.qingying.u:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:6:android.graphics.Bitmap m(android.content.ContentResolver,android.net.Uri,android.util.Size):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.ThumbLoader$$ExternalSyntheticLambda1 -> com.qingying.v:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    long com.qingying.ThumbLoader$$InternalSyntheticLambda$1$08be8bbb28fd49bd573a251d3cc7777af1c643aad4d39f32ccc8f9681275e7ab$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.content.Context com.qingying.ThumbLoader$$InternalSyntheticLambda$1$08be8bbb28fd49bd573a251d3cc7777af1c643aad4d39f32ccc8f9681275e7ab$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.lang.String com.qingying.ThumbLoader$$InternalSyntheticLambda$1$08be8bbb28fd49bd573a251d3cc7777af1c643aad4d39f32ccc8f9681275e7ab$0.f$2 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.ImageView com.qingying.ThumbLoader$$InternalSyntheticLambda$1$08be8bbb28fd49bd573a251d3cc7777af1c643aad4d39f32ccc8f9681275e7ab$0.f$3 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:12:void <init>(long,android.content.Context,java.lang.String,android.widget.ImageView):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:12:void run():0:0 -> run
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.ThumbLoader$$ExternalSyntheticLambda2 -> com.qingying.w:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int $r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.lang.String com.qingying.ThumbLoader$$InternalSyntheticLambda$1$f77eb4eb86b79949aa206642689eff02965b78d3e6bf4e1d07ddb3d03356f16b$1.f$0 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.ImageView com.qingying.ThumbLoader$$InternalSyntheticLambda$1$f77eb4eb86b79949aa206642689eff02965b78d3e6bf4e1d07ddb3d03356f16b$1.f$1 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.graphics.Bitmap com.qingying.ThumbLoader$$InternalSyntheticLambda$1$f77eb4eb86b79949aa206642689eff02965b78d3e6bf4e1d07ddb3d03356f16b$1.f$2 -> d
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:1:void <init>(com.qingying.PlayerActivity,java.util.List,java.lang.String):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    2:2:void <init>(java.lang.Object,java.lang.Object,java.lang.Object,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:54:void run():0:0 -> run
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.ThumbLoader$1 -> com.qingying.ThumbLoader$1:
+# {"id":"sourceFile","fileName":"ThumbLoader.java"}
+    1:4:void <init>(int):22:22 -> <init>
+    1:1:int sizeOf(java.lang.Object,java.lang.Object):22:22 -> sizeOf
+    2:2:int sizeOf(java.lang.String,android.graphics.Bitmap):25:25 -> sizeOf
+com.qingying.Video -> com.qingying.Video:
+# {"id":"sourceFile","fileName":"Video.java"}
+    1:4:void <init>():3:3 -> <init>
+com.qingying.VideoListActivity -> com.qingying.VideoListActivity:
+# {"id":"sourceFile","fileName":"VideoListActivity.java"}
+    1:3:void <init>():18:18 -> <init>
+    4:10:void <init>():20:20 -> <init>
+    11:17:void <init>():21:21 -> <init>
+    1:4:void $r8$lambda$-DHrWyN6Iv2Lx0FRbmLzxAYub5c(com.qingying.VideoListActivity,android.widget.AdapterView,android.view.View,int,long):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:3:java.util.List access$100(com.qingying.VideoListActivity):18:18 -> access$100
+    1:3:java.lang.String access$200(com.qingying.VideoListActivity):18:18 -> access$200
+    1:4:void $r8$lambda$8pw55pXnTYaTAZ0JAB1Vn8BG5Ew(com.qingying.VideoListActivity,java.util.List):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$e6lJn_6e33tARQ8ZTdzflqRsu9k(com.qingying.VideoListActivity,android.view.View):0:0 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void $r8$lambda$qMFvfkETjAK_af3fnYmBA0Qhmrc(com.qingying.VideoListActivity):0:0 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:void lambda$loadVideos$2(java.util.List):73:73 -> lambda$loadVideos$2
+    6:10:void lambda$loadVideos$2(java.util.List):74:74 -> lambda$loadVideos$2
+    11:15:void lambda$loadVideos$2(java.util.List):75:75 -> lambda$loadVideos$2
+    16:43:void lambda$loadVideos$2(java.util.List):76:76 -> lambda$loadVideos$2
+    44:61:void lambda$loadVideos$2(java.util.List):77:77 -> lambda$loadVideos$2
+    1:6:void lambda$loadVideos$3():71:71 -> lambda$loadVideos$3
+    7:16:void lambda$loadVideos$3():72:72 -> lambda$loadVideos$3
+    1:4:void lambda$onCreate$0(android.view.View):44:44 -> lambda$onCreate$0
+    1:8:void lambda$onCreate$1(android.widget.AdapterView,android.view.View,int,long):50:50 -> lambda$onCreate$1
+    9:15:void lambda$onCreate$1(android.widget.AdapterView,android.view.View,int,long):51:51 -> lambda$onCreate$1
+    16:22:void lambda$onCreate$1(android.widget.AdapterView,android.view.View,int,long):52:52 -> lambda$onCreate$1
+    23:29:void lambda$onCreate$1(android.widget.AdapterView,android.view.View,int,long):53:53 -> lambda$onCreate$1
+    30:36:void lambda$onCreate$1(android.widget.AdapterView,android.view.View,int,long):54:54 -> lambda$onCreate$1
+    37:46:void lambda$onCreate$1(android.widget.AdapterView,android.view.View,int,long):55:55 -> lambda$onCreate$1
+    47:57:void lambda$onCreate$1(android.widget.AdapterView,android.view.View,int,long):57:57 -> lambda$onCreate$1
+    58:61:void lambda$onCreate$1(android.widget.AdapterView,android.view.View,int,long):59:59 -> lambda$onCreate$1
+    1:12:void loadVideos():70:70 -> loadVideos
+    1:3:void onCreate(android.os.Bundle):30:30 -> onCreate
+    4:8:void onCreate(android.os.Bundle):31:31 -> onCreate
+    9:14:void onCreate(android.os.Bundle):33:33 -> onCreate
+    15:27:void onCreate(android.os.Bundle):34:34 -> onCreate
+    28:39:void onCreate(android.os.Bundle):37:37 -> onCreate
+    40:51:void onCreate(android.os.Bundle):38:38 -> onCreate
+    52:53:void onCreate(android.os.Bundle):39:39 -> onCreate
+    54:64:void onCreate(android.os.Bundle):41:41 -> onCreate
+    65:74:void onCreate(android.os.Bundle):42:42 -> onCreate
+    75:84:void onCreate(android.os.Bundle):43:43 -> onCreate
+    85:99:void onCreate(android.os.Bundle):44:44 -> onCreate
+    100:107:void onCreate(android.os.Bundle):46:46 -> onCreate
+    108:115:void onCreate(android.os.Bundle):47:47 -> onCreate
+    116:118:void onCreate(android.os.Bundle):48:48 -> onCreate
+    119:128:void onCreate(android.os.Bundle):49:49 -> onCreate
+    1:3:void onResume():65:65 -> onResume
+    4:7:void onResume():66:66 -> onResume
+com.qingying.VideoListActivity$1 -> com.qingying.VideoListActivity$1:
+# {"id":"sourceFile","fileName":"VideoListActivity.java"}
+com.qingying.VideoListActivity$VideoAdapter -> com.qingying.VideoListActivity$VideoAdapter:
+# {"id":"sourceFile","fileName":"VideoListActivity.java"}
+    1:1:void <init>(com.qingying.VideoListActivity):82:82 -> <init>
+    2:2:void <init>(com.qingying.VideoListActivity,com.qingying.VideoListActivity$1):82:82 -> <init>
+    1:4:void $r8$lambda$m0Pzuk5ytX48B_Jjfir1frfRx-Q(com.qingying.VideoListActivity$VideoAdapter,com.qingying.Video,android.widget.TextView,android.view.View):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:11:int getCount():85:85 -> getCount
+    1:11:java.lang.Object getItem(int):90:90 -> getItem
+    1:2:long getItemId(int):0:0 -> getItemId
+    5:16:android.view.View getView(int,android.view.View,android.view.ViewGroup):102:102 -> getView
+    17:28:android.view.View getView(int,android.view.View,android.view.ViewGroup):103:103 -> getView
+    29:41:android.view.View getView(int,android.view.View,android.view.ViewGroup):105:105 -> getView
+    42:49:android.view.View getView(int,android.view.View,android.view.ViewGroup):106:106 -> getView
+    50:57:android.view.View getView(int,android.view.View,android.view.ViewGroup):107:107 -> getView
+    58:60:android.view.View getView(int,android.view.View,android.view.ViewGroup):108:108 -> getView
+    61:72:android.view.View getView(int,android.view.View,android.view.ViewGroup):109:109 -> getView
+    73:75:android.view.View getView(int,android.view.View,android.view.ViewGroup):111:111 -> getView
+    76:89:android.view.View getView(int,android.view.View,android.view.ViewGroup):113:113 -> getView
+    90:100:android.view.View getView(int,android.view.View,android.view.ViewGroup):114:114 -> getView
+    101:115:android.view.View getView(int,android.view.View,android.view.ViewGroup):116:116 -> getView
+    116:132:android.view.View getView(int,android.view.View,android.view.ViewGroup):117:117 -> getView
+    133:160:android.view.View getView(int,android.view.View,android.view.ViewGroup):118:118 -> getView
+    161:178:android.view.View getView(int,android.view.View,android.view.ViewGroup):120:120 -> getView
+    179:195:android.view.View getView(int,android.view.View,android.view.ViewGroup):123:123 -> getView
+    196:203:android.view.View getView(int,android.view.View,android.view.ViewGroup):126:126 -> getView
+    204:214:android.view.View getView(int,android.view.View,android.view.ViewGroup):127:127 -> getView
+    215:222:android.view.View getView(int,android.view.View,android.view.ViewGroup):128:128 -> getView
+    223:238:android.view.View getView(int,android.view.View,android.view.ViewGroup):133:133 -> getView
+    1:8:void lambda$getView$0(com.qingying.Video,android.widget.TextView,android.view.View):129:129 -> lambda$getView$0
+    9:12:void lambda$getView$0(com.qingying.Video,android.widget.TextView,android.view.View):130:130 -> lambda$getView$0
+    3:19:void updateStar(android.widget.TextView,boolean):138:138 -> updateStar
+    20:23:void updateStar(android.widget.TextView,boolean):139:139 -> updateStar
+com.qingying.VideoListActivity$VideoAdapter$$ExternalSyntheticLambda0 -> com.qingying.x:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.VideoListActivity$VideoAdapter com.qingying.VideoListActivity$VideoAdapter$$InternalSyntheticLambda$1$46d497986e8bd8ded75db39e6ce86b1f0f8732c0234ee59d8849befc1b5ad38f$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.qingying.Video com.qingying.VideoListActivity$VideoAdapter$$InternalSyntheticLambda$1$46d497986e8bd8ded75db39e6ce86b1f0f8732c0234ee59d8849befc1b5ad38f$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.TextView com.qingying.VideoListActivity$VideoAdapter$$InternalSyntheticLambda$1$46d497986e8bd8ded75db39e6ce86b1f0f8732c0234ee59d8849befc1b5ad38f$0.f$2 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void <init>(com.qingying.VideoListActivity$VideoAdapter,com.qingying.Video,android.widget.TextView):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void onClick(android.view.View):0:0 -> onClick
+      # {"id":"com.android.tools.r8.synthesized"}
+com.qingying.VideoStore -> com.qingying.VideoStore:
+# {"id":"sourceFile","fileName":"VideoStore.java"}
+    1:4:void <init>():23:23 -> <init>
+    1:5:int $r8$lambda$6l1suNddtGQv7AkHQRg3w440gMc(java.text.Collator,com.qingying.Video,com.qingying.Video):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    3:14:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):109:109 -> compareNatural
+    15:18:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):110:110 -> compareNatural
+    19:22:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):111:111 -> compareNatural
+    23:35:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):112:112 -> compareNatural
+    36:55:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):115:115 -> compareNatural
+    56:74:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):116:116 -> compareNatural
+    75:82:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):117:117 -> compareNatural
+    83:90:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):118:118 -> compareNatural
+    91:110:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):119:119 -> compareNatural
+    111:120:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):120:120 -> compareNatural
+    121:141:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):123:123 -> compareNatural
+    142:152:int compareNatural(java.lang.String,java.lang.String,java.text.Collator):129:129 -> compareNatural
+    1:9:int lambda$sortByName$0(java.text.Collator,com.qingying.Video,com.qingying.Video):103:103 -> lambda$sortByName$0
+    3:7:java.util.List queryVideos(android.content.Context,java.lang.String):26:26 -> queryVideos
+    8:9:java.util.List queryVideos(android.content.Context,java.lang.String):27:27 -> queryVideos
+    10:21:java.util.List queryVideos(android.content.Context,java.lang.String):28:28 -> queryVideos
+    22:39:java.util.List queryVideos(android.content.Context,java.lang.String):38:38 -> queryVideos
+    40:43:java.util.List queryVideos(android.content.Context,java.lang.String):39:39 -> queryVideos
+    44:50:java.util.List queryVideos(android.content.Context,java.lang.String):40:40 -> queryVideos
+    51:55:java.util.List queryVideos(android.content.Context,java.lang.String):41:41 -> queryVideos
+    56:64:java.util.List queryVideos(android.content.Context,java.lang.String):42:42 -> queryVideos
+    65:69:java.util.List queryVideos(android.content.Context,java.lang.String):43:43 -> queryVideos
+    70:72:java.util.List queryVideos(android.content.Context,java.lang.String):44:44 -> queryVideos
+    73:78:java.util.List queryVideos(android.content.Context,java.lang.String):45:45 -> queryVideos
+    79:88:java.util.List queryVideos(android.content.Context,java.lang.String):47:47 -> queryVideos
+    89:96:java.util.List queryVideos(android.content.Context,java.lang.String):48:48 -> queryVideos
+    97:100:java.util.List queryVideos(android.content.Context,java.lang.String):49:49 -> queryVideos
+    101:107:java.util.List queryVideos(android.content.Context,java.lang.String):50:50 -> queryVideos
+    108:112:java.util.List queryVideos(android.content.Context,java.lang.String):51:51 -> queryVideos
+    113:121:java.util.List queryVideos(android.content.Context,java.lang.String):52:52 -> queryVideos
+    122:126:java.util.List queryVideos(android.content.Context,java.lang.String):53:53 -> queryVideos
+    127:129:java.util.List queryVideos(android.content.Context,java.lang.String):54:54 -> queryVideos
+    130:135:java.util.List queryVideos(android.content.Context,java.lang.String):55:55 -> queryVideos
+    136:147:java.util.List queryVideos(android.content.Context,java.lang.String):57:57 -> queryVideos
+    148:157:java.util.List queryVideos(android.content.Context,java.lang.String):58:58 -> queryVideos
+    158:164:java.util.List queryVideos(android.content.Context,java.lang.String):63:63 -> queryVideos
+    165:168:java.util.List queryVideos(android.content.Context,java.lang.String):60:60 -> queryVideos
+    169:170:java.util.List queryVideos(android.content.Context,java.lang.String):66:66 -> queryVideos
+    171:180:java.util.List queryVideos(android.content.Context,java.lang.String):67:67 -> queryVideos
+    181:184:java.util.List queryVideos(android.content.Context,java.lang.String):69:69 -> queryVideos
+    185:188:java.util.List queryVideos(android.content.Context,java.lang.String):70:70 -> queryVideos
+    189:192:java.util.List queryVideos(android.content.Context,java.lang.String):71:71 -> queryVideos
+    193:196:java.util.List queryVideos(android.content.Context,java.lang.String):72:72 -> queryVideos
+    197:202:java.util.List queryVideos(android.content.Context,java.lang.String):73:73 -> queryVideos
+    203:207:java.util.List queryVideos(android.content.Context,java.lang.String):74:74 -> queryVideos
+    208:213:java.util.List queryVideos(android.content.Context,java.lang.String):75:75 -> queryVideos
+    214:231:java.util.List queryVideos(android.content.Context,java.lang.String):76:76 -> queryVideos
+    232:247:java.util.List queryVideos(android.content.Context,java.lang.String):77:77 -> queryVideos
+    248:260:java.util.List queryVideos(android.content.Context,java.lang.String):78:78 -> queryVideos
+    261:264:java.util.List queryVideos(android.content.Context,java.lang.String):79:79 -> queryVideos
+    265:275:java.util.List queryVideos(android.content.Context,java.lang.String):67:67 -> queryVideos
+    276:280:java.util.List queryVideos(android.content.Context,java.lang.String):82:82 -> queryVideos
+    281:285:java.util.List queryVideos(android.content.Context,java.lang.String):87:87 -> queryVideos
+    286:309:java.util.List queryVideos(android.content.Context,java.lang.String):88:88 -> queryVideos
+    310:314:java.util.List queryVideos(android.content.Context,java.lang.String):89:89 -> queryVideos
+    315:330:java.util.List queryVideos(android.content.Context,java.lang.String):90:90 -> queryVideos
+    331:346:java.util.List queryVideos(android.content.Context,java.lang.String):91:91 -> queryVideos
+    347:351:java.util.List queryVideos(android.content.Context,java.lang.String):92:92 -> queryVideos
+    352:355:java.util.List queryVideos(android.content.Context,java.lang.String):96:96 -> queryVideos
+    1:6:void sortByName(java.util.List):102:102 -> sortByName
+    7:16:void sortByName(java.util.List):103:103 -> sortByName
+    2:20:java.lang.String stripZeros(java.lang.String):134:134 -> stripZeros
+    21:25:java.lang.String stripZeros(java.lang.String):135:135 -> stripZeros
