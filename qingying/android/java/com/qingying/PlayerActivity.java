@@ -7,6 +7,7 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.media.MediaMetadataRetriever;
 import android.media.MediaPlayer;
 import android.media.MediaScannerConnection;
@@ -116,6 +117,11 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private int scrubStartMs;
     private int scrubTargetMs;
 
+    private AudioManager audioManager;
+    private boolean adjustingVolume;
+    private int volumeStart;
+    private int volumeMax;
+
     private final Runnable hideBadge = () -> badge.setVisibility(View.GONE);
 
     private final Runnable hideControls = () -> {
@@ -179,6 +185,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setContentView(R.layout.activity_player);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
+        audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
         hideSystemBars();
 
         currentId = getIntent().getLongExtra("id", -1);
@@ -789,7 +797,16 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             case MotionEvent.ACTION_MOVE:
                 float dx = event.getX() - downX;
                 float dy = event.getY() - downY;
-                if (!scrubbing && prepared && player != null
+                if (!adjustingVolume && !scrubbing && downX > view.getWidth() * 0.60f
+                        && !boosting && !rewinding
+                        && Math.abs(dy) > dp(12) && Math.abs(dy) > Math.abs(dx)) {
+                    adjustingVolume = true;
+                    volumeMax = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+                    volumeStart = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+                    cancelLongPress();
+                    cancelPendingTap();
+                }
+                if (!scrubbing && !adjustingVolume && prepared && player != null
                         && Math.abs(dx) > dp(24) && Math.abs(dx) > Math.abs(dy)) {
                     // 横向滑动优先：进入拖动进度模式，取消长按和点击判定
                     scrubbing = true;
@@ -799,7 +816,9 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                     cancelPendingTap();
                     setControlsVisible(true);
                 }
-                if (scrubbing) {
+                if (adjustingVolume) {
+                    updateVolume(view, dy);
+                } else if (scrubbing) {
                     updateScrub(view, dx);
                 } else if (Math.abs(dx) > dp(36) || Math.abs(dy) > dp(36)) {
                     cancelLongPress();
@@ -808,11 +827,12 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
-                boolean acted = boosting || rewinding || scrubbing;
+                boolean acted = boosting || rewinding || scrubbing || adjustingVolume;
                 cancelLongPress();
                 stopBoost();
                 stopRewind();
                 if (scrubbing) finishScrub();
+                if (adjustingVolume) finishVolumeGesture();
                 if (!acted && SystemClock.uptimeMillis() - downAt < 250) {
                     if (playlistPanel.getVisibility() == View.VISIBLE) {
                         hidePlaylist();
@@ -852,6 +872,24 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             player.start();
             updatePlayIcon();
         }
+    }
+
+    /** 右侧竖滑：上滑增大音量、下滑减小，滑动屏幕高度的 80% 覆盖完整音量范围。 */
+    private void updateVolume(View view, float dy) {
+        if (volumeMax <= 0) return;
+        int height = Math.max(1, view.getHeight());
+        int delta = Math.round(-dy / (height * 0.8f) * volumeMax);
+        int target = Math.max(0, Math.min(volumeMax, volumeStart + delta));
+        audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, target, 0);
+        int actual = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+        showBadge("音量 " + Math.round(actual * 100f / volumeMax) + "%", 0);
+    }
+
+    private void finishVolumeGesture() {
+        adjustingVolume = false;
+        int current = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+        int percent = volumeMax <= 0 ? 0 : Math.round(current * 100f / volumeMax);
+        showBadge("音量 " + percent + "%", 700);
     }
 
     /** 单击延迟判定：300ms 内再来一次点击即为双击，切换播放/暂停。 */

@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 16,
-      "versionName": "1.9.2",
+      "versionCode": 17,
+      "versionName": "1.9.3",
       "outputFile": "linked-resources-proto-format-release.ap_"
     }
   ],

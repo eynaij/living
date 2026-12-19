@@ -295,7 +295,8 @@
         android:layout_gravity="bottom|center_horizontal"
         android:layout_marginBottom="150dp"
         android:background="@drawable/bg_badge"
-        android:text="双击暂停 · 长按右加速 · 长按左快退 · 点左看列表"
+        android:gravity="center"
+        android:text="双击暂停 · 右侧上下滑调音量\n长按右加速 · 长按左快退 · 点左看列表"
         android:textColor="#E9EEF5"
         android:textSize="12sp" />
 </FrameLayout>
