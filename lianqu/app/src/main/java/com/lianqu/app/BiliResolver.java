@@ -29,7 +29,8 @@ final class BiliResolver {
     private final Context context;
 
     BiliResolver(Context context) {
-        this.context = context.getApplicationContext();
+        Context application = context.getApplicationContext();
+        this.context = application == null ? context : application;
     }
 
     static String extractLink(String text) {

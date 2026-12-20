@@ -48,7 +48,8 @@ public final class MainActivity extends Activity {
 
     private final ExecutorService resolverExecutor = Executors.newSingleThreadExecutor();
     private final ExecutorService imageExecutor = Executors.newSingleThreadExecutor();
-    private final VideoResolver resolver = new VideoResolver(this);
+
+    private VideoResolver resolver;
 
     private ScrollView scrollView;
     private EditText linkInput;
@@ -85,6 +86,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        resolver = new VideoResolver(this);
         Window window = getWindow();
         window.setStatusBarColor(getColor(R.color.background));
         window.setNavigationBarColor(getColor(R.color.background));
