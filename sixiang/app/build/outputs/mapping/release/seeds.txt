@@ -1,0 +1,3 @@
+com.sixiang.app.MainActivity
+com.sixiang.app.MindMapView: void setOnNodeTapListener(com.sixiang.app.MindMapView$OnNodeTapListener)
+com.sixiang.app.MainActivity: MainActivity()

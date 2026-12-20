@@ -1,0 +1,62 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.sixiang.app-release-5:/values_values.arsc.flat",
+            "map": [
+                {
+                    "source": "/workspace/sixiang/app/src/main/res/values/strings.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "39",
+                        "endOffsets": "90"
+                    },
+                    "to": {
+                        "startLines": "5",
+                        "startColumns": "4",
+                        "startOffsets": "184",
+                        "endColumns": "39",
+                        "endOffsets": "219"
+                    }
+                },
+                {
+                    "source": "/workspace/sixiang/app/src/main/res/values/colors.xml",
+                    "from": {
+                        "startLines": "3,4,2",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "97,142,55",
+                        "endColumns": "44,41,41",
+                        "endOffsets": "137,179,92"
+                    },
+                    "to": {
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,100,142",
+                        "endColumns": "44,41,41",
+                        "endOffsets": "95,137,179"
+                    }
+                },
+                {
+                    "source": "/workspace/sixiang/app/src/main/res/values/styles.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "10",
+                        "endColumns": "12",
+                        "endOffsets": "602"
+                    },
+                    "to": {
+                        "startLines": "6",
+                        "startColumns": "4",
+                        "startOffsets": "224",
+                        "endLines": "14",
+                        "endColumns": "12",
+                        "endOffsets": "771"
+                    }
+                }
+            ]
+        }
+    ]
+}
