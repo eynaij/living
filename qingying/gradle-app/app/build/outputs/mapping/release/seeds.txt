@@ -1,416 +1,416 @@
-com.qingying.R$color
-com.qingying.VideoListActivity$1
-com.qingying.PlayerActivity$3
-com.qingying.PlayerActivity$PlaylistAdapter
-com.qingying.R
-com.qingying.MainActivity$1
-com.qingying.ThumbLoader
-com.qingying.ThumbLoader$1
-com.qingying.R$layout
-com.qingying.PlayerActivity
-com.qingying.R$mipmap
-com.qingying.MainActivity
-com.qingying.PlayHistoryStore
-com.qingying.VideoListActivity
-com.qingying.VideoListActivity$VideoAdapter
-com.qingying.MainActivity$FolderAdapter
+com.qingying.PlayerActivity$2
+com.qingying.PlayerActivity$1
 com.qingying.PinnedFolders
 com.qingying.Fmt
+com.qingying.R$layout
+com.qingying.MainActivity$1
 com.qingying.R$string
-com.qingying.VideoStore
-com.qingying.Folder
-com.qingying.PlayerActivity$1
-com.qingying.R$style
+com.qingying.PlayerActivity$PlaylistAdapter
 com.qingying.FavoritesStore
+com.qingying.VideoListActivity
+com.qingying.PlayerActivity
+com.qingying.MainActivity
 com.qingying.Video
-com.qingying.PlayerActivity$2
+com.qingying.ThumbLoader
+com.qingying.VideoStore
+com.qingying.PlayHistoryStore
+com.qingying.R
+com.qingying.R$style
+com.qingying.Folder
+com.qingying.VideoListActivity$1
+com.qingying.R$mipmap
+com.qingying.MainActivity$FolderAdapter
+com.qingying.R$color
+com.qingying.VideoListActivity$VideoAdapter
+com.qingying.PlayerActivity$3
+com.qingying.ThumbLoader$1
 com.qingying.R$drawable
 com.qingying.R$id
-com.qingying.R$id: int title
-com.qingying.PlayerActivity: boolean adjustingVolume
-com.qingying.R$id: int empty
-com.qingying.R$id: int pin
-com.qingying.PlayerActivity: float downX
-com.qingying.MainActivity: android.widget.TextView emptyText
-com.qingying.PlayerActivity: float speed
-com.qingying.R$drawable: int ic_lock_open
-com.qingying.PinnedFolders: java.lang.String PREFS
-com.qingying.R$id: int gesture
-com.qingying.FavoritesStore: java.lang.String KEY_IDS
-com.qingying.R$layout: int row_folder
-com.qingying.R$id: int frameNext
-com.qingying.R$id: int speedBtn
-com.qingying.PlayerActivity: boolean rewinding
-com.qingying.ThumbLoader: android.util.LruCache CACHE
-com.qingying.R$color: int bg
-com.qingying.PlayerActivity$1: com.qingying.PlayerActivity this$0
-com.qingying.R$drawable: int bg_controls
-com.qingying.R$drawable: int ic_video
-com.qingying.R$id: int playlist
-com.qingying.R$drawable: int bg_badge
-com.qingying.R$id: int back
-com.qingying.VideoStore: java.lang.String HISTORY_BUCKET
-com.qingying.PlayerActivity: boolean scrubbing
-com.qingying.R$style: int AppTheme
-com.qingying.R$id: int badge
-com.qingying.PlayerActivity$3: com.qingying.PlayerActivity this$0
-com.qingying.R$drawable: int ic_launcher_bg
-com.qingying.PlayerActivity: java.lang.String bucketId
-com.qingying.PlayerActivity: long lastSavedBucket
-com.qingying.R$id: int subTitle
-com.qingying.R$mipmap: int ic_launcher
-com.qingying.R$id: int captureBtn
-com.qingying.R$layout: int row_video
-com.qingying.PlayerActivity$PlaylistAdapter: com.qingying.PlayerActivity this$0
-com.qingying.PlayerActivity: android.widget.ImageView lockBtn
-com.qingying.PlayerActivity: android.view.SurfaceView surface
-com.qingying.VideoListActivity: android.widget.TextView countView
-com.qingying.PlayerActivity: android.view.View controls
-com.qingying.R$id: int itemMark
-com.qingying.R$drawable: int bg_pill
-com.qingying.PlayerActivity: android.net.Uri videoUri
-com.qingying.PlayerActivity: boolean prepared
-com.qingying.MainActivity: android.widget.TextView folderCount
-com.qingying.PlayerActivity: android.widget.SeekBar seekBar
+com.qingying.R$id: int hint
 com.qingying.R$color: int status_bar
-com.qingying.PlayerActivity: android.media.MediaPlayer player
-com.qingying.VideoListActivity$VideoAdapter: com.qingying.VideoListActivity this$0
-com.qingying.PlayerActivity: java.lang.Runnable hideControls
-com.qingying.PlayerActivity: android.widget.TextView badgeText
-com.qingying.PlayerActivity: int lastPosition
-com.qingying.PlayerActivity: android.widget.TextView favBtn
-com.qingying.PlayerActivity: android.content.SharedPreferences prefs
-com.qingying.R$id: int surface
-com.qingying.R$style: int PlayerTheme
-com.qingying.ThumbLoader: java.util.concurrent.ExecutorService POOL
-com.qingying.R$color: int text
-com.qingying.PlayerActivity: android.widget.TextView nextBtn
-com.qingying.R$id: int volumePanel
-com.qingying.R$drawable: int ic_camera
-com.qingying.R$id: int brightnessProgress
-com.qingying.R$id: int playlistPanel
-com.qingying.Folder: long totalMs
-com.qingying.PlayerActivity: java.util.concurrent.ExecutorService executor
-com.qingying.R$id: int framePrev
-com.qingying.PlayerActivity: boolean rightZone
-com.qingying.R$color: int icon_bg
-com.qingying.Folder: java.lang.String name
-com.qingying.PlayerActivity: long DOUBLE_TAP_MS
-com.qingying.PlayerActivity: long SAVE_INTERVAL_MS
-com.qingying.VideoStore: java.lang.String FAVORITES_BUCKET
-com.qingying.R$id: int controls
-com.qingying.PlayerActivity: float[] SPEEDS
-com.qingying.VideoListActivity: android.widget.TextView emptyText
-com.qingying.Folder: long coverId
-com.qingying.PlayerActivity: long downAt
-com.qingying.PlayerActivity: android.widget.ProgressBar brightnessProgress
-com.qingying.PlayerActivity: int scrubTargetMs
-com.qingying.R$layout: int row_playlist_item
-com.qingying.Folder: int count
-com.qingying.R$color: int sub
-com.qingying.PlayerActivity: java.lang.Runnable hideBadge
-com.qingying.R$id: int thumb
-com.qingying.PlayerActivity: boolean adjustingBrightness
-com.qingying.PlayHistoryStore: java.lang.String KEY_JSON
-com.qingying.PlayerActivity: java.lang.Runnable startRewind
-com.qingying.R$id: int playBtn
-com.qingying.R$id: int prevBtn
-com.qingying.PlayerActivity: int index
-com.qingying.PlayerActivity: android.view.View brightnessPanel
-com.qingying.R$id: int time
-com.qingying.PlayerActivity: java.lang.Runnable hideVolumePanel
-com.qingying.R$color: int accent
-com.qingying.PlayerActivity: android.widget.TextView hint
-com.qingying.R$drawable: int bg_thumb
-com.qingying.VideoListActivity: java.lang.String bucketId
-com.qingying.Folder: java.lang.String bucketId
-com.qingying.Video: long id
-com.qingying.R$color: int line
 com.qingying.PlayerActivity: java.lang.Runnable rewindStep
-com.qingying.R$layout: int activity_main
-com.qingying.MainActivity: android.widget.LinearLayout empty
-com.qingying.PlayerActivity: float downY
-com.qingying.PlayerActivity: long frameMs
-com.qingying.MainActivity: int REQ_PERM
+com.qingying.ThumbLoader: android.util.LruCache CACHE
+com.qingying.R$id: int pin
+com.qingying.PlayerActivity: android.widget.TextView titleView
+com.qingying.PlayerActivity$PlaylistAdapter: com.qingying.PlayerActivity this$0
+com.qingying.R$drawable: int ic_pin
+com.qingying.R$id: int back
+com.qingying.R$id: int count
+com.qingying.R$drawable: int bg_card
+com.qingying.VideoListActivity: java.util.List videos
+com.qingying.PlayerActivity: android.widget.ProgressBar brightnessProgress
+com.qingying.R$drawable: int bg_pill
+com.qingying.R$id: int grantBtn
+com.qingying.R$layout: int row_playlist_item
+com.qingying.PlayerActivity: android.media.MediaPlayer player
+com.qingying.R$drawable: int bg_badge
+com.qingying.VideoListActivity: android.widget.TextView emptyText
+com.qingying.R$id: int name
+com.qingying.PlayerActivity: int volumeMax
+com.qingying.PlayerActivity: boolean rotationLocked
+com.qingying.PlayerActivity: long lastSavedBucket
+com.qingying.PinnedFolders: java.lang.String PREFS
 com.qingying.PlayerActivity: int volumeStart
+com.qingying.PlayerActivity: android.widget.ProgressBar volumeProgress
+com.qingying.R$color: int bg
+com.qingying.R$string: int app_name
+com.qingying.VideoStore: java.lang.String FAVORITES_BUCKET
+com.qingying.Folder: int count
+com.qingying.PlayerActivity: java.lang.Runnable startBoost
+com.qingying.PlayerActivity: java.util.List playlist
 com.qingying.PlayerActivity: java.lang.Runnable pendingTap
-com.qingying.R$id: int emptyText
+com.qingying.PlayerActivity: android.view.SurfaceView surface
+com.qingying.R$id: int itemMark
+com.qingying.Video: long size
+com.qingying.PlayHistoryStore: java.lang.String PREFS
+com.qingying.R$style: int PlayerTheme
+com.qingying.R$id: int playBtn
+com.qingying.PlayerActivity: android.view.View badge
+com.qingying.R$id: int brightnessProgress
+com.qingying.PinnedFolders: java.lang.String KEY_IDS
+com.qingying.Video: long id
+com.qingying.PlayerActivity: boolean rightZone
 com.qingying.R$color: int nav_bar
 com.qingying.PlayerActivity: float brightnessStart
-com.qingying.PlayerActivity: boolean leftZone
-com.qingying.R$id: int list
-com.qingying.R$drawable: int ic_lock_closed
 com.qingying.MainActivity: java.util.concurrent.ExecutorService executor
-com.qingying.VideoListActivity: com.qingying.VideoListActivity$VideoAdapter adapter
-com.qingying.PlayerActivity$2: com.qingying.PlayerActivity this$0
-com.qingying.R$id: int playlistTitle
-com.qingying.R$color: int card2
-com.qingying.R$id: int volumeProgress
-com.qingying.VideoListActivity: java.util.concurrent.ExecutorService executor
-com.qingying.PlayerActivity: com.qingying.PlayerActivity$PlaylistAdapter playlistAdapter
-com.qingying.PlayerActivity: android.widget.TextView prevBtn
-com.qingying.PinnedFolders: java.lang.String KEY_IDS
-com.qingying.PlayerActivity: android.widget.ProgressBar volumeProgress
-com.qingying.ThumbLoader: android.os.Handler MAIN
-com.qingying.R$drawable: int bg_card
-com.qingying.R$id: int nextBtn
-com.qingying.R$id: int folderCount
-com.qingying.Video: long size
-com.qingying.R$color: int accent2
-com.qingying.R$id: int star
-com.qingying.PlayerActivity: int scrubStartMs
 com.qingying.PlayerActivity: long currentId
-com.qingying.MainActivity: java.util.List folders
-com.qingying.PlayerActivity: android.widget.TextView titleView
-com.qingying.Video: java.lang.String name
+com.qingying.R$mipmap: int ic_launcher
+com.qingying.PlayerActivity: android.widget.TextView prevBtn
+com.qingying.R$id: int volumePanel
 com.qingying.PlayerActivity: android.view.View playlistPanel
-com.qingying.Video: long durationMs
-com.qingying.PlayerActivity: java.lang.Runnable tick
-com.qingying.R$id: int lockBtn
-com.qingying.VideoListActivity: java.util.List videos
-com.qingying.MainActivity$FolderAdapter: com.qingying.MainActivity this$0
-com.qingying.R$layout: int activity_video_list
-com.qingying.R$id: int root
-com.qingying.R$id: int brightnessPanel
-com.qingying.PlayerActivity: android.view.View volumePanel
-com.qingying.PlayerActivity: android.graphics.drawable.Drawable speedLockIcon
-com.qingying.PlayerActivity: boolean rotationLocked
-com.qingying.PlayerActivity: android.widget.TextView playlistTitle
-com.qingying.R$id: int name
-com.qingying.PlayerActivity: boolean speedLocked
-com.qingying.R$mipmap: int ic_launcher_foreground
-com.qingying.R$id: int forward10
-com.qingying.PlayerActivity: int volumeMax
-com.qingying.R$id: int count
-com.qingying.R$id: int seekBar
-com.qingying.PlayerActivity: long lastTapAt
-com.qingying.MainActivity: com.qingying.MainActivity$FolderAdapter adapter
-com.qingying.PlayerActivity: android.view.View badge
-com.qingying.R$id: int playlistClose
-com.qingying.R$drawable: int bg_controls_top
-com.qingying.FavoritesStore: java.lang.String PREFS
-com.qingying.PlayerActivity: java.lang.Runnable startBoost
-com.qingying.PlayerActivity: float BOOST_SPEED
-com.qingying.R$string: int app_name
-com.qingying.PlayerActivity: android.os.Handler ui
-com.qingying.PlayHistoryStore: int MAX_ENTRIES
-com.qingying.PlayerActivity: android.widget.TextView timeView
-com.qingying.PlayHistoryStore: java.lang.String PREFS
-com.qingying.R$id: int favBtn
-com.qingying.PlayerActivity: java.util.List playlist
-com.qingying.PlayerActivity: long LONG_PRESS_MS
-com.qingying.PlayerActivity: android.widget.TextView playView
-com.qingying.PlayerActivity: android.media.AudioManager audioManager
-com.qingying.PlayerActivity: boolean finished
+com.qingying.PlayerActivity$3: com.qingying.PlayerActivity this$0
+com.qingying.R$id: int title
 com.qingying.R$id: int back10
+com.qingying.PlayerActivity: float BOOST_SPEED
 com.qingying.R$id: int meta
-com.qingying.PlayerActivity: java.lang.Runnable hideBrightnessPanel
-com.qingying.PlayerActivity: boolean boosting
-com.qingying.R$id: int duration
-com.qingying.R$color: int card
-com.qingying.R$id: int grantBtn
-com.qingying.R$drawable: int ic_pin
-com.qingying.R$id: int hint
-com.qingying.PlayerActivity: android.widget.TextView speedView
-com.qingying.MainActivity: android.widget.TextView grantBtn
+com.qingying.PlayerActivity: long SAVE_INTERVAL_MS
+com.qingying.R$id: int thumb
+com.qingying.R$id: int root
+com.qingying.PlayerActivity: java.lang.Runnable tick
+com.qingying.PlayerActivity: boolean rewinding
+com.qingying.R$id: int playlistPanel
+com.qingying.PlayerActivity: int scrubStartMs
+com.qingying.PlayerActivity: java.lang.Runnable hideVolumePanel
+com.qingying.MainActivity$FolderAdapter: com.qingying.MainActivity this$0
+com.qingying.R$id: int nextBtn
+com.qingying.R$drawable: int ic_video
+com.qingying.FavoritesStore: java.lang.String KEY_IDS
+com.qingying.PlayerActivity: float downY
 com.qingying.R$id: int itemName
+com.qingying.PlayerActivity: com.qingying.PlayerActivity$PlaylistAdapter playlistAdapter
+com.qingying.R$color: int text
+com.qingying.R$layout: int row_folder
+com.qingying.FavoritesStore: java.lang.String PREFS
+com.qingying.Video: java.lang.String name
+com.qingying.PlayerActivity: android.widget.TextView badgeText
+com.qingying.PlayerActivity: boolean scrubbing
+com.qingying.ThumbLoader: android.os.Handler MAIN
+com.qingying.MainActivity: android.widget.LinearLayout empty
+com.qingying.Folder: long totalMs
+com.qingying.PlayerActivity: android.media.AudioManager audioManager
+com.qingying.R$id: int lockBtn
+com.qingying.VideoListActivity: java.util.concurrent.ExecutorService executor
+com.qingying.R$id: int gesture
+com.qingying.PlayerActivity: android.view.View brightnessPanel
+com.qingying.R$id: int duration
+com.qingying.R$id: int captureBtn
+com.qingying.MainActivity: android.widget.TextView grantBtn
+com.qingying.R$id: int brightnessPanel
+com.qingying.VideoListActivity: com.qingying.VideoListActivity$VideoAdapter adapter
 com.qingying.R$layout: int activity_player
-com.qingying.PlayerActivity$2: PlayerActivity$2(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity: void updateBrightness(android.view.View,float)
-com.qingying.MainActivity: MainActivity()
-com.qingying.PlayerActivity: void updateScrub(android.view.View,float)
-com.qingying.PlayerActivity: void surfaceDestroyed(android.view.SurfaceHolder)
-com.qingying.PlayerActivity: void updatePlayIcon()
-com.qingying.PlayerActivity: void lambda$initPlayer$27(android.media.MediaPlayer,int,int)
-com.qingying.PlayerActivity: void lambda$new$1()
-com.qingying.PlayHistoryStore: java.util.List orderedIds(android.content.Context)
-com.qingying.PlayerActivity: void updateVolume(android.view.View,float)
-com.qingying.PlayerActivity$3: void onStartTrackingTouch(android.widget.SeekBar)
-com.qingying.ThumbLoader: ThumbLoader()
-com.qingying.VideoListActivity$VideoAdapter: void updateStar(android.widget.TextView,boolean)
-com.qingying.PlayerActivity: java.lang.String speedText(float)
-com.qingying.PlayerActivity: void onResume()
-com.qingying.PinnedFolders: boolean isPinned(android.content.Context,java.lang.String)
-com.qingying.PlayerActivity: float currentBrightness()
-com.qingying.MainActivity: boolean lambda$onCreate$2(android.widget.AdapterView,android.view.View,int,long)
-com.qingying.PlayerActivity: void lambda$onCreate$9(android.view.View)
-com.qingying.PlayerActivity: void lambda$onCreate$15(android.view.View)
-com.qingying.VideoListActivity: VideoListActivity()
-com.qingying.PlayerActivity: void toggleFavorite()
-com.qingying.MainActivity$FolderAdapter: android.view.View getView(int,android.view.View,android.view.ViewGroup)
-com.qingying.ThumbLoader: void lambda$load$1(long,android.content.Context,java.lang.String,android.widget.ImageView)
-com.qingying.PlayerActivity: void setupSpeedLockIcon()
-com.qingying.PlayerActivity: void lambda$loadPlaylist$24(java.lang.String)
-com.qingying.ThumbLoader: void lambda$load$0(java.lang.String,android.widget.ImageView,android.graphics.Bitmap)
-com.qingying.PlayerActivity: void initPlayer(android.view.SurfaceHolder)
-com.qingying.PlayHistoryStore: long at(org.json.JSONObject,java.lang.String)
-com.qingying.R$drawable: R$drawable()
-com.qingying.VideoListActivity: void lambda$onCreate$1(android.widget.AdapterView,android.view.View,int,long)
-com.qingying.PlayerActivity: void hidePlaylist()
-com.qingying.PlayHistoryStore: void trim(org.json.JSONObject)
+com.qingying.R$id: int surface
+com.qingying.Folder: java.lang.String name
+com.qingying.R$id: int frameNext
+com.qingying.PlayerActivity: android.widget.SeekBar seekBar
+com.qingying.VideoListActivity$VideoAdapter: com.qingying.VideoListActivity this$0
+com.qingying.R$drawable: int bg_controls
+com.qingying.PlayerActivity: android.widget.ImageView lockBtn
+com.qingying.PlayerActivity: java.lang.String bucketId
+com.qingying.PlayerActivity: boolean boosting
+com.qingying.PlayerActivity: android.widget.TextView hint
+com.qingying.R$layout: int activity_video_list
+com.qingying.PlayerActivity: android.net.Uri videoUri
+com.qingying.Folder: long coverId
+com.qingying.PlayerActivity: java.util.concurrent.ExecutorService executor
+com.qingying.PlayerActivity: android.widget.TextView speedView
+com.qingying.PlayerActivity: long frameMs
+com.qingying.MainActivity: android.widget.TextView folderCount
+com.qingying.R$id: int controls
+com.qingying.R$id: int folderCount
+com.qingying.PlayerActivity: android.content.SharedPreferences prefs
+com.qingying.R$id: int playlistClose
+com.qingying.PlayHistoryStore: int MAX_ENTRIES
+com.qingying.Video: long durationMs
+com.qingying.R$color: int sub
+com.qingying.R$id: int forward10
+com.qingying.R$color: int accent2
+com.qingying.MainActivity: com.qingying.MainActivity$FolderAdapter adapter
+com.qingying.R$id: int time
+com.qingying.PlayerActivity: int index
+com.qingying.PlayerActivity: long DOUBLE_TAP_MS
+com.qingying.R$id: int star
+com.qingying.PlayerActivity: float[] SPEEDS
+com.qingying.R$id: int volumeProgress
+com.qingying.PlayerActivity: android.os.Handler ui
+com.qingying.R$id: int subTitle
+com.qingying.R$id: int seekBar
+com.qingying.PlayHistoryStore: java.lang.String KEY_JSON
+com.qingying.PlayerActivity: long LONG_PRESS_MS
+com.qingying.MainActivity: java.util.List folders
+com.qingying.R$drawable: int ic_launcher_bg
+com.qingying.R$id: int prevBtn
+com.qingying.PlayerActivity: java.lang.Runnable hideBadge
+com.qingying.R$color: int line
+com.qingying.R$id: int playlistTitle
+com.qingying.R$id: int framePrev
+com.qingying.PlayerActivity: float speed
+com.qingying.R$color: int accent
+com.qingying.R$id: int emptyText
+com.qingying.R$color: int icon_bg
+com.qingying.PlayerActivity: android.view.View controls
+com.qingying.R$layout: int row_video
+com.qingying.PlayerActivity: float downX
+com.qingying.PlayerActivity: android.widget.TextView favBtn
+com.qingying.VideoListActivity: android.widget.TextView countView
+com.qingying.R$drawable: int ic_lock_open
+com.qingying.PlayerActivity: boolean speedLocked
+com.qingying.R$id: int empty
+com.qingying.R$id: int list
+com.qingying.PlayerActivity: boolean finished
+com.qingying.PlayerActivity: java.lang.Runnable hideBrightnessPanel
+com.qingying.PlayerActivity: android.graphics.drawable.Drawable speedLockIcon
+com.qingying.VideoStore: java.lang.String HISTORY_BUCKET
+com.qingying.R$color: int card
+com.qingying.R$id: int playlist
+com.qingying.PlayerActivity$1: com.qingying.PlayerActivity this$0
+com.qingying.R$color: int card2
+com.qingying.ThumbLoader: java.util.concurrent.ExecutorService POOL
+com.qingying.R$id: int badge
+com.qingying.PlayerActivity: boolean leftZone
+com.qingying.PlayerActivity: int scrubTargetMs
+com.qingying.PlayerActivity: boolean adjustingBrightness
+com.qingying.R$id: int speedBtn
+com.qingying.R$drawable: int ic_camera
+com.qingying.R$drawable: int bg_controls_top
+com.qingying.R$id: int favBtn
+com.qingying.R$style: int AppTheme
+com.qingying.PlayerActivity: boolean prepared
+com.qingying.VideoListActivity: java.lang.String bucketId
+com.qingying.PlayerActivity: android.widget.TextView timeView
+com.qingying.PlayerActivity: long lastTapAt
+com.qingying.PlayerActivity: java.lang.Runnable startRewind
+com.qingying.PlayerActivity: java.lang.Runnable hideControls
+com.qingying.PlayerActivity: boolean adjustingVolume
+com.qingying.MainActivity: android.widget.TextView emptyText
+com.qingying.Folder: java.lang.String bucketId
+com.qingying.R$drawable: int ic_lock_closed
+com.qingying.R$drawable: int bg_thumb
+com.qingying.PlayerActivity: android.view.View volumePanel
+com.qingying.MainActivity: int REQ_PERM
+com.qingying.R$mipmap: int ic_launcher_foreground
+com.qingying.PlayerActivity: android.widget.TextView nextBtn
+com.qingying.PlayerActivity: long downAt
+com.qingying.PlayerActivity: int lastPosition
+com.qingying.R$layout: int activity_main
+com.qingying.PlayerActivity: android.widget.TextView playlistTitle
+com.qingying.PlayerActivity$2: com.qingying.PlayerActivity this$0
+com.qingying.PlayerActivity: android.widget.TextView playView
+com.qingying.PlayHistoryStore: PlayHistoryStore()
 com.qingying.PlayerActivity: boolean onGesture(android.view.View,android.view.MotionEvent)
 com.qingying.FavoritesStore: FavoritesStore()
-com.qingying.PlayerActivity: void lambda$onCreate$18(android.view.View)
-com.qingying.MainActivity: boolean hasPermission()
-com.qingying.PlayerActivity: java.util.List access$1400(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity: void playAt(int)
-com.qingying.PlayerActivity: void lambda$initPlayer$29()
-com.qingying.PlayerActivity$1: PlayerActivity$1(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity: void access$600(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity: boolean access$300(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: void surfaceCreated(android.view.SurfaceHolder)
+com.qingying.MainActivity$FolderAdapter: long getItemId(int)
+com.qingying.PlayerActivity: void lambda$onCreate$8(android.view.View)
+com.qingying.PlayerActivity: void lambda$onCreate$6(android.view.View,int,int,int,int,int,int,int,int)
+com.qingying.PlayerActivity: void onPause()
+com.qingying.VideoListActivity: void lambda$loadVideos$2(java.util.List)
+com.qingying.PlayerActivity$PlaylistAdapter: long getItemId(int)
+com.qingying.VideoStore: int lambda$sortByName$0(java.text.Collator,com.qingying.Video,com.qingying.Video)
+com.qingying.FavoritesStore: boolean isFavorite(android.content.Context,long)
+com.qingying.VideoListActivity$VideoAdapter: void updateStar(android.widget.TextView,boolean)
+com.qingying.PlayerActivity: java.lang.Runnable access$1200(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: void togglePlay()
+com.qingying.VideoListActivity: void lambda$loadVideos$3()
+com.qingying.VideoListActivity$VideoAdapter: android.view.View getView(int,android.view.View,android.view.ViewGroup)
+com.qingying.PlayerActivity: void lambda$new$2()
+com.qingying.PlayerActivity: PlayerActivity()
+com.qingying.VideoStore: int compareNatural(java.lang.String,java.lang.String,java.text.Collator)
+com.qingying.PlayHistoryStore: org.json.JSONObject read(android.content.Context)
+com.qingying.PlayerActivity$PlaylistAdapter: java.lang.Object getItem(int)
+com.qingying.MainActivity: void requestPermission()
+com.qingying.MainActivity: void lambda$onCreate$1(android.view.View)
+com.qingying.PlayerActivity: void toggleSpeedLock()
+com.qingying.PlayerActivity: void lambda$loadPlaylist$23(java.util.List,java.lang.String)
+com.qingying.ThumbLoader: void load(android.content.Context,android.widget.ImageView,long)
 com.qingying.PlayerActivity: long access$502(com.qingying.PlayerActivity,long)
-com.qingying.VideoStore: void sortByName(java.util.List)
+com.qingying.Fmt: java.lang.String duration(long)
+com.qingying.PlayerActivity: void stepFrame(int)
+com.qingying.MainActivity$FolderAdapter: int getCount()
+com.qingying.PlayHistoryStore: java.util.List orderedIds(android.content.Context)
+com.qingying.R$mipmap: R$mipmap()
+com.qingying.MainActivity$FolderAdapter: java.lang.Object getItem(int)
+com.qingying.PlayerActivity: void onCreate(android.os.Bundle)
+com.qingying.PlayHistoryStore: long at(org.json.JSONObject,java.lang.String)
+com.qingying.PlayerActivity$1: PlayerActivity$1(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: void surfaceDestroyed(android.view.SurfaceHolder)
+com.qingying.R$layout: R$layout()
+com.qingying.PlayerActivity: void lambda$onCreate$22()
+com.qingying.PlayerActivity: void access$1300(com.qingying.PlayerActivity,boolean)
+com.qingying.PlayerActivity: void lambda$new$1()
+com.qingying.PinnedFolders: java.util.Set get(android.content.Context)
+com.qingying.PlayerActivity: void adjustVideoSize()
+com.qingying.Fmt: java.lang.String size(long)
+com.qingying.PlayHistoryStore: long[] info(android.content.Context,long)
+com.qingying.PlayerActivity: void lambda$onCreate$21(android.widget.AdapterView,android.view.View,int,long)
+com.qingying.Video: Video()
+com.qingying.PlayerActivity: java.lang.String speedText(float)
+com.qingying.VideoListActivity: void lambda$onCreate$1(android.widget.AdapterView,android.view.View,int,long)
+com.qingying.PlayerActivity: void lambda$onCreate$7(android.view.View)
+com.qingying.PlayerActivity: void persistSpeed()
+com.qingying.PlayerActivity: void lambda$onCreate$12(android.view.View)
+com.qingying.PlayerActivity$PlaylistAdapter: android.view.View getView(int,android.view.View,android.view.ViewGroup)
+com.qingying.PlayerActivity$PlaylistAdapter: PlayerActivity$PlaylistAdapter(com.qingying.PlayerActivity,com.qingying.PlayerActivity$1)
+com.qingying.MainActivity: void onCreate(android.os.Bundle)
+com.qingying.PlayerActivity$PlaylistAdapter: PlayerActivity$PlaylistAdapter(com.qingying.PlayerActivity)
+com.qingying.VideoListActivity: java.util.List access$100(com.qingying.VideoListActivity)
+com.qingying.PlayerActivity: boolean access$300(com.qingying.PlayerActivity)
+com.qingying.MainActivity: void onResume()
+com.qingying.R$color: R$color()
+com.qingying.PlayerActivity: void lambda$onCreate$11(android.view.View)
+com.qingying.MainActivity$FolderAdapter: MainActivity$FolderAdapter(com.qingying.MainActivity,com.qingying.MainActivity$1)
+com.qingying.PlayerActivity: void onDestroy()
+com.qingying.VideoStore: java.lang.String stripZeros(java.lang.String)
+com.qingying.PinnedFolders: PinnedFolders()
+com.qingying.MainActivity: boolean lambda$onCreate$2(android.widget.AdapterView,android.view.View,int,long)
+com.qingying.PlayerActivity: void toggleFavorite()
+com.qingying.PlayerActivity: void hideSystemBars()
+com.qingying.ThumbLoader: ThumbLoader()
+com.qingying.PlayerActivity: void updateFavoriteIcon()
+com.qingying.PlayerActivity$2: PlayerActivity$2(com.qingying.PlayerActivity)
+com.qingying.MainActivity: void onRequestPermissionsResult(int,java.lang.String[],int[])
+com.qingying.PlayHistoryStore: void trim(org.json.JSONObject)
+com.qingying.VideoListActivity$VideoAdapter: long getItemId(int)
+com.qingying.MainActivity$FolderAdapter: android.view.View getView(int,android.view.View,android.view.ViewGroup)
+com.qingying.ThumbLoader$1: int sizeOf(java.lang.String,android.graphics.Bitmap)
+com.qingying.PlayerActivity: void detectFrameRate()
+com.qingying.PlayerActivity: void finishVolumeGesture()
+com.qingying.PlayerActivity: void updateBrightness(android.view.View,float)
+com.qingying.PlayerActivity$3: PlayerActivity$3(com.qingying.PlayerActivity)
+com.qingying.MainActivity: java.util.List access$100(com.qingying.MainActivity)
+com.qingying.PlayerActivity: int dp(int)
+com.qingying.PlayerActivity: boolean lambda$onCreate$10(android.view.View)
+com.qingying.PlayerActivity: boolean lambda$initPlayer$31(android.media.MediaPlayer,int,int)
+com.qingying.VideoListActivity$VideoAdapter: int getCount()
+com.qingying.VideoListActivity: VideoListActivity()
+com.qingying.FavoritesStore: java.util.Set get(android.content.Context)
+com.qingying.PlayerActivity: void lambda$captureFrame$25(boolean)
 com.qingying.PlayerActivity: void applySpeed(float)
 com.qingying.VideoListActivity: void onResume()
-com.qingying.PlayerActivity: android.widget.TextView access$400(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity: void lambda$onCreate$12(android.view.View)
-com.qingying.R: R()
-com.qingying.PlayerActivity: void releasePlayer()
-com.qingying.PlayerActivity: boolean access$000(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity: void lambda$new$5()
-com.qingying.VideoListActivity$VideoAdapter: void lambda$getView$0(com.qingying.Video,android.widget.TextView,android.view.View)
-com.qingying.MainActivity$FolderAdapter: java.lang.Object getItem(int)
-com.qingying.PlayHistoryStore: org.json.JSONObject read(android.content.Context)
-com.qingying.PlayerActivity: void showBadge(java.lang.String,long)
-com.qingying.ThumbLoader: void load(android.content.Context,android.widget.ImageView,long)
-com.qingying.MainActivity$FolderAdapter: long getItemId(int)
-com.qingying.PlayerActivity: android.os.Handler access$800(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity$PlaylistAdapter: java.lang.Object getItem(int)
-com.qingying.PlayerActivity: void stopBoost()
-com.qingying.MainActivity: void requestPermission()
-com.qingying.VideoListActivity: java.lang.String access$200(com.qingying.VideoListActivity)
-com.qingying.PlayerActivity: PlayerActivity()
-com.qingying.VideoListActivity: void lambda$loadVideos$2(java.util.List)
-com.qingying.PlayHistoryStore: PlayHistoryStore()
-com.qingying.VideoStore: java.util.List queryVideos(android.content.Context,java.lang.String)
-com.qingying.PlayerActivity: void persistSpeed()
-com.qingying.PlayerActivity$1: void run()
-com.qingying.ThumbLoader$1: int sizeOf(java.lang.String,android.graphics.Bitmap)
-com.qingying.PlayerActivity: void lambda$initPlayer$28(android.media.MediaPlayer)
-com.qingying.PlayerActivity: void access$1000(com.qingying.PlayerActivity,int)
-com.qingying.PlayerActivity: void onCreate(android.os.Bundle)
-com.qingying.PlayerActivity: void finishVolumeGesture()
-com.qingying.MainActivity: void lambda$loadFolders$4()
-com.qingying.VideoListActivity: void lambda$onCreate$0(android.view.View)
-com.qingying.PlayerActivity$3: PlayerActivity$3(com.qingying.PlayerActivity)
-com.qingying.MainActivity: void onResume()
-com.qingying.PlayHistoryStore: long[] info(android.content.Context,long)
-com.qingying.VideoListActivity$VideoAdapter: VideoListActivity$VideoAdapter(com.qingying.VideoListActivity,com.qingying.VideoListActivity$1)
-com.qingying.PlayerActivity$2: void run()
-com.qingying.PlayerActivity: void lambda$onCreate$13(android.view.View)
-com.qingying.PlayerActivity$PlaylistAdapter: int getCount()
-com.qingying.VideoListActivity: void onCreate(android.os.Bundle)
-com.qingying.PlayHistoryStore: int lambda$ordered$0(org.json.JSONObject,java.lang.String,java.lang.String)
-com.qingying.PlayerActivity: void lambda$onCreate$11(android.view.View)
-com.qingying.VideoStore: VideoStore()
-com.qingying.PlayerActivity: void lambda$onCreate$16(android.view.View)
-com.qingying.VideoStore: java.lang.String stripZeros(java.lang.String)
-com.qingying.VideoListActivity$VideoAdapter: int getCount()
-com.qingying.PlayerActivity: void showPlaylist()
-com.qingying.PlayHistoryStore: void record(android.content.Context,long,long,long)
-com.qingying.PlayerActivity: boolean lambda$initPlayer$31(android.media.MediaPlayer,int,int)
-com.qingying.PlayerActivity: void lambda$captureFrame$26(long)
-com.qingying.R$layout: R$layout()
-com.qingying.PlayerActivity: void lambda$onCreate$20(android.view.View)
-com.qingying.PlayerActivity: void setControlsVisible(boolean)
-com.qingying.VideoListActivity: java.util.List access$100(com.qingying.VideoListActivity)
-com.qingying.MainActivity: void lambda$onCreate$1(android.view.View)
-com.qingying.PlayerActivity: void cancelPendingTap()
-com.qingying.PlayHistoryStore: int count(android.content.Context)
-com.qingying.PlayerActivity: void updateNavButtons()
-com.qingying.PlayerActivity: void stopRewind()
-com.qingying.PlayerActivity: void lambda$onCreate$6(android.view.View,int,int,int,int,int,int,int,int)
-com.qingying.PlayHistoryStore: java.util.List ordered(org.json.JSONObject)
-com.qingying.PlayerActivity$3: void onStopTrackingTouch(android.widget.SeekBar)
-com.qingying.PlayerActivity: void adjustVideoSize()
-com.qingying.VideoListActivity$VideoAdapter: long getItemId(int)
-com.qingying.PlayerActivity: int access$1500(com.qingying.PlayerActivity)
-com.qingying.PinnedFolders: boolean toggle(android.content.Context,java.lang.String)
-com.qingying.PlayerActivity: void access$1300(com.qingying.PlayerActivity,boolean)
-com.qingying.FavoritesStore: java.util.Set get(android.content.Context)
-com.qingying.PlayHistoryStore: long position(android.content.Context,long)
-com.qingying.PlayerActivity: void hideSystemBars()
-com.qingying.PlayerActivity: void jumpBy(int)
-com.qingying.PlayerActivity: int dp(int)
-com.qingying.PlayerActivity: void finishScrub()
-com.qingying.PlayerActivity: android.widget.SeekBar access$200(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity: void stepFrame(int)
-com.qingying.MainActivity: void lambda$onCreate$0(android.widget.AdapterView,android.view.View,int,long)
-com.qingying.PlayerActivity: boolean access$900(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity: void lambda$onCreate$8(android.view.View)
-com.qingying.MainActivity: void onCreate(android.os.Bundle)
-com.qingying.Video: Video()
-com.qingying.MainActivity: void loadFolders()
-com.qingying.PlayerActivity: long access$500(com.qingying.PlayerActivity)
-com.qingying.R$style: R$style()
-com.qingying.R$mipmap: R$mipmap()
-com.qingying.PinnedFolders: PinnedFolders()
-com.qingying.PlayerActivity: void access$700(com.qingying.PlayerActivity)
-com.qingying.FavoritesStore: boolean toggle(android.content.Context,long)
-com.qingying.PlayerActivity: boolean inZone(android.view.View,android.view.MotionEvent,boolean)
-com.qingying.MainActivity: void onRequestPermissionsResult(int,java.lang.String[],int[])
-com.qingying.PlayerActivity: void onPause()
-com.qingying.PlayerActivity: void onDestroy()
-com.qingying.PlayerActivity: void lambda$onCreate$14(android.view.View)
-com.qingying.Fmt: Fmt()
-com.qingying.PlayerActivity: java.lang.Runnable access$1200(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity: void lambda$onCreate$21(android.widget.AdapterView,android.view.View,int,long)
-com.qingying.VideoListActivity: void loadVideos()
-com.qingying.MainActivity: java.util.List access$100(com.qingying.MainActivity)
-com.qingying.PlayerActivity: void toggleRotationLock()
-com.qingying.MainActivity$FolderAdapter: MainActivity$FolderAdapter(com.qingying.MainActivity)
-com.qingying.MainActivity: void lambda$loadFolders$3(java.util.List,java.util.Map)
-com.qingying.PlayerActivity: void cycleSpeed()
-com.qingying.R$color: R$color()
-com.qingying.PlayerActivity: void togglePlay()
-com.qingying.PlayerActivity: boolean lambda$onCreate$10(android.view.View)
-com.qingying.PlayerActivity: void toggleSpeedLock()
-com.qingying.PlayerActivity: void handleTap(boolean)
-com.qingying.R$string: R$string()
-com.qingying.PlayerActivity$PlaylistAdapter: PlayerActivity$PlaylistAdapter(com.qingying.PlayerActivity)
-com.qingying.Fmt: java.lang.String size(long)
-com.qingying.PlayerActivity: void lambda$loadPlaylist$23(java.util.List,java.lang.String)
-com.qingying.PlayerActivity: void lambda$onCreate$17(android.view.View)
-com.qingying.Fmt: java.lang.String duration(long)
-com.qingying.PinnedFolders: java.util.Set get(android.content.Context)
-com.qingying.PlayerActivity: void detectFrameRate()
-com.qingying.PlayerActivity: void recordHistory()
-com.qingying.PlayerActivity: void lambda$captureFrame$25(boolean)
-com.qingying.PlayerActivity: void refreshSpeedView()
-com.qingying.FavoritesStore: boolean isFavorite(android.content.Context,long)
-com.qingying.PlayerActivity: android.media.MediaPlayer access$100(com.qingying.PlayerActivity)
-com.qingying.PlayerActivity: void lambda$onCreate$7(android.view.View)
-com.qingying.PlayerActivity: void lambda$new$4()
-com.qingying.PlayerActivity: void loadPlaylist(java.lang.String)
-com.qingying.VideoStore: int compareNatural(java.lang.String,java.lang.String,java.text.Collator)
-com.qingying.PlayerActivity$PlaylistAdapter: PlayerActivity$PlaylistAdapter(com.qingying.PlayerActivity,com.qingying.PlayerActivity$1)
-com.qingying.PlayerActivity: void lambda$new$2()
-com.qingying.PlayerActivity: void lambda$new$0()
-com.qingying.PlayerActivity: void lambda$handleTap$32(boolean)
-com.qingying.ThumbLoader$1: int sizeOf(java.lang.Object,java.lang.Object)
-com.qingying.PlayerActivity: void lambda$new$3()
-com.qingying.PlayerActivity: void surfaceChanged(android.view.SurfaceHolder,int,int,int)
-com.qingying.VideoListActivity$VideoAdapter: VideoListActivity$VideoAdapter(com.qingying.VideoListActivity)
-com.qingying.Folder: Folder()
-com.qingying.PlayerActivity: void captureFrame()
-com.qingying.PlayerActivity: void lambda$initPlayer$30(android.media.MediaPlayer)
 com.qingying.MainActivity: void showEmpty(java.lang.String,boolean)
-com.qingying.MainActivity$FolderAdapter: MainActivity$FolderAdapter(com.qingying.MainActivity,com.qingying.MainActivity$1)
-com.qingying.PlayerActivity$3: void onProgressChanged(android.widget.SeekBar,int,boolean)
-com.qingying.VideoListActivity$VideoAdapter: android.view.View getView(int,android.view.View,android.view.ViewGroup)
 com.qingying.PlayerActivity: void seek(int)
-com.qingying.VideoListActivity: void lambda$loadVideos$3()
-com.qingying.MainActivity$FolderAdapter: int getCount()
-com.qingying.PlayerActivity$PlaylistAdapter: android.view.View getView(int,android.view.View,android.view.ViewGroup)
-com.qingying.PlayerActivity: void lambda$onCreate$19(android.view.View)
-com.qingying.PlayerActivity: void lambda$onCreate$22()
-com.qingying.PlayerActivity$PlaylistAdapter: long getItemId(int)
-com.qingying.ThumbLoader$1: ThumbLoader$1(int)
-com.qingying.PlayerActivity: boolean saveFrame(android.graphics.Bitmap)
-com.qingying.PlayerActivity: void finishBrightnessGesture()
-com.qingying.PlayerActivity: void updateFavoriteIcon()
-com.qingying.VideoStore: int lambda$sortByName$0(java.text.Collator,com.qingying.Video,com.qingying.Video)
+com.qingying.PlayerActivity: boolean access$000(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: void access$1000(com.qingying.PlayerActivity,int)
+com.qingying.PlayerActivity: void lambda$onCreate$20(android.view.View)
+com.qingying.PlayHistoryStore: void record(android.content.Context,long,long,long)
+com.qingying.PlayerActivity: void updateVolume(android.view.View,float)
+com.qingying.ThumbLoader$1: int sizeOf(java.lang.Object,java.lang.Object)
+com.qingying.PlayerActivity: void toggleRotationLock()
+com.qingying.PlayerActivity: void setupSpeedLockIcon()
 com.qingying.VideoListActivity$VideoAdapter: java.lang.Object getItem(int)
+com.qingying.PlayerActivity: boolean inZone(android.view.View,android.view.MotionEvent,boolean)
+com.qingying.MainActivity: boolean hasPermission()
+com.qingying.Folder: Folder()
+com.qingying.R$drawable: R$drawable()
+com.qingying.PlayerActivity: void finishScrub()
+com.qingying.VideoStore: void sortByName(java.util.List)
+com.qingying.PlayerActivity: long access$500(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: void lambda$onCreate$19(android.view.View)
+com.qingying.PlayHistoryStore: int count(android.content.Context)
+com.qingying.PlayerActivity: float currentBrightness()
+com.qingying.VideoListActivity$VideoAdapter: VideoListActivity$VideoAdapter(com.qingying.VideoListActivity)
+com.qingying.PlayerActivity: void updateScrub(android.view.View,float)
+com.qingying.PlayerActivity: void cancelPendingTap()
+com.qingying.PlayerActivity: void stopRewind()
+com.qingying.PlayerActivity: android.os.Handler access$800(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: void lambda$onCreate$17(android.view.View)
+com.qingying.Fmt: Fmt()
+com.qingying.ThumbLoader: void lambda$load$0(java.lang.String,android.widget.ImageView,android.graphics.Bitmap)
+com.qingying.MainActivity: void loadFolders()
+com.qingying.PlayerActivity: void lambda$new$3()
+com.qingying.PlayerActivity: void lambda$captureFrame$26(long)
+com.qingying.MainActivity$FolderAdapter: MainActivity$FolderAdapter(com.qingying.MainActivity)
+com.qingying.PlayerActivity: void lambda$onCreate$18(android.view.View)
+com.qingying.PlayerActivity: int access$1500(com.qingying.PlayerActivity)
 com.qingying.R$id: R$id()
-com.qingying.PlayerActivity: void surfaceCreated(android.view.SurfaceHolder)
+com.qingying.PlayerActivity: void lambda$new$5()
+com.qingying.PlayerActivity: void updatePlayIcon()
+com.qingying.PlayerActivity: void finishBrightnessGesture()
+com.qingying.MainActivity: MainActivity()
+com.qingying.VideoStore: java.util.List queryVideos(android.content.Context,java.lang.String)
+com.qingying.PlayerActivity: void lambda$loadPlaylist$24(java.lang.String)
+com.qingying.MainActivity: void lambda$onCreate$0(android.widget.AdapterView,android.view.View,int,long)
+com.qingying.PlayerActivity: void onResume()
+com.qingying.PlayerActivity$3: void onStartTrackingTouch(android.widget.SeekBar)
 com.qingying.PlayerActivity: void cancelLongPress()
+com.qingying.PlayerActivity$3: void onStopTrackingTouch(android.widget.SeekBar)
+com.qingying.PlayerActivity: void showBadge(java.lang.String,long)
+com.qingying.PlayerActivity: void hidePlaylist()
+com.qingying.PlayerActivity: android.media.MediaPlayer access$100(com.qingying.PlayerActivity)
+com.qingying.MainActivity: void lambda$loadFolders$3(java.util.List,java.util.Map)
+com.qingying.VideoListActivity: void loadVideos()
+com.qingying.PlayHistoryStore: long position(android.content.Context,long)
+com.qingying.R: R()
+com.qingying.PlayHistoryStore: int lambda$ordered$0(org.json.JSONObject,java.lang.String,java.lang.String)
+com.qingying.PlayerActivity: void handleTap(boolean)
+com.qingying.PlayHistoryStore: java.util.List ordered(org.json.JSONObject)
+com.qingying.PinnedFolders: boolean toggle(android.content.Context,java.lang.String)
+com.qingying.PlayerActivity$3: void onProgressChanged(android.widget.SeekBar,int,boolean)
+com.qingying.PlayerActivity: void access$600(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: void lambda$initPlayer$27(android.media.MediaPlayer,int,int)
+com.qingying.PlayerActivity: void lambda$handleTap$32(boolean)
+com.qingying.PlayerActivity: void releasePlayer()
+com.qingying.PlayerActivity: android.widget.TextView access$400(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: boolean access$900(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: boolean saveFrame(android.graphics.Bitmap)
+com.qingying.PlayerActivity: void lambda$onCreate$9(android.view.View)
+com.qingying.PlayerActivity: void setControlsVisible(boolean)
+com.qingying.PlayerActivity: void updateNavButtons()
+com.qingying.PlayerActivity: void stopBoost()
+com.qingying.PlayerActivity: void lambda$onCreate$16(android.view.View)
+com.qingying.PlayerActivity: void lambda$onCreate$15(android.view.View)
+com.qingying.PlayerActivity$1: void run()
+com.qingying.PlayerActivity: void lambda$new$4()
+com.qingying.VideoListActivity$VideoAdapter: VideoListActivity$VideoAdapter(com.qingying.VideoListActivity,com.qingying.VideoListActivity$1)
+com.qingying.PlayerActivity: void refreshSpeedView()
+com.qingying.ThumbLoader$1: ThumbLoader$1(int)
+com.qingying.PlayerActivity$2: void run()
+com.qingying.PlayerActivity: void lambda$initPlayer$30(android.media.MediaPlayer)
+com.qingying.ThumbLoader: void lambda$load$1(long,android.content.Context,java.lang.String,android.widget.ImageView)
+com.qingying.PlayerActivity: void recordHistory()
+com.qingying.VideoListActivity$VideoAdapter: void lambda$getView$0(com.qingying.Video,android.widget.TextView,android.view.View)
+com.qingying.PlayerActivity: void showPlaylist()
+com.qingying.VideoListActivity: void onCreate(android.os.Bundle)
+com.qingying.R$style: R$style()
+com.qingying.PlayerActivity: void lambda$new$0()
+com.qingying.PlayerActivity: void playAt(int)
+com.qingying.VideoListActivity: java.lang.String access$200(com.qingying.VideoListActivity)
+com.qingying.MainActivity: void lambda$loadFolders$4()
+com.qingying.PlayerActivity: void cycleSpeed()
+com.qingying.FavoritesStore: boolean toggle(android.content.Context,long)
+com.qingying.PlayerActivity: void loadPlaylist(java.lang.String)
+com.qingying.PlayerActivity: void surfaceChanged(android.view.SurfaceHolder,int,int,int)
+com.qingying.PlayerActivity: void access$700(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: void lambda$onCreate$13(android.view.View)
+com.qingying.PinnedFolders: boolean isPinned(android.content.Context,java.lang.String)
+com.qingying.PlayerActivity: android.widget.SeekBar access$200(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: void jumpBy(int)
+com.qingying.PlayerActivity: void lambda$onCreate$14(android.view.View)
+com.qingying.PlayerActivity: void captureFrame()
+com.qingying.PlayerActivity: void lambda$initPlayer$28(android.media.MediaPlayer)
+com.qingying.PlayerActivity: void initPlayer(android.view.SurfaceHolder)
+com.qingying.R$string: R$string()
+com.qingying.VideoListActivity: void lambda$onCreate$0(android.view.View)
+com.qingying.VideoStore: VideoStore()
+com.qingying.PlayerActivity: java.util.List access$1400(com.qingying.PlayerActivity)
+com.qingying.PlayerActivity: void lambda$initPlayer$29()
+com.qingying.PlayerActivity$PlaylistAdapter: int getCount()
