@@ -1,3 +1,6 @@
+com.lianqu.app.BiliResolver:
+    private static final java.lang.String REFERER
+    private static final java.lang.String TAG
 com.lianqu.app.HistoryStore:
     private static final java.lang.String KEY_ITEMS
     private static final int MAX_ITEMS
@@ -41,6 +44,7 @@ com.lianqu.app.VideoDownloadService:
     static final java.lang.String EXTRA_BYTES
     static final java.lang.String EXTRA_MESSAGE
     static final java.lang.String EXTRA_PROGRESS
+    private static final java.lang.String EXTRA_REFERER
     static final java.lang.String EXTRA_STATUS
     static final java.lang.String EXTRA_TITLE
     static final java.lang.String EXTRA_TOTAL
@@ -64,13 +68,16 @@ com.lianqu.app.R$drawable
 com.lianqu.app.R$id
 com.lianqu.app.R$layout
 com.lianqu.app.R$string
-com.lianqu.app.VideoDownloadService:
-    public final void showFinalNotification(java.lang.String,java.lang.String)
-com.lianqu.app.XhsResolver$1:
-    public static int compare()
-com.lianqu.app.XhsResolver$ResolvedVideo:
+com.lianqu.app.ResolvedVideo:
     public final java.lang.String sourceUrl
     public final java.lang.String videoUrl
+com.lianqu.app.VideoDownloadService:
+    public final void showFinalNotification(java.lang.String,java.lang.String)
+com.lianqu.app.VideoResolver:
+    public static java.lang.String extractLink(java.lang.String)
+com.lianqu.app.XhsResolver$1:
+    public static int compare()
 com.lianqu.app.XhsResolver:
     public static boolean access$100(java.lang.String)
     public static java.lang.String decodeHtml(java.lang.String)
+    public static com.lianqu.app.ResolvedVideo resolve()

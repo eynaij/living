@@ -3,9 +3,215 @@
 # min_api: 24
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: 2ee63dc72a5b066e74277069b6d3a75586f0f4ba2357e4dfc0bf250d531bcbea
-# pg_map_hash: SHA-256 2ee63dc72a5b066e74277069b6d3a75586f0f4ba2357e4dfc0bf250d531bcbea
-com.lianqu.app.DownloadRecord -> a.a:
+# pg_map_id: 703bbc58e5ac528f3799eefb86bf80db14bf6c291bbb04504f080b0bccca7197
+# pg_map_hash: SHA-256 703bbc58e5ac528f3799eefb86bf80db14bf6c291bbb04504f080b0bccca7197
+com.lianqu.app.BiliResolver -> a.a:
+# {"id":"sourceFile","fileName":"BiliResolver.java"}
+    android.content.Context context -> a
+    java.util.regex.Pattern LINK_PATTERN -> b
+    java.util.regex.Pattern BV_PATTERN -> c
+    java.util.regex.Pattern AV_PATTERN -> d
+    int[] QUALITY_ORDER -> e
+    1:8:void <clinit>():23:23 -> <clinit>
+    9:16:void <clinit>():25:25 -> <clinit>
+    17:30:void <clinit>():26:26 -> <clinit>
+    31:37:void <clinit>():27:27 -> <clinit>
+    1:3:void <init>(android.content.Context):31:31 -> <init>
+    4:10:void <init>(android.content.Context):32:32 -> <init>
+    5:10:java.lang.String extractLink(java.lang.String):39:39 -> a
+    11:17:java.lang.String extractLink(java.lang.String):40:40 -> a
+    18:22:java.lang.String extractLink(java.lang.String):41:41 -> a
+    23:48:java.lang.String extractLink(java.lang.String):42:42 -> a
+    49:75:java.lang.String extractLink(java.lang.String):43:43 -> a
+    76:83:java.lang.String extractLink(java.lang.String):46:46 -> a
+    84:89:java.lang.String extractLink(java.lang.String):47:47 -> a
+    90:94:java.lang.String extractLink(java.lang.String):49:49 -> a
+    95:105:java.lang.String extractLink(java.lang.String):44:44 -> a
+    106:111:java.lang.String extractLink(java.lang.String):51:51 -> a
+    112:117:java.lang.String extractLink(java.lang.String):52:52 -> a
+    118:137:java.lang.String extractLink(java.lang.String):53:53 -> a
+    1:6:java.util.ArrayList playUrls(java.lang.String,java.lang.String,java.lang.String,int):132:137 -> b
+    7:8:java.util.ArrayList playUrls(java.lang.String,java.lang.String,java.lang.String,int):139:140 -> b
+    9:9:java.util.ArrayList playUrls(java.lang.String,java.lang.String,java.lang.String,int):144:144 -> b
+    10:11:java.util.ArrayList playUrls(java.lang.String,java.lang.String,java.lang.String,int):148:149 -> b
+    12:14:java.util.ArrayList playUrls(java.lang.String,java.lang.String,java.lang.String,int):153:155 -> b
+    15:15:java.util.ArrayList playUrls(java.lang.String,java.lang.String,java.lang.String,int):159:159 -> b
+    1:2:org.json.JSONObject requestJson(java.lang.String):165:165 -> c
+    3:11:java.lang.String cookie():260:260 -> c
+    3:11:org.json.JSONObject requestJson(java.lang.String):165 -> c
+    12:21:java.lang.String cookie():261:261 -> c
+    12:21:org.json.JSONObject requestJson(java.lang.String):165 -> c
+    22:27:java.lang.String cookie():262:262 -> c
+    22:27:org.json.JSONObject requestJson(java.lang.String):165 -> c
+    28:47:java.lang.String cookie():263:263 -> c
+    28:47:org.json.JSONObject requestJson(java.lang.String):165 -> c
+    48:58:java.lang.String cookie():264:264 -> c
+    48:58:org.json.JSONObject requestJson(java.lang.String):165 -> c
+    59:77:java.lang.String cookie():266:266 -> c
+    59:77:org.json.JSONObject requestJson(java.lang.String):165 -> c
+    78:83:java.net.HttpURLConnection com.lianqu.app.Net.openApi(java.lang.String,java.lang.String,java.lang.String):44:44 -> c
+    78:83:org.json.JSONObject requestJson(java.lang.String):165 -> c
+    84:92:java.net.HttpURLConnection com.lianqu.app.Net.openApi(java.lang.String,java.lang.String,java.lang.String):45:45 -> c
+    84:92:org.json.JSONObject requestJson(java.lang.String):165 -> c
+    93:98:java.net.HttpURLConnection com.lianqu.app.Net.openApi(java.lang.String,java.lang.String,java.lang.String):46:46 -> c
+    93:98:org.json.JSONObject requestJson(java.lang.String):165 -> c
+    99:103:java.net.HttpURLConnection com.lianqu.app.Net.openApi(java.lang.String,java.lang.String,java.lang.String):47:47 -> c
+    99:103:org.json.JSONObject requestJson(java.lang.String):165 -> c
+    104:118:org.json.JSONObject requestJson(java.lang.String):167:167 -> c
+    119:122:org.json.JSONObject requestJson(java.lang.String):174:174 -> c
+    123:127:org.json.JSONObject requestJson(java.lang.String):175:175 -> c
+    128:135:org.json.JSONObject requestJson(java.lang.String):176:176 -> c
+    136:161:org.json.JSONObject requestJson(java.lang.String):178:178 -> c
+    162:198:java.lang.String biliError(int,java.lang.String):199:199 -> c
+    162:198:org.json.JSONObject requestJson(java.lang.String):178 -> c
+    199:201:java.lang.String biliError(int,java.lang.String):197:197 -> c
+    199:201:org.json.JSONObject requestJson(java.lang.String):178 -> c
+    202:204:java.lang.String biliError(int,java.lang.String):194:194 -> c
+    202:204:org.json.JSONObject requestJson(java.lang.String):178 -> c
+    205:206:java.lang.String biliError(int,java.lang.String):191:191 -> c
+    205:206:org.json.JSONObject requestJson(java.lang.String):178 -> c
+    207:209:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> c
+    207:209:org.json.JSONObject requestJson(java.lang.String):178 -> c
+    210:212:org.json.JSONObject requestJson(java.lang.String):178:178 -> c
+    213:222:org.json.JSONObject requestJson(java.lang.String):180:180 -> c
+    223:226:org.json.JSONObject requestJson(java.lang.String):185:185 -> c
+    227:230:org.json.JSONObject requestJson(java.lang.String):181:181 -> c
+    231:233:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> c
+    231:233:org.json.JSONObject requestJson(java.lang.String):181 -> c
+    234:234:org.json.JSONObject requestJson(java.lang.String):181:181 -> c
+    235:253:org.json.JSONObject requestJson(java.lang.String):172:172 -> c
+    254:256:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> c
+    254:256:org.json.JSONObject requestJson(java.lang.String):172 -> c
+    257:257:org.json.JSONObject requestJson(java.lang.String):172:172 -> c
+    258:261:org.json.JSONObject requestJson(java.lang.String):169:169 -> c
+    262:264:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> c
+    262:264:org.json.JSONObject requestJson(java.lang.String):169 -> c
+    265:265:org.json.JSONObject requestJson(java.lang.String):169:169 -> c
+    266:268:org.json.JSONObject requestJson(java.lang.String):185:185 -> c
+    269:269:org.json.JSONObject requestJson(java.lang.String):186:186 -> c
+    3:14:com.lianqu.app.ResolvedVideo resolve(java.lang.String):59:59 -> d
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;)La/n;"}
+    15:21:java.lang.String followShortLink(java.lang.String):205:205 -> d
+    15:21:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    22:30:java.lang.String followShortLink(java.lang.String):206:206 -> d
+    22:30:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    31:48:java.lang.String followShortLink(java.lang.String):207:207 -> d
+    31:48:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    49:56:java.lang.String followShortLink(java.lang.String):208:208 -> d
+    49:56:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    57:63:java.lang.String followShortLink(java.lang.String):209:209 -> d
+    57:63:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    64:73:java.lang.String followShortLink(java.lang.String):211:211 -> d
+    64:73:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    74:85:java.lang.String followShortLink(java.lang.String):213:213 -> d
+    74:85:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    86:93:java.lang.String followShortLink(java.lang.String):215:215 -> d
+    86:93:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    94:100:java.lang.String followShortLink(java.lang.String):216:216 -> d
+    94:100:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    101:109:java.lang.String followShortLink(java.lang.String):219:219 -> d
+    101:109:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    110:121:java.lang.String followShortLink(java.lang.String):224:224 -> d
+    110:121:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    122:125:java.lang.String followShortLink(java.lang.String):222:222 -> d
+    122:125:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    126:133:java.lang.String followShortLink(java.lang.String):224:224 -> d
+    126:133:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    134:134:java.lang.String followShortLink(java.lang.String):225:225 -> d
+    134:134:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    135:155:java.lang.String followShortLink(java.lang.String):228:228 -> d
+    135:155:com.lianqu.app.ResolvedVideo resolve(java.lang.String):63 -> d
+    156:161:java.lang.String findBv(java.lang.String):234:234 -> d
+    156:161:com.lianqu.app.ResolvedVideo resolve(java.lang.String):64 -> d
+    162:174:java.lang.String findBv(java.lang.String):235:235 -> d
+    162:174:com.lianqu.app.ResolvedVideo resolve(java.lang.String):64 -> d
+    175:180:java.lang.String findAv(java.lang.String):239:239 -> d
+    175:180:com.lianqu.app.ResolvedVideo resolve(java.lang.String):65 -> d
+    181:195:java.lang.String findAv(java.lang.String):240:240 -> d
+    181:195:com.lianqu.app.ResolvedVideo resolve(java.lang.String):65 -> d
+    196:199:com.lianqu.app.ResolvedVideo resolve(java.lang.String):67:67 -> d
+    200:202:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> d
+    200:202:com.lianqu.app.ResolvedVideo resolve(java.lang.String):67 -> d
+    203:203:com.lianqu.app.ResolvedVideo resolve(java.lang.String):67:67 -> d
+    204:214:int readPageIndex(java.lang.String):245:245 -> d
+    204:214:com.lianqu.app.ResolvedVideo resolve(java.lang.String):69 -> d
+    215:226:int readPageIndex(java.lang.String):247:247 -> d
+    215:226:com.lianqu.app.ResolvedVideo resolve(java.lang.String):69 -> d
+    227:235:int readPageIndex(java.lang.String):248:248 -> d
+    227:235:com.lianqu.app.ResolvedVideo resolve(java.lang.String):69 -> d
+    236:248:int readPageIndex(java.lang.String):249:249 -> d
+    236:248:com.lianqu.app.ResolvedVideo resolve(java.lang.String):69 -> d
+    249:260:com.lianqu.app.ResolvedVideo resolve(java.lang.String):72:72 -> d
+    261:305:com.lianqu.app.ResolvedVideo resolve(java.lang.String):73:73 -> d
+    306:309:com.lianqu.app.ResolvedVideo resolve(java.lang.String):72:72 -> d
+    310:315:com.lianqu.app.ResolvedVideo resolve(java.lang.String):74:74 -> d
+    316:333:com.lianqu.app.ResolvedVideo resolve(java.lang.String):75:75 -> d
+    334:344:com.lianqu.app.ResolvedVideo resolve(java.lang.String):76:76 -> d
+    345:352:com.lianqu.app.ResolvedVideo resolve(java.lang.String):77:77 -> d
+    353:364:com.lianqu.app.ResolvedVideo resolve(java.lang.String):78:78 -> d
+    365:372:com.lianqu.app.ResolvedVideo resolve(java.lang.String):79:79 -> d
+    373:378:com.lianqu.app.ResolvedVideo resolve(java.lang.String):80:80 -> d
+    379:386:com.lianqu.app.ResolvedVideo resolve(java.lang.String):82:82 -> d
+    387:392:com.lianqu.app.ResolvedVideo resolve(java.lang.String):83:83 -> d
+    393:406:com.lianqu.app.ResolvedVideo resolve(java.lang.String):86:86 -> d
+    407:412:com.lianqu.app.ResolvedVideo resolve(java.lang.String):87:87 -> d
+    413:418:com.lianqu.app.ResolvedVideo resolve(java.lang.String):91:91 -> d
+    419:424:com.lianqu.app.ResolvedVideo resolve(java.lang.String):92:92 -> d
+    425:430:com.lianqu.app.ResolvedVideo resolve(java.lang.String):95:95 -> d
+    431:440:com.lianqu.app.ResolvedVideo resolve(java.lang.String):96:96 -> d
+    441:446:com.lianqu.app.ResolvedVideo resolve(java.lang.String):97:97 -> d
+    447:474:com.lianqu.app.ResolvedVideo resolve(java.lang.String):98:98 -> d
+    475:482:com.lianqu.app.ResolvedVideo resolve(java.lang.String):100:100 -> d
+    483:490:com.lianqu.app.ResolvedVideo resolve(java.lang.String):101:101 -> d
+    491:501:com.lianqu.app.ResolvedVideo resolve(java.lang.String):104:104 -> d
+    502:514:com.lianqu.app.ResolvedVideo resolve(java.lang.String):105:105 -> d
+    515:522:com.lianqu.app.ResolvedVideo resolve(java.lang.String):106:106 -> d
+    523:527:com.lianqu.app.ResolvedVideo resolve(java.lang.String):108:108 -> d
+    528:535:com.lianqu.app.ResolvedVideo resolve(java.lang.String):109:109 -> d
+    536:542:com.lianqu.app.ResolvedVideo resolve(java.lang.String):110:110 -> d
+    543:552:com.lianqu.app.ResolvedVideo resolve(java.lang.String):111:111 -> d
+    553:558:com.lianqu.app.ResolvedVideo resolve(java.lang.String):115:115 -> d
+    559:569:com.lianqu.app.ResolvedVideo resolve(java.lang.String):119:119 -> d
+    570:573:com.lianqu.app.ResolvedVideo resolve(java.lang.String):116:116 -> d
+    574:576:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> d
+    574:576:com.lianqu.app.ResolvedVideo resolve(java.lang.String):116 -> d
+    577:577:com.lianqu.app.ResolvedVideo resolve(java.lang.String):116:116 -> d
+    578:581:com.lianqu.app.ResolvedVideo resolve(java.lang.String):93:93 -> d
+    582:584:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> d
+    582:584:com.lianqu.app.ResolvedVideo resolve(java.lang.String):93 -> d
+    585:585:com.lianqu.app.ResolvedVideo resolve(java.lang.String):93:93 -> d
+    586:589:com.lianqu.app.ResolvedVideo resolve(java.lang.String):89:89 -> d
+    590:592:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> d
+    590:592:com.lianqu.app.ResolvedVideo resolve(java.lang.String):89 -> d
+    593:593:com.lianqu.app.ResolvedVideo resolve(java.lang.String):89:89 -> d
+    594:597:com.lianqu.app.ResolvedVideo resolve(java.lang.String):84:84 -> d
+    598:600:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> d
+    598:600:com.lianqu.app.ResolvedVideo resolve(java.lang.String):84 -> d
+    601:601:com.lianqu.app.ResolvedVideo resolve(java.lang.String):84:84 -> d
+    602:606:com.lianqu.app.ResolvedVideo resolve(java.lang.String):126:126 -> d
+    607:615:com.lianqu.app.ResolvedVideo resolve(java.lang.String):127:127 -> d
+    616:621:java.lang.String describe(java.lang.Exception):270:270 -> d
+    616:621:com.lianqu.app.ResolvedVideo resolve(java.lang.String):127 -> d
+    622:631:java.lang.String describe(java.lang.Exception):271:271 -> d
+    622:631:com.lianqu.app.ResolvedVideo resolve(java.lang.String):127 -> d
+    632:644:java.lang.String describe(java.lang.Exception):274:274 -> d
+    632:644:com.lianqu.app.ResolvedVideo resolve(java.lang.String):127 -> d
+    645:652:java.lang.String describe(java.lang.Exception):272:272 -> d
+    645:652:com.lianqu.app.ResolvedVideo resolve(java.lang.String):127 -> d
+    653:659:com.lianqu.app.ResolvedVideo resolve(java.lang.String):127:127 -> d
+    660:662:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> d
+    660:662:com.lianqu.app.ResolvedVideo resolve(java.lang.String):127 -> d
+    663:663:com.lianqu.app.ResolvedVideo resolve(java.lang.String):127:127 -> d
+    664:667:com.lianqu.app.ResolvedVideo resolve(java.lang.String):124:124 -> d
+    668:670:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> d
+    668:670:com.lianqu.app.ResolvedVideo resolve(java.lang.String):124 -> d
+    671:671:com.lianqu.app.ResolvedVideo resolve(java.lang.String):124:124 -> d
+    672:672:com.lianqu.app.ResolvedVideo resolve(java.lang.String):122:122 -> d
+    673:676:com.lianqu.app.ResolvedVideo resolve(java.lang.String):61:61 -> d
+    677:679:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> d
+    677:679:com.lianqu.app.ResolvedVideo resolve(java.lang.String):61 -> d
+    680:680:com.lianqu.app.ResolvedVideo resolve(java.lang.String):61:61 -> d
+com.lianqu.app.DownloadRecord -> a.b:
 # {"id":"sourceFile","fileName":"DownloadRecord.java"}
     java.lang.String title -> a
     java.lang.String fileName -> b
@@ -19,7 +225,7 @@ com.lianqu.app.DownloadRecord -> a.a:
     10:11:void <init>(java.lang.String,java.lang.String,java.lang.String,long,long):17:17 -> <init>
     12:14:void <init>(java.lang.String,java.lang.String,java.lang.String,long,long):18:18 -> <init>
     1:6:com.lianqu.app.DownloadRecord fromJson(org.json.JSONObject):32:32 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lorg/json/JSONObject;)La/a;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lorg/json/JSONObject;)La/b;"}
     7:14:com.lianqu.app.DownloadRecord fromJson(org.json.JSONObject):33:33 -> a
     15:22:com.lianqu.app.DownloadRecord fromJson(org.json.JSONObject):34:34 -> a
     23:26:com.lianqu.app.DownloadRecord fromJson(org.json.JSONObject):35:35 -> a
@@ -31,10 +237,10 @@ com.lianqu.app.DownloadRecord -> a.a:
     20:26:org.json.JSONObject toJson():25:25 -> b
     27:33:org.json.JSONObject toJson():26:26 -> b
     34:41:org.json.JSONObject toJson():27:27 -> b
-com.lianqu.app.HistoryStore -> a.b:
+com.lianqu.app.HistoryStore -> a.c:
 # {"id":"sourceFile","fileName":"HistoryStore.java"}
     4:8:void add(android.content.Context,com.lianqu.app.DownloadRecord):42:42 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/lianqu/app/VideoDownloadService;La/a;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/lianqu/app/VideoDownloadService;La/b;)V"}
     9:11:void add(android.content.Context,com.lianqu.app.DownloadRecord):43:43 -> a
     12:16:void add(android.content.Context,com.lianqu.app.DownloadRecord):44:44 -> a
     17:29:void add(android.content.Context,com.lianqu.app.DownloadRecord):45:45 -> a
@@ -43,17 +249,17 @@ com.lianqu.app.HistoryStore -> a.b:
     49:58:void add(android.content.Context,com.lianqu.app.DownloadRecord):53 -> a
     59:75:void add(android.content.Context,com.lianqu.app.DownloadRecord):53:53 -> a
     76:79:void add(android.content.Context,com.lianqu.app.DownloadRecord):54:54 -> a
-    3:15:java.lang.String com.lianqu.app.Net.asHttps(java.lang.String):40:40 -> b
-    16:23:java.lang.String com.lianqu.app.Net.asHttps(java.lang.String):41:41 -> b
-    24:43:java.lang.String com.lianqu.app.Net.asHttps(java.lang.String):42:42 -> b
-    44:51:java.lang.String com.lianqu.app.Net.asHttps(java.lang.String):44:44 -> b
-    52:59:java.lang.String com.lianqu.app.Net.asHttps(java.lang.String):45:45 -> b
-    5:10:boolean com.lianqu.app.Net.isMediaHost(java.lang.String):87:87 -> c
-    11:28:boolean com.lianqu.app.Net.isMediaHost(java.lang.String):88:88 -> c
-    29:46:boolean com.lianqu.app.Net.isMediaHost(java.lang.String):89:89 -> c
-    5:10:boolean com.lianqu.app.Net.isPageHost(java.lang.String):78:78 -> d
-    11:28:boolean com.lianqu.app.Net.isPageHost(java.lang.String):79:79 -> d
-    29:46:boolean com.lianqu.app.Net.isPageHost(java.lang.String):80:80 -> d
+    3:15:java.lang.String com.lianqu.app.Net.asHttps(java.lang.String):53:53 -> b
+    16:23:java.lang.String com.lianqu.app.Net.asHttps(java.lang.String):54:54 -> b
+    24:43:java.lang.String com.lianqu.app.Net.asHttps(java.lang.String):55:55 -> b
+    44:51:java.lang.String com.lianqu.app.Net.asHttps(java.lang.String):57:57 -> b
+    52:59:java.lang.String com.lianqu.app.Net.asHttps(java.lang.String):58:58 -> b
+    5:10:boolean com.lianqu.app.Net.isMediaHost(java.lang.String):100:100 -> c
+    11:28:boolean com.lianqu.app.Net.isMediaHost(java.lang.String):101:101 -> c
+    29:46:boolean com.lianqu.app.Net.isMediaHost(java.lang.String):102:102 -> c
+    5:10:boolean com.lianqu.app.Net.isPageHost(java.lang.String):91:91 -> d
+    11:28:boolean com.lianqu.app.Net.isPageHost(java.lang.String):92:92 -> d
+    29:46:boolean com.lianqu.app.Net.isPageHost(java.lang.String):93:93 -> d
     4:8:java.util.List list(android.content.Context):22:22 -> e
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/content/ContextWrapper;)Ljava/util/ArrayList;"}
     9:19:android.content.SharedPreferences preferences(android.content.Context):61:61 -> e
@@ -69,44 +275,33 @@ com.lianqu.app.HistoryStore -> a.b:
     67:76:java.util.List list(android.content.Context):36 -> e
     77:89:java.util.List list(android.content.Context):36:36 -> e
     90:93:java.util.List list(android.content.Context):38:38 -> e
-    1:9:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):19:19 -> f
-    10:21:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):20:20 -> f
-    22:29:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):23:23 -> f
-    30:34:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):24:24 -> f
-    35:38:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):25:25 -> f
-    39:41:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):26:26 -> f
-    42:48:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):27:27 -> f
-    49:55:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):28:28 -> f
-    56:62:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):29:29 -> f
-    63:66:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):30:30 -> f
-    67:71:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):31:31 -> f
-    72:79:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):32:32 -> f
-    80:85:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):34:34 -> f
-    86:93:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):21:21 -> f
-    1:8:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):51:51 -> g
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/net/HttpURLConnection;)Ljava/lang/String;"}
-    9:19:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):52:52 -> g
-    20:22:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):54:54 -> g
-    23:34:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):56:56 -> g
-    35:40:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):57:57 -> g
-    41:47:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):59:59 -> g
-    48:51:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):60:60 -> g
-    52:64:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):63:63 -> g
-    65:70:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):68:68 -> g
-    71:78:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):66:66 -> g
-    79:89:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):70:70 -> g
-    90:98:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):71:71 -> g
-    99:116:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):59:59 -> g
+    1:2:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean,java.lang.String):23:24 -> f
+    3:12:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean,java.lang.String):27:36 -> f
+    13:13:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean,java.lang.String):38:38 -> f
+    14:14:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean,java.lang.String):25:25 -> f
+    1:8:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):64:64 -> g
+    9:19:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):65:65 -> g
+    20:22:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):67:67 -> g
+    23:34:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):69:69 -> g
+    35:40:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):70:70 -> g
+    41:47:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):72:72 -> g
+    48:51:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):73:73 -> g
+    52:63:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):76:76 -> g
+    64:69:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):81:81 -> g
+    70:77:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):79:79 -> g
+    78:88:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):83:83 -> g
+    89:97:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):84:84 -> g
+    98:115:java.lang.String com.lianqu.app.Net.readText(java.net.HttpURLConnection,int):72:72 -> g
 com.lianqu.app.MainActivity -> com.lianqu.app.MainActivity:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     android.content.BroadcastReceiver downloadReceiver -> A
-      # {"id":"com.android.tools.r8.residualsignature","signature":"La/g;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/h;"}
     int $r8$clinit -> B
       # {"id":"com.android.tools.r8.synthesized"}
     java.util.concurrent.ExecutorService resolverExecutor -> a
     java.util.concurrent.ExecutorService imageExecutor -> b
-    com.lianqu.app.XhsResolver resolver -> c
-      # {"id":"com.android.tools.r8.residualsignature","signature":"La/t;"}
+    com.lianqu.app.VideoResolver resolver -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/q;"}
     android.widget.ScrollView scrollView -> d
     android.widget.EditText linkInput -> e
     android.widget.Button pasteButton -> f
@@ -124,8 +319,8 @@ com.lianqu.app.MainActivity -> com.lianqu.app.MainActivity:
     android.widget.TextView videoMeta -> r
     android.widget.TextView emptyHistoryText -> s
     android.widget.LinearLayout historyContainer -> t
-    com.lianqu.app.XhsResolver$ResolvedVideo currentVideo -> u
-      # {"id":"com.android.tools.r8.residualsignature","signature":"La/s;"}
+    com.lianqu.app.ResolvedVideo currentVideo -> u
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/n;"}
     android.net.Uri completedUri -> v
     java.lang.String lastAutoLink -> w
     boolean resolving -> x
@@ -134,174 +329,180 @@ com.lianqu.app.MainActivity -> com.lianqu.app.MainActivity:
     1:3:void <init>():46:46 -> <init>
     4:9:void <init>():49:49 -> <init>
     10:15:void <init>():50:50 -> <init>
-    16:17:void <init>():51:51 -> <init>
-    18:20:void com.lianqu.app.XhsResolver.<init>():25:25 -> <init>
-    18:20:void <init>():51 -> <init>
-    21:22:void <init>():51:51 -> <init>
+    16:22:void <init>():51:51 -> <init>
     23:26:void <init>():73:73 -> <init>
     27:34:void <init>():78:78 -> <init>
-    1:7:void openVideo(android.net.Uri):586:586 -> a
+    1:7:void openVideo(android.net.Uri):590:590 -> a
     1:7:void access$1000(com.lianqu.app.MainActivity,android.net.Uri):46 -> a
-    8:13:void openVideo(android.net.Uri):587:587 -> a
+    8:13:void openVideo(android.net.Uri):591:591 -> a
     8:13:void access$1000(com.lianqu.app.MainActivity,android.net.Uri):46 -> a
-    14:16:void openVideo(android.net.Uri):588:588 -> a
+    14:16:void openVideo(android.net.Uri):592:592 -> a
     14:16:void access$1000(com.lianqu.app.MainActivity,android.net.Uri):46 -> a
-    17:20:void openVideo(android.net.Uri):590:590 -> a
+    17:20:void openVideo(android.net.Uri):594:594 -> a
     17:20:void access$1000(com.lianqu.app.MainActivity,android.net.Uri):46 -> a
-    21:26:void openVideo(android.net.Uri):594:594 -> a
+    21:26:void openVideo(android.net.Uri):598:598 -> a
     21:26:void access$1000(com.lianqu.app.MainActivity,android.net.Uri):46 -> a
-    27:32:void openVideo(android.net.Uri):592:592 -> a
+    27:32:void openVideo(android.net.Uri):596:596 -> a
     27:32:void access$1000(com.lianqu.app.MainActivity,android.net.Uri):46 -> a
-    1:7:android.graphics.Bitmap decodeCover(java.io.InputStream):439:439 -> b
+    1:7:android.graphics.Bitmap decodeCover(java.io.InputStream):442:442 -> b
     1:7:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    8:11:android.graphics.Bitmap decodeCover(java.io.InputStream):440:440 -> b
+    8:11:android.graphics.Bitmap decodeCover(java.io.InputStream):443:443 -> b
     8:11:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    12:25:android.graphics.Bitmap decodeCover(java.io.InputStream):443:443 -> b
+    12:25:android.graphics.Bitmap decodeCover(java.io.InputStream):446:446 -> b
     12:25:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    26:29:android.graphics.Bitmap decodeCover(java.io.InputStream):448:448 -> b
+    26:29:android.graphics.Bitmap decodeCover(java.io.InputStream):451:451 -> b
     26:29:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    30:33:android.graphics.Bitmap decodeCover(java.io.InputStream):450:450 -> b
+    30:33:android.graphics.Bitmap decodeCover(java.io.InputStream):453:453 -> b
     30:33:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    34:39:android.graphics.Bitmap decodeCover(java.io.InputStream):451:451 -> b
+    34:39:android.graphics.Bitmap decodeCover(java.io.InputStream):454:454 -> b
     34:39:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    40:41:android.graphics.Bitmap decodeCover(java.io.InputStream):452:452 -> b
+    40:41:android.graphics.Bitmap decodeCover(java.io.InputStream):455:455 -> b
     40:41:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    42:45:android.graphics.Bitmap decodeCover(java.io.InputStream):453:453 -> b
+    42:45:android.graphics.Bitmap decodeCover(java.io.InputStream):456:456 -> b
     42:45:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    46:50:android.graphics.Bitmap decodeCover(java.io.InputStream):454:454 -> b
+    46:50:android.graphics.Bitmap decodeCover(java.io.InputStream):457:457 -> b
     46:50:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    51:52:android.graphics.Bitmap decodeCover(java.io.InputStream):455:455 -> b
+    51:52:android.graphics.Bitmap decodeCover(java.io.InputStream):458:458 -> b
     51:52:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    53:67:android.graphics.Bitmap decodeCover(java.io.InputStream):456:456 -> b
+    53:67:android.graphics.Bitmap decodeCover(java.io.InputStream):459:459 -> b
     53:67:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    68:71:android.graphics.Bitmap decodeCover(java.io.InputStream):460:460 -> b
+    68:71:android.graphics.Bitmap decodeCover(java.io.InputStream):463:463 -> b
     68:71:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    72:79:android.graphics.Bitmap decodeCover(java.io.InputStream):461:461 -> b
+    72:79:android.graphics.Bitmap decodeCover(java.io.InputStream):464:464 -> b
     72:79:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    80:82:android.graphics.Bitmap decodeCover(java.io.InputStream):458:458 -> b
+    80:82:android.graphics.Bitmap decodeCover(java.io.InputStream):461:461 -> b
     80:82:android.graphics.Bitmap access$1800(java.io.InputStream):46 -> b
-    1:7:void applyDownloadUpdate(android.content.Intent):518:518 -> c
-    8:16:void applyDownloadUpdate(android.content.Intent):519:519 -> c
-    17:24:void applyDownloadUpdate(android.content.Intent):521:521 -> c
-    25:32:void applyDownloadUpdate(android.content.Intent):522:522 -> c
-    33:38:void applyDownloadUpdate(android.content.Intent):523:523 -> c
-    39:43:void applyDownloadUpdate(android.content.Intent):524:524 -> c
-    44:48:void applyDownloadUpdate(android.content.Intent):525:525 -> c
-    49:53:void applyDownloadUpdate(android.content.Intent):526:526 -> c
-    54:64:void applyDownloadUpdate(android.content.Intent):527:527 -> c
-    65:68:void applyDownloadUpdate(android.content.Intent):528:528 -> c
-    69:73:void applyDownloadUpdate(android.content.Intent):529:529 -> c
-    74:99:void applyDownloadUpdate(android.content.Intent):530:530 -> c
-    100:137:void applyDownloadUpdate(android.content.Intent):531:531 -> c
-    138:148:void applyDownloadUpdate(android.content.Intent):533:533 -> c
-    149:179:void applyDownloadUpdate(android.content.Intent):534:534 -> c
-    180:184:void applyDownloadUpdate(android.content.Intent):537:537 -> c
-    185:192:void applyDownloadUpdate(android.content.Intent):538:538 -> c
-    193:200:void applyDownloadUpdate(android.content.Intent):539:539 -> c
-    201:211:void applyDownloadUpdate(android.content.Intent):540:540 -> c
-    212:218:void applyDownloadUpdate(android.content.Intent):541:541 -> c
-    219:228:void applyDownloadUpdate(android.content.Intent):542:542 -> c
-    229:234:void applyDownloadUpdate(android.content.Intent):543:543 -> c
-    235:250:void applyDownloadUpdate(android.content.Intent):544:544 -> c
-    251:253:void applyDownloadUpdate(android.content.Intent):546:546 -> c
-    254:265:void applyDownloadUpdate(android.content.Intent):547:547 -> c
-    266:268:void applyDownloadUpdate(android.content.Intent):548:548 -> c
-    269:277:void applyDownloadUpdate(android.content.Intent):549:549 -> c
-    278:282:void applyDownloadUpdate(android.content.Intent):551:551 -> c
-    283:290:void applyDownloadUpdate(android.content.Intent):552:552 -> c
-    291:298:void applyDownloadUpdate(android.content.Intent):553:553 -> c
-    299:308:void applyDownloadUpdate(android.content.Intent):554:554 -> c
-    309:321:void applyDownloadUpdate(android.content.Intent):555:555 -> c
-    322:325:void applyDownloadUpdate(android.content.Intent):556:556 -> c
-    7:9:java.lang.String formatSize(long):630:630 -> d
-    10:25:java.lang.String formatSize(long):632:632 -> d
-    26:58:java.lang.String formatSize(long):634:634 -> d
-    59:83:java.lang.String formatSize(long):637:637 -> d
-    84:110:java.lang.String formatSize(long):639:639 -> d
+    1:7:void applyDownloadUpdate(android.content.Intent):522:522 -> c
+    8:16:void applyDownloadUpdate(android.content.Intent):523:523 -> c
+    17:24:void applyDownloadUpdate(android.content.Intent):525:525 -> c
+    25:32:void applyDownloadUpdate(android.content.Intent):526:526 -> c
+    33:38:void applyDownloadUpdate(android.content.Intent):527:527 -> c
+    39:43:void applyDownloadUpdate(android.content.Intent):528:528 -> c
+    44:48:void applyDownloadUpdate(android.content.Intent):529:529 -> c
+    49:53:void applyDownloadUpdate(android.content.Intent):530:530 -> c
+    54:64:void applyDownloadUpdate(android.content.Intent):531:531 -> c
+    65:68:void applyDownloadUpdate(android.content.Intent):532:532 -> c
+    69:73:void applyDownloadUpdate(android.content.Intent):533:533 -> c
+    74:99:void applyDownloadUpdate(android.content.Intent):534:534 -> c
+    100:137:void applyDownloadUpdate(android.content.Intent):535:535 -> c
+    138:148:void applyDownloadUpdate(android.content.Intent):537:537 -> c
+    149:179:void applyDownloadUpdate(android.content.Intent):538:538 -> c
+    180:184:void applyDownloadUpdate(android.content.Intent):541:541 -> c
+    185:192:void applyDownloadUpdate(android.content.Intent):542:542 -> c
+    193:200:void applyDownloadUpdate(android.content.Intent):543:543 -> c
+    201:211:void applyDownloadUpdate(android.content.Intent):544:544 -> c
+    212:218:void applyDownloadUpdate(android.content.Intent):545:545 -> c
+    219:228:void applyDownloadUpdate(android.content.Intent):546:546 -> c
+    229:234:void applyDownloadUpdate(android.content.Intent):547:547 -> c
+    235:250:void applyDownloadUpdate(android.content.Intent):548:548 -> c
+    251:253:void applyDownloadUpdate(android.content.Intent):550:550 -> c
+    254:265:void applyDownloadUpdate(android.content.Intent):551:551 -> c
+    266:268:void applyDownloadUpdate(android.content.Intent):552:552 -> c
+    269:277:void applyDownloadUpdate(android.content.Intent):553:553 -> c
+    278:282:void applyDownloadUpdate(android.content.Intent):555:555 -> c
+    283:290:void applyDownloadUpdate(android.content.Intent):556:556 -> c
+    291:298:void applyDownloadUpdate(android.content.Intent):557:557 -> c
+    299:308:void applyDownloadUpdate(android.content.Intent):558:558 -> c
+    309:321:void applyDownloadUpdate(android.content.Intent):559:559 -> c
+    322:325:void applyDownloadUpdate(android.content.Intent):560:560 -> c
+    7:9:java.lang.String formatSize(long):634:634 -> d
+    10:25:java.lang.String formatSize(long):636:636 -> d
+    26:58:java.lang.String formatSize(long):638:638 -> d
+    59:83:java.lang.String formatSize(long):641:641 -> d
+    84:110:java.lang.String formatSize(long):643:643 -> d
     3:15:void handleIncomingIntent(android.content.Intent):214:214 -> e
     16:25:void handleIncomingIntent(android.content.Intent):217:217 -> e
-    26:33:void handleIncomingIntent(android.content.Intent):218:218 -> e
-    34:38:void handleIncomingIntent(android.content.Intent):219:219 -> e
-    39:43:void handleIncomingIntent(android.content.Intent):220:220 -> e
-    44:49:void handleIncomingIntent(android.content.Intent):222:222 -> e
-    50:54:void handleIncomingIntent(android.content.Intent):225:225 -> e
-    55:56:void handleIncomingIntent(android.content.Intent):226:226 -> e
-    57:60:void handleIncomingIntent(android.content.Intent):227:227 -> e
-    1:12:java.lang.String readClipboard():600:600 -> f
-    13:19:java.lang.String readClipboard():601:601 -> f
-    20:25:java.lang.String readClipboard():604:604 -> f
-    26:33:java.lang.String readClipboard():605:605 -> f
-    34:44:java.lang.String readClipboard():608:608 -> f
-    45:49:java.lang.String readClipboard():609:609 -> f
-    1:4:void renderHistory():561:561 -> g
-    5:9:void renderHistory():562:562 -> g
-    10:26:void renderHistory():563:563 -> g
-    27:39:void renderHistory():564:564 -> g
-    40:43:void renderHistory():565:565 -> g
-    44:52:void renderHistory():566:566 -> g
-    53:70:void renderHistory():567:567 -> g
-    71:79:void renderHistory():568:568 -> g
-    80:88:void renderHistory():569:569 -> g
-    89:97:void renderHistory():570:570 -> g
-    98:103:void renderHistory():571:571 -> g
-    104:108:void renderHistory():572:572 -> g
-    109:134:void renderHistory():573:573 -> g
-    135:145:void renderHistory():574:574 -> g
-    146:148:void renderHistory():573:573 -> g
-    149:156:void renderHistory():575:575 -> g
-    157:163:void renderHistory():581:581 -> g
-    1:9:void setStatus(java.lang.String,boolean):624:624 -> h
-    10:28:void setStatus(java.lang.String,boolean):625:625 -> h
-    1:6:void startDownload():496:496 -> i
-    7:8:void startDownload():499:499 -> i
-    9:15:void startDownload():500:500 -> i
-    16:21:void startDownload():501:501 -> i
-    22:26:void startDownload():502:502 -> i
-    27:31:void startDownload():503:503 -> i
-    32:37:void startDownload():504:504 -> i
-    38:44:void startDownload():505:505 -> i
-    45:49:void startDownload():506:506 -> i
-    50:57:void startDownload():508:508 -> i
-    58:64:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList):61:61 -> i
-    58:64:void startDownload():508 -> i
-    65:69:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList):62:62 -> i
-    65:69:void startDownload():508 -> i
-    70:74:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList):63:63 -> i
-    70:74:void startDownload():508 -> i
-    75:80:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList):64:64 -> i
-    75:80:void startDownload():508 -> i
-    81:84:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList):65:65 -> i
-    81:84:void startDownload():508 -> i
-    85:88:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList):67:67 -> i
-    85:88:void startDownload():508 -> i
-    89:93:void startDownload():510:510 -> i
-    94:98:void startDownload():511:511 -> i
-    99:103:void startDownload():512:512 -> i
-    104:109:void startDownload():513:513 -> i
+    26:29:void handleIncomingIntent(android.content.Intent):218:218 -> e
+    30:36:java.lang.String com.lianqu.app.VideoResolver.extractLink(java.lang.String):14:14 -> e
+    30:36:void handleIncomingIntent(android.content.Intent):218 -> e
+    37:40:java.lang.String com.lianqu.app.VideoResolver.extractLink(java.lang.String):15:15 -> e
+    37:40:void handleIncomingIntent(android.content.Intent):218 -> e
+    41:45:void handleIncomingIntent(android.content.Intent):219:219 -> e
+    46:50:void handleIncomingIntent(android.content.Intent):220:220 -> e
+    51:56:void handleIncomingIntent(android.content.Intent):222:222 -> e
+    57:61:void handleIncomingIntent(android.content.Intent):225:225 -> e
+    62:63:void handleIncomingIntent(android.content.Intent):226:226 -> e
+    64:67:void handleIncomingIntent(android.content.Intent):227:227 -> e
+    1:12:java.lang.String readClipboard():604:604 -> f
+    13:19:java.lang.String readClipboard():605:605 -> f
+    20:25:java.lang.String readClipboard():608:608 -> f
+    26:33:java.lang.String readClipboard():609:609 -> f
+    34:44:java.lang.String readClipboard():612:612 -> f
+    45:49:java.lang.String readClipboard():613:613 -> f
+    1:4:void renderHistory():565:565 -> g
+    5:9:void renderHistory():566:566 -> g
+    10:26:void renderHistory():567:567 -> g
+    27:39:void renderHistory():568:568 -> g
+    40:43:void renderHistory():569:569 -> g
+    44:52:void renderHistory():570:570 -> g
+    53:70:void renderHistory():571:571 -> g
+    71:79:void renderHistory():572:572 -> g
+    80:88:void renderHistory():573:573 -> g
+    89:97:void renderHistory():574:574 -> g
+    98:103:void renderHistory():575:575 -> g
+    104:108:void renderHistory():576:576 -> g
+    109:134:void renderHistory():577:577 -> g
+    135:145:void renderHistory():578:578 -> g
+    146:148:void renderHistory():577:577 -> g
+    149:156:void renderHistory():579:579 -> g
+    157:163:void renderHistory():585:585 -> g
+    1:9:void setStatus(java.lang.String,boolean):628:628 -> h
+    10:28:void setStatus(java.lang.String,boolean):629:629 -> h
+    1:6:void startDownload():499:499 -> i
+    7:8:void startDownload():502:502 -> i
+    9:15:void startDownload():503:503 -> i
+    16:21:void startDownload():504:504 -> i
+    22:26:void startDownload():505:505 -> i
+    27:31:void startDownload():506:506 -> i
+    32:37:void startDownload():507:507 -> i
+    38:44:void startDownload():508:508 -> i
+    45:49:void startDownload():509:509 -> i
+    50:59:void startDownload():511:511 -> i
+    60:66:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList,java.lang.String):63:63 -> i
+    60:66:void startDownload():511 -> i
+    67:71:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList,java.lang.String):64:64 -> i
+    67:71:void startDownload():511 -> i
+    72:76:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList,java.lang.String):65:65 -> i
+    72:76:void startDownload():511 -> i
+    77:81:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList,java.lang.String):66:66 -> i
+    77:81:void startDownload():511 -> i
+    82:87:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList,java.lang.String):67:67 -> i
+    82:87:void startDownload():511 -> i
+    88:91:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList,java.lang.String):68:68 -> i
+    88:91:void startDownload():511 -> i
+    92:95:void com.lianqu.app.VideoDownloadService.start(android.content.Context,java.lang.String,java.util.ArrayList,java.lang.String):70:70 -> i
+    92:95:void startDownload():511 -> i
+    96:100:void startDownload():514:514 -> i
+    101:105:void startDownload():515:515 -> i
+    106:110:void startDownload():516:516 -> i
+    111:116:void startDownload():517:517 -> i
     1:5:void startResolve(java.lang.String):277:277 -> j
-    6:9:boolean com.lianqu.app.VideoDownloadService.isRunning():72:72 -> j
+    6:9:boolean com.lianqu.app.VideoDownloadService.isRunning():75:75 -> j
     6:9:void startResolve(java.lang.String):280 -> j
     10:15:void startResolve(java.lang.String):281:281 -> j
-    16:24:void startResolve(java.lang.String):284:284 -> j
-    25:29:void startResolve(java.lang.String):286:286 -> j
-    30:34:void startResolve(java.lang.String):287:287 -> j
-    35:40:void startResolve(java.lang.String):288:288 -> j
-    41:45:void startResolve(java.lang.String):291:291 -> j
-    46:48:void startResolve(java.lang.String):292:292 -> j
-    49:50:void startResolve(java.lang.String):293:293 -> j
-    51:52:void startResolve(java.lang.String):294:294 -> j
-    53:57:void startResolve(java.lang.String):295:295 -> j
-    58:62:void startResolve(java.lang.String):296:296 -> j
-    63:69:void startResolve(java.lang.String):297:297 -> j
-    70:75:void startResolve(java.lang.String):298:298 -> j
-    76:82:void startResolve(java.lang.String):299:299 -> j
-    83:87:void startResolve(java.lang.String):300:300 -> j
-    88:92:void startResolve(java.lang.String):301:301 -> j
-    93:97:void startResolve(java.lang.String):302:302 -> j
-    98:104:void startResolve(java.lang.String):303:303 -> j
-    105:109:void startResolve(java.lang.String):304:304 -> j
-    110:120:void startResolve(java.lang.String):306:306 -> j
-    2:9:void toast(java.lang.String):643:643 -> k
+    16:22:java.lang.String com.lianqu.app.VideoResolver.extractLink(java.lang.String):14:14 -> j
+    16:22:void startResolve(java.lang.String):284 -> j
+    23:31:java.lang.String com.lianqu.app.VideoResolver.extractLink(java.lang.String):15:15 -> j
+    23:31:void startResolve(java.lang.String):284 -> j
+    32:36:void startResolve(java.lang.String):286:286 -> j
+    37:41:void startResolve(java.lang.String):287:287 -> j
+    42:47:void startResolve(java.lang.String):288:288 -> j
+    48:52:void startResolve(java.lang.String):291:291 -> j
+    53:55:void startResolve(java.lang.String):292:292 -> j
+    56:57:void startResolve(java.lang.String):293:293 -> j
+    58:59:void startResolve(java.lang.String):294:294 -> j
+    60:64:void startResolve(java.lang.String):295:295 -> j
+    65:69:void startResolve(java.lang.String):296:296 -> j
+    70:76:void startResolve(java.lang.String):297:297 -> j
+    77:82:void startResolve(java.lang.String):298:298 -> j
+    83:89:void startResolve(java.lang.String):299:299 -> j
+    90:94:void startResolve(java.lang.String):300:300 -> j
+    95:99:void startResolve(java.lang.String):301:301 -> j
+    100:104:void startResolve(java.lang.String):302:302 -> j
+    105:111:void startResolve(java.lang.String):303:303 -> j
+    112:116:void startResolve(java.lang.String):304:304 -> j
+    117:127:void startResolve(java.lang.String):306:306 -> j
+    2:9:void toast(java.lang.String):647:647 -> k
     1:3:void onCreate(android.os.Bundle):87:87 -> onCreate
     4:9:void onCreate(android.os.Bundle):88:88 -> onCreate
     10:16:void onCreate(android.os.Bundle):89:89 -> onCreate
@@ -380,29 +581,33 @@ com.lianqu.app.MainActivity -> com.lianqu.app.MainActivity:
     1:3:void onNewIntent(android.content.Intent):208:208 -> onNewIntent
     4:6:void onNewIntent(android.content.Intent):209:209 -> onNewIntent
     7:10:void onNewIntent(android.content.Intent):210:210 -> onNewIntent
-    1:1:void onRequestPermissionsResult(int,java.lang.String[],int[]):483:483 -> onRequestPermissionsResult
-    2:3:void onRequestPermissionsResult(int,java.lang.String[],int[]):487:488 -> onRequestPermissionsResult
-    4:5:void onRequestPermissionsResult(int,java.lang.String[],int[]):490:491 -> onRequestPermissionsResult
+    1:1:void onRequestPermissionsResult(int,java.lang.String[],int[]):486:486 -> onRequestPermissionsResult
+    2:3:void onRequestPermissionsResult(int,java.lang.String[],int[]):490:491 -> onRequestPermissionsResult
+    4:5:void onRequestPermissionsResult(int,java.lang.String[],int[]):493:494 -> onRequestPermissionsResult
     1:3:void onResume():232:232 -> onResume
     4:7:void onResume():233:233 -> onResume
-    8:11:boolean com.lianqu.app.VideoDownloadService.isRunning():72:72 -> onResume
+    8:11:boolean com.lianqu.app.VideoDownloadService.isRunning():75:75 -> onResume
     8:11:void onResume():233 -> onResume
-    12:21:void onResume():234:234 -> onResume
-    22:29:void onResume():235:235 -> onResume
-    30:31:void onResume():236:236 -> onResume
-    32:36:void onResume():237:237 -> onResume
-    37:40:void onResume():238:238 -> onResume
+    12:15:void onResume():234:234 -> onResume
+    16:22:java.lang.String com.lianqu.app.VideoResolver.extractLink(java.lang.String):14:14 -> onResume
+    16:22:void onResume():234 -> onResume
+    23:28:java.lang.String com.lianqu.app.VideoResolver.extractLink(java.lang.String):15:15 -> onResume
+    23:28:void onResume():234 -> onResume
+    29:36:void onResume():235:235 -> onResume
+    37:38:void onResume():236:236 -> onResume
+    39:43:void onResume():237:237 -> onResume
+    44:47:void onResume():238:238 -> onResume
     1:3:void onStart():245:245 -> onStart
     4:10:void onStart():246:246 -> onStart
     11:16:void onStart():247:247 -> onStart
     17:22:void onStart():248:248 -> onStart
     23:28:void onStart():250:250 -> onStart
     29:30:void onStart():252:252 -> onStart
-    31:36:android.content.Intent com.lianqu.app.VideoDownloadService.getLastUpdate():76:76 -> onStart
+    31:36:android.content.Intent com.lianqu.app.VideoDownloadService.getLastUpdate():79:79 -> onStart
     31:36:void onStart():253 -> onStart
-    37:44:android.content.Intent com.lianqu.app.VideoDownloadService.getLastUpdate():77:77 -> onStart
+    37:44:android.content.Intent com.lianqu.app.VideoDownloadService.getLastUpdate():80:80 -> onStart
     37:44:void onStart():253 -> onStart
-    45:48:boolean com.lianqu.app.VideoDownloadService.isRunning():72:72 -> onStart
+    45:48:boolean com.lianqu.app.VideoDownloadService.isRunning():75:75 -> onStart
     45:48:void onStart():254 -> onStart
     49:56:void onStart():254:254 -> onStart
     57:60:void onStart():255:255 -> onStart
@@ -410,7 +615,7 @@ com.lianqu.app.MainActivity -> com.lianqu.app.MainActivity:
     5:10:void onStop():262:262 -> onStop
     11:12:void onStop():263:263 -> onStop
     13:16:void onStop():265:265 -> onStop
-com.lianqu.app.MainActivity$$ExternalSyntheticApiModelOutline0 -> a.c:
+com.lianqu.app.MainActivity$$ExternalSyntheticApiModelOutline0 -> a.d:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
     1:8:android.app.Notification$Builder a.MainActivity$$ExternalSyntheticApiModelOutline0.m(com.lianqu.app.VideoDownloadService):0:0 -> a
@@ -425,17 +630,17 @@ com.lianqu.app.MainActivity$$ExternalSyntheticApiModelOutline0 -> a.c:
       # {"id":"com.android.tools.r8.synthesized"}
     1:5:void a.MainActivity$$ExternalSyntheticApiModelOutline0.m(com.lianqu.app.MainActivity,a.MainActivity$1,android.content.IntentFilter):0:0 -> f
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/lianqu/app/MainActivity;La/g;Landroid/content/IntentFilter;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/lianqu/app/MainActivity;La/h;Landroid/content/IntentFilter;)V"}
     1:4:void a.MainActivity$$ExternalSyntheticApiModelOutline0.m(com.lianqu.app.MainActivity,android.content.Intent):0:0 -> g
       # {"id":"com.android.tools.r8.synthesized"}
-com.lianqu.app.MainActivity$1 -> a.g:
+com.lianqu.app.MainActivity$1 -> a.h:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     com.lianqu.app.MainActivity this$0 -> a
     1:6:void <init>(com.lianqu.app.MainActivity):78:78 -> <init>
     1:2:void onReceive(android.content.Context,android.content.Intent):81:81 -> onReceive
     3:8:void com.lianqu.app.MainActivity.access$000(com.lianqu.app.MainActivity,android.content.Intent):46:46 -> onReceive
     3:8:void onReceive(android.content.Context,android.content.Intent):81 -> onReceive
-com.lianqu.app.MainActivity$10 -> a.d:
+com.lianqu.app.MainActivity$10 -> a.e:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     com.lianqu.app.MainActivity this$0 -> a
     1:6:void <init>(com.lianqu.app.MainActivity):348:348 -> <init>
@@ -444,7 +649,7 @@ com.lianqu.app.MainActivity$10 -> a.d:
     5:6:android.widget.LinearLayout com.lianqu.app.MainActivity.access$1600(com.lianqu.app.MainActivity):46:46 -> run
     5:6:void run():351 -> run
     7:15:void run():351:351 -> run
-com.lianqu.app.MainActivity$11$1 -> a.e:
+com.lianqu.app.MainActivity$11$1 -> a.f:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     int a.MainActivity$11$1.$r8$classId -> a
       # {"id":"com.android.tools.r8.synthesized"}
@@ -469,105 +674,112 @@ com.lianqu.app.MainActivity$11$1 -> a.e:
     14:14:int com.lianqu.app.MainActivity.access$1300(com.lianqu.app.MainActivity):46:46 -> run
     14:14:void com.lianqu.app.MainActivity$9$1.run():314 -> run
     15:16:void com.lianqu.app.MainActivity$9$1.run():314:315 -> run
-    17:17:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):334:334 -> run
-    17:17:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
+    17:17:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):334:334 -> run
+    17:17:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     17:17:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    18:25:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):335:342 -> run
-    18:25:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
+    18:25:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):335:342 -> run
+    18:25:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
     18:25:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    26:27:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):368:369 -> run
-    26:27:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    26:27:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    26:27:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    28:28:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):371:371 -> run
-    28:28:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    28:28:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    28:28:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    29:29:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):373:373 -> run
-    29:29:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    29:29:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
+    26:28:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):368:370 -> run
+    26:28:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    26:28:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    26:28:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    29:29:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):372:372 -> run
+    29:29:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    29:29:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
     29:29:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    30:30:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):375:375 -> run
-    30:30:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    30:30:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
+    30:30:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):374:374 -> run
+    30:30:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    30:30:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
     30:30:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    31:31:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):377:377 -> run
-    31:31:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    31:31:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
+    31:31:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):376:376 -> run
+    31:31:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    31:31:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
     31:31:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    32:32:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):379:379 -> run
-    32:32:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    32:32:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
+    32:32:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):378:378 -> run
+    32:32:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    32:32:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
     32:32:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    33:36:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):381:384 -> run
-    33:36:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    33:36:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    33:36:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    37:37:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):383:383 -> run
-    37:37:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    37:37:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    37:37:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    38:39:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):386:387 -> run
-    38:39:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    38:39:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    38:39:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    40:41:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):389:390 -> run
-    40:41:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    40:41:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
+    33:33:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):380:380 -> run
+    33:33:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    33:33:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    33:33:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    34:34:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):382:382 -> run
+    34:34:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    34:34:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    34:34:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    35:38:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):384:387 -> run
+    35:38:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    35:38:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    35:38:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    39:39:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):386:386 -> run
+    39:39:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    39:39:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    39:39:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    40:41:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):389:390 -> run
+    40:41:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    40:41:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
     40:41:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    42:42:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.XhsResolver$ResolvedVideo):392:392 -> run
-    42:42:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342 -> run
-    42:42:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    42:42:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    43:48:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):342:347 -> run
-    43:48:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    43:48:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    49:50:void com.lianqu.app.MainActivity.loadCover(java.lang.String):396:397 -> run
-    49:50:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):347 -> run
-    49:50:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    49:50:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    51:53:void com.lianqu.app.MainActivity.loadCover(java.lang.String):401:403 -> run
-    51:53:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):347 -> run
-    51:53:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    51:53:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    54:54:void com.lianqu.app.MainActivity.loadCover(java.lang.String):398:398 -> run
-    54:54:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):347 -> run
-    54:54:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    54:54:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    55:55:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.XhsResolver$ResolvedVideo):348:348 -> run
-    55:55:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.XhsResolver$ResolvedVideo):46 -> run
-    55:55:void com.lianqu.app.MainActivity$9$1.run():315 -> run
-    56:58:void com.lianqu.app.MainActivity$11.run():409:411 -> run
-    59:59:void com.lianqu.app.MainActivity$11.run():417:417 -> run
-    60:60:void com.lianqu.app.MainActivity$11.run():419:419 -> run
-    61:61:void com.lianqu.app.MainActivity$11.run():421:421 -> run
-    62:62:void run():424:424 -> run
-    63:63:android.widget.ImageView com.lianqu.app.MainActivity.access$1900(com.lianqu.app.MainActivity):46:46 -> run
-    63:63:void run():424 -> run
-    64:64:void run():424:424 -> run
-    65:66:void run():427:428 -> run
-    67:67:android.widget.ImageView com.lianqu.app.MainActivity.access$1900(com.lianqu.app.MainActivity):46:46 -> run
-    67:67:void run():428 -> run
-    68:68:void run():428:428 -> run
-    69:69:void run():430:430 -> run
+    42:43:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):392:393 -> run
+    42:43:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    42:43:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    42:43:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    44:44:java.lang.String com.lianqu.app.MainActivity.buildVideoMeta(com.lianqu.app.ResolvedVideo):395:395 -> run
+    44:44:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342 -> run
+    44:44:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    44:44:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    45:50:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):342:347 -> run
+    45:50:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    45:50:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    51:52:void com.lianqu.app.MainActivity.loadCover(java.lang.String):399:400 -> run
+    51:52:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):347 -> run
+    51:52:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    51:52:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    53:55:void com.lianqu.app.MainActivity.loadCover(java.lang.String):404:406 -> run
+    53:55:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):347 -> run
+    53:55:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    53:55:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    56:56:void com.lianqu.app.MainActivity.loadCover(java.lang.String):401:401 -> run
+    56:56:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):347 -> run
+    56:56:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    56:56:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    57:57:void com.lianqu.app.MainActivity.showResolvedVideo(com.lianqu.app.ResolvedVideo):348:348 -> run
+    57:57:void com.lianqu.app.MainActivity.access$1400(com.lianqu.app.MainActivity,com.lianqu.app.ResolvedVideo):46 -> run
+    57:57:void com.lianqu.app.MainActivity$9$1.run():315 -> run
+    58:58:void com.lianqu.app.MainActivity$11.run():412:412 -> run
+    59:59:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):19:19 -> run
+    59:59:void com.lianqu.app.MainActivity$11.run():412 -> run
+    60:61:void com.lianqu.app.MainActivity$11.run():413:414 -> run
+    62:62:void com.lianqu.app.MainActivity$11.run():420:420 -> run
+    63:63:void com.lianqu.app.MainActivity$11.run():422:422 -> run
+    64:64:void com.lianqu.app.MainActivity$11.run():424:424 -> run
+    65:65:void run():427:427 -> run
+    66:66:android.widget.ImageView com.lianqu.app.MainActivity.access$1900(com.lianqu.app.MainActivity):46:46 -> run
+    66:66:void run():427 -> run
+    67:67:void run():427:427 -> run
+    68:69:void run():430:431 -> run
     70:70:android.widget.ImageView com.lianqu.app.MainActivity.access$1900(com.lianqu.app.MainActivity):46:46 -> run
-    70:70:void run():430 -> run
-    71:71:void run():430:430 -> run
-com.lianqu.app.MainActivity$12 -> a.f:
+    70:70:void run():431 -> run
+    71:71:void run():431:431 -> run
+    72:72:void run():433:433 -> run
+    73:73:android.widget.ImageView com.lianqu.app.MainActivity.access$1900(com.lianqu.app.MainActivity):46:46 -> run
+    73:73:void run():433 -> run
+    74:74:void run():433:433 -> run
+com.lianqu.app.MainActivity$12 -> a.g:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     com.lianqu.app.DownloadRecord val$record -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"La/a;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/b;"}
     com.lianqu.app.MainActivity this$0 -> b
-    1:8:void <init>(com.lianqu.app.MainActivity,com.lianqu.app.DownloadRecord):575:575 -> <init>
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/lianqu/app/MainActivity;La/a;)V"}
-    1:14:void onClick(android.view.View):578:578 -> onClick
-com.lianqu.app.MainActivity$2 -> a.h:
+    1:8:void <init>(com.lianqu.app.MainActivity,com.lianqu.app.DownloadRecord):579:579 -> <init>
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/lianqu/app/MainActivity;La/b;)V"}
+    1:14:void onClick(android.view.View):582:582 -> onClick
+com.lianqu.app.MainActivity$2 -> a.i:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     1:4:android.view.WindowInsets onApplyWindowInsets(android.view.View,android.view.WindowInsets):132:132 -> onApplyWindowInsets
     5:9:android.view.WindowInsets onApplyWindowInsets(android.view.View,android.view.WindowInsets):133:133 -> onApplyWindowInsets
     10:13:android.view.WindowInsets onApplyWindowInsets(android.view.View,android.view.WindowInsets):132:132 -> onApplyWindowInsets
-com.lianqu.app.MainActivity$3 -> a.i:
+com.lianqu.app.MainActivity$3 -> a.j:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     int a.MainActivity$3.$r8$classId -> a
       # {"id":"com.android.tools.r8.synthesized"}
@@ -585,44 +797,44 @@ com.lianqu.app.MainActivity$3 -> a.i:
     49:52:void com.lianqu.app.MainActivity$7.onClick(android.view.View):184 -> onClick
     53:56:void com.lianqu.app.MainActivity$7.onClick(android.view.View):185:185 -> onClick
     57:58:void com.lianqu.app.MainActivity$5.onClick(android.view.View):166:166 -> onClick
-    59:63:void com.lianqu.app.MainActivity.requestDownload():465:465 -> onClick
+    59:63:void com.lianqu.app.MainActivity.requestDownload():468:468 -> onClick
     59:63:void com.lianqu.app.MainActivity.access$700(com.lianqu.app.MainActivity):46 -> onClick
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     59:63:void com.lianqu.app.MainActivity$5.onClick(android.view.View):166 -> onClick
-    64:67:boolean com.lianqu.app.VideoDownloadService.isRunning():72:72 -> onClick
-    64:67:void com.lianqu.app.MainActivity.requestDownload():468 -> onClick
+    64:67:boolean com.lianqu.app.VideoDownloadService.isRunning():75:75 -> onClick
+    64:67:void com.lianqu.app.MainActivity.requestDownload():471 -> onClick
     64:67:void com.lianqu.app.MainActivity.access$700(com.lianqu.app.MainActivity):46 -> onClick
     64:67:void com.lianqu.app.MainActivity$5.onClick(android.view.View):166 -> onClick
-    68:73:void com.lianqu.app.MainActivity.requestDownload():469:469 -> onClick
+    68:73:void com.lianqu.app.MainActivity.requestDownload():472:472 -> onClick
     68:73:void com.lianqu.app.MainActivity.access$700(com.lianqu.app.MainActivity):46 -> onClick
     68:73:void com.lianqu.app.MainActivity$5.onClick(android.view.View):166 -> onClick
-    74:79:void com.lianqu.app.MainActivity.requestDownload():472:472 -> onClick
+    74:79:void com.lianqu.app.MainActivity.requestDownload():475:475 -> onClick
     74:79:void com.lianqu.app.MainActivity.access$700(com.lianqu.app.MainActivity):46 -> onClick
     74:79:void com.lianqu.app.MainActivity$5.onClick(android.view.View):166 -> onClick
-    80:87:void com.lianqu.app.MainActivity.requestDownload():473:473 -> onClick
+    80:87:void com.lianqu.app.MainActivity.requestDownload():476:476 -> onClick
     80:87:void com.lianqu.app.MainActivity.access$700(com.lianqu.app.MainActivity):46 -> onClick
     80:87:void com.lianqu.app.MainActivity$5.onClick(android.view.View):166 -> onClick
-    88:97:void com.lianqu.app.MainActivity.requestDownload():475:475 -> onClick
+    88:97:void com.lianqu.app.MainActivity.requestDownload():478:478 -> onClick
     88:97:void com.lianqu.app.MainActivity.access$700(com.lianqu.app.MainActivity):46 -> onClick
     88:97:void com.lianqu.app.MainActivity$5.onClick(android.view.View):166 -> onClick
-    98:101:void com.lianqu.app.MainActivity.requestDownload():478:478 -> onClick
+    98:101:void com.lianqu.app.MainActivity.requestDownload():481:481 -> onClick
     98:101:void com.lianqu.app.MainActivity.access$700(com.lianqu.app.MainActivity):46 -> onClick
     98:101:void com.lianqu.app.MainActivity$5.onClick(android.view.View):166 -> onClick
     102:105:void com.lianqu.app.MainActivity$4.onClick(android.view.View):159:159 -> onClick
-    106:107:void com.lianqu.app.MainActivity.hideKeyboard():616:616 -> onClick
+    106:107:void com.lianqu.app.MainActivity.hideKeyboard():620:620 -> onClick
     106:107:void com.lianqu.app.MainActivity.access$500(com.lianqu.app.MainActivity):46 -> onClick
     106:107:void com.lianqu.app.MainActivity$4.onClick(android.view.View):159 -> onClick
-    108:111:void com.lianqu.app.MainActivity.hideKeyboard():616:616 -> onClick
+    108:111:void com.lianqu.app.MainActivity.hideKeyboard():620:620 -> onClick
     108:111:void com.lianqu.app.MainActivity.access$500(com.lianqu.app.MainActivity):46 -> onClick
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     108:111:void com.lianqu.app.MainActivity$4.onClick(android.view.View):159 -> onClick
-    112:115:void com.lianqu.app.MainActivity.hideKeyboard():616:616 -> onClick
+    112:115:void com.lianqu.app.MainActivity.hideKeyboard():620:620 -> onClick
     112:115:void com.lianqu.app.MainActivity.access$500(com.lianqu.app.MainActivity):46 -> onClick
     112:115:void com.lianqu.app.MainActivity$4.onClick(android.view.View):159 -> onClick
-    116:125:void com.lianqu.app.MainActivity.hideKeyboard():618:618 -> onClick
+    116:125:void com.lianqu.app.MainActivity.hideKeyboard():622:622 -> onClick
     116:125:void com.lianqu.app.MainActivity.access$500(com.lianqu.app.MainActivity):46 -> onClick
     116:125:void com.lianqu.app.MainActivity$4.onClick(android.view.View):159 -> onClick
-    126:130:void com.lianqu.app.MainActivity.hideKeyboard():620:620 -> onClick
+    126:130:void com.lianqu.app.MainActivity.hideKeyboard():624:624 -> onClick
     126:130:void com.lianqu.app.MainActivity.access$500(com.lianqu.app.MainActivity):46 -> onClick
     126:130:void com.lianqu.app.MainActivity$4.onClick(android.view.View):159 -> onClick
     131:132:android.widget.EditText com.lianqu.app.MainActivity.access$300(com.lianqu.app.MainActivity):46:46 -> onClick
@@ -633,22 +845,25 @@ com.lianqu.app.MainActivity$3 -> a.i:
     145:148:void onClick(android.view.View):144:144 -> onClick
     149:152:java.lang.String com.lianqu.app.MainActivity.access$100(com.lianqu.app.MainActivity):46:46 -> onClick
     149:152:void onClick(android.view.View):144 -> onClick
-    153:158:void onClick(android.view.View):145:145 -> onClick
-    159:160:void onClick(android.view.View):147:147 -> onClick
-    161:164:void com.lianqu.app.MainActivity.access$200(com.lianqu.app.MainActivity,java.lang.String):46:46 -> onClick
-    161:164:void onClick(android.view.View):147 -> onClick
-    165:166:android.widget.EditText com.lianqu.app.MainActivity.access$300(com.lianqu.app.MainActivity):46:46 -> onClick
-    165:166:void onClick(android.view.View):150 -> onClick
-    167:169:void onClick(android.view.View):150:150 -> onClick
-    170:171:android.widget.EditText com.lianqu.app.MainActivity.access$300(com.lianqu.app.MainActivity):46:46 -> onClick
-    170:171:void onClick(android.view.View):151 -> onClick
-    172:178:void onClick(android.view.View):151:151 -> onClick
-    179:180:java.lang.String com.lianqu.app.MainActivity.access$402(com.lianqu.app.MainActivity,java.lang.String):46:46 -> onClick
-    179:180:void onClick(android.view.View):152 -> onClick
-    181:182:void onClick(android.view.View):153:153 -> onClick
-    183:186:void com.lianqu.app.MainActivity.access$200(com.lianqu.app.MainActivity,java.lang.String):46:46 -> onClick
-    183:186:void onClick(android.view.View):153 -> onClick
-com.lianqu.app.MainActivity$6 -> a.j:
+    153:159:java.lang.String com.lianqu.app.VideoResolver.extractLink(java.lang.String):14:14 -> onClick
+    153:159:void onClick(android.view.View):145 -> onClick
+    160:165:java.lang.String com.lianqu.app.VideoResolver.extractLink(java.lang.String):15:15 -> onClick
+    160:165:void onClick(android.view.View):145 -> onClick
+    166:167:void onClick(android.view.View):147:147 -> onClick
+    168:171:void com.lianqu.app.MainActivity.access$200(com.lianqu.app.MainActivity,java.lang.String):46:46 -> onClick
+    168:171:void onClick(android.view.View):147 -> onClick
+    172:173:android.widget.EditText com.lianqu.app.MainActivity.access$300(com.lianqu.app.MainActivity):46:46 -> onClick
+    172:173:void onClick(android.view.View):150 -> onClick
+    174:176:void onClick(android.view.View):150:150 -> onClick
+    177:178:android.widget.EditText com.lianqu.app.MainActivity.access$300(com.lianqu.app.MainActivity):46:46 -> onClick
+    177:178:void onClick(android.view.View):151 -> onClick
+    179:185:void onClick(android.view.View):151:151 -> onClick
+    186:187:java.lang.String com.lianqu.app.MainActivity.access$402(com.lianqu.app.MainActivity,java.lang.String):46:46 -> onClick
+    186:187:void onClick(android.view.View):152 -> onClick
+    188:189:void onClick(android.view.View):153:153 -> onClick
+    190:194:void com.lianqu.app.MainActivity.access$200(com.lianqu.app.MainActivity,java.lang.String):46:46 -> onClick
+    190:194:void onClick(android.view.View):153 -> onClick
+com.lianqu.app.MainActivity$6 -> a.k:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     com.lianqu.app.MainActivity this$0 -> a
     1:6:void <init>(com.lianqu.app.MainActivity):169:169 -> <init>
@@ -659,15 +874,15 @@ com.lianqu.app.MainActivity$6 -> a.j:
     30:31:boolean onLongClick(android.view.View):177:177 -> onLongClick
     32:36:void com.lianqu.app.MainActivity.access$200(com.lianqu.app.MainActivity,java.lang.String):46:46 -> onLongClick
     32:36:boolean onLongClick(android.view.View):177 -> onLongClick
-com.lianqu.app.MainActivity$8$$ExternalSyntheticLambda0 -> a.k:
+com.lianqu.app.MainActivity$8$$ExternalSyntheticLambda0 -> a.l:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
     com.lianqu.app.MainActivity$8 com.lianqu.app.MainActivity$8$$InternalSyntheticLambda$1$e09f7357fed5f14b5bbbbc1b03e7e0a91c90e72cf657c6acc75d532f5f4445e5$0.f$0 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"La/i;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/j;"}
       # {"id":"com.android.tools.r8.synthesized"}
     1:6:void a.MainActivity$8$$ExternalSyntheticLambda0.<init>(a.MainActivity$3):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/i;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/j;)V"}
     3:4:void com.lianqu.app.MainActivity$8.lambda$onClick$0(android.content.DialogInterface,int):197:197 -> onClick
     5:7:void com.lianqu.app.HistoryStore.clear(android.content.Context):0:0 -> onClick
     5:7:void com.lianqu.app.MainActivity$8.lambda$onClick$0(android.content.DialogInterface,int):197 -> onClick
@@ -686,7 +901,7 @@ com.lianqu.app.MainActivity$8$$ExternalSyntheticLambda0 -> a.k:
     42:46:void com.lianqu.app.MainActivity$8.lambda$onClick$0(android.content.DialogInterface,int):199 -> onClick
     47:48:void com.lianqu.app.HistoryStore.clear(android.content.Context):58:58 -> onClick
     47:48:void com.lianqu.app.MainActivity$8.lambda$onClick$0(android.content.DialogInterface,int):197 -> onClick
-com.lianqu.app.MainActivity$9 -> a.l:
+com.lianqu.app.MainActivity$9 -> a.m:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     int a.MainActivity$9.$r8$classId -> a
       # {"id":"com.android.tools.r8.synthesized"}
@@ -697,48 +912,62 @@ com.lianqu.app.MainActivity$9 -> a.l:
       # {"id":"com.android.tools.r8.residualsignature","signature":"Landroid/content/ContextWrapper;"}
     1:1:void a.MainActivity$9.<init>(android.content.ContextWrapper,java.io.Serializable,int,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-    1:1:void com.lianqu.app.VideoDownloadService$1.run():128:128 -> run
-    2:7:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):135:140 -> run
+    1:1:void com.lianqu.app.VideoDownloadService$1.run():135:135 -> run
+    2:7:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):142:147 -> run
     2:7:void com.lianqu.app.VideoDownloadService.access$000(com.lianqu.app.VideoDownloadService,java.util.ArrayList,int):32 -> run
-    2:7:void com.lianqu.app.VideoDownloadService$1.run():128 -> run
-    8:8:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):142:142 -> run
+    2:7:void com.lianqu.app.VideoDownloadService$1.run():135 -> run
+    8:8:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):149:149 -> run
     8:8:void com.lianqu.app.VideoDownloadService.access$000(com.lianqu.app.VideoDownloadService,java.util.ArrayList,int):32 -> run
-    8:8:void com.lianqu.app.VideoDownloadService$1.run():128 -> run
-    9:11:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):158:160 -> run
+    8:8:void com.lianqu.app.VideoDownloadService$1.run():135 -> run
+    9:11:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):165:167 -> run
     9:11:void com.lianqu.app.VideoDownloadService.access$000(com.lianqu.app.VideoDownloadService,java.util.ArrayList,int):32 -> run
-    9:11:void com.lianqu.app.VideoDownloadService$1.run():128 -> run
-    12:14:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):154:156 -> run
+    9:11:void com.lianqu.app.VideoDownloadService$1.run():135 -> run
+    12:14:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):161:163 -> run
     12:14:void com.lianqu.app.VideoDownloadService.access$000(com.lianqu.app.VideoDownloadService,java.util.ArrayList,int):32 -> run
-    12:14:void com.lianqu.app.VideoDownloadService$1.run():128 -> run
-    15:17:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):150:152 -> run
+    12:14:void com.lianqu.app.VideoDownloadService$1.run():135 -> run
+    15:17:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):157:159 -> run
     15:17:void com.lianqu.app.VideoDownloadService.access$000(com.lianqu.app.VideoDownloadService,java.util.ArrayList,int):32 -> run
-    15:17:void com.lianqu.app.VideoDownloadService$1.run():128 -> run
-    18:20:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):145:147 -> run
+    15:17:void com.lianqu.app.VideoDownloadService$1.run():135 -> run
+    18:20:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):152:154 -> run
     18:20:void com.lianqu.app.VideoDownloadService.access$000(com.lianqu.app.VideoDownloadService,java.util.ArrayList,int):32 -> run
-    18:20:void com.lianqu.app.VideoDownloadService$1.run():128 -> run
-    21:24:void com.lianqu.app.VideoDownloadService.fail(int,java.lang.String):235:238 -> run
-    21:24:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):163 -> run
+    18:20:void com.lianqu.app.VideoDownloadService$1.run():135 -> run
+    21:24:void com.lianqu.app.VideoDownloadService.fail(int,java.lang.String):242:245 -> run
+    21:24:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):170 -> run
     21:24:void com.lianqu.app.VideoDownloadService.access$000(com.lianqu.app.VideoDownloadService,java.util.ArrayList,int):32 -> run
-    21:24:void com.lianqu.app.VideoDownloadService$1.run():128 -> run
-    25:26:void com.lianqu.app.VideoDownloadService.showFinalNotification(boolean,java.lang.String,java.lang.String):358:359 -> run
-    25:26:void com.lianqu.app.VideoDownloadService.fail(int,java.lang.String):239 -> run
-    25:26:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):163 -> run
+    21:24:void com.lianqu.app.VideoDownloadService$1.run():135 -> run
+    25:26:void com.lianqu.app.VideoDownloadService.showFinalNotification(boolean,java.lang.String,java.lang.String):365:366 -> run
+    25:26:void com.lianqu.app.VideoDownloadService.fail(int,java.lang.String):246 -> run
+    25:26:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):170 -> run
     25:26:void com.lianqu.app.VideoDownloadService.access$000(com.lianqu.app.VideoDownloadService,java.util.ArrayList,int):32 -> run
-    25:26:void com.lianqu.app.VideoDownloadService$1.run():128 -> run
-    27:27:void com.lianqu.app.VideoDownloadService.showFinalNotification(boolean,java.lang.String,java.lang.String):358:358 -> run
-    27:27:void com.lianqu.app.VideoDownloadService.fail(int,java.lang.String):239 -> run
-    27:27:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):163 -> run
+    25:26:void com.lianqu.app.VideoDownloadService$1.run():135 -> run
+    27:27:void com.lianqu.app.VideoDownloadService.showFinalNotification(boolean,java.lang.String,java.lang.String):365:365 -> run
+    27:27:void com.lianqu.app.VideoDownloadService.fail(int,java.lang.String):246 -> run
+    27:27:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):170 -> run
     27:27:void com.lianqu.app.VideoDownloadService.access$000(com.lianqu.app.VideoDownloadService,java.util.ArrayList,int):32 -> run
-    27:27:void com.lianqu.app.VideoDownloadService$1.run():128 -> run
-    28:28:void com.lianqu.app.VideoDownloadService.fail(int,java.lang.String):240:240 -> run
-    28:28:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):163 -> run
+    27:27:void com.lianqu.app.VideoDownloadService$1.run():135 -> run
+    28:28:void com.lianqu.app.VideoDownloadService.fail(int,java.lang.String):247:247 -> run
+    28:28:void com.lianqu.app.VideoDownloadService.downloadAll(java.util.ArrayList,int):170 -> run
     28:28:void com.lianqu.app.VideoDownloadService.access$000(com.lianqu.app.VideoDownloadService,java.util.ArrayList,int):32 -> run
-    28:28:void com.lianqu.app.VideoDownloadService$1.run():128 -> run
+    28:28:void com.lianqu.app.VideoDownloadService$1.run():135 -> run
     29:29:void run():310:310 -> run
-    30:30:com.lianqu.app.XhsResolver com.lianqu.app.MainActivity.access$1200(com.lianqu.app.MainActivity):46:46 -> run
+    30:30:com.lianqu.app.VideoResolver com.lianqu.app.MainActivity.access$1200(com.lianqu.app.MainActivity):46:46 -> run
     30:30:void run():310 -> run
     31:32:void run():310:311 -> run
     33:33:void run():320:320 -> run
+com.lianqu.app.ResolvedVideo -> a.n:
+# {"id":"sourceFile","fileName":"ResolvedVideo.java"}
+    java.util.ArrayList videoUrls -> a
+    java.lang.String coverUrl -> b
+    java.lang.String title -> c
+    java.lang.String author -> d
+    java.lang.String platform -> e
+    java.lang.String referer -> f
+    int width -> g
+    int height -> h
+    long durationMs -> i
+    1:1:void <init>(java.lang.String,java.util.ArrayList,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,int,int,long):20:20 -> <init>
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIJ)V"}
+    2:11:void <init>(java.lang.String,java.util.ArrayList,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,int,int,long):22:31 -> <init>
 com.lianqu.app.VideoDownloadService -> com.lianqu.app.VideoDownloadService:
 # {"id":"sourceFile","fileName":"VideoDownloadService.java"}
     java.util.concurrent.ExecutorService executor -> a
@@ -746,198 +975,460 @@ com.lianqu.app.VideoDownloadService -> com.lianqu.app.VideoDownloadService:
     java.lang.String activeTitle -> c
     android.net.Uri activeOutput -> d
     java.lang.String savedHint -> e
-    boolean running -> f
-    android.content.Intent lastUpdate -> g
+    java.lang.String referer -> f
+    boolean running -> g
+    android.content.Intent lastUpdate -> h
     1:3:void <init>():32:32 -> <init>
-    4:7:void <init>():56:56 -> <init>
-    8:12:void <init>():58:58 -> <init>
-    1:3:android.app.Notification buildNotification(java.lang.String,java.lang.String,int,boolean,boolean):364:366 -> a
-    4:14:android.app.Notification buildNotification(java.lang.String,java.lang.String,int,boolean,boolean):368:378 -> a
-    15:15:android.app.Notification buildNotification(java.lang.String,java.lang.String,int,boolean,boolean):380:380 -> a
-    16:16:android.app.Notification buildNotification(java.lang.String,java.lang.String,int,boolean,boolean):382:382 -> a
-    1:5:void completeOutput(android.net.Uri,long):322:322 -> b
-    6:14:void completeOutput(android.net.Uri,long):323:323 -> b
-    15:30:void completeOutput(android.net.Uri,long):324:324 -> b
-    31:37:void completeOutput(android.net.Uri,long):325:325 -> b
-    38:46:void completeOutput(android.net.Uri,long):326:326 -> b
-    47:55:void completeOutput(android.net.Uri,long):328:328 -> b
-    2:5:android.net.Uri createOutput(java.lang.String):287:287 -> c
-    6:10:android.net.Uri createOutput(java.lang.String):280:280 -> c
-    11:17:android.net.Uri createOutput(java.lang.String):281:281 -> c
-    18:24:android.net.Uri createOutput(java.lang.String):282:282 -> c
-    25:38:android.net.Uri createOutput(java.lang.String):284:284 -> c
-    39:41:android.net.Uri createOutput(java.lang.String):285:285 -> c
-    42:61:android.net.Uri createOutput(java.lang.String):286:286 -> c
-    62:64:android.net.Uri createOutput(java.lang.String):287:287 -> c
-    65:71:android.net.Uri createOutput(java.lang.String):288:288 -> c
-    72:84:android.net.Uri createOutput(java.lang.String):290:290 -> c
-    85:97:android.net.Uri createOutput(java.lang.String):292:292 -> c
-    98:101:android.net.Uri createOutput(java.lang.String):293:293 -> c
-    102:104:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):435:435 -> c
-    102:104:android.net.Uri createOutput(java.lang.String):293 -> c
-    105:105:android.net.Uri createOutput(java.lang.String):293:293 -> c
-    106:110:android.net.Uri createOutput(java.lang.String):295:295 -> c
-    111:119:android.net.Uri createOutput(java.lang.String):296:296 -> c
-    120:121:android.net.Uri createOutput(java.lang.String):297:297 -> c
-    122:131:android.net.Uri createOutput(java.lang.String):299:299 -> c
-    132:138:android.net.Uri createOutput(java.lang.String):301:301 -> c
-    139:143:android.net.Uri createOutput(java.lang.String):305:305 -> c
-    144:146:android.net.Uri createOutput(java.lang.String):306:306 -> c
-    147:151:android.net.Uri createOutput(java.lang.String):307:307 -> c
-    152:154:android.net.Uri createOutput(java.lang.String):308:308 -> c
-    155:174:android.net.Uri createOutput(java.lang.String):309:309 -> c
-    175:177:android.net.Uri createOutput(java.lang.String):310:310 -> c
-    178:191:android.net.Uri createOutput(java.lang.String):311:311 -> c
-    192:196:android.net.Uri createOutput(java.lang.String):314:314 -> c
-    197:200:android.net.Uri createOutput(java.lang.String):318:318 -> c
-    201:203:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):435:435 -> c
-    201:203:android.net.Uri createOutput(java.lang.String):318 -> c
-    204:204:android.net.Uri createOutput(java.lang.String):318:318 -> c
-    1:6:java.lang.String describe(java.lang.Exception):402:402 -> d
-    7:17:java.lang.String describe(java.lang.Exception):403:403 -> d
-    18:32:java.lang.String describe(java.lang.Exception):406:406 -> d
-    33:41:java.lang.String describe(java.lang.Exception):404:404 -> d
-    7:16:java.lang.String formatSize(long):411:411 -> e
-    17:38:java.lang.String formatSize(long):414:414 -> e
-    39:65:java.lang.String formatSize(long):416:416 -> e
-    1:12:java.lang.String makeFileName(java.lang.String):332:332 -> f
-    13:20:java.lang.String makeFileName(java.lang.String):333:333 -> f
-    21:26:java.lang.String makeFileName(java.lang.String):334:334 -> f
-    27:28:java.lang.String makeFileName(java.lang.String):335:335 -> f
-    29:37:java.lang.String makeFileName(java.lang.String):337:337 -> f
-    38:45:java.lang.String makeFileName(java.lang.String):338:338 -> f
-    46:77:java.lang.String makeFileName(java.lang.String):340:340 -> f
-    6:14:java.net.HttpURLConnection openMedia(java.lang.String):259:259 -> g
-    15:26:java.net.HttpURLConnection openMedia(java.lang.String):260:260 -> g
-    27:34:java.net.HttpURLConnection openMedia(java.lang.String):263:263 -> g
-    35:46:java.net.HttpURLConnection openMedia(java.lang.String):264:264 -> g
-    47:52:java.net.HttpURLConnection openMedia(java.lang.String):266:266 -> g
-    53:57:java.net.HttpURLConnection openMedia(java.lang.String):267:267 -> g
-    58:63:java.net.HttpURLConnection openMedia(java.lang.String):268:268 -> g
-    64:75:java.net.HttpURLConnection openMedia(java.lang.String):271:271 -> g
-    76:96:java.net.HttpURLConnection openMedia(java.lang.String):269:269 -> g
-    97:99:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):435:435 -> g
-    97:99:java.net.HttpURLConnection openMedia(java.lang.String):269 -> g
-    100:101:java.net.HttpURLConnection openMedia(java.lang.String):269:269 -> g
-    102:105:java.net.HttpURLConnection openMedia(java.lang.String):261:261 -> g
-    106:108:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):435:435 -> g
-    106:108:java.net.HttpURLConnection openMedia(java.lang.String):261 -> g
-    109:109:java.net.HttpURLConnection openMedia(java.lang.String):261:261 -> g
-    110:113:java.net.HttpURLConnection openMedia(java.lang.String):276:276 -> g
-    114:116:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):435:435 -> g
-    114:116:java.net.HttpURLConnection openMedia(java.lang.String):276 -> g
-    117:117:java.net.HttpURLConnection openMedia(java.lang.String):276:276 -> g
-    1:8:void publish(int,int,long,long,android.net.Uri,java.lang.String):386:393 -> h
-    9:9:void publish(int,int,long,long,android.net.Uri,java.lang.String):395:395 -> h
-    10:11:void publish(int,int,long,long,android.net.Uri,java.lang.String):397:398 -> h
-    1:3:void removePartial():244:244 -> i
-    4:8:void removePartial():245:245 -> i
-    9:16:void removePartial():250:250 -> i
-    17:24:void removePartial():252:252 -> i
-    3:6:void saveToMediaStore(java.lang.String):168:168 -> j
-    7:10:void saveToMediaStore(java.lang.String):171:171 -> j
-    11:28:void saveToMediaStore(java.lang.String):172:172 -> j
-    29:32:void saveToMediaStore(java.lang.String):176:176 -> j
-    33:36:void saveToMediaStore(java.lang.String):179:179 -> j
-    37:42:void saveToMediaStore(java.lang.String):180:180 -> j
-    43:46:void saveToMediaStore(java.lang.String):181:181 -> j
-    47:48:void saveToMediaStore(java.lang.String):182:182 -> j
-    49:52:void saveToMediaStore(java.lang.String):183:183 -> j
-    53:60:void saveToMediaStore(java.lang.String):184:184 -> j
-    61:66:void saveToMediaStore(java.lang.String):189:189 -> j
-    67:75:void saveToMediaStore(java.lang.String):190:190 -> j
-    76:85:void saveToMediaStore(java.lang.String):194:194 -> j
-    86:90:void saveToMediaStore(java.lang.String):195:195 -> j
-    91:112:void saveToMediaStore(java.lang.String):197:197 -> j
-    113:129:void saveToMediaStore(java.lang.String):199:199 -> j
-    130:175:void saveToMediaStore(java.lang.String):200:200 -> j
-    176:191:void saveToMediaStore(java.lang.String):204:204 -> j
-    192:198:void showProgressNotification(int,boolean):353:353 -> j
-    192:198:void saveToMediaStore(java.lang.String):205 -> j
-    199:202:void showProgressNotification(int,boolean):354:354 -> j
-    199:202:void saveToMediaStore(java.lang.String):205 -> j
-    203:229:void showProgressNotification(int,boolean):353:353 -> j
-    203:229:void saveToMediaStore(java.lang.String):205 -> j
-    230:232:void saveToMediaStore(java.lang.String):209:209 -> j
-    233:254:void saveToMediaStore(java.lang.String):210:210 -> j
-    255:292:void saveToMediaStore(java.lang.String):215:215 -> j
-    293:295:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):435:435 -> j
-    293:295:void saveToMediaStore(java.lang.String):215 -> j
-    296:301:void saveToMediaStore(java.lang.String):215:215 -> j
-    302:304:void saveToMediaStore(java.lang.String):217:217 -> j
-    305:308:void saveToMediaStore(java.lang.String):218:218 -> j
-    309:321:void saveToMediaStore(java.lang.String):219:219 -> j
-    322:325:void saveToMediaStore(java.lang.String):220:220 -> j
-    326:327:void saveToMediaStore(java.lang.String):221:221 -> j
-    328:330:void saveToMediaStore(java.lang.String):222:222 -> j
-    331:342:void saveToMediaStore(java.lang.String):223:223 -> j
-    343:345:void saveToMediaStore(java.lang.String):224:224 -> j
-    346:371:void saveToMediaStore(java.lang.String):225:225 -> j
-    372:376:void showFinalNotification(boolean,java.lang.String,java.lang.String):358:358 -> j
-    372:376:void saveToMediaStore(java.lang.String):225 -> j
-    377:380:void showFinalNotification(boolean,java.lang.String,java.lang.String):359:359 -> j
-    377:380:void saveToMediaStore(java.lang.String):225 -> j
-    381:383:void showFinalNotification(boolean,java.lang.String,java.lang.String):358:358 -> j
-    381:383:void saveToMediaStore(java.lang.String):225 -> j
-    384:386:void saveToMediaStore(java.lang.String):226:226 -> j
-    387:390:void saveToMediaStore(java.lang.String):229:229 -> j
-    391:394:void saveToMediaStore(java.lang.String):212:212 -> j
-    395:397:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):435:435 -> j
-    395:397:void saveToMediaStore(java.lang.String):212 -> j
-    398:401:void saveToMediaStore(java.lang.String):212:212 -> j
-    402:427:void saveToMediaStore(java.lang.String):189:189 -> j
-    428:431:void saveToMediaStore(java.lang.String):186:186 -> j
-    432:434:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):435:435 -> j
-    432:434:void saveToMediaStore(java.lang.String):186 -> j
-    435:437:void saveToMediaStore(java.lang.String):186:186 -> j
-    438:454:void saveToMediaStore(java.lang.String):177:177 -> j
-    455:457:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):435:435 -> j
-    455:457:void saveToMediaStore(java.lang.String):177 -> j
-    458:460:void saveToMediaStore(java.lang.String):177:177 -> j
-    461:479:void saveToMediaStore(java.lang.String):174:174 -> j
-    480:482:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):435:435 -> j
-    480:482:void saveToMediaStore(java.lang.String):174 -> j
-    483:488:void saveToMediaStore(java.lang.String):174:174 -> j
-    489:491:void saveToMediaStore(java.lang.String):229:229 -> j
-    492:492:void saveToMediaStore(java.lang.String):231:231 -> j
+    4:7:void <init>():57:57 -> <init>
+    8:11:void <init>():59:59 -> <init>
+    12:16:void <init>():60:60 -> <init>
+    1:3:android.app.Notification buildNotification(java.lang.String,java.lang.String,int,boolean,boolean):371:373 -> a
+    4:14:android.app.Notification buildNotification(java.lang.String,java.lang.String,int,boolean,boolean):375:385 -> a
+    15:15:android.app.Notification buildNotification(java.lang.String,java.lang.String,int,boolean,boolean):387:387 -> a
+    16:16:android.app.Notification buildNotification(java.lang.String,java.lang.String,int,boolean,boolean):389:389 -> a
+    1:5:void completeOutput(android.net.Uri,long):329:329 -> b
+    6:14:void completeOutput(android.net.Uri,long):330:330 -> b
+    15:30:void completeOutput(android.net.Uri,long):331:331 -> b
+    31:37:void completeOutput(android.net.Uri,long):332:332 -> b
+    38:46:void completeOutput(android.net.Uri,long):333:333 -> b
+    47:55:void completeOutput(android.net.Uri,long):335:335 -> b
+    2:5:android.net.Uri createOutput(java.lang.String):294:294 -> c
+    6:10:android.net.Uri createOutput(java.lang.String):287:287 -> c
+    11:17:android.net.Uri createOutput(java.lang.String):288:288 -> c
+    18:24:android.net.Uri createOutput(java.lang.String):289:289 -> c
+    25:38:android.net.Uri createOutput(java.lang.String):291:291 -> c
+    39:41:android.net.Uri createOutput(java.lang.String):292:292 -> c
+    42:61:android.net.Uri createOutput(java.lang.String):293:293 -> c
+    62:64:android.net.Uri createOutput(java.lang.String):294:294 -> c
+    65:71:android.net.Uri createOutput(java.lang.String):295:295 -> c
+    72:84:android.net.Uri createOutput(java.lang.String):297:297 -> c
+    85:97:android.net.Uri createOutput(java.lang.String):299:299 -> c
+    98:101:android.net.Uri createOutput(java.lang.String):300:300 -> c
+    102:104:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):442:442 -> c
+    102:104:android.net.Uri createOutput(java.lang.String):300 -> c
+    105:105:android.net.Uri createOutput(java.lang.String):300:300 -> c
+    106:110:android.net.Uri createOutput(java.lang.String):302:302 -> c
+    111:119:android.net.Uri createOutput(java.lang.String):303:303 -> c
+    120:121:android.net.Uri createOutput(java.lang.String):304:304 -> c
+    122:131:android.net.Uri createOutput(java.lang.String):306:306 -> c
+    132:138:android.net.Uri createOutput(java.lang.String):308:308 -> c
+    139:143:android.net.Uri createOutput(java.lang.String):312:312 -> c
+    144:146:android.net.Uri createOutput(java.lang.String):313:313 -> c
+    147:151:android.net.Uri createOutput(java.lang.String):314:314 -> c
+    152:154:android.net.Uri createOutput(java.lang.String):315:315 -> c
+    155:174:android.net.Uri createOutput(java.lang.String):316:316 -> c
+    175:177:android.net.Uri createOutput(java.lang.String):317:317 -> c
+    178:191:android.net.Uri createOutput(java.lang.String):318:318 -> c
+    192:196:android.net.Uri createOutput(java.lang.String):321:321 -> c
+    197:200:android.net.Uri createOutput(java.lang.String):325:325 -> c
+    201:203:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):442:442 -> c
+    201:203:android.net.Uri createOutput(java.lang.String):325 -> c
+    204:204:android.net.Uri createOutput(java.lang.String):325:325 -> c
+    1:6:java.lang.String describe(java.lang.Exception):409:409 -> d
+    7:17:java.lang.String describe(java.lang.Exception):410:410 -> d
+    18:32:java.lang.String describe(java.lang.Exception):413:413 -> d
+    33:41:java.lang.String describe(java.lang.Exception):411:411 -> d
+    7:16:java.lang.String formatSize(long):418:418 -> e
+    17:38:java.lang.String formatSize(long):421:421 -> e
+    39:65:java.lang.String formatSize(long):423:423 -> e
+    1:12:java.lang.String makeFileName(java.lang.String):339:339 -> f
+    13:20:java.lang.String makeFileName(java.lang.String):340:340 -> f
+    21:26:java.lang.String makeFileName(java.lang.String):341:341 -> f
+    27:28:java.lang.String makeFileName(java.lang.String):342:342 -> f
+    29:37:java.lang.String makeFileName(java.lang.String):344:344 -> f
+    38:45:java.lang.String makeFileName(java.lang.String):345:345 -> f
+    46:77:java.lang.String makeFileName(java.lang.String):347:347 -> f
+    6:14:java.net.HttpURLConnection openMedia(java.lang.String):266:266 -> g
+    15:26:java.net.HttpURLConnection openMedia(java.lang.String):267:267 -> g
+    27:36:java.net.HttpURLConnection openMedia(java.lang.String):270:270 -> g
+    37:48:java.net.HttpURLConnection openMedia(java.lang.String):271:271 -> g
+    49:54:java.net.HttpURLConnection openMedia(java.lang.String):273:273 -> g
+    55:59:java.net.HttpURLConnection openMedia(java.lang.String):274:274 -> g
+    60:65:java.net.HttpURLConnection openMedia(java.lang.String):275:275 -> g
+    66:77:java.net.HttpURLConnection openMedia(java.lang.String):278:278 -> g
+    78:98:java.net.HttpURLConnection openMedia(java.lang.String):276:276 -> g
+    99:101:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):442:442 -> g
+    99:101:java.net.HttpURLConnection openMedia(java.lang.String):276 -> g
+    102:103:java.net.HttpURLConnection openMedia(java.lang.String):276:276 -> g
+    104:107:java.net.HttpURLConnection openMedia(java.lang.String):268:268 -> g
+    108:110:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):442:442 -> g
+    108:110:java.net.HttpURLConnection openMedia(java.lang.String):268 -> g
+    111:111:java.net.HttpURLConnection openMedia(java.lang.String):268:268 -> g
+    112:115:java.net.HttpURLConnection openMedia(java.lang.String):283:283 -> g
+    116:118:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):442:442 -> g
+    116:118:java.net.HttpURLConnection openMedia(java.lang.String):283 -> g
+    119:119:java.net.HttpURLConnection openMedia(java.lang.String):283:283 -> g
+    1:8:void publish(int,int,long,long,android.net.Uri,java.lang.String):393:400 -> h
+    9:9:void publish(int,int,long,long,android.net.Uri,java.lang.String):402:402 -> h
+    10:11:void publish(int,int,long,long,android.net.Uri,java.lang.String):404:405 -> h
+    1:3:void removePartial():251:251 -> i
+    4:8:void removePartial():252:252 -> i
+    9:16:void removePartial():257:257 -> i
+    17:24:void removePartial():259:259 -> i
+    3:6:void saveToMediaStore(java.lang.String):175:175 -> j
+    7:10:void saveToMediaStore(java.lang.String):178:178 -> j
+    11:28:void saveToMediaStore(java.lang.String):179:179 -> j
+    29:32:void saveToMediaStore(java.lang.String):183:183 -> j
+    33:36:void saveToMediaStore(java.lang.String):186:186 -> j
+    37:42:void saveToMediaStore(java.lang.String):187:187 -> j
+    43:46:void saveToMediaStore(java.lang.String):188:188 -> j
+    47:48:void saveToMediaStore(java.lang.String):189:189 -> j
+    49:52:void saveToMediaStore(java.lang.String):190:190 -> j
+    53:60:void saveToMediaStore(java.lang.String):191:191 -> j
+    61:66:void saveToMediaStore(java.lang.String):196:196 -> j
+    67:75:void saveToMediaStore(java.lang.String):197:197 -> j
+    76:85:void saveToMediaStore(java.lang.String):201:201 -> j
+    86:90:void saveToMediaStore(java.lang.String):202:202 -> j
+    91:112:void saveToMediaStore(java.lang.String):204:204 -> j
+    113:129:void saveToMediaStore(java.lang.String):206:206 -> j
+    130:175:void saveToMediaStore(java.lang.String):207:207 -> j
+    176:191:void saveToMediaStore(java.lang.String):211:211 -> j
+    192:198:void showProgressNotification(int,boolean):360:360 -> j
+    192:198:void saveToMediaStore(java.lang.String):212 -> j
+    199:202:void showProgressNotification(int,boolean):361:361 -> j
+    199:202:void saveToMediaStore(java.lang.String):212 -> j
+    203:229:void showProgressNotification(int,boolean):360:360 -> j
+    203:229:void saveToMediaStore(java.lang.String):212 -> j
+    230:232:void saveToMediaStore(java.lang.String):216:216 -> j
+    233:254:void saveToMediaStore(java.lang.String):217:217 -> j
+    255:292:void saveToMediaStore(java.lang.String):222:222 -> j
+    293:295:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):442:442 -> j
+    293:295:void saveToMediaStore(java.lang.String):222 -> j
+    296:301:void saveToMediaStore(java.lang.String):222:222 -> j
+    302:304:void saveToMediaStore(java.lang.String):224:224 -> j
+    305:308:void saveToMediaStore(java.lang.String):225:225 -> j
+    309:321:void saveToMediaStore(java.lang.String):226:226 -> j
+    322:325:void saveToMediaStore(java.lang.String):227:227 -> j
+    326:327:void saveToMediaStore(java.lang.String):228:228 -> j
+    328:330:void saveToMediaStore(java.lang.String):229:229 -> j
+    331:342:void saveToMediaStore(java.lang.String):230:230 -> j
+    343:345:void saveToMediaStore(java.lang.String):231:231 -> j
+    346:371:void saveToMediaStore(java.lang.String):232:232 -> j
+    372:376:void showFinalNotification(boolean,java.lang.String,java.lang.String):365:365 -> j
+    372:376:void saveToMediaStore(java.lang.String):232 -> j
+    377:380:void showFinalNotification(boolean,java.lang.String,java.lang.String):366:366 -> j
+    377:380:void saveToMediaStore(java.lang.String):232 -> j
+    381:383:void showFinalNotification(boolean,java.lang.String,java.lang.String):365:365 -> j
+    381:383:void saveToMediaStore(java.lang.String):232 -> j
+    384:386:void saveToMediaStore(java.lang.String):233:233 -> j
+    387:390:void saveToMediaStore(java.lang.String):236:236 -> j
+    391:394:void saveToMediaStore(java.lang.String):219:219 -> j
+    395:397:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):442:442 -> j
+    395:397:void saveToMediaStore(java.lang.String):219 -> j
+    398:401:void saveToMediaStore(java.lang.String):219:219 -> j
+    402:427:void saveToMediaStore(java.lang.String):196:196 -> j
+    428:431:void saveToMediaStore(java.lang.String):193:193 -> j
+    432:434:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):442:442 -> j
+    432:434:void saveToMediaStore(java.lang.String):193 -> j
+    435:437:void saveToMediaStore(java.lang.String):193:193 -> j
+    438:454:void saveToMediaStore(java.lang.String):184:184 -> j
+    455:457:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):442:442 -> j
+    455:457:void saveToMediaStore(java.lang.String):184 -> j
+    458:460:void saveToMediaStore(java.lang.String):184:184 -> j
+    461:479:void saveToMediaStore(java.lang.String):181:181 -> j
+    480:482:void com.lianqu.app.VideoDownloadService$DownloadException.<init>(java.lang.String):442:442 -> j
+    480:482:void saveToMediaStore(java.lang.String):181 -> j
+    483:488:void saveToMediaStore(java.lang.String):181:181 -> j
+    489:491:void saveToMediaStore(java.lang.String):236:236 -> j
+    492:492:void saveToMediaStore(java.lang.String):238:238 -> j
     1:2:android.os.IBinder onBind(android.content.Intent):0:0 -> onBind
-    1:3:void onCreate():82:82 -> onCreate
-    4:9:void onCreate():83:83 -> onCreate
-    10:19:void onCreate():84:84 -> onCreate
-    20:25:void onCreate():85:85 -> onCreate
-    26:31:void onCreate():86:86 -> onCreate
-    32:39:void onCreate():87:87 -> onCreate
-    40:42:void onCreate():88:88 -> onCreate
-    43:48:void onCreate():89:89 -> onCreate
-    2:3:void onDestroy():421:421 -> onDestroy
-    4:7:void onDestroy():422:422 -> onDestroy
-    8:10:void onDestroy():423:423 -> onDestroy
-    11:14:void onDestroy():425:425 -> onDestroy
-    1:1:int onStartCommand(android.content.Intent,int,int):95:95 -> onStartCommand
-    2:2:int onStartCommand(android.content.Intent,int,int):98:98 -> onStartCommand
-    3:3:int onStartCommand(android.content.Intent,int,int):100:100 -> onStartCommand
-    4:4:int onStartCommand(android.content.Intent,int,int):102:102 -> onStartCommand
-    5:7:int onStartCommand(android.content.Intent,int,int):104:106 -> onStartCommand
-    8:8:int onStartCommand(android.content.Intent,int,int):108:108 -> onStartCommand
-    9:10:int onStartCommand(android.content.Intent,int,int):110:111 -> onStartCommand
-    11:14:int onStartCommand(android.content.Intent,int,int):113:116 -> onStartCommand
-    15:16:int onStartCommand(android.content.Intent,int,int):119:120 -> onStartCommand
-    17:19:void startDownloadForeground():344:346 -> onStartCommand
-    17:19:int onStartCommand(android.content.Intent,int,int):121 -> onStartCommand
-    20:20:void startDownloadForeground():348:348 -> onStartCommand
-    20:20:int onStartCommand(android.content.Intent,int,int):121 -> onStartCommand
-    21:21:int onStartCommand(android.content.Intent,int,int):122:122 -> onStartCommand
-    22:22:int onStartCommand(android.content.Intent,int,int):125:125 -> onStartCommand
-com.lianqu.app.VideoDownloadService$$ExternalSyntheticApiModelOutline0 -> a.m:
+    1:3:void onCreate():85:85 -> onCreate
+    4:9:void onCreate():86:86 -> onCreate
+    10:19:void onCreate():87:87 -> onCreate
+    20:25:void onCreate():88:88 -> onCreate
+    26:31:void onCreate():89:89 -> onCreate
+    32:39:void onCreate():90:90 -> onCreate
+    40:42:void onCreate():91:91 -> onCreate
+    43:48:void onCreate():92:92 -> onCreate
+    2:3:void onDestroy():428:428 -> onDestroy
+    4:7:void onDestroy():429:429 -> onDestroy
+    8:10:void onDestroy():430:430 -> onDestroy
+    11:14:void onDestroy():432:432 -> onDestroy
+    1:1:int onStartCommand(android.content.Intent,int,int):98:98 -> onStartCommand
+    2:2:int onStartCommand(android.content.Intent,int,int):101:101 -> onStartCommand
+    3:3:int onStartCommand(android.content.Intent,int,int):103:103 -> onStartCommand
+    4:4:int onStartCommand(android.content.Intent,int,int):105:105 -> onStartCommand
+    5:7:int onStartCommand(android.content.Intent,int,int):107:109 -> onStartCommand
+    8:10:int onStartCommand(android.content.Intent,int,int):111:113 -> onStartCommand
+    11:11:int onStartCommand(android.content.Intent,int,int):115:115 -> onStartCommand
+    12:13:int onStartCommand(android.content.Intent,int,int):117:118 -> onStartCommand
+    14:17:int onStartCommand(android.content.Intent,int,int):120:123 -> onStartCommand
+    18:19:int onStartCommand(android.content.Intent,int,int):126:127 -> onStartCommand
+    20:22:void startDownloadForeground():351:353 -> onStartCommand
+    20:22:int onStartCommand(android.content.Intent,int,int):128 -> onStartCommand
+    23:23:void startDownloadForeground():355:355 -> onStartCommand
+    23:23:int onStartCommand(android.content.Intent,int,int):128 -> onStartCommand
+    24:24:int onStartCommand(android.content.Intent,int,int):129:129 -> onStartCommand
+    25:25:int onStartCommand(android.content.Intent,int,int):132:132 -> onStartCommand
+com.lianqu.app.VideoDownloadService$$ExternalSyntheticApiModelOutline0 -> a.o:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
     1:3:android.net.Uri a.VideoDownloadService$$ExternalSyntheticApiModelOutline0.m():0:0 -> a
       # {"id":"com.android.tools.r8.synthesized"}
     1:7:void a.VideoDownloadService$$ExternalSyntheticApiModelOutline0.m(com.lianqu.app.VideoDownloadService,android.app.Notification):0:0 -> b
       # {"id":"com.android.tools.r8.synthesized"}
-com.lianqu.app.VideoDownloadService$DownloadException -> a.n:
+com.lianqu.app.VideoDownloadService$DownloadException -> a.p:
 # {"id":"sourceFile","fileName":"VideoDownloadService.java"}
-com.lianqu.app.XhsResolver -> a.t:
+com.lianqu.app.VideoResolver -> a.q:
+# {"id":"sourceFile","fileName":"VideoResolver.java"}
+    android.content.Context context -> a
+    com.lianqu.app.XhsResolver xhs -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/v;"}
+    1:3:void <init>(android.content.Context):9:9 -> <init>
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/lianqu/app/MainActivity;)V"}
+    4:5:void <init>(android.content.Context):7:7 -> <init>
+    6:8:void com.lianqu.app.XhsResolver.<init>():25:25 -> <init>
+    6:8:void <init>(android.content.Context):7 -> <init>
+    9:10:void <init>(android.content.Context):7:7 -> <init>
+    11:17:void <init>(android.content.Context):10:10 -> <init>
+    3:8:com.lianqu.app.ResolvedVideo resolve(java.lang.String):19:19 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;)La/n;"}
+    9:13:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20:20 -> a
+    14:19:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):97:97 -> a
+    14:19:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    20:24:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):102:102 -> a
+    20:24:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    25:36:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):103:103 -> a
+    25:36:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    37:40:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):107:107 -> a
+    37:40:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    41:49:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):108:108 -> a
+    41:49:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    50:61:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):109:109 -> a
+    50:61:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    62:69:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):110:110 -> a
+    62:69:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    70:71:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):115:115 -> a
+    70:71:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    72:74:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    72:74:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):115 -> a
+    72:74:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    75:84:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):115:115 -> a
+    75:84:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    85:88:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):117:117 -> a
+    85:88:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    89:95:java.net.HttpURLConnection com.lianqu.app.Net.open(java.lang.String,boolean):19:19 -> a
+    89:95:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):117 -> a
+    89:95:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    96:107:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):119:119 -> a
+    96:107:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    108:115:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):121:121 -> a
+    108:115:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    116:125:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):122:122 -> a
+    116:125:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    126:138:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):126:126 -> a
+    126:138:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    139:144:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):128:128 -> a
+    139:144:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    145:149:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):192:192 -> a
+    145:149:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    150:151:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):130:130 -> a
+    150:151:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    152:154:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    152:154:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):130 -> a
+    152:154:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    155:155:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):130:130 -> a
+    155:155:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    156:159:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):123:123 -> a
+    156:159:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    160:162:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    160:162:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):123 -> a
+    160:162:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    163:196:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):123:123 -> a
+    163:196:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    197:200:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):152:152 -> a
+    197:200:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    201:210:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):153:153 -> a
+    201:210:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    211:213:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):156:156 -> a
+    211:213:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    214:219:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):157:157 -> a
+    214:219:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    220:224:java.util.ArrayList com.lianqu.app.XhsResolver.orderCandidates(java.util.ArrayList):381:381 -> a
+    220:224:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):158 -> a
+    220:224:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    225:226:java.util.ArrayList com.lianqu.app.XhsResolver.orderCandidates(java.util.ArrayList):382:382 -> a
+    225:226:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):158 -> a
+    225:226:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    227:229:void com.lianqu.app.XhsResolver$1.<init>():382:382 -> a
+    227:229:java.util.ArrayList com.lianqu.app.XhsResolver.orderCandidates(java.util.ArrayList):382 -> a
+    227:229:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):158 -> a
+    227:229:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    230:232:java.util.ArrayList com.lianqu.app.XhsResolver.orderCandidates(java.util.ArrayList):382:382 -> a
+    230:232:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):158 -> a
+    230:232:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    233:241:java.util.ArrayList com.lianqu.app.XhsResolver.orderCandidates(java.util.ArrayList):396:396 -> a
+    233:241:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):158 -> a
+    233:241:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    242:250:java.util.ArrayList com.lianqu.app.XhsResolver.orderCandidates(java.util.ArrayList):397:397 -> a
+    242:250:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):158 -> a
+    242:250:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    251:255:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):159:159 -> a
+    251:255:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    256:270:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):160:160 -> a
+    256:270:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    271:278:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):161:161 -> a
+    271:278:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    279:284:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):162:162 -> a
+    279:284:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    285:290:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):165:165 -> a
+    285:290:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    291:297:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):166:166 -> a
+    291:297:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    298:303:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):167:167 -> a
+    298:303:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    304:309:java.lang.String com.lianqu.app.XhsResolver.decodeHtml(java.lang.String):470:470 -> a
+    304:309:java.lang.String com.lianqu.app.XhsResolver.cleanTitle(java.lang.String):477 -> a
+    304:309:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):167 -> a
+    304:309:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    310:321:java.lang.String com.lianqu.app.XhsResolver.decodeHtml(java.lang.String):473:473 -> a
+    310:321:java.lang.String com.lianqu.app.XhsResolver.cleanTitle(java.lang.String):477 -> a
+    310:321:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):167 -> a
+    310:321:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    322:333:java.lang.String com.lianqu.app.XhsResolver.cleanTitle(java.lang.String):477:477 -> a
+    322:333:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):167 -> a
+    322:333:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    334:343:java.lang.String com.lianqu.app.XhsResolver.cleanTitle(java.lang.String):478:478 -> a
+    334:343:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):167 -> a
+    334:343:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    344:352:java.lang.String com.lianqu.app.XhsResolver.cleanTitle(java.lang.String):479:479 -> a
+    344:352:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):167 -> a
+    344:352:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    353:362:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):167:167 -> a
+    353:362:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    363:383:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):170:170 -> a
+    363:383:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    384:387:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):192:192 -> a
+    384:387:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    388:393:boolean com.lianqu.app.XhsResolver.requiresVerification(java.lang.String):483:483 -> a
+    388:393:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):172 -> a
+    388:393:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    394:411:boolean com.lianqu.app.XhsResolver.requiresVerification(java.lang.String):484:484 -> a
+    394:411:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):172 -> a
+    394:411:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    412:427:boolean com.lianqu.app.XhsResolver.requiresVerification(java.lang.String):485:485 -> a
+    412:427:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):172 -> a
+    412:427:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    428:442:boolean com.lianqu.app.XhsResolver.requiresVerification(java.lang.String):486:486 -> a
+    428:442:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):172 -> a
+    428:442:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    443:460:boolean com.lianqu.app.XhsResolver.containsUnavailable(java.lang.String):490:490 -> a
+    443:460:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):181 -> a
+    443:460:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    461:474:boolean com.lianqu.app.XhsResolver.containsUnavailable(java.lang.String):491:491 -> a
+    461:474:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):181 -> a
+    461:474:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    475:489:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):184:184 -> a
+    475:489:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    490:493:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):190:190 -> a
+    490:493:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    494:496:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    494:496:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):190 -> a
+    494:496:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    497:497:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):190:190 -> a
+    497:497:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    498:501:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):182:182 -> a
+    498:501:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    502:504:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    502:504:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):182 -> a
+    502:504:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    505:505:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):182:182 -> a
+    505:505:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    506:517:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):173:173 -> a
+    506:517:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    518:521:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):192:192 -> a
+    518:521:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    522:525:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):179:179 -> a
+    522:525:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    526:528:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    526:528:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):179 -> a
+    526:528:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    529:529:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):179:179 -> a
+    529:529:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    530:533:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):154:154 -> a
+    530:533:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    534:536:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    534:536:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):154 -> a
+    534:536:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    537:537:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):154:154 -> a
+    537:537:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    538:561:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):149:149 -> a
+    538:561:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    562:564:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    562:564:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):149 -> a
+    562:564:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    565:565:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):149:149 -> a
+    565:565:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    566:577:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):140:140 -> a
+    566:577:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    578:586:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):192:192 -> a
+    578:586:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    587:610:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):146:146 -> a
+    587:610:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    611:613:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    611:613:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):146 -> a
+    611:613:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    614:614:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):146:146 -> a
+    614:614:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    615:618:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):137:137 -> a
+    615:618:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    619:621:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    619:621:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):137 -> a
+    619:621:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    622:622:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):137:137 -> a
+    622:622:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    623:625:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):192:192 -> a
+    623:625:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    626:626:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):193:193 -> a
+    626:626:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    627:630:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):195:195 -> a
+    627:630:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    631:633:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    631:633:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):195 -> a
+    631:633:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    634:634:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):195:195 -> a
+    634:634:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    635:639:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):204:204 -> a
+    635:639:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    640:643:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):205:205 -> a
+    640:643:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    644:646:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    644:646:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):205 -> a
+    644:646:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    647:647:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):205:205 -> a
+    647:647:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    648:652:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):201:201 -> a
+    648:652:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    653:656:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):202:202 -> a
+    653:656:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    657:659:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    657:659:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):202 -> a
+    657:659:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    660:660:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):202:202 -> a
+    660:660:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    661:664:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):199:199 -> a
+    661:664:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    665:667:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    665:667:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):199 -> a
+    665:667:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    668:668:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):199:199 -> a
+    668:668:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    669:669:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):197:197 -> a
+    669:669:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    670:673:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):99:99 -> a
+    670:673:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    674:676:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    674:676:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):99 -> a
+    674:676:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    677:677:com.lianqu.app.ResolvedVideo com.lianqu.app.XhsResolver.resolve(java.lang.String):99:99 -> a
+    677:677:com.lianqu.app.ResolvedVideo resolve(java.lang.String):20 -> a
+    678:683:com.lianqu.app.ResolvedVideo resolve(java.lang.String):22:22 -> a
+    684:697:com.lianqu.app.ResolvedVideo resolve(java.lang.String):23:23 -> a
+    698:701:com.lianqu.app.ResolvedVideo resolve(java.lang.String):25:25 -> a
+    702:704:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):39:39 -> a
+    702:704:com.lianqu.app.ResolvedVideo resolve(java.lang.String):25 -> a
+    705:705:com.lianqu.app.ResolvedVideo resolve(java.lang.String):25:25 -> a
+com.lianqu.app.XhsResolver -> a.v:
 # {"id":"sourceFile","fileName":"XhsResolver.java"}
     java.util.regex.Pattern LINK_PATTERN -> a
     java.util.regex.Pattern NOTE_ID_PATTERN -> b
@@ -951,284 +1442,148 @@ com.lianqu.app.XhsResolver -> a.t:
     25:32:void <clinit>():32:32 -> <clinit>
     33:40:void <clinit>():34:34 -> <clinit>
     41:57:void <clinit>():35:35 -> <clinit>
-    1:2:void addCandidate(com.lianqu.app.XhsResolver$PageData,java.lang.String,java.lang.String,int,int,int,long):381:382 -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/q;Ljava/lang/String;Ljava/lang/String;IIIJ)V"}
-    3:4:boolean looksLikeVideo(java.lang.String,java.lang.String):391:392 -> a
-    3:4:void addCandidate(com.lianqu.app.XhsResolver$PageData,java.lang.String,java.lang.String,int,int,int,long):382 -> a
-    5:8:boolean looksLikeVideo(java.lang.String,java.lang.String):395:398 -> a
-    5:8:void addCandidate(com.lianqu.app.XhsResolver$PageData,java.lang.String,java.lang.String,int,int,int,long):382 -> a
-    9:9:void addCandidate(com.lianqu.app.XhsResolver$PageData,java.lang.String,java.lang.String,int,int,int,long):382:382 -> a
-    10:11:void addCandidate(com.lianqu.app.XhsResolver$PageData,java.lang.String,java.lang.String,int,int,int,long):385:386 -> a
-    1:8:java.lang.String exploreVariant(java.lang.String):240:240 -> b
-    9:12:java.lang.String exploreVariant(java.lang.String):241:241 -> b
-    13:25:java.lang.String exploreVariant(java.lang.String):243:243 -> b
-    26:31:java.lang.String exploreVariant(java.lang.String):244:244 -> b
-    32:42:java.lang.String exploreVariant(java.lang.String):246:246 -> b
-    43:48:java.lang.String exploreVariant(java.lang.String):247:247 -> b
-    49:59:java.lang.String exploreVariant(java.lang.String):249:249 -> b
-    60:72:java.lang.String exploreVariant(java.lang.String):254:254 -> b
-    73:76:java.lang.String exploreVariant(java.lang.String):257:257 -> b
-    77:120:java.lang.String exploreVariant(java.lang.String):258:258 -> b
-    5:10:java.lang.String extractLink(java.lang.String):97:97 -> c
-    11:17:java.lang.String extractLink(java.lang.String):98:98 -> c
-    18:22:java.lang.String extractLink(java.lang.String):101:101 -> c
-    23:48:java.lang.String extractLink(java.lang.String):102:102 -> c
-    49:72:java.lang.String extractLink(java.lang.String):103:103 -> c
-    73:91:java.lang.String extractLink(java.lang.String):104:104 -> c
-    92:99:java.lang.String extractLink(java.lang.String):107:107 -> c
-    100:105:java.lang.String extractLink(java.lang.String):108:108 -> c
-    106:114:java.lang.String extractLink(java.lang.String):111:111 -> c
-    115:125:java.lang.String extractLink(java.lang.String):112:112 -> c
-    126:131:java.lang.String extractLink(java.lang.String):115:115 -> c
-    132:143:java.lang.String extractLink(java.lang.String):105:105 -> c
-    1:27:java.lang.String firstAttribute(java.lang.String,java.lang.String):480:480 -> d
-    28:31:java.lang.String firstAttribute(java.lang.String,java.lang.String):481:481 -> d
-    32:46:java.lang.String firstAttribute(java.lang.String,java.lang.String):482:482 -> d
-    1:6:java.lang.String firstMeta(java.lang.String,java.lang.String[]):463:463 -> e
-    7:14:java.lang.String firstMeta(java.lang.String,java.lang.String[]):464:464 -> e
-    15:18:java.lang.String firstMeta(java.lang.String,java.lang.String[]):465:465 -> e
-    19:24:java.lang.String firstMeta(java.lang.String,java.lang.String[]):466:466 -> e
-    25:30:java.lang.String firstMeta(java.lang.String,java.lang.String[]):467:467 -> e
-    31:36:java.lang.String firstMeta(java.lang.String,java.lang.String[]):468:468 -> e
-    37:43:java.lang.String firstMeta(java.lang.String,java.lang.String[]):470:470 -> e
-    44:49:java.lang.String firstMeta(java.lang.String,java.lang.String[]):471:471 -> e
-    50:58:java.lang.String firstMeta(java.lang.String,java.lang.String[]):472:472 -> e
-    59:75:java.lang.String decodeHtml(java.lang.String):497:497 -> e
-    59:75:java.lang.String firstMeta(java.lang.String,java.lang.String[]):472 -> e
-    1:5:java.lang.String normalizeMediaUrl(java.lang.String):437:437 -> f
-    6:11:java.lang.String normalizeMediaUrl(java.lang.String):440:440 -> f
-    12:19:java.lang.String normalizeMediaUrl(java.lang.String):441:441 -> f
-    20:25:java.lang.String normalizeMediaUrl(java.lang.String):442:442 -> f
-    26:33:java.lang.String normalizeMediaUrl(java.lang.String):443:443 -> f
-    34:41:java.lang.String normalizeMediaUrl(java.lang.String):444:444 -> f
-    42:54:java.lang.String normalizeMediaUrl(java.lang.String):445:445 -> f
-    55:62:java.lang.String normalizeMediaUrl(java.lang.String):446:446 -> f
-    63:68:java.lang.String normalizeMediaUrl(java.lang.String):448:448 -> f
-    69:72:java.lang.String normalizeMediaUrl(java.lang.String):453:453 -> f
-    73:77:java.lang.String normalizeMediaUrl(java.lang.String):455:455 -> f
-    78:89:java.lang.String normalizeMediaUrl(java.lang.String):456:456 -> f
-    1:2:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):265:266 -> g
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;La/q;)V"}
-    3:5:java.lang.String extractInitialState(java.lang.String):293:295 -> g
-    3:5:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):269 -> g
-    6:7:java.lang.String extractInitialState(java.lang.String):298:299 -> g
-    6:7:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):269 -> g
-    8:8:java.lang.String extractInitialState(java.lang.String):302:302 -> g
-    8:8:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):269 -> g
-    9:9:java.lang.String extractInitialState(java.lang.String):304:304 -> g
-    9:9:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):269 -> g
-    10:12:java.lang.String extractInitialState(java.lang.String):306:308 -> g
-    10:12:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):269 -> g
-    13:14:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):272:273 -> g
-    15:15:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):275:275 -> g
-    16:17:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):279:280 -> g
-    18:20:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):282:284 -> g
-    21:21:java.lang.String decodeJsonString(java.lang.String):487:487 -> g
-    21:21:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):284 -> g
-    22:22:java.lang.String decodeJsonString(java.lang.String):489:489 -> g
-    22:22:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):284 -> g
-    23:23:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):284:284 -> g
-    24:26:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):286:288 -> g
-    27:27:java.lang.String decodeHtml(java.lang.String):497:497 -> g
-    27:27:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):288 -> g
-    28:28:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):288:288 -> g
-    3:10:java.lang.String recoverNoteUrl(java.lang.String):234:234 -> h
-    11:38:java.lang.String recoverNoteUrl(java.lang.String):235:235 -> h
-    1:6:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):122:122 -> i
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;)La/s;"}
-    7:11:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):127:127 -> i
-    12:23:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):128:128 -> i
-    24:27:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):132:132 -> i
-    28:36:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):133:133 -> i
-    37:48:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):134:134 -> i
-    49:56:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):135:135 -> i
-    57:58:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):140:140 -> i
-    59:61:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    59:61:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):140 -> i
-    62:68:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):140:140 -> i
-    69:77:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):142:142 -> i
-    78:89:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):144:144 -> i
-    90:97:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):146:146 -> i
-    98:107:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):147:147 -> i
-    108:120:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):151:151 -> i
-    121:126:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):153:153 -> i
-    127:131:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):216:216 -> i
-    132:133:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):155:155 -> i
-    134:136:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    134:136:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):155 -> i
-    137:137:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):155:155 -> i
-    138:141:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):148:148 -> i
-    142:144:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    142:144:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):148 -> i
-    145:175:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):148:148 -> i
-    176:179:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):177:177 -> i
-    180:189:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):178:178 -> i
-    190:192:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):181:181 -> i
-    193:198:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):182:182 -> i
-    199:203:java.util.ArrayList orderCandidates(java.util.ArrayList):405:405 -> i
-    199:203:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):183 -> i
-    204:205:java.util.ArrayList orderCandidates(java.util.ArrayList):406:406 -> i
-    204:205:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):183 -> i
-    206:208:void com.lianqu.app.XhsResolver$1.<init>():406:406 -> i
-    206:208:java.util.ArrayList orderCandidates(java.util.ArrayList):406 -> i
-    206:208:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):183 -> i
-    209:211:java.util.ArrayList orderCandidates(java.util.ArrayList):406:406 -> i
-    209:211:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):183 -> i
-    212:220:java.util.ArrayList orderCandidates(java.util.ArrayList):420:420 -> i
-    212:220:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):183 -> i
-    221:229:java.util.ArrayList orderCandidates(java.util.ArrayList):421:421 -> i
-    221:229:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):183 -> i
-    230:234:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):184:184 -> i
-    235:249:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):185:185 -> i
-    250:257:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):186:186 -> i
-    258:263:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):187:187 -> i
-    264:269:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):190:190 -> i
-    270:276:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):191:191 -> i
-    277:282:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):192:192 -> i
-    283:288:java.lang.String decodeHtml(java.lang.String):494:494 -> i
-    283:288:java.lang.String cleanTitle(java.lang.String):501 -> i
-    283:288:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):192 -> i
-    289:300:java.lang.String decodeHtml(java.lang.String):497:497 -> i
-    289:300:java.lang.String cleanTitle(java.lang.String):501 -> i
-    289:300:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):192 -> i
-    301:312:java.lang.String cleanTitle(java.lang.String):501:501 -> i
-    301:312:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):192 -> i
-    313:322:java.lang.String cleanTitle(java.lang.String):502:502 -> i
-    313:322:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):192 -> i
-    323:331:java.lang.String cleanTitle(java.lang.String):503:503 -> i
-    323:331:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):192 -> i
-    332:337:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):192:192 -> i
-    338:358:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):194:194 -> i
-    359:362:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):216:216 -> i
-    363:368:boolean requiresVerification(java.lang.String):507:507 -> i
-    363:368:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):196 -> i
-    369:386:boolean requiresVerification(java.lang.String):508:508 -> i
-    369:386:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):196 -> i
-    387:402:boolean requiresVerification(java.lang.String):509:509 -> i
-    387:402:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):196 -> i
-    403:417:boolean requiresVerification(java.lang.String):510:510 -> i
-    403:417:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):196 -> i
-    418:435:boolean containsUnavailable(java.lang.String):514:514 -> i
-    418:435:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):205 -> i
-    436:449:boolean containsUnavailable(java.lang.String):515:515 -> i
-    436:449:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):205 -> i
-    450:464:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):208:208 -> i
-    465:468:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):214:214 -> i
-    469:471:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    469:471:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):214 -> i
-    472:472:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):214:214 -> i
-    473:476:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):206:206 -> i
-    477:479:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    477:479:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):206 -> i
-    480:480:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):206:206 -> i
-    481:492:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):197:197 -> i
-    493:496:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):216:216 -> i
-    497:500:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):203:203 -> i
-    501:503:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    501:503:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):203 -> i
-    504:504:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):203:203 -> i
-    505:508:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):179:179 -> i
-    509:511:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    509:511:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):179 -> i
-    512:512:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):179:179 -> i
-    513:536:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):174:174 -> i
-    537:539:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    537:539:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):174 -> i
-    540:540:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):174:174 -> i
-    541:552:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):165:165 -> i
-    553:561:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):216:216 -> i
-    562:585:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):171:171 -> i
-    586:588:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    586:588:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):171 -> i
-    589:589:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):171:171 -> i
-    590:593:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):162:162 -> i
-    594:596:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    594:596:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):162 -> i
-    597:597:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):162:162 -> i
-    598:600:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):216:216 -> i
-    601:601:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):217:217 -> i
-    602:605:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):219:219 -> i
-    606:608:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    606:608:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):219 -> i
-    609:609:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):219:219 -> i
-    610:614:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):228:228 -> i
-    615:618:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):229:229 -> i
-    619:621:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    619:621:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):229 -> i
-    622:622:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):229:229 -> i
-    623:627:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):225:225 -> i
-    628:631:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):226:226 -> i
-    632:634:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    632:634:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):226 -> i
-    635:635:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):226:226 -> i
-    636:639:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):223:223 -> i
-    640:642:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    640:642:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):223 -> i
-    643:644:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):223:223 -> i
-    645:645:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):221:221 -> i
-    646:649:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):124:124 -> i
-    650:652:void com.lianqu.app.XhsResolver$ResolveException.<init>(java.lang.String):64:64 -> i
-    650:652:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):124 -> i
-    653:653:com.lianqu.app.XhsResolver$ResolvedVideo resolve(java.lang.String):124:124 -> i
-    1:1:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):314:314 -> j
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;La/q;I)V"}
-    2:8:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):317:323 -> j
-    9:10:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):325:326 -> j
-    11:11:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):325:325 -> j
-    12:14:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):328:330 -> j
-    15:15:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):332:332 -> j
-    16:18:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):336:338 -> j
-    19:19:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):340:340 -> j
-    20:20:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):342:342 -> j
-    21:24:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):345:348 -> j
-    25:25:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):350:350 -> j
-    26:27:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):352:353 -> j
-    28:31:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):355:358 -> j
-    32:36:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):361:365 -> j
-    37:42:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):368:373 -> j
-com.lianqu.app.XhsResolver$1 -> a.o:
+    1:2:void addCandidate(com.lianqu.app.XhsResolver$PageData,java.lang.String,java.lang.String,int,int,int,long):357:358 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/t;Ljava/lang/String;Ljava/lang/String;IIIJ)V"}
+    3:4:boolean looksLikeVideo(java.lang.String,java.lang.String):367:368 -> a
+    3:4:void addCandidate(com.lianqu.app.XhsResolver$PageData,java.lang.String,java.lang.String,int,int,int,long):358 -> a
+    5:8:boolean looksLikeVideo(java.lang.String,java.lang.String):371:374 -> a
+    5:8:void addCandidate(com.lianqu.app.XhsResolver$PageData,java.lang.String,java.lang.String,int,int,int,long):358 -> a
+    9:9:void addCandidate(com.lianqu.app.XhsResolver$PageData,java.lang.String,java.lang.String,int,int,int,long):358:358 -> a
+    10:11:void addCandidate(com.lianqu.app.XhsResolver$PageData,java.lang.String,java.lang.String,int,int,int,long):361:362 -> a
+    1:8:java.lang.String exploreVariant(java.lang.String):216:216 -> b
+    9:12:java.lang.String exploreVariant(java.lang.String):217:217 -> b
+    13:25:java.lang.String exploreVariant(java.lang.String):219:219 -> b
+    26:31:java.lang.String exploreVariant(java.lang.String):220:220 -> b
+    32:42:java.lang.String exploreVariant(java.lang.String):222:222 -> b
+    43:48:java.lang.String exploreVariant(java.lang.String):223:223 -> b
+    49:59:java.lang.String exploreVariant(java.lang.String):225:225 -> b
+    60:72:java.lang.String exploreVariant(java.lang.String):230:230 -> b
+    73:76:java.lang.String exploreVariant(java.lang.String):233:233 -> b
+    77:120:java.lang.String exploreVariant(java.lang.String):234:234 -> b
+    5:10:java.lang.String extractLink(java.lang.String):72:72 -> c
+    11:17:java.lang.String extractLink(java.lang.String):73:73 -> c
+    18:22:java.lang.String extractLink(java.lang.String):76:76 -> c
+    23:48:java.lang.String extractLink(java.lang.String):77:77 -> c
+    49:72:java.lang.String extractLink(java.lang.String):78:78 -> c
+    73:91:java.lang.String extractLink(java.lang.String):79:79 -> c
+    92:99:java.lang.String extractLink(java.lang.String):82:82 -> c
+    100:105:java.lang.String extractLink(java.lang.String):83:83 -> c
+    106:114:java.lang.String extractLink(java.lang.String):86:86 -> c
+    115:125:java.lang.String extractLink(java.lang.String):87:87 -> c
+    126:131:java.lang.String extractLink(java.lang.String):90:90 -> c
+    132:143:java.lang.String extractLink(java.lang.String):80:80 -> c
+    1:27:java.lang.String firstAttribute(java.lang.String,java.lang.String):456:456 -> d
+    28:31:java.lang.String firstAttribute(java.lang.String,java.lang.String):457:457 -> d
+    32:46:java.lang.String firstAttribute(java.lang.String,java.lang.String):458:458 -> d
+    1:6:java.lang.String firstMeta(java.lang.String,java.lang.String[]):439:439 -> e
+    7:14:java.lang.String firstMeta(java.lang.String,java.lang.String[]):440:440 -> e
+    15:18:java.lang.String firstMeta(java.lang.String,java.lang.String[]):441:441 -> e
+    19:24:java.lang.String firstMeta(java.lang.String,java.lang.String[]):442:442 -> e
+    25:30:java.lang.String firstMeta(java.lang.String,java.lang.String[]):443:443 -> e
+    31:36:java.lang.String firstMeta(java.lang.String,java.lang.String[]):444:444 -> e
+    37:43:java.lang.String firstMeta(java.lang.String,java.lang.String[]):446:446 -> e
+    44:49:java.lang.String firstMeta(java.lang.String,java.lang.String[]):447:447 -> e
+    50:58:java.lang.String firstMeta(java.lang.String,java.lang.String[]):448:448 -> e
+    59:75:java.lang.String decodeHtml(java.lang.String):473:473 -> e
+    59:75:java.lang.String firstMeta(java.lang.String,java.lang.String[]):448 -> e
+    1:5:java.lang.String normalizeMediaUrl(java.lang.String):413:413 -> f
+    6:11:java.lang.String normalizeMediaUrl(java.lang.String):416:416 -> f
+    12:19:java.lang.String normalizeMediaUrl(java.lang.String):417:417 -> f
+    20:25:java.lang.String normalizeMediaUrl(java.lang.String):418:418 -> f
+    26:33:java.lang.String normalizeMediaUrl(java.lang.String):419:419 -> f
+    34:41:java.lang.String normalizeMediaUrl(java.lang.String):420:420 -> f
+    42:54:java.lang.String normalizeMediaUrl(java.lang.String):421:421 -> f
+    55:62:java.lang.String normalizeMediaUrl(java.lang.String):422:422 -> f
+    63:68:java.lang.String normalizeMediaUrl(java.lang.String):424:424 -> f
+    69:72:java.lang.String normalizeMediaUrl(java.lang.String):429:429 -> f
+    73:77:java.lang.String normalizeMediaUrl(java.lang.String):431:431 -> f
+    78:89:java.lang.String normalizeMediaUrl(java.lang.String):432:432 -> f
+    1:2:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):241:242 -> g
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;La/t;)V"}
+    3:5:java.lang.String extractInitialState(java.lang.String):269:271 -> g
+    3:5:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):245 -> g
+    6:7:java.lang.String extractInitialState(java.lang.String):274:275 -> g
+    6:7:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):245 -> g
+    8:8:java.lang.String extractInitialState(java.lang.String):278:278 -> g
+    8:8:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):245 -> g
+    9:9:java.lang.String extractInitialState(java.lang.String):280:280 -> g
+    9:9:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):245 -> g
+    10:12:java.lang.String extractInitialState(java.lang.String):282:284 -> g
+    10:12:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):245 -> g
+    13:14:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):248:249 -> g
+    15:15:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):251:251 -> g
+    16:17:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):255:256 -> g
+    18:20:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):258:260 -> g
+    21:21:java.lang.String decodeJsonString(java.lang.String):463:463 -> g
+    21:21:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):260 -> g
+    22:22:java.lang.String decodeJsonString(java.lang.String):465:465 -> g
+    22:22:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):260 -> g
+    23:23:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):260:260 -> g
+    24:26:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):262:264 -> g
+    27:27:java.lang.String decodeHtml(java.lang.String):473:473 -> g
+    27:27:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):264 -> g
+    28:28:void parsePage(java.lang.String,com.lianqu.app.XhsResolver$PageData):264:264 -> g
+    3:10:java.lang.String recoverNoteUrl(java.lang.String):210:210 -> h
+    11:38:java.lang.String recoverNoteUrl(java.lang.String):211:211 -> h
+    1:1:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):290:290 -> i
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/Object;La/t;I)V"}
+    2:8:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):293:299 -> i
+    9:10:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):301:302 -> i
+    11:11:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):301:301 -> i
+    12:14:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):304:306 -> i
+    15:15:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):308:308 -> i
+    16:18:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):312:314 -> i
+    19:19:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):316:316 -> i
+    20:20:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):318:318 -> i
+    21:24:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):321:324 -> i
+    25:25:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):326:326 -> i
+    26:27:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):328:329 -> i
+    28:31:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):331:334 -> i
+    32:36:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):337:341 -> i
+    37:42:void walkJson(java.lang.Object,com.lianqu.app.XhsResolver$PageData,int):344:349 -> i
+com.lianqu.app.XhsResolver$1 -> a.r:
 # {"id":"sourceFile","fileName":"XhsResolver.java"}
-    1:4:int compare(java.lang.Object,java.lang.Object):406:406 -> compare
-    5:6:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):409:409 -> compare
-    5:6:int compare(java.lang.Object,java.lang.Object):406 -> compare
-    7:12:boolean com.lianqu.app.XhsResolver.isBackupHost(java.lang.String):425:425 -> compare
+    1:4:int compare(java.lang.Object,java.lang.Object):382:382 -> compare
+    5:6:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):385:385 -> compare
+    5:6:int compare(java.lang.Object,java.lang.Object):382 -> compare
+    7:12:boolean com.lianqu.app.XhsResolver.isBackupHost(java.lang.String):401:401 -> compare
     7:12:boolean com.lianqu.app.XhsResolver.access$100(java.lang.String):25 -> compare
-    7:12:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):409 -> compare
-    7:12:int compare(java.lang.Object,java.lang.Object):406 -> compare
-    13:34:boolean com.lianqu.app.XhsResolver.isBackupHost(java.lang.String):426:426 -> compare
+    7:12:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):385 -> compare
+    7:12:int compare(java.lang.Object,java.lang.Object):382 -> compare
+    13:34:boolean com.lianqu.app.XhsResolver.isBackupHost(java.lang.String):402:402 -> compare
     13:34:boolean com.lianqu.app.XhsResolver.access$100(java.lang.String):25 -> compare
-    13:34:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):409 -> compare
-    13:34:int compare(java.lang.Object,java.lang.Object):406 -> compare
-    35:36:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):409:409 -> compare
-    35:36:int compare(java.lang.Object,java.lang.Object):406 -> compare
-    37:40:boolean com.lianqu.app.XhsResolver.isBackupHost(java.lang.String):425:425 -> compare
+    13:34:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):385 -> compare
+    13:34:int compare(java.lang.Object,java.lang.Object):382 -> compare
+    35:36:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):385:385 -> compare
+    35:36:int compare(java.lang.Object,java.lang.Object):382 -> compare
+    37:40:boolean com.lianqu.app.XhsResolver.isBackupHost(java.lang.String):401:401 -> compare
     37:40:boolean com.lianqu.app.XhsResolver.access$100(java.lang.String):25 -> compare
-    37:40:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):409 -> compare
-    37:40:int compare(java.lang.Object,java.lang.Object):406 -> compare
-    41:54:boolean com.lianqu.app.XhsResolver.isBackupHost(java.lang.String):426:426 -> compare
+    37:40:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):385 -> compare
+    37:40:int compare(java.lang.Object,java.lang.Object):382 -> compare
+    41:54:boolean com.lianqu.app.XhsResolver.isBackupHost(java.lang.String):402:402 -> compare
     41:54:boolean com.lianqu.app.XhsResolver.access$100(java.lang.String):25 -> compare
-    41:54:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):409 -> compare
-    41:54:int compare(java.lang.Object,java.lang.Object):406 -> compare
-    55:61:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):409:409 -> compare
-    55:61:int compare(java.lang.Object,java.lang.Object):406 -> compare
-    62:78:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):413:413 -> compare
-    62:78:int compare(java.lang.Object,java.lang.Object):406 -> compare
-    79:87:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):417:417 -> compare
-    79:87:int compare(java.lang.Object,java.lang.Object):406 -> compare
-com.lianqu.app.XhsResolver$Candidate -> a.p:
+    41:54:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):385 -> compare
+    41:54:int compare(java.lang.Object,java.lang.Object):382 -> compare
+    55:61:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):385:385 -> compare
+    55:61:int compare(java.lang.Object,java.lang.Object):382 -> compare
+    62:78:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):389:389 -> compare
+    62:78:int compare(java.lang.Object,java.lang.Object):382 -> compare
+    79:87:int compare(com.lianqu.app.XhsResolver$Candidate,com.lianqu.app.XhsResolver$Candidate):393:393 -> compare
+    79:87:int compare(java.lang.Object,java.lang.Object):382 -> compare
+com.lianqu.app.XhsResolver$Candidate -> a.s:
 # {"id":"sourceFile","fileName":"XhsResolver.java"}
     java.lang.String url -> a
     int width -> b
     int height -> c
     int bitrate -> d
     long durationMs -> e
-    1:3:void <init>(java.lang.String,int,int,int,long):75:75 -> <init>
-    4:5:void <init>(java.lang.String,int,int,int,long):76:76 -> <init>
-    6:7:void <init>(java.lang.String,int,int,int,long):77:77 -> <init>
-    8:9:void <init>(java.lang.String,int,int,int,long):78:78 -> <init>
-    10:11:void <init>(java.lang.String,int,int,int,long):79:79 -> <init>
-    12:14:void <init>(java.lang.String,int,int,int,long):80:80 -> <init>
-com.lianqu.app.XhsResolver$PageData -> a.q:
+    1:3:void <init>(java.lang.String,int,int,int,long):50:50 -> <init>
+    4:5:void <init>(java.lang.String,int,int,int,long):51:51 -> <init>
+    6:7:void <init>(java.lang.String,int,int,int,long):52:52 -> <init>
+    8:9:void <init>(java.lang.String,int,int,int,long):53:53 -> <init>
+    10:11:void <init>(java.lang.String,int,int,int,long):54:54 -> <init>
+    12:14:void <init>(java.lang.String,int,int,int,long):55:55 -> <init>
+com.lianqu.app.XhsResolver$PageData -> a.t:
 # {"id":"sourceFile","fileName":"XhsResolver.java"}
     java.lang.String title -> a
     java.lang.String author -> b
@@ -1237,30 +1592,18 @@ com.lianqu.app.XhsResolver$PageData -> a.q:
     java.util.ArrayList candidates -> e
     java.util.Set seenUrls -> f
       # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/util/HashSet;"}
-    1:3:void <init>():84:84 -> <init>
-    1:3:void <init>(com.lianqu.app.XhsResolver$1):84 -> <init>
+    1:3:void <init>():59:59 -> <init>
+    1:3:void <init>(com.lianqu.app.XhsResolver$1):59 -> <init>
       # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
-    4:7:void <init>():85:85 -> <init>
-    4:7:void <init>(com.lianqu.app.XhsResolver$1):84 -> <init>
-    8:9:void <init>():86:86 -> <init>
-    8:9:void <init>(com.lianqu.app.XhsResolver$1):84 -> <init>
-    10:11:void <init>():87:87 -> <init>
-    10:11:void <init>(com.lianqu.app.XhsResolver$1):84 -> <init>
-    12:18:void <init>():89:89 -> <init>
-    12:18:void <init>(com.lianqu.app.XhsResolver$1):84 -> <init>
-    19:26:void <init>():90:90 -> <init>
-    19:26:void <init>(com.lianqu.app.XhsResolver$1):84 -> <init>
-com.lianqu.app.XhsResolver$ResolveException -> a.r:
+    4:7:void <init>():60:60 -> <init>
+    4:7:void <init>(com.lianqu.app.XhsResolver$1):59 -> <init>
+    8:9:void <init>():61:61 -> <init>
+    8:9:void <init>(com.lianqu.app.XhsResolver$1):59 -> <init>
+    10:11:void <init>():62:62 -> <init>
+    10:11:void <init>(com.lianqu.app.XhsResolver$1):59 -> <init>
+    12:18:void <init>():64:64 -> <init>
+    12:18:void <init>(com.lianqu.app.XhsResolver$1):59 -> <init>
+    19:26:void <init>():65:65 -> <init>
+    19:26:void <init>(com.lianqu.app.XhsResolver$1):59 -> <init>
+com.lianqu.app.XhsResolver$ResolveException -> a.u:
 # {"id":"sourceFile","fileName":"XhsResolver.java"}
-com.lianqu.app.XhsResolver$ResolvedVideo -> a.s:
-# {"id":"sourceFile","fileName":"XhsResolver.java"}
-    java.util.ArrayList videoUrls -> a
-    java.lang.String coverUrl -> b
-    java.lang.String title -> c
-    java.lang.String author -> d
-    int width -> e
-    int height -> f
-    long durationMs -> g
-    1:1:void <init>(java.lang.String,java.util.ArrayList,java.lang.String,java.lang.String,java.lang.String,int,int,long):49:49 -> <init>
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIJ)V"}
-    2:9:void <init>(java.lang.String,java.util.ArrayList,java.lang.String,java.lang.String,java.lang.String,int,int,long):51:58 -> <init>

@@ -16,6 +16,10 @@ final class Net {
     }
 
     static HttpURLConnection open(String rawUrl, boolean page) throws IOException {
+        return open(rawUrl, page, "https://www.xiaohongshu.com/");
+    }
+
+    static HttpURLConnection open(String rawUrl, boolean page, String referer) throws IOException {
         URL url = new URL(asHttps(rawUrl));
         if (!"https".equalsIgnoreCase(url.getProtocol())) {
             throw new IOException("仅允许 HTTPS 连接");
@@ -26,12 +30,21 @@ final class Net {
         connection.setInstanceFollowRedirects(false);
         connection.setRequestProperty("User-Agent", USER_AGENT);
         connection.setRequestProperty("Accept-Language", "zh-CN,zh;q=0.9");
-        connection.setRequestProperty("Referer", "https://www.xiaohongshu.com/");
+        connection.setRequestProperty("Referer", referer == null ? "https://www.xiaohongshu.com/" : referer);
         if (page) {
             connection.setRequestProperty("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
             connection.setRequestProperty("Accept-Encoding", "gzip");
         } else {
             connection.setRequestProperty("Accept", "video/mp4,video/*,image/*,*/*;q=0.8");
+        }
+        return connection;
+    }
+
+    static HttpURLConnection openApi(String rawUrl, String referer, String cookie) throws IOException {
+        HttpURLConnection connection = open(rawUrl, false, referer);
+        connection.setRequestProperty("Accept", "application/json, text/plain, */*");
+        if (cookie != null && !cookie.isEmpty()) {
+            connection.setRequestProperty("Cookie", cookie);
         }
         return connection;
     }

@@ -48,7 +48,7 @@ public final class MainActivity extends Activity {
 
     private final ExecutorService resolverExecutor = Executors.newSingleThreadExecutor();
     private final ExecutorService imageExecutor = Executors.newSingleThreadExecutor();
-    private final XhsResolver resolver = new XhsResolver();
+    private final VideoResolver resolver = new VideoResolver(this);
 
     private ScrollView scrollView;
     private EditText linkInput;
@@ -68,7 +68,7 @@ public final class MainActivity extends Activity {
     private TextView emptyHistoryText;
     private LinearLayout historyContainer;
 
-    private XhsResolver.ResolvedVideo currentVideo;
+    private ResolvedVideo currentVideo;
     private Uri completedUri;
     private String lastAutoLink = "";
     private boolean resolving;
@@ -142,9 +142,9 @@ public final class MainActivity extends Activity {
             @Override
             public void onClick(View view) {
                 String text = readClipboard();
-                String link = XhsResolver.extractLink(text);
+                String link = VideoResolver.extractLink(text);
                 if (link == null) {
-                    toast("剪贴板中没有小红书链接");
+                    toast("剪贴板中没有小红书或 B站链接");
                     return;
                 }
                 linkInput.setText(link);
@@ -215,11 +215,11 @@ public final class MainActivity extends Activity {
             return;
         }
         CharSequence shared = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
-        String link = XhsResolver.extractLink(shared == null ? null : shared.toString());
+        String link = VideoResolver.extractLink(shared == null ? null : shared.toString());
         intent.setAction(Intent.ACTION_MAIN);
         intent.removeExtra(Intent.EXTRA_TEXT);
         if (link == null) {
-            toast("分享内容中没有小红书链接");
+            toast("分享内容中没有小红书或 B站链接");
             return;
         }
         linkInput.setText(link);
@@ -231,7 +231,7 @@ public final class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (!resolving && !VideoDownloadService.isRunning()) {
-            String link = XhsResolver.extractLink(readClipboard());
+            String link = VideoResolver.extractLink(readClipboard());
             if (link != null && !link.equals(lastAutoLink)) {
                 lastAutoLink = link;
                 linkInput.setText(link);
@@ -281,11 +281,11 @@ public final class MainActivity extends Activity {
             toast("当前视频下载完成后即可解析新链接");
             return;
         }
-        final String link = XhsResolver.extractLink(text);
+        final String link = VideoResolver.extractLink(text);
         if (link == null) {
             resultCard.setVisibility(View.GONE);
             progressGroup.setVisibility(View.GONE);
-            setStatus("没有找到有效的小红书链接，请重新复制完整分享文字或链接", true);
+            setStatus("没有找到小红书或 B站链接，请重新复制完整分享文字", true);
             return;
         }
         final int generation = ++resolveGeneration;
@@ -307,7 +307,7 @@ public final class MainActivity extends Activity {
             @Override
             public void run() {
                 try {
-                    final XhsResolver.ResolvedVideo video = resolver.resolve(link);
+                    final ResolvedVideo video = resolver.resolve(link);
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
@@ -330,7 +330,7 @@ public final class MainActivity extends Activity {
         });
     }
 
-    private void showResolvedVideo(XhsResolver.ResolvedVideo video) {
+    private void showResolvedVideo(ResolvedVideo video) {
         resolving = false;
         currentVideo = video;
         parseButton.setEnabled(true);
@@ -364,8 +364,11 @@ public final class MainActivity extends Activity {
         setStatus(message, true);
     }
 
-    private String buildVideoMeta(XhsResolver.ResolvedVideo video) {
+    private String buildVideoMeta(ResolvedVideo video) {
         StringBuilder meta = new StringBuilder();
+        if (!video.platform.isEmpty()) {
+            meta.append(video.platform).append("  ·  ");
+        }
         int shortSide = Math.min(video.width, video.height);
         if (shortSide >= 2160) {
             meta.append("4K 视频");
@@ -505,7 +508,8 @@ public final class MainActivity extends Activity {
         progressText.setText("0%");
         setStatus("正在启动后台下载…", false);
         try {
-            VideoDownloadService.start(this, currentVideo.title, currentVideo.videoUrls);
+            VideoDownloadService.start(this, currentVideo.title, currentVideo.videoUrls,
+                    currentVideo.referer);
         } catch (RuntimeException error) {
             downloadButton.setEnabled(true);
             parseButton.setEnabled(true);

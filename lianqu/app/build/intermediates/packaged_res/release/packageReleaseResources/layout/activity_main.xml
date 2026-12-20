@@ -49,7 +49,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
-                    android:text="小红书公开视频下载"
+                    android:text="小红书 · B站 公开视频下载"
                     android:textColor="@color/secondary"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -94,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="13dp"
                 android:lineSpacingExtra="2dp"
-                android:text="复制小红书分享链接后打开链取，自动识别并解析；也可以直接分享到本应用。"
+                android:text="复制小红书或 B站的分享链接后打开链取，自动识别并解析；也可以直接分享到本应用。"
                 android:textColor="#BFC1CC"
                 android:textSize="14sp" />
         </LinearLayout>
@@ -145,7 +145,7 @@
                 android:layout_marginTop="14dp"
                 android:background="@drawable/bg_input"
                 android:gravity="top|start"
-                android:hint="粘贴分享文字或链接，例如：\nhttps://xhslink.com/…"
+                android:hint="粘贴分享文字或链接，例如：\nhttps://xhslink.com/…\nhttps://b23.tv/…"
                 android:importantForAutofill="no"
                 android:inputType="textMultiLine|textUri"
                 android:maxLength="1200"
@@ -176,7 +176,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:lineSpacingExtra="2dp"
-                android:text="仅支持无需登录即可访问的公开视频"
+                android:text="支持小红书与 B站的公开视频，无需登录"
                 android:textColor="@color/secondary"
                 android:textSize="13sp" />
 

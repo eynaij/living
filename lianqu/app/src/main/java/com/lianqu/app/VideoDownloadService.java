@@ -44,6 +44,7 @@ public final class VideoDownloadService extends Service {
 
     private static final String EXTRA_VIDEO_URLS = "video_urls";
     private static final String EXTRA_VIDEO_URL = "video_url";
+    private static final String EXTRA_REFERER = "referer";
     private static final String CHANNEL_ID = "video_downloads";
     private static final int NOTIFICATION_ID = 4101;
     private static final String TAG = "VideoDownload";
@@ -56,11 +57,13 @@ public final class VideoDownloadService extends Service {
     private String activeTitle = "";
     private Uri activeOutput;
     private String savedHint = "已保存到 视频 / 链取";
+    private String referer = "https://www.xiaohongshu.com/";
 
-    static void start(Context context, String title, ArrayList<String> urls) {
+    static void start(Context context, String title, ArrayList<String> urls, String referer) {
         Intent intent = new Intent(context, VideoDownloadService.class);
         intent.putExtra(EXTRA_TITLE, title);
         intent.putStringArrayListExtra(EXTRA_VIDEO_URLS, urls);
+        intent.putExtra(EXTRA_REFERER, referer);
         if (Build.VERSION.SDK_INT >= 26) {
             context.startForegroundService(intent);
         } else {
@@ -104,6 +107,10 @@ public final class VideoDownloadService extends Service {
             String single = intent.getStringExtra(EXTRA_VIDEO_URL);
             if (single != null && !single.trim().isEmpty()) {
                 urls.add(single);
+            }
+            String providedReferer = intent.getStringExtra(EXTRA_REFERER);
+            if (providedReferer != null && !providedReferer.trim().isEmpty()) {
+                referer = providedReferer;
             }
             activeTitle = intent.getStringExtra(EXTRA_TITLE);
         }
@@ -260,7 +267,7 @@ public final class VideoDownloadService extends Service {
             if (!"https".equalsIgnoreCase(url.getProtocol())) {
                 throw new DownloadException("视频地址不是安全连接，已停止下载");
             }
-            HttpURLConnection connection = Net.open(url.toString(), false);
+            HttpURLConnection connection = Net.open(url.toString(), false, referer);
             int status = connection.getResponseCode();
             if (status >= 300 && status < 400) {
                 String location = connection.getHeaderField("Location");

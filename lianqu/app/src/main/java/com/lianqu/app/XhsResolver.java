@@ -34,31 +34,6 @@ final class XhsResolver {
     private static final Pattern RAW_URL_PATTERN = Pattern.compile("(?i)https?://[^\\s\"'<>\\\\]+");
     private static final String[] VIDEO_KEYS = {"masterUrl", "videoUrl", "playUrl", "playAddr", "url"};
 
-    static final class ResolvedVideo {
-        final String sourceUrl;
-        final String videoUrl;
-        final ArrayList<String> videoUrls;
-        final String coverUrl;
-        final String title;
-        final String author;
-        final int width;
-        final int height;
-        final long durationMs;
-
-        ResolvedVideo(String sourceUrl, ArrayList<String> videoUrls, String coverUrl, String title,
-                      String author, int width, int height, long durationMs) {
-            this.sourceUrl = sourceUrl;
-            this.videoUrls = videoUrls;
-            this.videoUrl = videoUrls.isEmpty() ? "" : videoUrls.get(0);
-            this.coverUrl = coverUrl;
-            this.title = title;
-            this.author = author;
-            this.width = width;
-            this.height = height;
-            this.durationMs = durationMs;
-        }
-    }
-
     static final class ResolveException extends Exception {
         ResolveException(String message) {
             super(message);
@@ -190,6 +165,7 @@ final class XhsResolver {
                         Candidate best = ordered.get(0);
                         return new ResolvedVideo(url.toString(), urls,
                                 normalizeMediaUrl(data.cover), cleanTitle(data.title), data.author,
+                                "小红书", "https://www.xiaohongshu.com/",
                                 best.width, best.height,
                                 best.durationMs > 0 ? best.durationMs : data.durationMs);
                     }
