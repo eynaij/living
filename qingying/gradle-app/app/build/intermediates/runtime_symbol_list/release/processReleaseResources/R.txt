@@ -61,6 +61,8 @@ int id surface 0x7f030024
 int id thumb 0x7f030025
 int id time 0x7f030026
 int id title 0x7f030027
+int id volumePanel 0x7f030028
+int id volumeProgress 0x7f030029
 int layout activity_main 0x7f040000
 int layout activity_player 0x7f040001
 int layout activity_video_list 0x7f040002

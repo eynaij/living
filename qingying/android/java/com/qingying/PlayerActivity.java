@@ -33,6 +33,7 @@ import android.view.WindowManager;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -118,11 +119,14 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private int scrubTargetMs;
 
     private AudioManager audioManager;
+    private View volumePanel;
+    private ProgressBar volumeProgress;
     private boolean adjustingVolume;
     private int volumeStart;
     private int volumeMax;
 
     private final Runnable hideBadge = () -> badge.setVisibility(View.GONE);
+    private final Runnable hideVolumePanel = () -> volumePanel.setVisibility(View.GONE);
 
     private final Runnable hideControls = () -> {
         if (player != null && player.isPlaying() && !boosting && !rewinding) {
@@ -207,6 +211,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         surface = findViewById(R.id.surface);
         controls = findViewById(R.id.controls);
         badge = findViewById(R.id.badge);
+        volumePanel = findViewById(R.id.volumePanel);
+        volumeProgress = findViewById(R.id.volumeProgress);
         titleView = findViewById(R.id.title);
         timeView = findViewById(R.id.time);
         playView = findViewById(R.id.playBtn);
@@ -803,6 +809,12 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                     adjustingVolume = true;
                     volumeMax = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
                     volumeStart = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+                    volumeProgress.setMax(volumeMax);
+                    volumeProgress.setProgress(volumeStart);
+                    volumePanel.setVisibility(View.VISIBLE);
+                    ui.removeCallbacks(hideVolumePanel);
+                    ui.removeCallbacks(hideBadge);
+                    badge.setVisibility(View.GONE);
                     cancelLongPress();
                     cancelPendingTap();
                 }
@@ -874,7 +886,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         }
     }
 
-    /** 右侧竖滑：上滑增大音量、下滑减小，滑动屏幕高度的 80% 覆盖完整音量范围。 */
+    /** 右侧竖滑：上滑增大音量、下滑减小，进度条随实际音量实时变化。 */
     private void updateVolume(View view, float dy) {
         if (volumeMax <= 0) return;
         int height = Math.max(1, view.getHeight());
@@ -882,14 +894,15 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         int target = Math.max(0, Math.min(volumeMax, volumeStart + delta));
         audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, target, 0);
         int actual = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
-        showBadge("音量 " + Math.round(actual * 100f / volumeMax) + "%", 0);
+        volumeProgress.setProgress(actual);
+        volumePanel.setVisibility(View.VISIBLE);
+        ui.removeCallbacks(hideVolumePanel);
     }
 
     private void finishVolumeGesture() {
         adjustingVolume = false;
-        int current = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
-        int percent = volumeMax <= 0 ? 0 : Math.round(current * 100f / volumeMax);
-        showBadge("音量 " + percent + "%", 700);
+        ui.removeCallbacks(hideVolumePanel);
+        ui.postDelayed(hideVolumePanel, 700);
     }
 
     /** 单击延迟判定：300ms 内再来一次点击即为双击，切换播放/暂停。 */

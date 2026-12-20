@@ -65,6 +65,8 @@
 @com.qingying:id/thumb : reachable=true
 @com.qingying:id/time : reachable=true
 @com.qingying:id/title : reachable=true
+@com.qingying:id/volumePanel : reachable=true
+@com.qingying:id/volumeProgress : reachable=true
 @com.qingying:layout/activity_main : reachable=true
     @com.qingying:color/bg
     @com.qingying:color/text
@@ -153,6 +155,8 @@ The root reachable resources are:
  id:thumb:2130903077
  id:time:2130903078
  id:title:2130903079
+ id:volumePanel:2130903080
+ id:volumeProgress:2130903081
  layout:activity_main:2130968576
  layout:activity_player:2130968577
  layout:activity_video_list:2130968578
