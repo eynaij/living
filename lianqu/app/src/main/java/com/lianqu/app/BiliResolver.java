@@ -24,7 +24,12 @@ final class BiliResolver {
             "(?i)(?:https?://)?(?:www\\.|m\\.)?(?:b23\\.tv|bilibili\\.com)/[A-Za-z0-9\\-._~:/?#\\[\\]@!$&'()*+,;=%]+");
     private static final Pattern BV_PATTERN = Pattern.compile("(BV[0-9A-Za-z]{10})");
     private static final Pattern AV_PATTERN = Pattern.compile("(?i)av(\\d+)");
-    private static final int[] QUALITY_ORDER = {64, 32, 16};
+    private static final int[] QUALITY_ORDER = {80, 64, 32, 16};
+
+    private static final class PlayResult {
+        final ArrayList<String> urls = new ArrayList<>();
+        int quality;
+    }
 
     private final Context context;
 
@@ -103,21 +108,29 @@ final class BiliResolver {
                 }
             }
             JSONObject dimension = part.optJSONObject("dimension");
-            int width = dimension == null ? 0 : dimension.optInt("width", 0);
-            int height = dimension == null ? 0 : dimension.optInt("height", 0);
+            int dimensionWidth = dimension == null ? 0 : dimension.optInt("width", 0);
+            int dimensionHeight = dimension == null ? 0 : dimension.optInt("height", 0);
 
-            ArrayList<String> urls = new ArrayList<>();
+            // 网页版接口给出的地址常带 IP 签名，在移动网络换出口后会 403；
+            // 优先用 html5 通道取音视频合一的 mp4，再退回标准通道。
+            PlayResult play = null;
             for (int quality : QUALITY_ORDER) {
-                urls.addAll(playUrls(realBvid, aid, cid, quality));
-                if (!urls.isEmpty()) {
+                play = playUrls(realBvid, aid, cid, quality, true);
+                if (!play.urls.isEmpty()) {
                     break;
                 }
             }
-            if (urls.isEmpty()) {
+            if (play == null || play.urls.isEmpty()) {
+                play = playUrls(realBvid, aid, cid, 64, false);
+            }
+            if (play.urls.isEmpty()) {
                 throw new XhsResolver.ResolveException(
                         "这个视频没有公开的完整音视频地址，可能仅提供会员清晰度或已限制访问");
             }
-            return new ResolvedVideo(pageUrl, urls, cover, title, author,
+            int resolvedHeight = heightOf(play.quality);
+            int width = resolvedHeight > 0 ? resolvedHeight * 16 / 9 : dimensionWidth;
+            int height = resolvedHeight > 0 ? resolvedHeight : dimensionHeight;
+            return new ResolvedVideo(pageUrl, play.urls, cover, title, author,
                     "B站", REFERER, width, height, durationMs);
         } catch (XhsResolver.ResolveException error) {
             throw error;
@@ -129,37 +142,76 @@ final class BiliResolver {
         }
     }
 
-    private ArrayList<String> playUrls(String bvid, String aid, String cid, int quality) {
-        ArrayList<String> urls = new ArrayList<>();
+    private PlayResult playUrls(String bvid, String aid, String cid, int quality, boolean html5) {
+        PlayResult result = new PlayResult();
         StringBuilder api = new StringBuilder("https://api.bilibili.com/x/player/playurl?")
                 .append(bvid == null || bvid.isEmpty() ? "aid=" + aid : "bvid=" + bvid)
                 .append("&cid=").append(cid)
                 .append("&qn=").append(quality)
                 .append("&fnval=0&fnver=0&fourk=0");
+        if (html5) {
+            api.append("&platform=html5&high_quality=1");
+        }
         try {
             JSONObject response = requestJson(api.toString());
             JSONObject data = response.optJSONObject("data");
             if (data == null) {
-                return urls;
+                return result;
             }
+            result.quality = data.optInt("quality", 0);
             JSONArray durl = data.optJSONArray("durl");
             if (durl == null) {
-                return urls;
+                return result;
             }
             for (int i = 0; i < durl.length(); i++) {
                 JSONObject item = durl.optJSONObject(i);
                 if (item == null) {
                     continue;
                 }
-                String url = Net.asHttps(item.optString("url", ""));
-                if (!url.isEmpty() && !urls.contains(url)) {
-                    urls.add(url);
+                addUrl(result, item.optString("url", ""));
+                JSONArray backups = item.optJSONArray("backup_url");
+                if (backups != null) {
+                    for (int b = 0; b < backups.length(); b++) {
+                        addUrl(result, backups.optString(b, ""));
+                    }
                 }
             }
         } catch (Exception error) {
-            Log.d(TAG, "playurl qn=" + quality + " unavailable: " + error.getMessage());
+            Log.d(TAG, "playurl qn=" + quality + " html5=" + html5 + " 不可用: " + error.getMessage());
         }
-        return urls;
+        return result;
+    }
+
+    private static void addUrl(PlayResult result, String rawUrl) {
+        String url = Net.asHttps(rawUrl);
+        if (!url.isEmpty() && !result.urls.contains(url)) {
+            result.urls.add(url);
+        }
+    }
+
+    private static int heightOf(int quality) {
+        switch (quality) {
+            case 127:
+            case 126:
+            case 125:
+            case 120:
+                return 4320;
+            case 116:
+                return 2160;
+            case 112:
+                return 1080;
+            case 80:
+                return 1080;
+            case 74:
+            case 64:
+                return 720;
+            case 32:
+                return 480;
+            case 16:
+                return 360;
+            default:
+                return 0;
+        }
     }
 
     private JSONObject requestJson(String apiUrl) throws Exception {

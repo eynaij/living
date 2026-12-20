@@ -59,6 +59,9 @@ com.lianqu.app.VideoDownloadService:
 com.lianqu.app.XhsResolver:
     private static final int MAX_REDIRECTS
     private static final java.lang.String TAG
+com.lianqu.app.BiliResolver$1
+com.lianqu.app.BiliResolver:
+    public static void addUrl(com.lianqu.app.BiliResolver$PlayResult,java.lang.String)
 com.lianqu.app.HistoryStore:
     public static android.content.SharedPreferences preferences(android.content.Context)
 com.lianqu.app.MainActivity$2:
