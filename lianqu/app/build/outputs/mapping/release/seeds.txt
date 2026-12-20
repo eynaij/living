@@ -1,0 +1,4 @@
+com.lianqu.app.MainActivity
+com.lianqu.app.VideoDownloadService
+com.lianqu.app.MainActivity: MainActivity()
+com.lianqu.app.VideoDownloadService: VideoDownloadService()

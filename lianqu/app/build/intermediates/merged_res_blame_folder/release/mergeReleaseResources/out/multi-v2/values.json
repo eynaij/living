@@ -1,0 +1,62 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.lianqu.app-mergeReleaseResources-2:/values/values.xml",
+            "map": [
+                {
+                    "source": "/workspace/lianqu/app/src/main/res/values/strings.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,95",
+                        "endColumns": "39,53",
+                        "endOffsets": "90,144"
+                    },
+                    "to": {
+                        "startLines": "11,12",
+                        "startColumns": "4,4",
+                        "startOffsets": "441,481",
+                        "endColumns": "39,53",
+                        "endOffsets": "476,530"
+                    }
+                },
+                {
+                    "source": "/workspace/lianqu/app/src/main/res/values/styles.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "10",
+                        "endColumns": "12",
+                        "endOffsets": "602"
+                    },
+                    "to": {
+                        "startLines": "13",
+                        "startColumns": "4",
+                        "startOffsets": "535",
+                        "endLines": "21",
+                        "endColumns": "12",
+                        "endOffsets": "1082"
+                    }
+                },
+                {
+                    "source": "/workspace/lianqu/app/src/main/res/values/colors.xml",
+                    "from": {
+                        "startLines": "7,8,5,2,3,4,6,9,10",
+                        "startColumns": "4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "273,318,191,55,97,144,229,359,401",
+                        "endColumns": "44,40,37,41,46,46,43,41,39",
+                        "endOffsets": "313,354,224,92,139,186,268,396,436"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8,9,10",
+                        "startColumns": "4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,100,141,179,221,268,315,359,401",
+                        "endColumns": "44,40,37,41,46,46,43,41,39",
+                        "endOffsets": "95,136,174,216,263,310,354,396,436"
+                    }
+                }
+            ]
+        }
+    ]
+}

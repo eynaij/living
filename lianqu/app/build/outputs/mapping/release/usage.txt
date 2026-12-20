@@ -1,0 +1,71 @@
+com.lianqu.app.HistoryStore:
+    private static final java.lang.String KEY_ITEMS
+    private static final int MAX_ITEMS
+    private static final java.lang.String PREFS
+    private void <init>()
+com.lianqu.app.MainActivity:
+    private static final int REQUEST_STORAGE
+com.lianqu.app.Net:
+    static final java.lang.String USER_AGENT
+    private void <init>()
+com.lianqu.app.R$color:
+    public static int border
+    public static int ink
+    public static int primary
+    public static int primary_soft
+    public static int white
+    private void <init>()
+com.lianqu.app.R$drawable:
+    public static int bg_badge
+    public static int bg_button_primary
+    public static int bg_button_soft
+    public static int bg_card
+    public static int bg_hero
+    public static int bg_input
+    public static int bg_thumbnail
+    public static int ic_launcher_foreground
+    private void <init>()
+com.lianqu.app.R$id:
+    private void <init>()
+com.lianqu.app.R$layout:
+    private void <init>()
+com.lianqu.app.R$mipmap
+com.lianqu.app.R$string:
+    public static int app_name
+    private void <init>()
+com.lianqu.app.R$style
+com.lianqu.app.R
+com.lianqu.app.VideoDownloadService:
+    static final java.lang.String ACTION_UPDATE
+    private static final java.lang.String CHANNEL_ID
+    static final java.lang.String EXTRA_BYTES
+    static final java.lang.String EXTRA_MESSAGE
+    static final java.lang.String EXTRA_PROGRESS
+    static final java.lang.String EXTRA_STATUS
+    static final java.lang.String EXTRA_TITLE
+    static final java.lang.String EXTRA_TOTAL
+    static final java.lang.String EXTRA_URI
+    private static final java.lang.String EXTRA_VIDEO_URL
+    private static final int NOTIFICATION_ID
+    static final int STATUS_ERROR
+    static final int STATUS_RUNNING
+    static final int STATUS_SUCCESS
+    private static final java.lang.String TAG
+com.lianqu.app.XhsResolver:
+    private static final int MAX_REDIRECTS
+    private static final java.lang.String TAG
+com.lianqu.app.HistoryStore:
+    public static android.content.SharedPreferences preferences(android.content.Context)
+com.lianqu.app.MainActivity$2:
+    public final synthetic com.lianqu.app.MainActivity this$0
+com.lianqu.app.R$color
+com.lianqu.app.R$drawable
+com.lianqu.app.R$id
+com.lianqu.app.R$layout
+com.lianqu.app.R$string
+com.lianqu.app.VideoDownloadService:
+    public final void showFinalNotification(java.lang.String,java.lang.String)
+com.lianqu.app.XhsResolver$1:
+    public static int compare()
+com.lianqu.app.XhsResolver$ResolvedVideo:
+    public final java.lang.String sourceUrl

@@ -1,0 +1,54 @@
+[
+    {
+        "merged": "com.lianqu.app-release-5:/drawable_bg_button_soft.xml.flat",
+        "source": "com.lianqu.app-main-6:/drawable/bg_button_soft.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.lianqu.app-main-6:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/drawable_bg_badge.xml.flat",
+        "source": "com.lianqu.app-main-6:/drawable/bg_badge.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/drawable_bg_card.xml.flat",
+        "source": "com.lianqu.app-main-6:/drawable/bg_card.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/drawable_bg_thumbnail.xml.flat",
+        "source": "com.lianqu.app-main-6:/drawable/bg_thumbnail.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/drawable_ic_download.xml.flat",
+        "source": "com.lianqu.app-main-6:/drawable/ic_download.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/drawable_bg_hero.xml.flat",
+        "source": "com.lianqu.app-main-6:/drawable/bg_hero.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/layout_row_history.xml.flat",
+        "source": "com.lianqu.app-main-6:/layout/row_history.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/layout_activity_main.xml.flat",
+        "source": "com.lianqu.app-main-6:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/drawable_bg_button_primary.xml.flat",
+        "source": "com.lianqu.app-main-6:/drawable/bg_button_primary.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/mipmap_ic_launcher.xml.flat",
+        "source": "com.lianqu.app-main-6:/mipmap/ic_launcher.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.lianqu.app-main-6:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.lianqu.app-release-5:/drawable_bg_input.xml.flat",
+        "source": "com.lianqu.app-main-6:/drawable/bg_input.xml"
+    }
+]
