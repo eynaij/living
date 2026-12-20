@@ -36,6 +36,7 @@ final class XhsResolver {
     static final class ResolvedVideo {
         final String sourceUrl;
         final String videoUrl;
+        final ArrayList<String> videoUrls;
         final String coverUrl;
         final String title;
         final String author;
@@ -43,10 +44,11 @@ final class XhsResolver {
         final int height;
         final long durationMs;
 
-        ResolvedVideo(String sourceUrl, String videoUrl, String coverUrl, String title,
+        ResolvedVideo(String sourceUrl, ArrayList<String> videoUrls, String coverUrl, String title,
                       String author, int width, int height, long durationMs) {
             this.sourceUrl = sourceUrl;
-            this.videoUrl = videoUrl;
+            this.videoUrls = videoUrls;
+            this.videoUrl = videoUrls.isEmpty() ? "" : videoUrls.get(0);
             this.coverUrl = coverUrl;
             this.title = title;
             this.author = author;
@@ -124,6 +126,7 @@ final class XhsResolver {
         ArrayList<Candidate> candidates = new ArrayList<>();
         PageData data = new PageData();
         String currentUrl = link;
+        boolean triedVariant = false;
         try {
             for (int redirect = 0; redirect <= MAX_REDIRECTS; redirect++) {
                 URL url = new URL(Net.asHttps(currentUrl));
@@ -145,7 +148,13 @@ final class XhsResolver {
                         throw new ResolveException("笔记不存在、已删除，或当前未公开访问");
                     }
                     if (status == 401 || status == 403 || status == 412 || status == 461) {
-                        throw new ResolveException("小红书要求验证或暂时限制访问，请稍后再试");
+                        String variant = exploreVariant(url.toString());
+                        if (!triedVariant && variant != null) {
+                            triedVariant = true;
+                            currentUrl = variant;
+                            continue;
+                        }
+                        throw new ResolveException("小红书要求验证或暂时限制访问（HTTP " + status + "），请稍后再试");
                     }
                     if (status != 200) {
                         throw new ResolveException("小红书页面暂时无法访问（HTTP " + status + "）");
@@ -157,18 +166,36 @@ final class XhsResolver {
                     }
                     parsePage(html, data);
                     if (!data.candidates.isEmpty()) {
-                        Candidate best = chooseBest(data.candidates);
-                        String title = cleanTitle(data.title);
-                        return new ResolvedVideo(url.toString(), best.url,
-                                normalizeMediaUrl(data.cover), title, data.author,
+                        ArrayList<Candidate> ordered = orderCandidates(data.candidates);
+                        ArrayList<String> urls = new ArrayList<>();
+                        for (Candidate candidate : ordered) {
+                            if (!urls.contains(candidate.url)) {
+                                urls.add(candidate.url);
+                            }
+                        }
+                        Candidate best = ordered.get(0);
+                        return new ResolvedVideo(url.toString(), urls,
+                                normalizeMediaUrl(data.cover), cleanTitle(data.title), data.author,
                                 best.width, best.height,
                                 best.durationMs > 0 ? best.durationMs : data.durationMs);
                     }
                     if (requiresVerification(html)) {
+                        String variant = exploreVariant(url.toString());
+                        if (!triedVariant && variant != null) {
+                            triedVariant = true;
+                            currentUrl = variant;
+                            continue;
+                        }
                         throw new ResolveException("页面要求登录或安全验证。链取不会绕过验证，请换一条公开链接或稍后重试");
                     }
                     if (containsUnavailable(html)) {
                         throw new ResolveException("这条笔记当前不可公开访问，可能已删除或仅部分用户可见");
+                    }
+                    String variant = exploreVariant(url.toString());
+                    if (!triedVariant && variant != null) {
+                        triedVariant = true;
+                        currentUrl = variant;
+                        continue;
                     }
                     throw new ResolveException("页面中没有公开视频。它可能是图文笔记，或页面结构已更新");
                 } finally {
@@ -186,6 +213,32 @@ final class XhsResolver {
         } catch (Exception error) {
             Log.w(TAG, "Page resolve failed", error);
             throw new ResolveException("暂时无法识别这条笔记，请确认链接公开可访问后重试");
+        }
+    }
+
+    private static String exploreVariant(String rawUrl) {
+        try {
+            URL url = new URL(rawUrl);
+            String path = url.getPath();
+            String noteId = null;
+            for (String marker : new String[]{"/discovery/item/", "/explore/"}) {
+                int index = path.indexOf(marker);
+                if (index >= 0) {
+                    noteId = path.substring(index + marker.length());
+                    int slash = noteId.indexOf('/');
+                    if (slash >= 0) {
+                        noteId = noteId.substring(0, slash);
+                    }
+                    break;
+                }
+            }
+            if (noteId == null || noteId.isEmpty() || path.startsWith("/explore/")) {
+                return null;
+            }
+            String query = url.getQuery();
+            return "https://www.xiaohongshu.com/explore/" + noteId + (query == null ? "" : "?" + query);
+        } catch (Exception error) {
+            return null;
         }
     }
 
@@ -242,6 +295,23 @@ final class XhsResolver {
         }
         if (value instanceof JSONObject) {
             JSONObject object = (JSONObject) value;
+            if (object.has("noteId")) {
+                String title = object.optString("title", "").trim();
+                String desc = object.optString("desc", "").trim();
+                data.title = !title.isEmpty() ? title : desc;
+                JSONObject user = object.optJSONObject("user");
+                if (user != null) {
+                    data.author = user.optString("nickName",
+                            user.optString("nickname", data.author));
+                }
+                if (data.cover.isEmpty()) {
+                    JSONArray images = object.optJSONArray("imageList");
+                    JSONObject first = images == null ? null : images.optJSONObject(0);
+                    if (first != null) {
+                        data.cover = first.optString("url", "");
+                    }
+                }
+            }
             if (object.has("video")) {
                 if (data.title.isEmpty() || "小红书".equals(data.title)) {
                     data.title = object.optString("title", object.optString("desc", data.title));
@@ -310,16 +380,29 @@ final class XhsResolver {
         }
     }
 
-    private static Candidate chooseBest(ArrayList<Candidate> values) {
+    private static ArrayList<Candidate> orderCandidates(ArrayList<Candidate> values) {
         ArrayList<Candidate> candidates = new ArrayList<>(values);
         Collections.sort(candidates, new Comparator<Candidate>() {
             @Override
             public int compare(Candidate left, Candidate right) {
+                int host = Boolean.compare(isBackupHost(left.url), isBackupHost(right.url));
+                if (host != 0) {
+                    return host;
+                }
                 int quality = Integer.compare(right.width * right.height, left.width * left.height);
-                return quality != 0 ? quality : Integer.compare(right.bitrate, left.bitrate);
+                if (quality != 0) {
+                    return quality;
+                }
+                return Integer.compare(right.bitrate, left.bitrate);
             }
         });
-        return candidates.get(0);
+        int limit = Math.min(candidates.size(), 6);
+        return new ArrayList<>(candidates.subList(0, limit));
+    }
+
+    private static boolean isBackupHost(String url) {
+        String lower = url.toLowerCase(Locale.ROOT);
+        return lower.contains("sns-bak") || lower.contains("sns-bak-v");
     }
 
     private static long normalizeDuration(long value) {
@@ -333,7 +416,11 @@ final class XhsResolver {
         if (rawUrl == null) {
             return "";
         }
-        String value = decodeHtml(rawUrl.trim());
+        String value = rawUrl.trim()
+                .replace("&amp;", "&")
+                .replace("&#38;", "&")
+                .replace("\\/", "/")
+                .replace("\\u002F", "/");
         if (value.regionMatches(true, 0, "http%3A", 0, 7)
                 || value.regionMatches(true, 0, "https%3A", 0, 8)) {
             try {

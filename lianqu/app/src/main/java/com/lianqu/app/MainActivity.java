@@ -159,6 +159,18 @@ public final class MainActivity extends Activity {
                 requestDownload();
             }
         });
+        statusText.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View view) {
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (clipboard == null) {
+                    return false;
+                }
+                clipboard.setPrimaryClip(ClipData.newPlainText("链取提示", statusText.getText()));
+                toast("提示内容已复制");
+                return true;
+            }
+        });
         playButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -367,6 +379,9 @@ public final class MainActivity extends Activity {
         if (!video.author.isEmpty()) {
             meta.append("  ·  @").append(video.author);
         }
+        if (video.videoUrls.size() > 1) {
+            meta.append("  ·  ").append(video.videoUrls.size()).append(" 条备用线路");
+        }
         return meta.toString();
     }
 
@@ -483,7 +498,7 @@ public final class MainActivity extends Activity {
         progressText.setText("0%");
         setStatus("正在启动后台下载…", false);
         try {
-            VideoDownloadService.start(this, currentVideo.title, currentVideo.videoUrl);
+            VideoDownloadService.start(this, currentVideo.title, currentVideo.videoUrls);
         } catch (RuntimeException error) {
             downloadButton.setEnabled(true);
             parseButton.setEnabled(true);

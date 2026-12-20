@@ -46,6 +46,7 @@ com.lianqu.app.VideoDownloadService:
     static final java.lang.String EXTRA_TOTAL
     static final java.lang.String EXTRA_URI
     private static final java.lang.String EXTRA_VIDEO_URL
+    private static final java.lang.String EXTRA_VIDEO_URLS
     private static final int NOTIFICATION_ID
     static final int STATUS_ERROR
     static final int STATUS_RUNNING
@@ -69,3 +70,7 @@ com.lianqu.app.XhsResolver$1:
     public static int compare()
 com.lianqu.app.XhsResolver$ResolvedVideo:
     public final java.lang.String sourceUrl
+    public final java.lang.String videoUrl
+com.lianqu.app.XhsResolver:
+    public static boolean access$100(java.lang.String)
+    public static java.lang.String decodeHtml(java.lang.String)

@@ -24,6 +24,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -41,6 +42,7 @@ public final class VideoDownloadService extends Service {
     static final int STATUS_SUCCESS = 2;
     static final int STATUS_ERROR = 3;
 
+    private static final String EXTRA_VIDEO_URLS = "video_urls";
     private static final String EXTRA_VIDEO_URL = "video_url";
     private static final String CHANNEL_ID = "video_downloads";
     private static final int NOTIFICATION_ID = 4101;
@@ -52,11 +54,13 @@ public final class VideoDownloadService extends Service {
     private ExecutorService executor;
     private NotificationManager notificationManager;
     private String activeTitle = "";
+    private Uri activeOutput;
+    private String savedHint = "已保存到 视频 / 链取";
 
-    static void start(Context context, String title, String videoUrl) {
+    static void start(Context context, String title, ArrayList<String> urls) {
         Intent intent = new Intent(context, VideoDownloadService.class);
         intent.putExtra(EXTRA_TITLE, title);
-        intent.putExtra(EXTRA_VIDEO_URL, videoUrl);
+        intent.putStringArrayListExtra(EXTRA_VIDEO_URLS, urls);
         if (Build.VERSION.SDK_INT >= 26) {
             context.startForegroundService(intent);
         } else {
@@ -91,50 +95,95 @@ public final class VideoDownloadService extends Service {
         if (running) {
             return START_NOT_STICKY;
         }
-        final String videoUrl = intent == null ? "" : intent.getStringExtra(EXTRA_VIDEO_URL);
-        activeTitle = intent == null ? "小红书视频" : intent.getStringExtra(EXTRA_TITLE);
+        ArrayList<String> urls = new ArrayList<>();
+        if (intent != null) {
+            ArrayList<String> provided = intent.getStringArrayListExtra(EXTRA_VIDEO_URLS);
+            if (provided != null) {
+                urls.addAll(provided);
+            }
+            String single = intent.getStringExtra(EXTRA_VIDEO_URL);
+            if (single != null && !single.trim().isEmpty()) {
+                urls.add(single);
+            }
+            activeTitle = intent.getStringExtra(EXTRA_TITLE);
+        }
         if (activeTitle == null || activeTitle.trim().isEmpty()) {
             activeTitle = "小红书视频";
         }
-        if (videoUrl == null || videoUrl.trim().isEmpty()) {
+        if (urls.isEmpty()) {
             running = false;
             publish(STATUS_ERROR, 0, 0, 0, null, "下载地址为空，请重新解析");
             stopSelf(startId);
             return START_NOT_STICKY;
         }
         running = true;
+        savedHint = "已保存到 视频 / 链取";
         startDownloadForeground();
         publish(STATUS_RUNNING, 0, 0, -1, null, "正在连接视频源…");
+        final ArrayList<String> tasks = urls;
         final int taskStartId = startId;
         executor.execute(new Runnable() {
             @Override
             public void run() {
-                download(videoUrl, taskStartId);
+                downloadAll(tasks, taskStartId);
             }
         });
         return START_NOT_STICKY;
     }
 
-    private void download(String videoUrl, int startId) {
-        Uri outputUri = null;
+    private void downloadAll(ArrayList<String> urls, int startId) {
+        String lastError = "下载失败，请重新解析后重试";
+        for (int index = 0; index < urls.size(); index++) {
+            String url = urls.get(index);
+            String label = urls.size() > 1 && index > 0
+                    ? "正在尝试备用线路 " + (index + 1) + "/" + urls.size() + "…" : "正在连接视频源…";
+            publish(STATUS_RUNNING, 0, 0, -1, null, label);
+            try {
+                saveToMediaStore(url);
+                return;
+            } catch (DownloadException error) {
+                lastError = error.getMessage();
+                Log.w(TAG, "Attempt " + (index + 1) + " failed: " + lastError);
+                removePartial();
+            } catch (SecurityException error) {
+                lastError = "没有存储权限，无法保存视频";
+                Log.w(TAG, "Storage permission failed", error);
+                removePartial();
+                break;
+            } catch (IOException error) {
+                lastError = "网络中断（" + describe(error) + "）";
+                Log.w(TAG, "Attempt " + (index + 1) + " io failed", error);
+                removePartial();
+            } catch (Exception error) {
+                lastError = "保存视频时出现问题：" + describe(error);
+                Log.w(TAG, "Attempt " + (index + 1) + " unexpected", error);
+                removePartial();
+            }
+        }
+        fail(startId, lastError);
+    }
+
+    private void saveToMediaStore(String initialUrl) throws IOException, DownloadException {
+        String mediaUrl = initialUrl;
         HttpURLConnection connection = null;
         long downloaded = 0;
         try {
-            connection = openMedia(videoUrl);
+            connection = openMedia(mediaUrl);
             int status = connection.getResponseCode();
             if (status == 403 || status == 404 || status == 410) {
-                throw new DownloadException("视频地址已失效，请重新解析后再下载");
+                throw new DownloadException("视频地址已失效（HTTP " + status + "），已自动换用备用线路");
             }
             if (status != 200) {
-                throw new DownloadException("视频源返回异常（HTTP " + status + "），请稍后重试");
+                throw new DownloadException("视频源返回异常（HTTP " + status + "）");
             }
             long total = connection.getContentLengthLong();
             String fileName = makeFileName(activeTitle);
-            outputUri = createOutput(fileName);
+            Uri outputUri = createOutput(fileName);
+            activeOutput = outputUri;
             ContentResolver resolver = getContentResolver();
             OutputStream rawOutput = resolver.openOutputStream(outputUri, "w");
             if (rawOutput == null) {
-                throw new FileNotFoundException("无法创建视频文件");
+                throw new DownloadException("无法在系统视频目录创建文件");
             }
 
             try (InputStream input = connection.getInputStream(); OutputStream output = rawOutput) {
@@ -160,31 +209,21 @@ public final class VideoDownloadService extends Service {
                 output.flush();
             }
             if (downloaded <= 0) {
-                throw new DownloadException("视频源没有返回内容，请重新解析后重试");
+                throw new DownloadException("视频源没有返回内容");
             }
-            if (total > 0 && downloaded < total) {
-                throw new DownloadException("连接提前中断，视频未完整保存，请重试");
+            if (total > 0 && downloaded + 1024 < total) {
+                throw new DownloadException("连接提前中断（" + formatSize(downloaded) + "/" + formatSize(total) + "）");
             }
             completeOutput(outputUri, downloaded);
             DownloadRecord record = new DownloadRecord(activeTitle, fileName,
                     outputUri.toString(), downloaded, System.currentTimeMillis());
             HistoryStore.add(this, record);
+            activeOutput = null;
             running = false;
-            publish(STATUS_SUCCESS, 1000, downloaded, total, outputUri, "已保存到 视频 / 链取");
+            publish(STATUS_SUCCESS, 1000, downloaded, total, outputUri, savedHint);
             stopForeground(false);
-            showFinalNotification(true, "下载完成", activeTitle + " 已保存");
-            stopSelf(startId);
-        } catch (DownloadException error) {
-            handleFailure(outputUri, startId, error.getMessage());
-        } catch (SecurityException error) {
-            Log.w(TAG, "Storage permission failed", error);
-            handleFailure(outputUri, startId, "没有存储权限，无法保存视频");
-        } catch (IOException error) {
-            Log.w(TAG, "Download failed", error);
-            handleFailure(outputUri, startId, "下载中断，请检查网络或重新解析后重试");
-        } catch (Exception error) {
-            Log.w(TAG, "Unexpected download failure", error);
-            handleFailure(outputUri, startId, "保存视频时出现问题，请重试");
+            showFinalNotification(true, "下载完成", activeTitle + " " + savedHint);
+            stopSelf();
         } finally {
             if (connection != null) {
                 connection.disconnect();
@@ -192,27 +231,34 @@ public final class VideoDownloadService extends Service {
         }
     }
 
-    private void handleFailure(Uri outputUri, int startId, String message) {
-        if (outputUri != null) {
-            try {
-                getContentResolver().delete(outputUri, null, null);
-            } catch (Exception error) {
-                Log.d(TAG, "Unable to remove partial download");
-            }
-        }
+    private void fail(int startId, String message) {
         running = false;
+        removePartial();
         publish(STATUS_ERROR, 0, 0, -1, null, message);
         stopForeground(false);
         showFinalNotification(false, "下载失败", message);
         stopSelf(startId);
     }
 
+    private void removePartial() {
+        Uri uri = activeOutput;
+        activeOutput = null;
+        if (uri == null) {
+            return;
+        }
+        try {
+            getContentResolver().delete(uri, null, null);
+        } catch (Exception error) {
+            Log.d(TAG, "Unable to remove partial download");
+        }
+    }
+
     private HttpURLConnection openMedia(String initialUrl) throws IOException, DownloadException {
         String current = initialUrl;
         for (int redirect = 0; redirect <= 5; redirect++) {
             URL url = new URL(Net.asHttps(current));
-            if (!Net.isMediaHost(url.getHost())) {
-                throw new DownloadException("视频地址来源不可信，已停止下载");
+            if (!"https".equalsIgnoreCase(url.getProtocol())) {
+                throw new DownloadException("视频地址不是安全连接，已停止下载");
             }
             HttpURLConnection connection = Net.open(url.toString(), false);
             int status = connection.getResponseCode();
@@ -220,14 +266,14 @@ public final class VideoDownloadService extends Service {
                 String location = connection.getHeaderField("Location");
                 connection.disconnect();
                 if (location == null || location.isEmpty()) {
-                    throw new DownloadException("视频源跳转失败，请重新解析");
+                    throw new DownloadException("视频源跳转失败（HTTP " + status + "）");
                 }
                 current = new URL(url, location).toString();
                 continue;
             }
             return connection;
         }
-        throw new DownloadException("视频源跳转次数过多，请重新解析");
+        throw new DownloadException("视频源跳转次数过多");
     }
 
     private Uri createOutput(String fileName) throws DownloadException {
@@ -251,10 +297,25 @@ public final class VideoDownloadService extends Service {
             collection = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
         }
         Uri uri = getContentResolver().insert(collection, values);
-        if (uri == null) {
-            throw new DownloadException("无法在系统视频目录中创建文件");
+        if (uri != null) {
+            savedHint = "已保存到 视频 / 链取";
+            return uri;
         }
-        return uri;
+        if (Build.VERSION.SDK_INT >= 29) {
+            ContentValues fallback = new ContentValues();
+            fallback.put(MediaStore.Downloads.MIME_TYPE, "video/mp4");
+            fallback.put(MediaStore.Downloads.TITLE, activeTitle);
+            fallback.put(MediaStore.Downloads.DISPLAY_NAME, fileName);
+            fallback.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/链取");
+            fallback.put(MediaStore.Downloads.IS_PENDING, 1);
+            Uri downloadUri = getContentResolver().insert(
+                    MediaStore.Downloads.EXTERNAL_CONTENT_URI, fallback);
+            if (downloadUri != null) {
+                savedHint = "已保存到 下载 / 链取";
+                return downloadUri;
+            }
+        }
+        throw new DownloadException("无法在系统视频目录中创建文件，请检查存储空间");
     }
 
     private void completeOutput(Uri uri, long size) {
@@ -294,8 +355,8 @@ public final class VideoDownloadService extends Service {
     }
 
     private void showFinalNotification(boolean success, String title, String message) {
-        Notification notification = buildNotification(title, message, 0, false, false);
-        notificationManager.notify(NOTIFICATION_ID, notification);
+        notificationManager.notify(NOTIFICATION_ID,
+                buildNotification(title, message, 0, false, false));
     }
 
     private Notification buildNotification(String title, String message, int progress,
@@ -335,6 +396,24 @@ public final class VideoDownloadService extends Service {
         }
         lastUpdate = update;
         sendBroadcast(update);
+    }
+
+    private static String describe(Exception error) {
+        String message = error.getMessage();
+        if (message == null || message.trim().isEmpty()) {
+            return error.getClass().getSimpleName();
+        }
+        return message.length() > 120 ? message.substring(0, 120) : message;
+    }
+
+    private static String formatSize(long bytes) {
+        if (bytes <= 0) {
+            return "0 MB";
+        }
+        if (bytes >= 1024 * 1024) {
+            return String.format(Locale.US, "%.1f MB", bytes / 1024d / 1024d);
+        }
+        return Math.max(1, bytes / 1024) + " KB";
     }
 
     @Override
