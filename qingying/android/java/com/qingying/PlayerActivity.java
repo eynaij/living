@@ -22,6 +22,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
@@ -124,9 +125,14 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
     private boolean adjustingVolume;
     private int volumeStart;
     private int volumeMax;
+    private View brightnessPanel;
+    private ProgressBar brightnessProgress;
+    private boolean adjustingBrightness;
+    private float brightnessStart;
 
     private final Runnable hideBadge = () -> badge.setVisibility(View.GONE);
     private final Runnable hideVolumePanel = () -> volumePanel.setVisibility(View.GONE);
+    private final Runnable hideBrightnessPanel = () -> brightnessPanel.setVisibility(View.GONE);
 
     private final Runnable hideControls = () -> {
         if (player != null && player.isPlaying() && !boosting && !rewinding) {
@@ -213,6 +219,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         badge = findViewById(R.id.badge);
         volumePanel = findViewById(R.id.volumePanel);
         volumeProgress = findViewById(R.id.volumeProgress);
+        brightnessPanel = findViewById(R.id.brightnessPanel);
+        brightnessProgress = findViewById(R.id.brightnessProgress);
         titleView = findViewById(R.id.title);
         timeView = findViewById(R.id.time);
         playView = findViewById(R.id.playBtn);
@@ -803,8 +811,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
             case MotionEvent.ACTION_MOVE:
                 float dx = event.getX() - downX;
                 float dy = event.getY() - downY;
-                if (!adjustingVolume && !scrubbing && downX > view.getWidth() * 0.60f
-                        && !boosting && !rewinding
+                if (!adjustingVolume && !adjustingBrightness && !scrubbing
+                        && downX > view.getWidth() * 0.60f && !boosting && !rewinding
                         && Math.abs(dy) > dp(12) && Math.abs(dy) > Math.abs(dx)) {
                     adjustingVolume = true;
                     volumeMax = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
@@ -812,13 +820,31 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                     volumeProgress.setMax(volumeMax);
                     volumeProgress.setProgress(volumeStart);
                     volumePanel.setVisibility(View.VISIBLE);
+                    brightnessPanel.setVisibility(View.GONE);
+                    ui.removeCallbacks(hideVolumePanel);
+                    ui.removeCallbacks(hideBrightnessPanel);
+                    ui.removeCallbacks(hideBadge);
+                    badge.setVisibility(View.GONE);
+                    cancelLongPress();
+                    cancelPendingTap();
+                }
+                if (!adjustingBrightness && !adjustingVolume && !scrubbing
+                        && downX < view.getWidth() * 0.40f && !boosting && !rewinding
+                        && Math.abs(dy) > dp(12) && Math.abs(dy) > Math.abs(dx)) {
+                    adjustingBrightness = true;
+                    brightnessStart = currentBrightness();
+                    brightnessProgress.setProgress(Math.round(brightnessStart * 1000));
+                    brightnessPanel.setVisibility(View.VISIBLE);
+                    volumePanel.setVisibility(View.GONE);
+                    ui.removeCallbacks(hideBrightnessPanel);
                     ui.removeCallbacks(hideVolumePanel);
                     ui.removeCallbacks(hideBadge);
                     badge.setVisibility(View.GONE);
                     cancelLongPress();
                     cancelPendingTap();
                 }
-                if (!scrubbing && !adjustingVolume && prepared && player != null
+                if (!scrubbing && !adjustingVolume && !adjustingBrightness
+                        && prepared && player != null
                         && Math.abs(dx) > dp(24) && Math.abs(dx) > Math.abs(dy)) {
                     // 横向滑动优先：进入拖动进度模式，取消长按和点击判定
                     scrubbing = true;
@@ -830,6 +856,8 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 }
                 if (adjustingVolume) {
                     updateVolume(view, dy);
+                } else if (adjustingBrightness) {
+                    updateBrightness(view, dy);
                 } else if (scrubbing) {
                     updateScrub(view, dx);
                 } else if (Math.abs(dx) > dp(36) || Math.abs(dy) > dp(36)) {
@@ -839,12 +867,14 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
 
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
-                boolean acted = boosting || rewinding || scrubbing || adjustingVolume;
+                boolean acted = boosting || rewinding || scrubbing
+                        || adjustingVolume || adjustingBrightness;
                 cancelLongPress();
                 stopBoost();
                 stopRewind();
                 if (scrubbing) finishScrub();
                 if (adjustingVolume) finishVolumeGesture();
+                if (adjustingBrightness) finishBrightnessGesture();
                 if (!acted && SystemClock.uptimeMillis() - downAt < 250) {
                     if (playlistPanel.getVisibility() == View.VISIBLE) {
                         hidePlaylist();
@@ -903,6 +933,37 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         adjustingVolume = false;
         ui.removeCallbacks(hideVolumePanel);
         ui.postDelayed(hideVolumePanel, 700);
+    }
+
+    /** 未单独设置过播放器亮度时，先读取系统亮度作为本次滑动起点。 */
+    private float currentBrightness() {
+        float current = getWindow().getAttributes().screenBrightness;
+        if (current >= 0) return current;
+        try {
+            int system = Settings.System.getInt(getContentResolver(), Settings.System.SCREEN_BRIGHTNESS);
+            return Math.max(0.01f, Math.min(1f, system / 255f));
+        } catch (Settings.SettingNotFoundException e) {
+            return 0.5f;
+        }
+    }
+
+    /** 左侧竖滑调节当前播放窗口亮度，进度条从底部向上填充。 */
+    private void updateBrightness(View view, float dy) {
+        int height = Math.max(1, view.getHeight());
+        float target = brightnessStart - dy / (height * 0.8f);
+        target = Math.max(0.01f, Math.min(1f, target));
+        WindowManager.LayoutParams params = getWindow().getAttributes();
+        params.screenBrightness = target;
+        getWindow().setAttributes(params);
+        brightnessProgress.setProgress(Math.round(target * 1000));
+        brightnessPanel.setVisibility(View.VISIBLE);
+        ui.removeCallbacks(hideBrightnessPanel);
+    }
+
+    private void finishBrightnessGesture() {
+        adjustingBrightness = false;
+        ui.removeCallbacks(hideBrightnessPanel);
+        ui.postDelayed(hideBrightnessPanel, 700);
     }
 
     /** 单击延迟判定：300ms 内再来一次点击即为双击，切换播放/暂停。 */

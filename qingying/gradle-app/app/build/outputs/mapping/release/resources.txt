@@ -28,6 +28,8 @@
 @com.qingying:id/back : reachable=true
 @com.qingying:id/back10 : reachable=true
 @com.qingying:id/badge : reachable=true
+@com.qingying:id/brightnessPanel : reachable=true
+@com.qingying:id/brightnessProgress : reachable=true
 @com.qingying:id/captureBtn : reachable=true
 @com.qingying:id/controls : reachable=true
 @com.qingying:id/count : reachable=true
@@ -119,44 +121,46 @@ The root reachable resources are:
  id:back:2130903040
  id:back10:2130903041
  id:badge:2130903042
- id:captureBtn:2130903043
- id:controls:2130903044
- id:count:2130903045
- id:duration:2130903046
- id:empty:2130903047
- id:emptyText:2130903048
- id:favBtn:2130903049
- id:folderCount:2130903050
- id:forward10:2130903051
- id:frameNext:2130903052
- id:framePrev:2130903053
- id:gesture:2130903054
- id:grantBtn:2130903055
- id:hint:2130903056
- id:itemMark:2130903057
- id:itemName:2130903058
- id:list:2130903059
- id:lockBtn:2130903060
- id:meta:2130903061
- id:name:2130903062
- id:nextBtn:2130903063
- id:pin:2130903064
- id:playBtn:2130903065
- id:playlist:2130903066
- id:playlistClose:2130903067
- id:playlistPanel:2130903068
- id:playlistTitle:2130903069
- id:prevBtn:2130903070
- id:root:2130903071
- id:seekBar:2130903072
- id:speedBtn:2130903073
- id:star:2130903074
- id:surface:2130903076
- id:thumb:2130903077
- id:time:2130903078
- id:title:2130903079
- id:volumePanel:2130903080
- id:volumeProgress:2130903081
+ id:brightnessPanel:2130903043
+ id:brightnessProgress:2130903044
+ id:captureBtn:2130903045
+ id:controls:2130903046
+ id:count:2130903047
+ id:duration:2130903048
+ id:empty:2130903049
+ id:emptyText:2130903050
+ id:favBtn:2130903051
+ id:folderCount:2130903052
+ id:forward10:2130903053
+ id:frameNext:2130903054
+ id:framePrev:2130903055
+ id:gesture:2130903056
+ id:grantBtn:2130903057
+ id:hint:2130903058
+ id:itemMark:2130903059
+ id:itemName:2130903060
+ id:list:2130903061
+ id:lockBtn:2130903062
+ id:meta:2130903063
+ id:name:2130903064
+ id:nextBtn:2130903065
+ id:pin:2130903066
+ id:playBtn:2130903067
+ id:playlist:2130903068
+ id:playlistClose:2130903069
+ id:playlistPanel:2130903070
+ id:playlistTitle:2130903071
+ id:prevBtn:2130903072
+ id:root:2130903073
+ id:seekBar:2130903074
+ id:speedBtn:2130903075
+ id:star:2130903076
+ id:surface:2130903078
+ id:thumb:2130903079
+ id:time:2130903080
+ id:title:2130903081
+ id:volumePanel:2130903082
+ id:volumeProgress:2130903083
  layout:activity_main:2130968576
  layout:activity_player:2130968577
  layout:activity_video_list:2130968578
@@ -169,4 +173,4 @@ The root reachable resources are:
  style:PlayerTheme:2131165185
 Unused resources are: 
  color:icon_bg:2130771973
- id:subTitle:2130903075
+ id:subTitle:2130903077
