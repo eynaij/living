@@ -26,7 +26,8 @@ final class XhsResolver {
     private static final String TAG = "XhsResolver";
     private static final int MAX_REDIRECTS = 8;
     private static final Pattern LINK_PATTERN = Pattern.compile(
-            "(?i)(?:https?://)?(?:www\\.)?(?:xhslink\\.com|xiaohongshu\\.com)/[^\\s<>\"'，。；！、）】]+");
+            "(?i)(?:https?://)?(?:www\\.)?(?:xhslink\\.com|xiaohongshu\\.com)/[A-Za-z0-9\\-._~:/?#\\[\\]@!$&'()*+,;=%]+");
+    private static final Pattern NOTE_ID_PATTERN = Pattern.compile("([0-9a-fA-F]{24})");
     private static final Pattern META_PATTERN = Pattern.compile("(?i)<meta\\b[^>]*>");
     private static final Pattern ESCAPED_VIDEO_PATTERN = Pattern.compile(
             "(?i)\"(?:masterUrl|videoUrl|playUrl|playAddr)\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"");
@@ -131,7 +132,12 @@ final class XhsResolver {
             for (int redirect = 0; redirect <= MAX_REDIRECTS; redirect++) {
                 URL url = new URL(Net.asHttps(currentUrl));
                 if (!Net.isPageHost(url.getHost())) {
-                    throw new ResolveException("链接跳转到了非小红书页面，已停止解析");
+                    String recovered = recoverNoteUrl(currentUrl);
+                    if (recovered != null) {
+                        currentUrl = recovered;
+                        continue;
+                    }
+                    throw new ResolveException("分享链接已失效，请在小红书中重新复制链接后重试");
                 }
                 HttpURLConnection connection = Net.open(url.toString(), true);
                 try {
@@ -141,7 +147,15 @@ final class XhsResolver {
                         if (location == null || location.trim().isEmpty()) {
                             throw new ResolveException("链接跳转不完整，请重新复制分享链接");
                         }
-                        currentUrl = new URL(url, location).toString();
+                        try {
+                            currentUrl = new URL(url, location).toString();
+                        } catch (Exception malformed) {
+                            String recovered = recoverNoteUrl(location);
+                            if (recovered == null) {
+                                throw new ResolveException("分享链接已失效，请在小红书中重新复制链接后重试");
+                            }
+                            currentUrl = recovered;
+                        }
                         continue;
                     }
                     if (status == 404 || status == 410) {
@@ -216,6 +230,11 @@ final class XhsResolver {
         }
     }
 
+    private static String recoverNoteUrl(String rawUrl) {
+        Matcher matcher = NOTE_ID_PATTERN.matcher(rawUrl == null ? "" : rawUrl);
+        return matcher.find() ? "https://www.xiaohongshu.com/explore/" + matcher.group(1) : null;
+    }
+
     private static String exploreVariant(String rawUrl) {
         try {
             URL url = new URL(rawUrl);
@@ -245,6 +264,18 @@ final class XhsResolver {
     private static void parsePage(String html, PageData data) {
         data.title = firstMeta(html, "og:title", "twitter:title", "title");
         data.cover = firstMeta(html, "og:image", "twitter:image");
+
+        // 先读结构化数据，保留清晰度、时长等信息；正则兜底只补充遗漏的地址。
+        String initialState = extractInitialState(html);
+        if (initialState != null) {
+            try {
+                String validJson = initialState.replaceAll(":undefined\\s*([,}])", ":null$1");
+                walkJson(new JSONObject(validJson), data, 0);
+            } catch (JSONException error) {
+                Log.d(TAG, "Initial state is not plain JSON; HTML candidates retained");
+            }
+        }
+
         String directVideo = firstMeta(html, "og:video:secure_url", "og:video:url", "og:video", "twitter:player:stream");
         addCandidate(data, "og:video", directVideo, 0, 0, 0, 0);
 
@@ -255,16 +286,6 @@ final class XhsResolver {
         Matcher raw = RAW_URL_PATTERN.matcher(html);
         while (raw.find()) {
             addCandidate(data, "url", decodeHtml(raw.group()), 0, 0, 0, 0);
-        }
-
-        String initialState = extractInitialState(html);
-        if (initialState != null) {
-            try {
-                String validJson = initialState.replaceAll(":undefined\\s*([,}])", ":null$1");
-                walkJson(new JSONObject(validJson), data, 0);
-            } catch (JSONException error) {
-                Log.d(TAG, "Initial state is not plain JSON; HTML candidates retained");
-            }
         }
     }
 

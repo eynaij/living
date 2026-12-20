@@ -36,6 +36,7 @@ id progressText
 id resultCard
 id scrollView
 id statusText
+id versionText
 id videoMeta
 id videoTitle
 layout activity_main

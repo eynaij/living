@@ -115,6 +115,13 @@ public final class MainActivity extends Activity {
         videoMeta = findViewById(R.id.videoMeta);
         emptyHistoryText = findViewById(R.id.emptyHistoryText);
         historyContainer = findViewById(R.id.historyContainer);
+        TextView versionText = findViewById(R.id.versionText);
+        try {
+            versionText.setText("v" + getPackageManager()
+                    .getPackageInfo(getPackageName(), 0).versionName);
+        } catch (PackageManager.NameNotFoundException ignored) {
+            // 保留布局中的默认版本号。
+        }
     }
 
     private void applySystemInsets() {

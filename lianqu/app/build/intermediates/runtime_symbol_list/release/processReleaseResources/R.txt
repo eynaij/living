@@ -34,8 +34,9 @@ int id progressText 0x7f03000e
 int id resultCard 0x7f03000f
 int id scrollView 0x7f030010
 int id statusText 0x7f030011
-int id videoMeta 0x7f030012
-int id videoTitle 0x7f030013
+int id versionText 0x7f030012
+int id videoMeta 0x7f030013
+int id videoTitle 0x7f030014
 int layout activity_main 0x7f040000
 int layout row_history 0x7f040001
 int mipmap ic_launcher 0x7f050000

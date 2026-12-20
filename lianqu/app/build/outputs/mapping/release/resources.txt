@@ -20,10 +20,11 @@ Marking id:progressBar:2130903052 reachable: referenced from in_memory_r8_base_c
 Marking id:progressGroup:2130903053 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:resultCard:2130903055 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:coverImage:2130903041 reachable: referenced from in_memory_r8_base_classes0.dex
-Marking id:videoTitle:2130903059 reachable: referenced from in_memory_r8_base_classes0.dex
-Marking id:videoMeta:2130903058 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:videoTitle:2130903060 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:videoMeta:2130903059 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:emptyHistoryText:2130903043 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking id:historyContainer:2130903044 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:versionText:2130903058 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking drawable:ic_download:2130837511 reachable: referenced from in_memory_r8_base_classes0.dex
 Marking string:notification_channel:2131099649 reachable: referenced from in_memory_r8_base_classes0.dex
 @com.lianqu.app:color/background : reachable=true
@@ -69,6 +70,7 @@ Marking string:notification_channel:2131099649 reachable: referenced from in_mem
 @com.lianqu.app:id/resultCard : reachable=true
 @com.lianqu.app:id/scrollView : reachable=true
 @com.lianqu.app:id/statusText : reachable=true
+@com.lianqu.app:id/versionText : reachable=true
 @com.lianqu.app:id/videoMeta : reachable=true
 @com.lianqu.app:id/videoTitle : reachable=true
 @com.lianqu.app:layout/activity_main : reachable=true
@@ -125,8 +127,9 @@ The root reachable resources are:
  id:resultCard:2130903055
  id:scrollView:2130903056
  id:statusText:2130903057
- id:videoMeta:2130903058
- id:videoTitle:2130903059
+ id:versionText:2130903058
+ id:videoMeta:2130903059
+ id:videoTitle:2130903060
  layout:activity_main:2130968576
  layout:row_history:2130968577
  mipmap:ic_launcher:2131034112
