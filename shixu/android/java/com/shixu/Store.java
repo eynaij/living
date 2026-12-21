@@ -380,6 +380,10 @@ final class Store {
         }
     }
 
+    synchronized String exportData() {
+        return root.toString();
+    }
+
     private void save() {
         preferences.edit().putString("data", root.toString()).apply();
     }

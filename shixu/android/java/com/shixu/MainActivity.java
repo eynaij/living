@@ -2,6 +2,7 @@ package com.shixu;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -23,8 +24,13 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import java.time.LocalDate;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public final class MainActivity extends Activity {
     Store store;
@@ -69,6 +75,41 @@ public final class MainActivity extends Activity {
         handler.removeCallbacks(ticker);
         handler.post(ticker);
         if (content != null && content.getChildCount() > 0) refresh();
+    }
+
+    private static final int REQ_EXPORT = 4101;
+
+    void exportBackup() {
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("application/json");
+        String stamp = new SimpleDateFormat("yyyyMMdd-HHmm", Locale.CHINA).format(new Date());
+        intent.putExtra(Intent.EXTRA_TITLE, "shixu-backup-" + stamp + ".json");
+        try {
+            startActivityForResult(intent, REQ_EXPORT);
+        } catch (Exception e) {
+            Ui.toast(this, "无法打开文件选择器");
+        }
+    }
+
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_EXPORT) return;
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        OutputStream out = null;
+        try {
+            out = getContentResolver().openOutputStream(data.getData());
+            if (out == null) throw new IllegalStateException("无法写入文件");
+            out.write(store.exportData().getBytes(StandardCharsets.UTF_8));
+            out.flush();
+            Ui.toast(this, "已导出数据，可在「时象」中导入");
+        } catch (Exception e) {
+            Ui.toast(this, "导出失败，请重试");
+        } finally {
+            if (out != null) {
+                try { out.close(); } catch (Exception ignored) { }
+            }
+        }
     }
 
     @Override protected void onPause() {

@@ -3,8 +3,8 @@
 # min_api: 26
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: 326bda766b4ea64ac05a5143cec4f931fc6602dabeafd639669c5302550389af
-# pg_map_hash: SHA-256 326bda766b4ea64ac05a5143cec4f931fc6602dabeafd639669c5302550389af
+# pg_map_id: 790666a31611a70fe615b3a441ad78ab7f23fec2fb671a8723b9882d6283de30
+# pg_map_hash: SHA-256 790666a31611a70fe615b3a441ad78ab7f23fec2fb671a8723b9882d6283de30
 com.shixu.ChartView -> a.a:
 # {"id":"sourceFile","fileName":"ChartView.java"}
     int mode -> a
@@ -151,14 +151,14 @@ com.shixu.EditDialogs -> a.j:
     44:47:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):75:78 -> a
     48:49:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):82:83 -> a
     50:53:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):85:88 -> a
-    54:54:java.lang.String com.shixu.StatsPage.comparison(long,long):190:190 -> a
+    54:54:java.lang.String com.shixu.StatsPage.comparison(long,long):200:200 -> a
     54:54:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):89 -> a
-    55:56:java.lang.String com.shixu.StatsPage.comparison(long,long):192:193 -> a
+    55:56:java.lang.String com.shixu.StatsPage.comparison(long,long):202:203 -> a
     55:56:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):89 -> a
     57:58:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):89:90 -> a
     59:65:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):92:98 -> a
     66:67:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):100:101 -> a
-    68:71:java.lang.String com.shixu.StatsPage.rhythmLabel(int):197:200 -> a
+    68:71:java.lang.String com.shixu.StatsPage.rhythmLabel(int):207:210 -> a
     68:71:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):102 -> a
     72:73:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):102:103 -> a
     74:74:java.util.List com.shixu.TimeUtil.buckets(int,com.shixu.TimeUtil$Range):85:85 -> a
@@ -188,21 +188,21 @@ com.shixu.EditDialogs -> a.j:
     117:135:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):133:151 -> a
     136:136:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):153:153 -> a
     137:140:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):155:158 -> a
-    141:141:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):206:206 -> a
+    141:141:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):216:216 -> a
     141:141:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
-    142:143:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):208:209 -> a
+    142:143:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):218:219 -> a
     142:143:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
-    144:145:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):211:212 -> a
+    144:145:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):221:222 -> a
     144:145:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
-    146:148:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):214:216 -> a
+    146:148:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):224:226 -> a
     146:148:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
-    149:152:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):219:222 -> a
+    149:152:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):229:232 -> a
     149:152:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
-    153:153:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):224:224 -> a
+    153:153:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):234:234 -> a
     153:153:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
-    154:155:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):232:233 -> a
+    154:155:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):242:243 -> a
     154:155:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
-    156:156:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):235:235 -> a
+    156:156:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):245:245 -> a
     156:156:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
     157:159:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158:160 -> a
     160:161:android.view.View com.shixu.Ui.divider(android.content.Context):144:145 -> a
@@ -214,10 +214,11 @@ com.shixu.EditDialogs -> a.j:
     168:168:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):165 -> a
     169:172:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):165:168 -> a
     173:174:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):172:173 -> a
-    175:175:java.lang.String com.shixu.Store.review(java.lang.String):369:369 -> a
-    175:175:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):165 -> a
-    176:176:int com.shixu.Store.activeDays(long,long):305:305 -> a
-    176:176:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):30 -> a
+    175:183:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity) -> a
+    184:184:java.lang.String com.shixu.Store.review(java.lang.String):369:369 -> a
+    184:184:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):165 -> a
+    185:185:int com.shixu.Store.activeDays(long,long):305:305 -> a
+    185:185:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):30 -> a
     1:1:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):26:26 -> b
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;La/y;)V"}
     2:4:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):28:30 -> b
@@ -253,15 +254,15 @@ com.shixu.EditDialogs -> a.j:
     40:44:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):183:187 -> c
     45:45:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):189:189 -> c
     46:48:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):197:199 -> c
-    1:6:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):178:178 -> d
+    1:6:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):188:188 -> d
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;"}
-    7:11:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):179:179 -> d
-    12:17:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):180:180 -> d
-    18:20:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):181:181 -> d
-    21:25:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):182:182 -> d
-    26:31:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):183:183 -> d
-    32:34:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):184:184 -> d
-    35:38:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):185:185 -> d
+    7:11:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):189:189 -> d
+    12:17:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):190:190 -> d
+    18:20:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):191:191 -> d
+    21:25:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):192:192 -> d
+    26:31:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):193:193 -> d
+    32:34:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):194:194 -> d
+    35:38:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):195:195 -> d
     1:17:long com.shixu.TimeUtil.millis(java.time.LocalDate):41:41 -> e
     1:1:com.shixu.TimeUtil$Range com.shixu.TimeUtil.range(int,java.time.LocalDate):45:45 -> f
       # {"id":"com.android.tools.r8.residualsignature","signature":"(ILjava/time/LocalDate;)La/c0;"}
@@ -401,36 +402,36 @@ com.shixu.EditDialogs$$ExternalSyntheticLambda3 -> a.e:
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;Ljava/lang/String;La/z;)V"}
     2:2:void a.EditDialogs$$ExternalSyntheticLambda3.<init>(long[],com.shixu.MainActivity,android.widget.TextView):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-    17:18:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):186:186 -> onClick
+    17:18:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227:227 -> onClick
     17:18:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
       # {"id":"com.android.tools.r8.synthesized"}
-    19:20:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):322:322 -> onClick
-    19:20:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):186 -> onClick
+    19:20:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):363:363 -> onClick
+    19:20:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
     19:20:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
     21:23:void com.shixu.Store$Active.<init>():51:51 -> onClick
-    21:23:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):322 -> onClick
-    21:23:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):186 -> onClick
+    21:23:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):363 -> onClick
+    21:23:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
     21:23:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
-    24:25:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):323:323 -> onClick
-    24:25:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):186 -> onClick
+    24:25:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):364:364 -> onClick
+    24:25:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
     24:25:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
-    26:27:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):324:324 -> onClick
-    26:27:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):186 -> onClick
+    26:27:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):365:365 -> onClick
+    26:27:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
     26:27:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
-    28:33:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):325:325 -> onClick
-    28:33:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):186 -> onClick
+    28:33:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):366:366 -> onClick
+    28:33:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
     28:33:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
-    34:35:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):326:326 -> onClick
-    34:35:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):186 -> onClick
+    34:35:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):367:367 -> onClick
+    34:35:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
     34:35:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
-    36:37:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):327:327 -> onClick
-    36:37:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):186 -> onClick
+    36:37:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):368:368 -> onClick
+    36:37:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
     36:37:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
-    38:44:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):328:328 -> onClick
-    38:44:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):186 -> onClick
+    38:44:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):369:369 -> onClick
+    38:44:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
     38:44:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
-    45:48:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):329:329 -> onClick
-    45:48:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):186 -> onClick
+    45:48:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):370:370 -> onClick
+    45:48:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
     45:48:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
     49:52:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0:0 -> onClick
     53:57:void com.shixu.EditDialogs.lambda$entry$2(long[],com.shixu.MainActivity,android.widget.TextView,android.view.View):55:55 -> onClick
@@ -606,208 +607,227 @@ com.shixu.MainActivity -> com.shixu.MainActivity:
       # {"id":"com.android.tools.r8.residualsignature","signature":"La/p;"}
     int $r8$clinit -> k
       # {"id":"com.android.tools.r8.synthesized"}
-    1:4:void <init>():29:29 -> <init>
-    5:6:void <init>():31:31 -> <init>
-    7:12:void <init>():32:32 -> <init>
-    13:19:void <init>():35:35 -> <init>
-    20:26:void <init>():36:36 -> <init>
-    27:37:void <init>():39:39 -> <init>
-    38:45:void <init>():40:40 -> <init>
-    1:6:android.widget.LinearLayout pageBody(android.widget.ScrollView):137:137 -> a
-    7:10:android.widget.LinearLayout pageBody(android.widget.ScrollView):138:138 -> a
-    11:23:android.widget.LinearLayout pageBody(android.widget.ScrollView):139:139 -> a
-    24:34:android.widget.LinearLayout pageBody(android.widget.ScrollView):140:140 -> a
-    1:2:void refresh():119:120 -> b
-    3:3:void refresh():122:122 -> b
-    4:6:android.widget.ScrollView scrollPage():130:132 -> b
-    4:6:android.view.View homePage():145 -> b
-    4:6:void refresh():122 -> b
-    7:10:android.view.View homePage():146:149 -> b
-    7:10:void refresh():122 -> b
-    11:12:android.view.View homePage():151:152 -> b
-    11:12:void refresh():122 -> b
+    1:4:void <init>():35:35 -> <init>
+    5:6:void <init>():37:37 -> <init>
+    7:12:void <init>():38:38 -> <init>
+    13:19:void <init>():41:41 -> <init>
+    20:26:void <init>():42:42 -> <init>
+    27:37:void <init>():45:45 -> <init>
+    38:45:void <init>():46:46 -> <init>
+    1:6:android.widget.LinearLayout pageBody(android.widget.ScrollView):178:178 -> a
+    7:10:android.widget.LinearLayout pageBody(android.widget.ScrollView):179:179 -> a
+    11:23:android.widget.LinearLayout pageBody(android.widget.ScrollView):180:180 -> a
+    24:34:android.widget.LinearLayout pageBody(android.widget.ScrollView):181:181 -> a
+    1:2:void refresh():160:161 -> b
+    3:3:void refresh():163:163 -> b
+    4:6:android.widget.ScrollView scrollPage():171:173 -> b
+    4:6:android.view.View homePage():186 -> b
+    4:6:void refresh():163 -> b
+    7:10:android.view.View homePage():187:190 -> b
+    7:10:void refresh():163 -> b
+    11:12:android.view.View homePage():192:193 -> b
+    11:12:void refresh():163 -> b
     13:13:java.lang.String com.shixu.TimeUtil.today():113:113 -> b
-    13:13:android.view.View homePage():153 -> b
-    13:13:void refresh():122 -> b
-    14:15:android.view.View homePage():153:154 -> b
-    14:15:void refresh():122 -> b
-    16:28:android.view.View homePage():156:168 -> b
-    16:28:void refresh():122 -> b
-    29:30:android.view.View homePage():170:171 -> b
-    29:30:void refresh():122 -> b
-    31:32:void buildTimerSetup(android.widget.LinearLayout):221:222 -> b
-    31:32:android.view.View homePage():171 -> b
-    31:32:void refresh():122 -> b
-    33:43:void buildTimerSetup(android.widget.LinearLayout):224:234 -> b
-    33:43:android.view.View homePage():171 -> b
-    33:43:void refresh():122 -> b
-    44:50:void buildTimerSetup(android.widget.LinearLayout):236:242 -> b
-    44:50:android.view.View homePage():171 -> b
-    44:50:void refresh():122 -> b
+    13:13:android.view.View homePage():194 -> b
+    13:13:void refresh():163 -> b
+    14:15:android.view.View homePage():194:195 -> b
+    14:15:void refresh():163 -> b
+    16:28:android.view.View homePage():197:209 -> b
+    16:28:void refresh():163 -> b
+    29:30:android.view.View homePage():211:212 -> b
+    29:30:void refresh():163 -> b
+    31:32:void buildTimerSetup(android.widget.LinearLayout):262:263 -> b
+    31:32:android.view.View homePage():212 -> b
+    31:32:void refresh():163 -> b
+    33:43:void buildTimerSetup(android.widget.LinearLayout):265:275 -> b
+    33:43:android.view.View homePage():212 -> b
+    33:43:void refresh():163 -> b
+    44:50:void buildTimerSetup(android.widget.LinearLayout):277:283 -> b
+    44:50:android.view.View homePage():212 -> b
+    44:50:void refresh():163 -> b
     51:52:android.graphics.drawable.GradientDrawable com.shixu.Ui.outlined(int,int,float,android.content.Context):47:48 -> b
-    51:52:void buildTimerSetup(android.widget.LinearLayout):242 -> b
-    51:52:android.view.View homePage():171 -> b
-    51:52:void refresh():122 -> b
-    53:56:void buildTimerSetup(android.widget.LinearLayout):242:245 -> b
-    53:56:android.view.View homePage():171 -> b
-    53:56:void refresh():122 -> b
-    57:59:void buildTimerSetup(android.widget.LinearLayout):255:257 -> b
-    57:59:android.view.View homePage():171 -> b
-    57:59:void refresh():122 -> b
-    60:66:void buildTimerSetup(android.widget.LinearLayout):269:275 -> b
-    60:66:android.view.View homePage():171 -> b
-    60:66:void refresh():122 -> b
-    67:84:void buildRunningTimer(android.widget.LinearLayout,com.shixu.Store$Active):279:296 -> b
-    67:84:android.view.View homePage():172 -> b
-    67:84:void refresh():122 -> b
-    85:97:void buildRunningTimer(android.widget.LinearLayout,com.shixu.Store$Active):298:310 -> b
-    85:97:android.view.View homePage():172 -> b
-    85:97:void refresh():122 -> b
-    98:98:void buildRunningTimer(android.widget.LinearLayout,com.shixu.Store$Active):318:318 -> b
-    98:98:android.view.View homePage():172 -> b
-    98:98:void refresh():122 -> b
-    99:99:android.view.View homePage():173:173 -> b
-    99:99:void refresh():122 -> b
-    100:104:android.view.View homePage():176:180 -> b
-    100:104:void refresh():122 -> b
-    105:106:android.view.View homePage():182:183 -> b
-    105:106:void refresh():122 -> b
-    107:109:android.view.View homePage():185:187 -> b
-    107:109:void refresh():122 -> b
-    110:111:android.view.View homePage():191:192 -> b
-    110:111:void refresh():122 -> b
-    112:126:android.view.View homePage():195:209 -> b
-    112:126:void refresh():122 -> b
-    127:127:android.view.View homePage():211:211 -> b
-    127:127:void refresh():122 -> b
-    128:128:android.view.View homePage():213:213 -> b
-    128:128:void refresh():122 -> b
-    129:139:android.view.View entryView(com.shixu.Store$Entry):367:377 -> b
-    129:139:android.view.View homePage():213 -> b
-    129:139:void refresh():122 -> b
+    51:52:void buildTimerSetup(android.widget.LinearLayout):283 -> b
+    51:52:android.view.View homePage():212 -> b
+    51:52:void refresh():163 -> b
+    53:56:void buildTimerSetup(android.widget.LinearLayout):283:286 -> b
+    53:56:android.view.View homePage():212 -> b
+    53:56:void refresh():163 -> b
+    57:59:void buildTimerSetup(android.widget.LinearLayout):296:298 -> b
+    57:59:android.view.View homePage():212 -> b
+    57:59:void refresh():163 -> b
+    60:66:void buildTimerSetup(android.widget.LinearLayout):310:316 -> b
+    60:66:android.view.View homePage():212 -> b
+    60:66:void refresh():163 -> b
+    67:84:void buildRunningTimer(android.widget.LinearLayout,com.shixu.Store$Active):320:337 -> b
+    67:84:android.view.View homePage():213 -> b
+    67:84:void refresh():163 -> b
+    85:97:void buildRunningTimer(android.widget.LinearLayout,com.shixu.Store$Active):339:351 -> b
+    85:97:android.view.View homePage():213 -> b
+    85:97:void refresh():163 -> b
+    98:98:void buildRunningTimer(android.widget.LinearLayout,com.shixu.Store$Active):359:359 -> b
+    98:98:android.view.View homePage():213 -> b
+    98:98:void refresh():163 -> b
+    99:99:android.view.View homePage():214:214 -> b
+    99:99:void refresh():163 -> b
+    100:104:android.view.View homePage():217:221 -> b
+    100:104:void refresh():163 -> b
+    105:106:android.view.View homePage():223:224 -> b
+    105:106:void refresh():163 -> b
+    107:109:android.view.View homePage():226:228 -> b
+    107:109:void refresh():163 -> b
+    110:111:android.view.View homePage():232:233 -> b
+    110:111:void refresh():163 -> b
+    112:126:android.view.View homePage():236:250 -> b
+    112:126:void refresh():163 -> b
+    127:127:android.view.View homePage():252:252 -> b
+    127:127:void refresh():163 -> b
+    128:128:android.view.View homePage():254:254 -> b
+    128:128:void refresh():163 -> b
+    129:139:android.view.View entryView(com.shixu.Store$Entry):408:418 -> b
+    129:139:android.view.View homePage():254 -> b
+    129:139:void refresh():163 -> b
     140:140:java.lang.String com.shixu.Ui.dayTime(long):197:197 -> b
-    140:140:android.view.View entryView(com.shixu.Store$Entry):377 -> b
-    140:140:android.view.View homePage():213 -> b
-    140:140:void refresh():122 -> b
-    141:146:android.view.View entryView(com.shixu.Store$Entry):377:382 -> b
-    141:146:android.view.View homePage():213 -> b
-    141:146:void refresh():122 -> b
-    147:152:android.view.View entryView(com.shixu.Store$Entry):384:389 -> b
-    147:152:android.view.View homePage():213 -> b
-    147:152:void refresh():122 -> b
-    153:153:android.view.View homePage():214:214 -> b
-    153:153:void refresh():122 -> b
-    154:156:android.widget.ScrollView scrollPage():130:132 -> b
-    154:156:android.view.View goalsPage():394 -> b
-    154:156:void refresh():123 -> b
-    157:166:android.view.View goalsPage():395:404 -> b
-    157:166:void refresh():123 -> b
-    167:168:android.view.View goalsPage():406:407 -> b
-    167:168:void refresh():123 -> b
-    169:175:android.view.View goalsPage():409:415 -> b
-    169:175:void refresh():123 -> b
+    140:140:android.view.View entryView(com.shixu.Store$Entry):418 -> b
+    140:140:android.view.View homePage():254 -> b
+    140:140:void refresh():163 -> b
+    141:146:android.view.View entryView(com.shixu.Store$Entry):418:423 -> b
+    141:146:android.view.View homePage():254 -> b
+    141:146:void refresh():163 -> b
+    147:152:android.view.View entryView(com.shixu.Store$Entry):425:430 -> b
+    147:152:android.view.View homePage():254 -> b
+    147:152:void refresh():163 -> b
+    153:153:android.view.View homePage():255:255 -> b
+    153:153:void refresh():163 -> b
+    154:156:android.widget.ScrollView scrollPage():171:173 -> b
+    154:156:android.view.View goalsPage():435 -> b
+    154:156:void refresh():164 -> b
+    157:166:android.view.View goalsPage():436:445 -> b
+    157:166:void refresh():164 -> b
+    167:168:android.view.View goalsPage():447:448 -> b
+    167:168:void refresh():164 -> b
+    169:175:android.view.View goalsPage():450:456 -> b
+    169:175:void refresh():164 -> b
     176:179:android.widget.ProgressBar com.shixu.Ui.progress(android.content.Context,int):136:139 -> b
-    176:179:android.view.View goalsPage():416 -> b
-    176:179:void refresh():123 -> b
-    180:182:android.view.View goalsPage():417:419 -> b
-    180:182:void refresh():123 -> b
-    183:197:android.view.View goalsPage():421:435 -> b
-    183:197:void refresh():123 -> b
-    198:205:android.view.View goalsPage():437:444 -> b
-    198:205:void refresh():123 -> b
+    176:179:android.view.View goalsPage():457 -> b
+    176:179:void refresh():164 -> b
+    180:182:android.view.View goalsPage():458:460 -> b
+    180:182:void refresh():164 -> b
+    183:197:android.view.View goalsPage():462:476 -> b
+    183:197:void refresh():164 -> b
+    198:205:android.view.View goalsPage():478:485 -> b
+    198:205:void refresh():164 -> b
     206:209:android.widget.ProgressBar com.shixu.Ui.progress(android.content.Context,int):136:139 -> b
-    206:209:android.view.View goalsPage():444 -> b
-    206:209:void refresh():123 -> b
-    210:217:android.view.View goalsPage():445:452 -> b
-    210:217:void refresh():123 -> b
-    218:222:android.view.View goalsPage():454:458 -> b
-    218:222:void refresh():123 -> b
-    223:242:android.view.View mindMapPage():464:483 -> b
-    223:242:void refresh():124 -> b
-    243:246:android.view.View mindMapPage():489:492 -> b
-    243:246:void refresh():124 -> b
-    247:248:void refresh():125:126 -> b
-    1:4:void selectTab(int):108:108 -> c
-    5:17:void selectTab(int):109:109 -> c
-    18:33:void selectTab(int):111:111 -> c
-    34:48:void selectTab(int):112:112 -> c
-    49:68:void selectTab(int):113:113 -> c
-    69:72:void selectTab(int):115:115 -> c
-    1:3:void onCreate(android.os.Bundle):51:51 -> onCreate
+    206:209:android.view.View goalsPage():485 -> b
+    206:209:void refresh():164 -> b
+    210:217:android.view.View goalsPage():486:493 -> b
+    210:217:void refresh():164 -> b
+    218:222:android.view.View goalsPage():495:499 -> b
+    218:222:void refresh():164 -> b
+    223:242:android.view.View mindMapPage():505:524 -> b
+    223:242:void refresh():165 -> b
+    243:246:android.view.View mindMapPage():530:533 -> b
+    243:246:void refresh():165 -> b
+    247:248:void refresh():166:167 -> b
+    1:4:void selectTab(int):149:149 -> c
+    5:17:void selectTab(int):150:150 -> c
+    18:33:void selectTab(int):152:152 -> c
+    34:48:void selectTab(int):153:153 -> c
+    49:68:void selectTab(int):154:154 -> c
+    69:72:void selectTab(int):156:156 -> c
+    1:13:void onActivityResult(int,int,android.content.Intent):96:96 -> onActivityResult
+    14:21:void onActivityResult(int,int,android.content.Intent):98:98 -> onActivityResult
+    22:35:void onActivityResult(int,int,android.content.Intent):101:101 -> onActivityResult
+    36:37:void onActivityResult(int,int,android.content.Intent):103:103 -> onActivityResult
+    38:38:java.lang.String com.shixu.Store.exportData():0:0 -> onActivityResult
+    38:38:void onActivityResult(int,int,android.content.Intent):103 -> onActivityResult
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    39:45:java.lang.String com.shixu.Store.exportData():384:384 -> onActivityResult
+    39:45:void onActivityResult(int,int,android.content.Intent):103 -> onActivityResult
+    46:54:void onActivityResult(int,int,android.content.Intent):103:103 -> onActivityResult
+    55:57:void onActivityResult(int,int,android.content.Intent):104:104 -> onActivityResult
+    58:62:void onActivityResult(int,int,android.content.Intent):105:105 -> onActivityResult
+    63:69:void onActivityResult(int,int,android.content.Intent):110:110 -> onActivityResult
+    70:71:java.lang.String com.shixu.Store.exportData():384:384 -> onActivityResult
+    70:71:void onActivityResult(int,int,android.content.Intent):103 -> onActivityResult
+    72:79:void onActivityResult(int,int,android.content.Intent):102:102 -> onActivityResult
+    80:86:void onActivityResult(int,int,android.content.Intent):107:107 -> onActivityResult
+    87:95:void onActivityResult(int,int,android.content.Intent):110:110 -> onActivityResult
+    96:97:void onActivityResult(int,int,android.content.Intent):112:112 -> onActivityResult
+    1:3:void onCreate(android.os.Bundle):57:57 -> onCreate
     4:6:com.shixu.Store com.shixu.Store.get(android.content.Context):0:0 -> onCreate
-    4:6:void onCreate(android.os.Bundle):52 -> onCreate
+    4:6:void onCreate(android.os.Bundle):58 -> onCreate
     7:25:com.shixu.Store com.shixu.Store.get(android.content.Context):79:79 -> onCreate
-    7:25:void onCreate(android.os.Bundle):52 -> onCreate
+    7:25:void onCreate(android.os.Bundle):58 -> onCreate
     26:28:com.shixu.Store com.shixu.Store.get(android.content.Context):80:80 -> onCreate
-    26:28:void onCreate(android.os.Bundle):52 -> onCreate
-    29:30:void onCreate(android.os.Bundle):52:52 -> onCreate
-    31:34:void onCreate(android.os.Bundle):53:53 -> onCreate
-    35:40:void onCreate(android.os.Bundle):54:54 -> onCreate
-    41:43:void onCreate(android.os.Bundle):55:55 -> onCreate
-    44:52:void onCreate(android.os.Bundle):56:56 -> onCreate
-    53:56:void onCreate(android.os.Bundle):58:58 -> onCreate
-    57:59:void onCreate(android.os.Bundle):59:59 -> onCreate
-    60:66:void onCreate(android.os.Bundle):60:60 -> onCreate
-    67:77:void onCreate(android.os.Bundle):61:61 -> onCreate
-    78:81:android.view.View buildNavigation():80:80 -> onCreate
-    78:81:void onCreate(android.os.Bundle):62 -> onCreate
-    82:84:android.view.View buildNavigation():81:81 -> onCreate
-    82:84:void onCreate(android.os.Bundle):62 -> onCreate
+    26:28:void onCreate(android.os.Bundle):58 -> onCreate
+    29:30:void onCreate(android.os.Bundle):58:58 -> onCreate
+    31:34:void onCreate(android.os.Bundle):59:59 -> onCreate
+    35:40:void onCreate(android.os.Bundle):60:60 -> onCreate
+    41:43:void onCreate(android.os.Bundle):61:61 -> onCreate
+    44:52:void onCreate(android.os.Bundle):62:62 -> onCreate
+    53:56:void onCreate(android.os.Bundle):64:64 -> onCreate
+    57:59:void onCreate(android.os.Bundle):65:65 -> onCreate
+    60:66:void onCreate(android.os.Bundle):66:66 -> onCreate
+    67:77:void onCreate(android.os.Bundle):67:67 -> onCreate
+    78:81:android.view.View buildNavigation():121:121 -> onCreate
+    78:81:void onCreate(android.os.Bundle):68 -> onCreate
+    82:84:android.view.View buildNavigation():122:122 -> onCreate
+    82:84:void onCreate(android.os.Bundle):68 -> onCreate
     85:89:android.view.View com.shixu.Ui.divider(android.content.Context):144:144 -> onCreate
-    85:89:android.view.View buildNavigation():82 -> onCreate
-    85:89:void onCreate(android.os.Bundle):62 -> onCreate
+    85:89:android.view.View buildNavigation():123 -> onCreate
+    85:89:void onCreate(android.os.Bundle):68 -> onCreate
     90:94:android.view.View com.shixu.Ui.divider(android.content.Context):145:145 -> onCreate
-    90:94:android.view.View buildNavigation():82 -> onCreate
-    90:94:void onCreate(android.os.Bundle):62 -> onCreate
-    95:106:android.view.View buildNavigation():82:82 -> onCreate
-    95:106:void onCreate(android.os.Bundle):62 -> onCreate
-    107:110:android.view.View buildNavigation():83:83 -> onCreate
-    107:110:void onCreate(android.os.Bundle):62 -> onCreate
-    111:126:android.view.View buildNavigation():84:84 -> onCreate
-    111:126:void onCreate(android.os.Bundle):62 -> onCreate
-    127:132:android.view.View buildNavigation():87:87 -> onCreate
-    127:132:void onCreate(android.os.Bundle):62 -> onCreate
-    133:136:android.view.View buildNavigation():88:88 -> onCreate
-    133:136:void onCreate(android.os.Bundle):62 -> onCreate
-    137:139:android.view.View buildNavigation():89:89 -> onCreate
-    137:139:void onCreate(android.os.Bundle):62 -> onCreate
-    140:148:android.view.View buildNavigation():90:90 -> onCreate
-    140:148:void onCreate(android.os.Bundle):62 -> onCreate
-    149:153:android.view.View buildNavigation():91:91 -> onCreate
-    149:153:void onCreate(android.os.Bundle):62 -> onCreate
-    154:164:android.view.View buildNavigation():92:92 -> onCreate
-    154:164:void onCreate(android.os.Bundle):62 -> onCreate
-    165:184:android.view.View buildNavigation():93:93 -> onCreate
-    165:184:void onCreate(android.os.Bundle):62 -> onCreate
-    185:194:android.view.View buildNavigation():94:94 -> onCreate
-    185:194:void onCreate(android.os.Bundle):62 -> onCreate
-    195:197:android.view.View buildNavigation():95:95 -> onCreate
-    195:197:void onCreate(android.os.Bundle):62 -> onCreate
-    198:205:android.view.View buildNavigation():96:96 -> onCreate
-    198:205:void onCreate(android.os.Bundle):62 -> onCreate
-    206:211:android.view.View buildNavigation():97:97 -> onCreate
-    206:211:void onCreate(android.os.Bundle):62 -> onCreate
-    212:214:android.view.View buildNavigation():98:98 -> onCreate
-    212:214:void onCreate(android.os.Bundle):62 -> onCreate
-    215:219:android.view.View buildNavigation():99:99 -> onCreate
-    215:219:void onCreate(android.os.Bundle):62 -> onCreate
-    220:224:android.view.View buildNavigation():100:100 -> onCreate
-    220:224:void onCreate(android.os.Bundle):62 -> onCreate
-    225:235:android.view.View buildNavigation():101:101 -> onCreate
-    225:235:void onCreate(android.os.Bundle):62 -> onCreate
-    236:243:android.view.View buildNavigation():103:103 -> onCreate
-    236:243:void onCreate(android.os.Bundle):62 -> onCreate
-    244:257:void onCreate(android.os.Bundle):62:62 -> onCreate
-    258:260:void onCreate(android.os.Bundle):63:63 -> onCreate
-    261:264:void onCreate(android.os.Bundle):64:64 -> onCreate
+    90:94:android.view.View buildNavigation():123 -> onCreate
+    90:94:void onCreate(android.os.Bundle):68 -> onCreate
+    95:106:android.view.View buildNavigation():123:123 -> onCreate
+    95:106:void onCreate(android.os.Bundle):68 -> onCreate
+    107:110:android.view.View buildNavigation():124:124 -> onCreate
+    107:110:void onCreate(android.os.Bundle):68 -> onCreate
+    111:126:android.view.View buildNavigation():125:125 -> onCreate
+    111:126:void onCreate(android.os.Bundle):68 -> onCreate
+    127:132:android.view.View buildNavigation():128:128 -> onCreate
+    127:132:void onCreate(android.os.Bundle):68 -> onCreate
+    133:136:android.view.View buildNavigation():129:129 -> onCreate
+    133:136:void onCreate(android.os.Bundle):68 -> onCreate
+    137:139:android.view.View buildNavigation():130:130 -> onCreate
+    137:139:void onCreate(android.os.Bundle):68 -> onCreate
+    140:148:android.view.View buildNavigation():131:131 -> onCreate
+    140:148:void onCreate(android.os.Bundle):68 -> onCreate
+    149:153:android.view.View buildNavigation():132:132 -> onCreate
+    149:153:void onCreate(android.os.Bundle):68 -> onCreate
+    154:164:android.view.View buildNavigation():133:133 -> onCreate
+    154:164:void onCreate(android.os.Bundle):68 -> onCreate
+    165:184:android.view.View buildNavigation():134:134 -> onCreate
+    165:184:void onCreate(android.os.Bundle):68 -> onCreate
+    185:194:android.view.View buildNavigation():135:135 -> onCreate
+    185:194:void onCreate(android.os.Bundle):68 -> onCreate
+    195:197:android.view.View buildNavigation():136:136 -> onCreate
+    195:197:void onCreate(android.os.Bundle):68 -> onCreate
+    198:205:android.view.View buildNavigation():137:137 -> onCreate
+    198:205:void onCreate(android.os.Bundle):68 -> onCreate
+    206:211:android.view.View buildNavigation():138:138 -> onCreate
+    206:211:void onCreate(android.os.Bundle):68 -> onCreate
+    212:214:android.view.View buildNavigation():139:139 -> onCreate
+    212:214:void onCreate(android.os.Bundle):68 -> onCreate
+    215:219:android.view.View buildNavigation():140:140 -> onCreate
+    215:219:void onCreate(android.os.Bundle):68 -> onCreate
+    220:224:android.view.View buildNavigation():141:141 -> onCreate
+    220:224:void onCreate(android.os.Bundle):68 -> onCreate
+    225:235:android.view.View buildNavigation():142:142 -> onCreate
+    225:235:void onCreate(android.os.Bundle):68 -> onCreate
+    236:243:android.view.View buildNavigation():144:144 -> onCreate
+    236:243:void onCreate(android.os.Bundle):68 -> onCreate
+    244:257:void onCreate(android.os.Bundle):68:68 -> onCreate
+    258:260:void onCreate(android.os.Bundle):69:69 -> onCreate
+    261:264:void onCreate(android.os.Bundle):70:70 -> onCreate
     265:266:com.shixu.Store com.shixu.Store.get(android.content.Context):80:80 -> onCreate
-    265:266:void onCreate(android.os.Bundle):52 -> onCreate
-    1:7:void onPause():75:75 -> onPause
-    8:11:void onPause():76:76 -> onPause
-    1:3:void onResume():68:68 -> onResume
-    4:10:void onResume():69:69 -> onResume
-    11:13:void onResume():70:70 -> onResume
-    14:27:void onResume():71:71 -> onResume
+    265:266:void onCreate(android.os.Bundle):58 -> onCreate
+    1:7:void onPause():116:116 -> onPause
+    8:11:void onPause():117:117 -> onPause
+    1:3:void onResume():74:74 -> onResume
+    4:10:void onResume():75:75 -> onResume
+    11:13:void onResume():76:76 -> onResume
+    14:27:void onResume():77:77 -> onResume
 com.shixu.MainActivity$$ExternalSyntheticLambda0 -> a.k:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
@@ -819,104 +839,128 @@ com.shixu.MainActivity$$ExternalSyntheticLambda0 -> a.k:
     1:8:void a.MainActivity$$ExternalSyntheticLambda0.<init>(android.view.KeyEvent$Callback,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
     13:14:void com.shixu.MindMapView.resetView():88:88 -> onClick
-    13:14:void com.shixu.MainActivity.lambda$mindMapPage$11(com.shixu.MindMapView,android.view.View):482 -> onClick
+    13:14:void com.shixu.MainActivity.lambda$mindMapPage$11(com.shixu.MindMapView,android.view.View):523 -> onClick
     13:14:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
       # {"id":"com.android.tools.r8.synthesized"}
     15:17:void com.shixu.MindMapView.resetView():89:89 -> onClick
-    15:17:void com.shixu.MainActivity.lambda$mindMapPage$11(com.shixu.MindMapView,android.view.View):482 -> onClick
+    15:17:void com.shixu.MainActivity.lambda$mindMapPage$11(com.shixu.MindMapView,android.view.View):523 -> onClick
     15:17:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
     18:21:void com.shixu.MindMapView.resetView():90:90 -> onClick
-    18:21:void com.shixu.MainActivity.lambda$mindMapPage$11(com.shixu.MindMapView,android.view.View):482 -> onClick
+    18:21:void com.shixu.MainActivity.lambda$mindMapPage$11(com.shixu.MindMapView,android.view.View):523 -> onClick
     18:21:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
     22:23:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    24:29:void com.shixu.StatsPage.lambda$create$2(com.shixu.MainActivity,android.view.View):72:72 -> onClick
-    24:29:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    30:33:void com.shixu.StatsPage.lambda$create$2(com.shixu.MainActivity,android.view.View):73:73 -> onClick
-    30:33:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    34:35:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    36:44:void com.shixu.MainActivity.finishTimer():348:348 -> onClick
-    36:44:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    36:44:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    45:58:void com.shixu.MainActivity.finishTimer():350:350 -> onClick
-    45:58:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    45:58:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    59:64:void com.shixu.MainActivity.finishTimer():352:352 -> onClick
-    59:64:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    59:64:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    65:69:void com.shixu.MainActivity.finishTimer():355:355 -> onClick
-    65:69:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    65:69:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    70:73:void com.shixu.MainActivity.finishTimer():356:356 -> onClick
-    70:73:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    70:73:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    74:77:void com.shixu.MainActivity.finishTimer():357:357 -> onClick
-    74:77:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    74:77:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    78:81:void com.shixu.MainActivity.finishTimer():358:358 -> onClick
-    78:81:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    78:81:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    82:83:void com.shixu.MainActivity.finishTimer():359:359 -> onClick
-    82:83:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    82:83:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    84:88:void com.shixu.MainActivity.finishTimer():360:360 -> onClick
-    84:88:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    84:88:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    89:93:void com.shixu.MainActivity.finishTimer():361:361 -> onClick
-    89:93:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    89:93:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    94:114:void com.shixu.MainActivity.finishTimer():362:362 -> onClick
-    94:114:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    94:114:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    115:118:void com.shixu.MainActivity.finishTimer():363:363 -> onClick
-    115:118:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):303 -> onClick
-    115:118:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    119:120:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    121:129:void com.shixu.MainActivity.togglePause():333:333 -> onClick
-    121:129:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):300 -> onClick
-    121:129:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    130:133:void com.shixu.MainActivity.togglePause():335:335 -> onClick
-    130:133:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):300 -> onClick
-    130:133:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    134:137:void com.shixu.MainActivity.togglePause():336:336 -> onClick
-    134:137:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):300 -> onClick
-    134:137:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    138:144:void com.shixu.MainActivity.togglePause():337:337 -> onClick
-    138:144:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):300 -> onClick
-    138:144:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    145:147:void com.shixu.MainActivity.togglePause():338:338 -> onClick
-    145:147:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):300 -> onClick
-    145:147:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    148:150:void com.shixu.MainActivity.togglePause():340:340 -> onClick
-    148:150:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):300 -> onClick
-    148:150:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    151:152:void com.shixu.MainActivity.togglePause():341:341 -> onClick
-    151:152:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):300 -> onClick
-    151:152:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    153:157:void com.shixu.MainActivity.togglePause():343:343 -> onClick
-    153:157:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):300 -> onClick
-    153:157:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    158:161:void com.shixu.MainActivity.togglePause():344:344 -> onClick
-    158:161:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):300 -> onClick
-    158:161:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    162:168:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    169:172:void com.shixu.MainActivity.lambda$buildTimerSetup$3(android.view.View):271:271 -> onClick
-    169:172:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    173:176:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    177:183:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):310:310 -> onClick
-    177:183:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    184:189:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):311:311 -> onClick
-    184:189:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    190:195:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):312:312 -> onClick
-    190:195:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    196:204:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):313:313 -> onClick
-    196:204:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    205:210:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):314:314 -> onClick
-    205:210:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    211:214:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):317:317 -> onClick
-    211:214:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
-    215:221:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
-    222:226:void com.shixu.MainActivity.lambda$goalsPage$9(android.view.View):402:402 -> onClick
-    222:226:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    24:26:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181:181 -> onClick
+    24:26:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    27:33:void com.shixu.MainActivity.exportBackup():83:83 -> onClick
+    27:33:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    27:33:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    34:38:void com.shixu.MainActivity.exportBackup():84:84 -> onClick
+    34:38:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    34:38:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    39:43:void com.shixu.MainActivity.exportBackup():85:85 -> onClick
+    39:43:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    39:43:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    44:61:void com.shixu.MainActivity.exportBackup():86:86 -> onClick
+    44:61:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    44:61:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    62:87:void com.shixu.MainActivity.exportBackup():87:87 -> onClick
+    62:87:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    62:87:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    88:91:void com.shixu.MainActivity.exportBackup():89:89 -> onClick
+    88:91:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    88:91:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    92:97:void com.shixu.MainActivity.exportBackup():91:91 -> onClick
+    92:97:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    92:97:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    98:99:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    100:105:void com.shixu.StatsPage.lambda$create$2(com.shixu.MainActivity,android.view.View):72:72 -> onClick
+    100:105:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    106:109:void com.shixu.StatsPage.lambda$create$2(com.shixu.MainActivity,android.view.View):73:73 -> onClick
+    106:109:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    110:111:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    112:120:void com.shixu.MainActivity.finishTimer():389:389 -> onClick
+    112:120:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    112:120:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    121:134:void com.shixu.MainActivity.finishTimer():391:391 -> onClick
+    121:134:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    121:134:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    135:140:void com.shixu.MainActivity.finishTimer():393:393 -> onClick
+    135:140:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    135:140:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    141:145:void com.shixu.MainActivity.finishTimer():396:396 -> onClick
+    141:145:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    141:145:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    146:149:void com.shixu.MainActivity.finishTimer():397:397 -> onClick
+    146:149:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    146:149:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    150:153:void com.shixu.MainActivity.finishTimer():398:398 -> onClick
+    150:153:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    150:153:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    154:157:void com.shixu.MainActivity.finishTimer():399:399 -> onClick
+    154:157:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    154:157:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    158:159:void com.shixu.MainActivity.finishTimer():400:400 -> onClick
+    158:159:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    158:159:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    160:164:void com.shixu.MainActivity.finishTimer():401:401 -> onClick
+    160:164:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    160:164:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    165:169:void com.shixu.MainActivity.finishTimer():402:402 -> onClick
+    165:169:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    165:169:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    170:190:void com.shixu.MainActivity.finishTimer():403:403 -> onClick
+    170:190:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    170:190:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    191:194:void com.shixu.MainActivity.finishTimer():404:404 -> onClick
+    191:194:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    191:194:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    195:196:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    197:205:void com.shixu.MainActivity.togglePause():374:374 -> onClick
+    197:205:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    197:205:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    206:209:void com.shixu.MainActivity.togglePause():376:376 -> onClick
+    206:209:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    206:209:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    210:213:void com.shixu.MainActivity.togglePause():377:377 -> onClick
+    210:213:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    210:213:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    214:220:void com.shixu.MainActivity.togglePause():378:378 -> onClick
+    214:220:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    214:220:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    221:223:void com.shixu.MainActivity.togglePause():379:379 -> onClick
+    221:223:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    221:223:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    224:226:void com.shixu.MainActivity.togglePause():381:381 -> onClick
+    224:226:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    224:226:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    227:228:void com.shixu.MainActivity.togglePause():382:382 -> onClick
+    227:228:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    227:228:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    229:233:void com.shixu.MainActivity.togglePause():384:384 -> onClick
+    229:233:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    229:233:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    234:237:void com.shixu.MainActivity.togglePause():385:385 -> onClick
+    234:237:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    234:237:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    238:244:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    245:248:void com.shixu.MainActivity.lambda$buildTimerSetup$3(android.view.View):312:312 -> onClick
+    245:248:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    249:252:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    253:259:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):351:351 -> onClick
+    253:259:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    260:265:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):352:352 -> onClick
+    260:265:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    266:271:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):353:353 -> onClick
+    266:271:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    272:280:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):354:354 -> onClick
+    272:280:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    281:286:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):355:355 -> onClick
+    281:286:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    287:290:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):358:358 -> onClick
+    287:290:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    291:297:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    298:302:void com.shixu.MainActivity.lambda$goalsPage$9(android.view.View):443:443 -> onClick
+    298:302:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
 com.shixu.MainActivity$$ExternalSyntheticLambda1 -> a.m:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
@@ -929,11 +973,11 @@ com.shixu.MainActivity$$ExternalSyntheticLambda1 -> a.m:
       # {"id":"com.android.tools.r8.synthesized"}
     1:10:void a.MainActivity$$ExternalSyntheticLambda1.<init>(com.shixu.MainActivity,java.lang.Object,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-    17:20:void com.shixu.MainActivity.lambda$entryView$8(com.shixu.Store$Entry,android.view.View):389:389 -> onClick
+    17:20:void com.shixu.MainActivity.lambda$entryView$8(com.shixu.Store$Entry,android.view.View):430:430 -> onClick
     17:20:void a.MainActivity$$ExternalSyntheticLambda1.onClick(android.view.View):0 -> onClick
       # {"id":"com.android.tools.r8.synthesized"}
     21:27:void a.MainActivity$$ExternalSyntheticLambda1.onClick(android.view.View):0:0 -> onClick
-    28:32:void com.shixu.MainActivity.lambda$goalsPage$10(com.shixu.Store$Goal,android.view.View):457:457 -> onClick
+    28:32:void com.shixu.MainActivity.lambda$goalsPage$10(com.shixu.Store$Goal,android.view.View):498:498 -> onClick
     28:32:void a.MainActivity$$ExternalSyntheticLambda1.onClick(android.view.View):0 -> onClick
 com.shixu.MainActivity$$ExternalSyntheticLambda11 -> a.l:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
@@ -942,8 +986,8 @@ com.shixu.MainActivity$$ExternalSyntheticLambda11 -> a.l:
       # {"id":"com.android.tools.r8.synthesized"}
     1:6:void a.MainActivity$$ExternalSyntheticLambda11.<init>(com.shixu.MainActivity):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-    1:8:void com.shixu.MainActivity.lambda$buildRunningTimer$6(android.content.DialogInterface,int):315:315 -> onClick
-    9:12:void com.shixu.MainActivity.lambda$buildRunningTimer$6(android.content.DialogInterface,int):316:316 -> onClick
+    1:8:void com.shixu.MainActivity.lambda$buildRunningTimer$6(android.content.DialogInterface,int):356:356 -> onClick
+    9:12:void com.shixu.MainActivity.lambda$buildRunningTimer$6(android.content.DialogInterface,int):357:357 -> onClick
 com.shixu.MainActivity$$ExternalSyntheticLambda3 -> a.n:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
@@ -969,7 +1013,7 @@ com.shixu.MainActivity$$ExternalSyntheticLambda3 -> a.n:
     38:41:void com.shixu.StatsPage.lambda$create$0(com.shixu.MainActivity,int,android.view.View):51:51 -> onClick
     38:41:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
     42:43:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0:0 -> onClick
-    44:48:void com.shixu.MainActivity.lambda$buildNavigation$0(int,android.view.View):90:90 -> onClick
+    44:48:void com.shixu.MainActivity.lambda$buildNavigation$0(int,android.view.View):131:131 -> onClick
     44:48:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
 com.shixu.MainActivity$$ExternalSyntheticLambda6 -> a.o:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
@@ -1023,93 +1067,93 @@ com.shixu.MainActivity$$ExternalSyntheticLambda6 -> a.o:
     74:79:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):170:170 -> onClick
     74:79:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
     80:95:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0:0 -> onClick
-    96:101:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):258:258 -> onClick
+    96:101:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):299:299 -> onClick
     96:101:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    102:107:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):259:259 -> onClick
+    102:107:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):300:300 -> onClick
     102:107:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    108:119:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):262:262 -> onClick
+    108:119:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):303:303 -> onClick
     108:119:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    120:125:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):263:263 -> onClick
+    120:125:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):304:304 -> onClick
     120:125:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    126:131:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):264:264 -> onClick
+    126:131:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):305:305 -> onClick
     126:131:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    132:143:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):267:267 -> onClick
+    132:143:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308:308 -> onClick
     132:143:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    144:145:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):322:322 -> onClick
-    144:145:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):267 -> onClick
+    144:145:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):363:363 -> onClick
+    144:145:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
     144:145:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
     146:148:void com.shixu.Store$Active.<init>():51:51 -> onClick
-    146:148:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):322 -> onClick
-    146:148:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):267 -> onClick
+    146:148:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):363 -> onClick
+    146:148:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
     146:148:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    149:150:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):323:323 -> onClick
-    149:150:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):267 -> onClick
+    149:150:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):364:364 -> onClick
+    149:150:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
     149:150:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    151:152:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):324:324 -> onClick
-    151:152:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):267 -> onClick
+    151:152:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):365:365 -> onClick
+    151:152:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
     151:152:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    153:158:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):325:325 -> onClick
-    153:158:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):267 -> onClick
+    153:158:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):366:366 -> onClick
+    153:158:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
     153:158:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    159:161:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):326:326 -> onClick
-    159:161:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):267 -> onClick
+    159:161:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):367:367 -> onClick
+    159:161:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
     159:161:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    162:163:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):327:327 -> onClick
-    162:163:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):267 -> onClick
+    162:163:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):368:368 -> onClick
+    162:163:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
     162:163:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    164:168:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):328:328 -> onClick
-    164:168:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):267 -> onClick
+    164:168:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):369:369 -> onClick
+    164:168:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
     164:168:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
-    169:172:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):329:329 -> onClick
-    169:172:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):267 -> onClick
+    169:172:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):370:370 -> onClick
+    169:172:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
     169:172:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
 com.shixu.MainActivity$1 -> a.p:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     com.shixu.MainActivity this$0 -> a
-    1:6:void <init>(com.shixu.MainActivity):40:40 -> <init>
-    1:6:android.widget.TextView com.shixu.MainActivity.access$000(com.shixu.MainActivity):29:29 -> run
-    1:6:void run():42 -> run
-    7:14:void run():43:43 -> run
-    15:16:android.widget.TextView com.shixu.MainActivity.access$000(com.shixu.MainActivity):29:29 -> run
-    15:16:void run():44 -> run
-    17:31:void run():44:44 -> run
-    32:35:android.os.Handler com.shixu.MainActivity.access$100(com.shixu.MainActivity):29:29 -> run
-    32:35:void run():46 -> run
-    36:39:void run():46:46 -> run
+    1:6:void <init>(com.shixu.MainActivity):46:46 -> <init>
+    1:6:android.widget.TextView com.shixu.MainActivity.access$000(com.shixu.MainActivity):35:35 -> run
+    1:6:void run():48 -> run
+    7:14:void run():49:49 -> run
+    15:16:android.widget.TextView com.shixu.MainActivity.access$000(com.shixu.MainActivity):35:35 -> run
+    15:16:void run():50 -> run
+    17:31:void run():50:50 -> run
+    32:35:android.os.Handler com.shixu.MainActivity.access$100(com.shixu.MainActivity):35:35 -> run
+    32:35:void run():52 -> run
+    36:39:void run():52:52 -> run
 com.shixu.MainActivity$2 -> a.q:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     java.util.List val$goals -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/util/ArrayList;"}
     android.widget.AutoCompleteTextView val$activityInput -> b
     com.shixu.MainActivity this$0 -> c
-    1:10:void <init>(com.shixu.MainActivity,java.util.List,android.widget.AutoCompleteTextView):245:245 -> <init>
+    1:10:void <init>(com.shixu.MainActivity,java.util.List,android.widget.AutoCompleteTextView):286:286 -> <init>
       # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;Ljava/util/ArrayList;Landroid/widget/AutoCompleteTextView;)V"}
-    1:3:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):247:249 -> onItemSelected
+    1:3:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):288:290 -> onItemSelected
     4:4:java.util.List com.shixu.Store.activityNames(java.lang.String):0:0 -> onItemSelected
-    4:4:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):249 -> onItemSelected
+    4:4:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):290 -> onItemSelected
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     5:9:java.util.List com.shixu.Store.activityNames(java.lang.String):327:331 -> onItemSelected
-    5:9:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):249 -> onItemSelected
+    5:9:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):290 -> onItemSelected
     10:10:java.util.List com.shixu.Store.activityNames(java.lang.String):333:333 -> onItemSelected
-    10:10:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):249 -> onItemSelected
-    11:12:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):249:250 -> onItemSelected
+    10:10:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):290 -> onItemSelected
+    11:12:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):290:291 -> onItemSelected
     13:13:java.util.List com.shixu.Store.activityNames(java.lang.String):333:333 -> onItemSelected
-    13:13:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):249 -> onItemSelected
-    1:1:void onNothingSelected(android.widget.AdapterView):252:252 -> onNothingSelected
+    13:13:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):290 -> onItemSelected
+    1:1:void onNothingSelected(android.widget.AdapterView):293:293 -> onNothingSelected
 com.shixu.MainActivity$3 -> a.r:
 # {"id":"sourceFile","fileName":"MainActivity.java"}
     com.shixu.MindMapView val$map -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"La/u;"}
-    1:6:void <init>(com.shixu.MainActivity,com.shixu.MindMapView):483:483 -> <init>
+    1:6:void <init>(com.shixu.MainActivity,com.shixu.MindMapView):524:524 -> <init>
       # {"id":"com.android.tools.r8.residualsignature","signature":"(La/u;)V"}
     1:4:void com.shixu.MindMapView.setPeriod(int):82:82 -> onItemSelected
-    1:4:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):485 -> onItemSelected
+    1:4:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):526 -> onItemSelected
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
     5:7:void com.shixu.MindMapView.setPeriod(int):83:83 -> onItemSelected
-    5:7:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):485 -> onItemSelected
+    5:7:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):526 -> onItemSelected
     8:11:void com.shixu.MindMapView.setPeriod(int):84:84 -> onItemSelected
-    8:11:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):485 -> onItemSelected
-    1:1:void onNothingSelected(android.widget.AdapterView):487:487 -> onNothingSelected
+    8:11:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):526 -> onItemSelected
+    1:1:void onNothingSelected(android.widget.AdapterView):528:528 -> onNothingSelected
 com.shixu.MindMapView -> a.u:
 # {"id":"sourceFile","fileName":"MindMapView.java"}
     com.shixu.Store store -> a
@@ -1499,7 +1543,7 @@ com.shixu.Store -> a.a0:
     1:11:long overlap(com.shixu.Store$Entry,long,long):283:283 -> h
       # {"id":"com.android.tools.r8.residualsignature","signature":"(La/y;JJ)J"}
     12:27:long overlap(com.shixu.Store$Entry,long,long):284:284 -> h
-    1:22:void save():384:384 -> i
+    1:22:void save():388:388 -> i
     4:13:void saveActive(com.shixu.Store$Active):352:352 -> j
       # {"id":"com.android.tools.r8.residualsignature","signature":"(La/w;)V"}
     14:18:void saveActive(com.shixu.Store$Active):354:354 -> j

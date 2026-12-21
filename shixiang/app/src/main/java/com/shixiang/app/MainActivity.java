@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -35,6 +36,9 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -410,6 +414,96 @@ public final class MainActivity extends Activity {
         return row;
     }
 
+    private static final int REQ_IMPORT = 4201;
+
+    private void pickImportFile() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("*/*");
+        try {
+            startActivityForResult(intent, REQ_IMPORT);
+        } catch (Exception e) {
+            toast("无法打开文件选择器");
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_IMPORT) {
+            return;
+        }
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+            return;
+        }
+        InputStream in = null;
+        try {
+            in = getContentResolver().openInputStream(data.getData());
+            if (in == null) {
+                throw new IllegalStateException("无法读取文件");
+            }
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            int total = 0;
+            while ((n = in.read(buf)) != -1) {
+                total += n;
+                if (total > 20 * 1024 * 1024) {
+                    throw new IllegalStateException("文件过大");
+                }
+                bos.write(buf, 0, n);
+            }
+            String raw = new String(bos.toByteArray(), StandardCharsets.UTF_8);
+            promptImportMode(raw);
+        } catch (Exception e) {
+            new AlertDialog.Builder(this)
+                    .setTitle("读取失败")
+                    .setMessage("无法读取所选文件，请重新选择从「时序」或「四象」导出的 JSON 文件。")
+                    .setPositiveButton("知道了", null)
+                    .show();
+        } finally {
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (Exception ignored) {
+                }
+            }
+        }
+    }
+
+    private void promptImportMode(final String raw) {
+        new AlertDialog.Builder(this)
+                .setTitle("选择导入方式")
+                .setMessage("覆盖：先清空时象现有的事项、目标、时间记录与联系，再导入备份，适合首次迁移。\n\n合并：保留现有内容，追加备份数据并自动跳过重复记录。")
+                .setItems(new String[]{"覆盖当前数据（推荐首次迁移）", "合并到当前数据"}, (d, which) -> performImport(raw, which == 0))
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void performImport(String raw, boolean replace) {
+        try {
+            Migrator.Result result = Migrator.importJson(store, raw, replace);
+            refreshAll();
+            final String source = result.source;
+            new AlertDialog.Builder(this)
+                    .setTitle("导入完成")
+                    .setMessage(result.summary())
+                    .setPositiveButton("去查看", (d, w) -> showTab("时序".equals(source) ? 2 : 0))
+                    .setNegativeButton("关闭", null)
+                    .show();
+        } catch (Exception e) {
+            String msg = e.getMessage();
+            if (msg == null || msg.trim().isEmpty()) {
+                msg = "文件格式不正确，请选择从「时序」或「四象」导出的 JSON 备份。";
+            }
+            new AlertDialog.Builder(this)
+                    .setTitle("导入失败")
+                    .setMessage(msg)
+                    .setPositiveButton("知道了", null)
+                    .show();
+        }
+    }
+
     // ---------------------------------------------------------------------
     // 目标页
     // ---------------------------------------------------------------------
@@ -423,6 +517,12 @@ public final class MainActivity extends Activity {
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(dp(20), dp(12), dp(20), dp(8));
         head.addView(buildPageTitle("目标", "长期方向 · 短期行动 · 进度可追踪"), Ui.lp(0, WRAP, 1f));
+        TextView importBtn = Ui.outlineButton(this, "导入", Ui.PRIMARY, 12.5f);
+        importBtn.setPadding(dp(11), dp(9), dp(11), dp(9));
+        importBtn.setOnClickListener(v -> pickImportFile());
+        LinearLayout.LayoutParams ilp = Ui.lp(WRAP, WRAP);
+        ilp.rightMargin = dp(6);
+        head.addView(importBtn, ilp);
         TextView add = Ui.button(this, "＋ 新建", Ui.PRIMARY, Color.WHITE, 12.5f);
         add.setOnClickListener(v -> showGoalDialog(null));
         head.addView(add);

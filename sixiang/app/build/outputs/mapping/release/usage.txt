@@ -3,6 +3,7 @@ com.sixiang.app.Goal:
     public static final int SHORT
 com.sixiang.app.MainActivity:
     private static final int MATCH
+    private static final int REQ_EXPORT
     private static final int WRAP
 com.sixiang.app.MindMapView:
     private static final int KIND_LONG
@@ -56,7 +57,11 @@ com.sixiang.app.Ui:
     public static android.widget.LinearLayout$LayoutParams lpMargins(int,int,int,int,int,int)
     public static int parseColor(java.lang.String,int)
     public static android.view.View space(android.content.Context,float)
-com.sixiang.app.MainActivity$$InternalSyntheticLambda$4$92efdc75cff71c79015e9ea02faca4c8b3b064bec3565953b32336b31cf75279$0:
+com.sixiang.app.Goal:
+    public static org.json.JSONObject toJson()
+com.sixiang.app.LinkItem:
+    public static org.json.JSONObject toJson()
+com.sixiang.app.MainActivity$$InternalSyntheticLambda$4$5d81b9a8633d8bd5da87217114bf83f26de304ede867ecc1d44e1ebfc668f439$0:
     public static void onPick()
 com.sixiang.app.MainActivity$1:
     public final synthetic com.sixiang.app.MainActivity this$0
@@ -92,6 +97,7 @@ com.sixiang.app.Store:
     public static void deleteGoal()
     public static void deleteLink()
     public static void deleteTask()
+    public static java.lang.String exportData()
     public static java.util.List goals()
     public static java.lang.String kindOf()
     public static java.util.List links()
@@ -105,3 +111,5 @@ com.sixiang.app.Store:
     public static void toggleTask()
     public static void updateGoal()
     public static void updateTask()
+com.sixiang.app.TaskItem:
+    public static org.json.JSONObject toJson()

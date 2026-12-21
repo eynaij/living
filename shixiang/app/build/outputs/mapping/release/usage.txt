@@ -6,7 +6,10 @@ com.shixiang.app.Goal:
     public static final int SHORT
 com.shixiang.app.MainActivity:
     private static final int MATCH
+    private static final int REQ_IMPORT
     private static final int WRAP
+com.shixiang.app.Migrator:
+    private void <init>()
 com.shixiang.app.MindMapView:
     private static final int KIND_LONG
     private static final int KIND_ROOT
@@ -91,7 +94,7 @@ com.shixiang.app.Ui:
 com.shixiang.app.ChartView:
     public static void setBars()
     public static void setDonut()
-com.shixiang.app.MainActivity$$InternalSyntheticLambda$4$6ca5b795d9d74d4c4224b9925dfca51e7ac175d78f301c847a67bf33b4f85779$0:
+com.shixiang.app.MainActivity$$InternalSyntheticLambda$4$9ac231639d7c052e24f5bb6b78856dfd24b22037a5b3591216af64de12cd8b15$0:
     public static void onPick()
 com.shixiang.app.MainActivity$2:
     public final synthetic com.shixiang.app.MainActivity this$0
@@ -124,14 +127,13 @@ com.shixiang.app.Store:
     public static int activeDays()
     public static java.util.List activityNames()
     public static java.util.List activityTotals()
-    public static void addGoal()
-    public static boolean addLink()
-    public static void addTask()
+    public final void clearAll()
     public static void clearBelongLinksTargeting()
     public static void deleteEntry()
     public static void deleteGoal()
     public static void deleteLink()
     public static void deleteTask()
+    public final void endBulk()
     public final java.util.ArrayList entries()
     public static java.util.List goals()
     public static boolean hasTimeEntries()
@@ -144,7 +146,8 @@ com.shixiang.app.Store:
     public final void removeLinksTouching(java.lang.String)
     public static java.lang.String review()
     public final void saveActive(com.shixiang.app.Store$Active)
-    public static void saveReview()
+    public final void saveReview(java.lang.String,java.lang.String)
+    public static void startBulk()
     public static java.util.List tasks()
     public static java.lang.String titleOf()
     public static void toggleTask()

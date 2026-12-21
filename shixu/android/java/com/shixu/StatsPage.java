@@ -171,6 +171,16 @@ final class StatsPage {
         });
         review.addView(save, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(activity, 48)));
         Ui.add(body, review, -1, -2, 0, 12, 0, 0);
+
+        LinearLayout exportCard = Ui.card(activity);
+        exportCard.addView(Ui.bold(activity, "迁移到时象", 16, Ui.INK));
+        TextView exportTip = Ui.text(activity, "导出时序里的目标、时间记录与复盘笔记，再到「时象」里导入。", 12, Ui.MUTED);
+        exportTip.setLineSpacing(Ui.dp(activity, 3), 1.1f);
+        Ui.add(exportCard, exportTip, -1, -2, 0, 6, 0, 12);
+        TextView exportBtn = Ui.button(activity, "导出数据文件", Ui.PALE, Ui.PRIMARY);
+        exportBtn.setOnClickListener(v -> activity.exportBackup());
+        Ui.add(exportCard, exportBtn, -1, 44, 0, 0, 0, 0);
+        Ui.add(body, exportCard, -1, -2, 0, 12, 0, 8);
         return scroll;
     }
 

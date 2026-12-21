@@ -104,26 +104,38 @@ public final class Store {
         }
     }
 
+    private JSONObject toJson() throws Exception {
+        JSONObject root = new JSONObject();
+        root.put("version", 1);
+        JSONArray ta = new JSONArray();
+        for (TaskItem t : data.tasks) {
+            ta.put(t.toJson());
+        }
+        JSONArray ga = new JSONArray();
+        for (Goal g : data.goals) {
+            ga.put(g.toJson());
+        }
+        JSONArray la = new JSONArray();
+        for (LinkItem l : data.links) {
+            la.put(l.toJson());
+        }
+        root.put("tasks", ta);
+        root.put("goals", ga);
+        root.put("links", la);
+        return root;
+    }
+
+    public String exportData() {
+        try {
+            return toJson().toString(2);
+        } catch (Exception e) {
+            return "{}";
+        }
+    }
+
     public void save() {
         try {
-            JSONObject root = new JSONObject();
-            root.put("version", 1);
-            JSONArray ta = new JSONArray();
-            for (TaskItem t : data.tasks) {
-                ta.put(t.toJson());
-            }
-            JSONArray ga = new JSONArray();
-            for (Goal g : data.goals) {
-                ga.put(g.toJson());
-            }
-            JSONArray la = new JSONArray();
-            for (LinkItem l : data.links) {
-                la.put(l.toJson());
-            }
-            root.put("tasks", ta);
-            root.put("goals", ga);
-            root.put("links", la);
-            byte[] bytes = root.toString(2).getBytes(StandardCharsets.UTF_8);
+            byte[] bytes = toJson().toString(2).getBytes(StandardCharsets.UTF_8);
             FileOutputStream out = new FileOutputStream(file);
             try {
                 out.write(bytes);

@@ -65,6 +65,7 @@ public final class Store {
     private final List<Entry> timeEntries = new ArrayList<>();
     private Active activeTimer = null;
     private final Map<String, String> reviews = new LinkedHashMap<>();
+    private boolean bulk = false;
     private long idSeq = 0L;
 
     public Store(Context context) {
@@ -185,7 +186,29 @@ public final class Store {
         }
     }
 
+    public void startBulk() {
+        bulk = true;
+    }
+
+    public void endBulk() {
+        bulk = false;
+        save();
+    }
+
+    public void clearAll() {
+        data.tasks.clear();
+        data.goals.clear();
+        data.links.clear();
+        timeEntries.clear();
+        activeTimer = null;
+        reviews.clear();
+        save();
+    }
+
     public void save() {
+        if (bulk) {
+            return;
+        }
         try {
             JSONObject root = new JSONObject();
             root.put("version", 1);

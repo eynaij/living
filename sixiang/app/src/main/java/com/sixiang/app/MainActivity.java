@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -30,10 +31,13 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -356,6 +360,51 @@ public final class MainActivity extends Activity {
         return row;
     }
 
+    private static final int REQ_EXPORT = 4102;
+
+    private void exportBackup() {
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("application/json");
+        String stamp = new SimpleDateFormat("yyyyMMdd-HHmm", Locale.CHINA).format(new Date());
+        intent.putExtra(Intent.EXTRA_TITLE, "sixiang-backup-" + stamp + ".json");
+        try {
+            startActivityForResult(intent, REQ_EXPORT);
+        } catch (Exception e) {
+            toast("无法打开文件选择器");
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_EXPORT) {
+            return;
+        }
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+            return;
+        }
+        OutputStream out = null;
+        try {
+            out = getContentResolver().openOutputStream(data.getData());
+            if (out == null) {
+                throw new IllegalStateException("无法写入文件");
+            }
+            out.write(store.exportData().getBytes(StandardCharsets.UTF_8));
+            out.flush();
+            toast("已导出数据，可在「时象」中导入");
+        } catch (Exception e) {
+            toast("导出失败，请重试");
+        } finally {
+            if (out != null) {
+                try {
+                    out.close();
+                } catch (Exception ignored) {
+                }
+            }
+        }
+    }
+
     // ---------------------------------------------------------------------
     // 目标页
     // ---------------------------------------------------------------------
@@ -369,6 +418,12 @@ public final class MainActivity extends Activity {
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(dp(20), dp(12), dp(20), dp(8));
         head.addView(buildPageTitle("目标", "长期方向 · 短期行动 · 进度可追踪"), Ui.lp(0, WRAP, 1f));
+        TextView export = Ui.outlineButton(this, "导出", Ui.PRIMARY, 12.5f);
+        export.setPadding(dp(12), dp(9), dp(12), dp(9));
+        export.setOnClickListener(v -> exportBackup());
+        LinearLayout.LayoutParams elp = Ui.lp(WRAP, WRAP);
+        elp.rightMargin = dp(6);
+        head.addView(export, elp);
         TextView add = Ui.button(this, "＋ 新建", Ui.PRIMARY, Color.WHITE, 12.5f);
         add.setOnClickListener(v -> showGoalDialog(null));
         head.addView(add);

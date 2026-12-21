@@ -3,6 +3,8 @@ com.shixu.ChartView:
     private static final int DONUT
 com.shixu.EditDialogs:
     private void <init>()
+com.shixu.MainActivity:
+    private static final int REQ_EXPORT
 com.shixu.MindMapView:
     private static final int ACTIVITY
     private static final int GOAL
@@ -37,6 +39,7 @@ com.shixu.EditDialogs:
 com.shixu.MainActivity$3:
     public final synthetic com.shixu.MainActivity this$0
 com.shixu.MainActivity:
+    public static void exportBackup()
     public final android.widget.ScrollView scrollPage()
     public final void startTimer(java.lang.String,java.lang.String)
 com.shixu.MindMapView:
@@ -48,6 +51,7 @@ com.shixu.Store:
     public final synchronized java.util.List activityTotals()
     public final synchronized void deleteEntry()
     public final synchronized boolean deleteGoal()
+    public final synchronized java.lang.String exportData()
     public final synchronized java.lang.String review()
     public final synchronized void saveGoal()
     public final synchronized void saveReview()
