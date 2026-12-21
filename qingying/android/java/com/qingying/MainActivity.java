@@ -2,6 +2,7 @@ package com.qingying;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
@@ -9,9 +10,12 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.text.InputType;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -69,11 +73,7 @@ public class MainActivity extends Activity {
             Folder folder = folders.get(position);
             if (VideoStore.FAVORITES_BUCKET.equals(folder.bucketId)
                     || VideoStore.HISTORY_BUCKET.equals(folder.bucketId)) return true;
-            boolean pinned = PinnedFolders.toggle(this, folder.bucketId);
-            Toast.makeText(this,
-                    pinned ? "已置顶「" + folder.name + "」" : "已取消置顶「" + folder.name + "」",
-                    Toast.LENGTH_SHORT).show();
-            loadFolders();
+            showFolderMenu(folder);
             return true;
         });
 
@@ -146,8 +146,11 @@ public class MainActivity extends Activity {
                         if (folder == null) {
                             folder = new Folder();
                             folder.bucketId = bucketId;
-                            folder.name = bucketName == null || bucketName.trim().isEmpty()
+                            String defaultName = bucketName == null || bucketName.trim().isEmpty()
                                     ? "其他视频" : bucketName;
+                            folder.defaultName = defaultName;
+                            String customName = FolderNames.get(this, bucketId);
+                            folder.name = customName.isEmpty() ? defaultName : customName;
                             folder.coverId = id;
                             map.put(bucketId, folder);
                         }
@@ -166,6 +169,7 @@ public class MainActivity extends Activity {
             Folder history = new Folder();
             history.bucketId = VideoStore.HISTORY_BUCKET;
             history.name = "最近播放";
+            history.defaultName = "最近播放";
             history.count = historyIds.size();
             if (!historyIds.isEmpty()) {
                 try {
@@ -179,6 +183,7 @@ public class MainActivity extends Activity {
             Folder favorites = new Folder();
             favorites.bucketId = VideoStore.FAVORITES_BUCKET;
             favorites.name = "我的收藏";
+            favorites.defaultName = "我的收藏";
             favorites.count = FavoritesStore.get(this).size();
             favorites.coverId = -1;
             for (String id : FavoritesStore.get(this)) {
@@ -208,10 +213,93 @@ public class MainActivity extends Activity {
                             !hasPermission());
                 } else {
                     empty.setVisibility(View.GONE);
-                    folderCount.setText("共 " + map.size() + " 个文件夹 · 长按可置顶");
+                    folderCount.setText("共 " + map.size() + " 个文件夹 · 长按可重命名或置顶");
                 }
             });
         });
+    }
+
+    private void showFolderMenu(final Folder folder) {
+        final boolean pinned = PinnedFolders.isPinned(this, folder.bucketId);
+        final boolean renamed = FolderNames.has(this, folder.bucketId);
+        List<String> options = new ArrayList<>();
+        options.add("重命名文件夹");
+        options.add(pinned ? "取消置顶" : "置顶文件夹");
+        if (renamed) options.add("恢复原文件夹名");
+        String[] items = options.toArray(new String[0]);
+        new AlertDialog.Builder(this)
+                .setTitle(folder.name)
+                .setItems(items, (dialog, which) -> {
+                    if (which == 0) {
+                        showRenameDialog(folder);
+                    } else if (which == 1) {
+                        boolean nowPinned = PinnedFolders.toggle(this, folder.bucketId);
+                        Toast.makeText(this,
+                                nowPinned ? "已置顶「" + folder.name + "」" : "已取消置顶「" + folder.name + "」",
+                                Toast.LENGTH_SHORT).show();
+                        loadFolders();
+                    } else {
+                        FolderNames.set(this, folder.bucketId, null);
+                        Toast.makeText(this, "已恢复原名「" + folder.defaultName + "」",
+                                Toast.LENGTH_SHORT).show();
+                        loadFolders();
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void showRenameDialog(final Folder folder) {
+        final EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setInputType(InputType.TYPE_CLASS_TEXT);
+        input.setHint("输入文件夹显示名称");
+        String current = FolderNames.get(this, folder.bucketId);
+        input.setText(current.isEmpty() ? folder.name : current);
+        input.setSelection(input.getText().length());
+
+        int padding = Math.round(20 * getResources().getDisplayMetrics().density);
+        FrameLayout container = new FrameLayout(this);
+        container.setPadding(padding, padding / 3, padding, 0);
+        container.addView(input, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("重命名文件夹")
+                .setMessage("仅修改轻影内的显示名称，不会改动手机里的真实文件夹。")
+                .setView(container)
+                .setPositiveButton("保存", null)
+                .setNegativeButton("取消", null)
+                .setNeutralButton("恢复原名", null)
+                .create();
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String value = input.getText().toString().replaceAll("\\s+", " ").trim();
+            if (value.isEmpty()) {
+                input.setError("名称不能为空");
+                return;
+            }
+            if (value.length() > 24) {
+                input.setError("名称最多 24 个字");
+                return;
+            }
+            FolderNames.set(this, folder.bucketId, value);
+            dialog.dismiss();
+            Toast.makeText(this, "已重命名为「" + value + "」", Toast.LENGTH_SHORT).show();
+            loadFolders();
+        });
+        View neutral = dialog.getButton(AlertDialog.BUTTON_NEUTRAL);
+        if (neutral == null) return;
+        if (!FolderNames.has(this, folder.bucketId)) {
+            neutral.setVisibility(View.GONE);
+        } else {
+            neutral.setOnClickListener(v -> {
+                FolderNames.set(this, folder.bucketId, null);
+                dialog.dismiss();
+                Toast.makeText(this, "已恢复原文件夹名", Toast.LENGTH_SHORT).show();
+                loadFolders();
+            });
+        }
     }
 
     private void showEmpty(String text, boolean showGrant) {
@@ -245,7 +333,9 @@ public class MainActivity extends Activity {
             Folder folder = folders.get(position);
 
             ((TextView) view.findViewById(R.id.name)).setText(folder.name);
-            String meta = folder.count + " 个视频";
+            String meta = folder.defaultName != null && !folder.name.equals(folder.defaultName)
+                    ? "原名 " + folder.defaultName + " · " + folder.count + " 个视频"
+                    : folder.count + " 个视频";
             if (VideoStore.HISTORY_BUCKET.equals(folder.bucketId) && folder.count == 0) {
                 meta = "暂无记录，播放视频后自动保存";
             }
