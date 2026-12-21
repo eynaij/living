@@ -5,9 +5,12 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -228,22 +231,72 @@ public class VideoListActivity extends Activity {
 
             runOnUiThread(() -> {
                 if (isFinishing()) return;
-                if (destinations.isEmpty()) {
-                    new AlertDialog.Builder(this)
-                            .setTitle("没有其他文件夹")
-                            .setMessage("可以先用首页右上角「＋ 新建」创建一个自建文件夹，再把视频移过去。")
-                            .setPositiveButton("知道了", null)
-                            .show();
-                    return;
-                }
-                new AlertDialog.Builder(this)
+                // 始终带上「新建文件夹」入口：即使没有其他文件夹也能直接建一个并移动
+                final String createLabel = "＋ 新建文件夹…";
+                List<String> rows = new ArrayList<>(labels);
+                rows.add(createLabel);
+                AlertDialog.Builder builder = new AlertDialog.Builder(this)
                         .setTitle("移动「" + video.name + "」到")
-                        .setItems(labels.toArray(new String[0]),
-                                (dialog, which) -> moveVideo(video, destinations.get(which)))
-                        .setNegativeButton("取消", null)
-                        .show();
+                        .setItems(rows.toArray(new String[0]), (dialog, which) -> {
+                            if (which == rows.size() - 1) {
+                                showNewFolderThenMove(video);
+                            } else {
+                                moveVideo(video, destinations.get(which));
+                            }
+                        })
+                        .setNegativeButton("取消", null);
+                if (destinations.isEmpty()) {
+                    builder.setMessage("暂时没有其他文件夹可选，可以新建一个文件夹，视频会立即移过去。");
+                }
+                builder.show();
             });
         });
+    }
+
+    private void showNewFolderThenMove(final Video video) {
+        final EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setInputType(InputType.TYPE_CLASS_TEXT);
+        input.setHint("输入文件夹名称");
+
+        FrameLayout container = new FrameLayout(this);
+        int padding = dp(20);
+        container.setPadding(padding, padding / 3, padding, 0);
+        container.addView(input, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("新建文件夹并移动")
+                .setMessage("新建一个自建文件夹，「" + video.name + "」会立即移动进去。")
+                .setView(container)
+                .setPositiveButton("创建并移动", null)
+                .setNegativeButton("取消", null)
+                .create();
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String value = input.getText().toString().replaceAll("\\s+", " ").trim();
+            if (value.isEmpty()) {
+                input.setError("名称不能为空");
+                return;
+            }
+            if (value.length() > 24) {
+                input.setError("名称最多 24 个字");
+                return;
+            }
+            CustomFolders.CustomFolder created = CustomFolders.create(this, value);
+            FolderOrder.moveToFront(this, created.bucketId());
+            Folder target = new Folder();
+            target.bucketId = created.bucketId();
+            target.defaultName = created.name;
+            target.name = created.name;
+            target.custom = true;
+            dialog.dismiss();
+            moveVideo(video, target);
+        });
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private void moveVideo(final Video video, final Folder target) {
