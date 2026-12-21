@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#F7F7FA</color>
+    <color name="border">#ECECF2</color>
+    <color name="ink">#1D1E26</color>
+    <color name="primary">#FF5B68</color>
+    <color name="primary_dark">#E94957</color>
+    <color name="primary_soft">#FFF0F2</color>
+    <color name="secondary">#777985</color>
+    <color name="success">#16855B</color>
+    <color name="white">#FFFFFF</color>
+    <string name="app_name">链取</string>
+    <string name="notification_channel">视频下载</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

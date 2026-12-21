@@ -1,0 +1,1944 @@
+package com.sixiang.app;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.DatePickerDialog;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.ScrollView;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+public final class MainActivity extends Activity {
+    private static final int MATCH = ViewGroup.LayoutParams.MATCH_PARENT;
+    private static final int WRAP = ViewGroup.LayoutParams.WRAP_CONTENT;
+
+    private interface DateCallback {
+        void onPick(String value);
+    }
+
+    private Store store;
+
+    private LinearLayout root;
+    private FrameLayout pageContainer;
+    private LinearLayout quadrantPage;
+    private LinearLayout goalPage;
+    private LinearLayout mapPage;
+
+    private LinearLayout quadrantGrid;
+    private TextView quadStatsPill;
+    private LinearLayout goalContainer;
+    private MindMapView mapView;
+    private TextView mapStats;
+
+    private final ImageView[] navIcons = new ImageView[3];
+    private final TextView[] navLabels = new TextView[3];
+    private int currentTab = 0;
+    private int goalFilter = -1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        store = new Store(this);
+        store.load();
+
+        Window window = getWindow();
+        window.setStatusBarColor(getColor(R.color.background));
+        window.setNavigationBarColor(getColor(R.color.background));
+        window.getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+
+        buildUi();
+        applyInsets();
+        showTab(0);
+    }
+
+    private void buildUi() {
+        root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Ui.BG);
+
+        pageContainer = new FrameLayout(this);
+        quadrantPage = buildQuadrantPage();
+        goalPage = buildGoalPage();
+        mapPage = buildMapPage();
+        pageContainer.addView(quadrantPage, new FrameLayout.LayoutParams(MATCH, MATCH));
+        pageContainer.addView(goalPage, new FrameLayout.LayoutParams(MATCH, MATCH));
+        pageContainer.addView(mapPage, new FrameLayout.LayoutParams(MATCH, MATCH));
+
+        root.addView(pageContainer, Ui.lp(MATCH, 0, 1f));
+        root.addView(buildBottomNav(), Ui.lp(MATCH, WRAP));
+        setContentView(root);
+    }
+
+    private void applyInsets() {
+        if (Build.VERSION.SDK_INT >= 35) {
+            root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                @Override
+                public WindowInsets onApplyWindowInsets(View view, WindowInsets insets) {
+                    view.setPadding(0, insets.getSystemWindowInsetTop(), 0,
+                            insets.getSystemWindowInsetBottom());
+                    return insets;
+                }
+            });
+        }
+    }
+
+    private int dp(float v) {
+        return Ui.dp(this, v);
+    }
+
+    private void toast(String text) {
+        Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
+    }
+
+    private View buildPageTitle(String title, String subtitle) {
+        LinearLayout left = new LinearLayout(this);
+        left.setOrientation(LinearLayout.VERTICAL);
+        left.addView(Ui.tv(this, title, 25, Ui.INK, true));
+        TextView sub = Ui.tv(this, subtitle, 12, Ui.SUB, false);
+        LinearLayout.LayoutParams sp = Ui.lp(WRAP, WRAP);
+        sp.topMargin = dp(2);
+        left.addView(sub, sp);
+        return left;
+    }
+
+    // ---------------------------------------------------------------------
+    // 四象限页
+    // ---------------------------------------------------------------------
+
+    private LinearLayout buildQuadrantPage() {
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(dp(20), dp(12), dp(20), dp(8));
+        View titleBlock = buildPageTitle("四象限", Ui.todayLabel() + " · 先做重要的事");
+        head.addView(titleBlock, Ui.lp(0, WRAP, 1f));
+        quadStatsPill = Ui.pill(this, "开始规划", Ui.PRIMARY_SOFT, Ui.PRIMARY, 11.5f);
+        head.addView(quadStatsPill);
+        page.addView(head, Ui.lp(MATCH, WRAP));
+
+        quadrantGrid = new LinearLayout(this);
+        quadrantGrid.setOrientation(LinearLayout.VERTICAL);
+        quadrantGrid.setPadding(dp(11), dp(4), dp(11), dp(8));
+        page.addView(quadrantGrid, Ui.lp(MATCH, 0, 1f));
+        return page;
+    }
+
+    private void renderQuadrants() {
+        if (quadrantGrid == null) {
+            return;
+        }
+        quadrantGrid.removeAllViews();
+        int total = store.tasks().size();
+        int done = 0;
+        for (TaskItem t : store.tasks()) {
+            if (t.done) {
+                done++;
+            }
+        }
+        quadStatsPill.setText(total == 0 ? "开始规划" : ("完成 " + done + " / " + total));
+
+        for (int row = 0; row < 2; row++) {
+            LinearLayout rowView = new LinearLayout(this);
+            rowView.setOrientation(LinearLayout.HORIZONTAL);
+            for (int col = 0; col < 2; col++) {
+                int q = row * 2 + col;
+                View card = buildQuadrantCard(q);
+                LinearLayout.LayoutParams lp = Ui.lp(0, MATCH, 1f);
+                lp.setMargins(dp(5), dp(5), dp(5), dp(5));
+                rowView.addView(card, lp);
+            }
+            quadrantGrid.addView(rowView, Ui.lp(MATCH, 0, 1f));
+        }
+    }
+
+    private View buildQuadrantCard(final int q) {
+        final int color = Ui.Q_COLORS[q];
+        final int soft = Ui.Q_SOFT[q];
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(Ui.roundStroke(this, Ui.CARD, Ui.LINE, 1f, 20));
+        card.setPadding(dp(11), dp(11), dp(10), dp(8));
+
+        final List<TaskItem> list = new ArrayList<>();
+        for (TaskItem t : store.tasks()) {
+            if (t.quadrant == q) {
+                list.add(t);
+            }
+        }
+        Collections.sort(list, (a, b) -> {
+            if (a.done != b.done) {
+                return a.done ? 1 : -1;
+            }
+            if (!a.done) {
+                boolean ad = a.dueDate == null || a.dueDate.isEmpty();
+                boolean bd = b.dueDate == null || b.dueDate.isEmpty();
+                if (ad != bd) {
+                    return ad ? 1 : -1;
+                }
+                if (!ad && !a.dueDate.equals(b.dueDate)) {
+                    return a.dueDate.compareTo(b.dueDate);
+                }
+                return Long.compare(b.createdAt, a.createdAt);
+            }
+            return Long.compare(b.completedAt, a.completedAt);
+        });
+
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        View dot = new View(this);
+        dot.setBackground(Ui.round(this, color, 100));
+        head.addView(dot, Ui.lp(dp(8), dp(8)));
+        TextView title = Ui.tv(this, Ui.Q_NAMES[q], 12.5f, color, true);
+        LinearLayout.LayoutParams titleLp = Ui.lp(0, WRAP, 1f);
+        titleLp.leftMargin = dp(5);
+        head.addView(title, titleLp);
+        TextView count = Ui.tv(this, String.valueOf(list.size()), 10.5f, Ui.SUB, true);
+        LinearLayout.LayoutParams countLp = Ui.lp(WRAP, WRAP);
+        countLp.rightMargin = dp(4);
+        head.addView(count, countLp);
+        TextView add = Ui.tv(this, "+", 20, color, true);
+        add.setGravity(Gravity.CENTER);
+        add.setIncludeFontPadding(false);
+        add.setClickable(true);
+        add.setFocusable(true);
+        Ui.ripple(add, Ui.round(this, soft, 100));
+        add.setOnClickListener(v -> showTaskDialog(null, q));
+        head.addView(add, Ui.lp(dp(26), dp(26)));
+        card.addView(head, Ui.lp(MATCH, WRAP));
+
+        int pending = 0;
+        for (TaskItem t : list) {
+            if (!t.done) {
+                pending++;
+            }
+        }
+        String hintText = Ui.Q_HINTS[q] + (pending == 0 ? " · 暂无待办" : " · " + pending + " 项待办");
+        TextView hint = Ui.tv(this, hintText, 10.5f, Ui.SUB, false);
+        LinearLayout.LayoutParams hintLp = Ui.lp(MATCH, WRAP);
+        hintLp.topMargin = dp(2);
+        hintLp.leftMargin = dp(1);
+        card.addView(hint, hintLp);
+
+        ScrollView sv = new ScrollView(this);
+        sv.setVerticalScrollBarEnabled(false);
+        sv.setClipToPadding(false);
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setPadding(0, dp(4), 0, 0);
+        if (list.isEmpty()) {
+            TextView empty = Ui.tv(this, "暂无事项\n点右上角 + 添加", 11f, Ui.MUTED, false);
+            empty.setGravity(Gravity.CENTER);
+            empty.setPadding(0, dp(18), 0, dp(18));
+            body.addView(empty, Ui.lp(MATCH, WRAP));
+        } else {
+            for (TaskItem t : list) {
+                body.addView(buildTaskRow(t, q));
+            }
+        }
+        sv.addView(body, new ScrollView.LayoutParams(MATCH, WRAP));
+        LinearLayout.LayoutParams svLp = Ui.lp(MATCH, 0, 1f);
+        svLp.topMargin = dp(4);
+        card.addView(sv, svLp);
+        return card;
+    }
+
+    private View buildTaskRow(final TaskItem t, final int q) {
+        final int color = Ui.Q_COLORS[q];
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(2), dp(7), dp(2), dp(7));
+        setRowRipple(row);
+
+        final TextView check = new TextView(this);
+        check.setGravity(Gravity.CENTER);
+        check.setTextSize(11);
+        check.setTextColor(Color.WHITE);
+        check.setIncludeFontPadding(false);
+        check.setText(t.done ? "✓" : "");
+        if (t.done) {
+            check.setBackground(Ui.round(this, color, 100));
+        } else {
+            check.setBackground(Ui.roundStroke(this, Ui.CARD, withAlpha(color, 170), 1.5f, 100));
+        }
+        check.setClickable(true);
+        check.setFocusable(true);
+        check.setOnClickListener(v -> {
+            store.toggleTask(t);
+            refreshAll();
+        });
+        row.addView(check, Ui.lp(dp(19), dp(19)));
+
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams colLp = Ui.lp(0, WRAP, 1f);
+        colLp.leftMargin = dp(8);
+        row.addView(col, colLp);
+
+        TextView title = Ui.tv(this, t.title, 13f, t.done ? Ui.SUB : Ui.INK, !t.done);
+        title.setMaxLines(2);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        if (t.done) {
+            title.setPaintFlags(title.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+        }
+        col.addView(title, Ui.lp(MATCH, WRAP));
+
+        String dueText = Ui.dueLabel(t.dueDate, t.done);
+        List<Goal> linked = t.done ? new ArrayList<>() : store.goalsLinkedToTask(t.id);
+        if (!dueText.isEmpty() || !linked.isEmpty()) {
+            LinearLayout meta = new LinearLayout(this);
+            meta.setOrientation(LinearLayout.HORIZONTAL);
+            meta.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams metaLp = Ui.lp(MATCH, WRAP);
+            metaLp.topMargin = dp(2);
+            col.addView(meta, metaLp);
+            if (!dueText.isEmpty()) {
+                boolean overdue = Ui.isOverdue(t.dueDate, t.done);
+                meta.addView(Ui.tv(this, dueText, 10.5f, overdue ? Ui.RED : Ui.SUB, overdue));
+            }
+            if (!linked.isEmpty()) {
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < linked.size(); i++) {
+                    if (i > 0) {
+                        sb.append("、");
+                    }
+                    sb.append(linked.get(i).title);
+                }
+                TextView goalTv = Ui.tv(this, "→ " + sb, 10.5f, Ui.PRIMARY, false);
+                goalTv.setMaxLines(1);
+                goalTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                LinearLayout.LayoutParams glp = Ui.lp(0, WRAP, 1f);
+                glp.leftMargin = dueText.isEmpty() ? 0 : dp(6);
+                meta.addView(goalTv, glp);
+            }
+        }
+
+        row.setOnClickListener(v -> showTaskDialog(t, t.quadrant));
+        return row;
+    }
+
+    private static final int REQ_EXPORT = 4102;
+
+    private void exportBackup() {
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("application/json");
+        String stamp = new SimpleDateFormat("yyyyMMdd-HHmm", Locale.CHINA).format(new Date());
+        intent.putExtra(Intent.EXTRA_TITLE, "sixiang-backup-" + stamp + ".json");
+        try {
+            startActivityForResult(intent, REQ_EXPORT);
+        } catch (Exception e) {
+            toast("无法打开文件选择器");
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQ_EXPORT) {
+            return;
+        }
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+            return;
+        }
+        OutputStream out = null;
+        try {
+            out = getContentResolver().openOutputStream(data.getData());
+            if (out == null) {
+                throw new IllegalStateException("无法写入文件");
+            }
+            out.write(store.exportData().getBytes(StandardCharsets.UTF_8));
+            out.flush();
+            toast("已导出数据，可在「时象」中导入");
+        } catch (Exception e) {
+            toast("导出失败，请重试");
+        } finally {
+            if (out != null) {
+                try {
+                    out.close();
+                } catch (Exception ignored) {
+                }
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------------
+    // 目标页
+    // ---------------------------------------------------------------------
+
+    private LinearLayout buildGoalPage() {
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(dp(20), dp(12), dp(20), dp(8));
+        head.addView(buildPageTitle("目标", "长期方向 · 短期行动 · 进度可追踪"), Ui.lp(0, WRAP, 1f));
+        TextView export = Ui.outlineButton(this, "导出", Ui.PRIMARY, 12.5f);
+        export.setPadding(dp(12), dp(9), dp(12), dp(9));
+        export.setOnClickListener(v -> exportBackup());
+        LinearLayout.LayoutParams elp = Ui.lp(WRAP, WRAP);
+        elp.rightMargin = dp(6);
+        head.addView(export, elp);
+        TextView add = Ui.button(this, "＋ 新建", Ui.PRIMARY, Color.WHITE, 12.5f);
+        add.setOnClickListener(v -> showGoalDialog(null));
+        head.addView(add);
+        page.addView(head, Ui.lp(MATCH, WRAP));
+
+        ScrollView sv = new ScrollView(this);
+        sv.setFillViewport(true);
+        sv.setClipToPadding(false);
+        sv.setVerticalScrollBarEnabled(false);
+        goalContainer = new LinearLayout(this);
+        goalContainer.setOrientation(LinearLayout.VERTICAL);
+        goalContainer.setPadding(dp(20), dp(4), dp(20), dp(26));
+        sv.addView(goalContainer, new ScrollView.LayoutParams(MATCH, WRAP));
+        page.addView(sv, Ui.lp(MATCH, 0, 1f));
+        return page;
+    }
+
+    private void renderGoals() {
+        if (goalContainer == null) {
+            return;
+        }
+        goalContainer.removeAllViews();
+
+        int longCount = 0;
+        int shortCount = 0;
+        double progressSum = 0;
+        for (Goal g : store.goals()) {
+            if (g.type == Goal.LONG) {
+                longCount++;
+            } else {
+                shortCount++;
+            }
+            progressSum += g.progress();
+        }
+        int avg = store.goals().isEmpty() ? 0 : (int) Math.round(progressSum / store.goals().size() * 100);
+
+        LinearLayout stats = new LinearLayout(this);
+        stats.setOrientation(LinearLayout.HORIZONTAL);
+        stats.setGravity(Gravity.CENTER_VERTICAL);
+        stats.setBackground(Ui.roundStroke(this, Ui.CARD, Ui.LINE, 1f, 20));
+        stats.setPadding(dp(6), dp(14), dp(6), dp(14));
+        stats.addView(buildStatColumn(String.valueOf(longCount), "长期目标", Ui.PURPLE), Ui.lp(0, WRAP, 1f));
+        stats.addView(buildVLine());
+        stats.addView(buildStatColumn(String.valueOf(shortCount), "短期目标", Ui.SKY), Ui.lp(0, WRAP, 1f));
+        stats.addView(buildVLine());
+        stats.addView(buildStatColumn(avg + "%", "平均进度", Ui.PRIMARY), Ui.lp(0, WRAP, 1f));
+        goalContainer.addView(stats, Ui.lp(MATCH, WRAP));
+
+        LinearLayout chips = new LinearLayout(this);
+        chips.setOrientation(LinearLayout.HORIZONTAL);
+        final String[] chipNames = {"全部", "长期目标", "短期目标"};
+        final int[] chipValues = {-1, Goal.LONG, Goal.SHORT};
+        for (int i = 0; i < chipNames.length; i++) {
+            final int value = chipValues[i];
+            boolean selected = goalFilter == value;
+            TextView chip = Ui.tv(this, chipNames[i], 12f, selected ? Color.WHITE : Ui.SUB, selected);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(dp(14), dp(7), dp(14), dp(7));
+            chip.setClickable(true);
+            chip.setFocusable(true);
+            if (selected) {
+                Ui.ripple(chip, Ui.round(this, Ui.INK, 100));
+            } else {
+                Ui.ripple(chip, Ui.roundStroke(this, Ui.CARD, Ui.LINE, 1f, 100));
+            }
+            chip.setOnClickListener(v -> {
+                if (goalFilter != value) {
+                    goalFilter = value;
+                    renderGoals();
+                }
+            });
+            LinearLayout.LayoutParams clp = Ui.lp(WRAP, WRAP);
+            clp.rightMargin = dp(8);
+            chips.addView(chip, clp);
+        }
+        LinearLayout.LayoutParams chipsLp = Ui.lp(MATCH, WRAP);
+        chipsLp.topMargin = dp(14);
+        goalContainer.addView(chips, chipsLp);
+
+        List<Goal> filtered = new ArrayList<>();
+        for (Goal g : store.goals()) {
+            if (goalFilter == -1 || g.type == goalFilter) {
+                filtered.add(g);
+            }
+        }
+        if (filtered.isEmpty()) {
+            LinearLayout empty = new LinearLayout(this);
+            empty.setOrientation(LinearLayout.VERTICAL);
+            empty.setGravity(Gravity.CENTER);
+            empty.setBackground(Ui.roundStroke(this, Ui.CARD, Ui.LINE, 1f, 20));
+            empty.setPadding(dp(18), dp(26), dp(18), dp(26));
+            String msg;
+            if (store.goals().isEmpty()) {
+                msg = "还没有目标\n把想做的事拆成长期方向和短期行动";
+            } else if (goalFilter == Goal.LONG) {
+                msg = "还没有长期目标";
+            } else {
+                msg = "还没有短期目标";
+            }
+            TextView tv = Ui.tv(this, msg, 12.5f, Ui.SUB, false);
+            tv.setGravity(Gravity.CENTER);
+            empty.addView(tv, Ui.lp(MATCH, WRAP));
+            TextView btn = Ui.button(this, "创建目标", Ui.PRIMARY, Color.WHITE, 12.5f);
+            LinearLayout.LayoutParams blp = Ui.lp(WRAP, WRAP);
+            blp.topMargin = dp(14);
+            empty.addView(btn, blp);
+            btn.setOnClickListener(v -> showGoalDialog(null));
+            LinearLayout.LayoutParams elp = Ui.lp(MATCH, WRAP);
+            elp.topMargin = dp(14);
+            goalContainer.addView(empty, elp);
+            return;
+        }
+        for (Goal g : filtered) {
+            LinearLayout.LayoutParams glp = Ui.lp(MATCH, WRAP);
+            glp.topMargin = dp(12);
+            goalContainer.addView(buildGoalCard(g), glp);
+        }
+    }
+
+    private View buildStatColumn(String value, String label, int color) {
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.CENTER);
+        TextView v = Ui.tv(this, value, 20f, color, true);
+        v.setGravity(Gravity.CENTER);
+        col.addView(v);
+        TextView l = Ui.tv(this, label, 10.5f, Ui.SUB, false);
+        l.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams lp = Ui.lp(WRAP, WRAP);
+        lp.topMargin = dp(2);
+        col.addView(l, lp);
+        return col;
+    }
+
+    private View buildVLine() {
+        View v = new View(this);
+        v.setBackgroundColor(Ui.LINE);
+        v.setLayoutParams(new LinearLayout.LayoutParams(Math.max(1, dp(0.8f)), dp(28)));
+        return v;
+    }
+
+    private View buildGoalCard(final Goal g) {
+        final boolean done = g.isDone();
+        final boolean isLong = g.type == Goal.LONG;
+        final int typeColor = isLong ? Ui.PURPLE : Ui.SKY;
+        final int typeDark = isLong ? Ui.PURPLE_DARK : Ui.SKY_DARK;
+        final int typeSoft = isLong ? Ui.PURPLE_SOFT : Ui.SKY_SOFT;
+        final int barColor = done ? Ui.GREEN : typeColor;
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(Ui.roundStroke(this, Ui.CARD, Ui.LINE, 1f, 20));
+        card.setPadding(dp(16), dp(14), dp(16), dp(14));
+        card.setClickable(true);
+        card.setFocusable(true);
+        card.setOnClickListener(v -> showGoalDetail(g.id));
+
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(Ui.pill(this, isLong ? "长期目标" : "短期目标", typeSoft, typeDark, 10.5f));
+        if (done) {
+            TextView donePill = Ui.pill(this, "已达成", Ui.GREEN_SOFT, Ui.GREEN, 10.5f);
+            LinearLayout.LayoutParams dlp = Ui.lp(WRAP, WRAP);
+            dlp.leftMargin = dp(6);
+            top.addView(donePill, dlp);
+        }
+        top.addView(new View(this), Ui.lp(0, 1, 1f));
+        top.addView(Ui.tv(this, (int) Math.round(g.progress() * 100) + "%", 14f, barColor, true));
+        card.addView(top, Ui.lp(MATCH, WRAP));
+
+        TextView title = Ui.tv(this, g.title, 16f, Ui.INK, true);
+        title.setMaxLines(2);
+        title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams tlp = Ui.lp(MATCH, WRAP);
+        tlp.topMargin = dp(8);
+        card.addView(title, tlp);
+
+        if (g.desc != null && !g.desc.isEmpty()) {
+            TextView desc = Ui.tv(this, g.desc, 12f, Ui.SUB, false);
+            desc.setMaxLines(2);
+            desc.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams dlp = Ui.lp(MATCH, WRAP);
+            dlp.topMargin = dp(4);
+            card.addView(desc, dlp);
+        }
+
+        ProgressBar bar = makeProgressBar(barColor, g.progress());
+        LinearLayout.LayoutParams blp = Ui.lp(MATCH, dp(7));
+        blp.topMargin = dp(12);
+        card.addView(bar, blp);
+
+        LinearLayout numbers = new LinearLayout(this);
+        numbers.setOrientation(LinearLayout.HORIZONTAL);
+        numbers.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams nlp = Ui.lp(MATCH, WRAP);
+        nlp.topMargin = dp(8);
+        card.addView(numbers, nlp);
+        TextView amountTv = Ui.tv(this, "当前 " + amount(g.current, g.unit) + " / " + amount(g.target, g.unit),
+                12f, Ui.INK, false);
+        numbers.addView(amountTv, Ui.lp(0, WRAP, 1f));
+        boolean overdue = Ui.isOverdue(g.deadline, done);
+        TextView deadlineTv = Ui.tv(this, goalDeadlineText(g), 11f, overdue ? Ui.RED : Ui.SUB, overdue);
+        numbers.addView(deadlineTv);
+
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setGravity(Gravity.END);
+        LinearLayout.LayoutParams alp = Ui.lp(MATCH, WRAP);
+        alp.topMargin = dp(12);
+        card.addView(actions, alp);
+        TextView progressBtn = Ui.button(this, "记录进展", typeSoft, typeDark, 12f);
+        progressBtn.setPadding(dp(13), dp(7), dp(13), dp(7));
+        progressBtn.setOnClickListener(v -> showProgressDialog(g.id));
+        actions.addView(progressBtn);
+        TextView editBtn = Ui.outlineButton(this, "编辑", Ui.SUB, 12f);
+        editBtn.setPadding(dp(13), dp(7), dp(13), dp(7));
+        LinearLayout.LayoutParams elp = Ui.lp(WRAP, WRAP);
+        elp.leftMargin = dp(8);
+        editBtn.setOnClickListener(v -> showGoalDialog(g));
+        actions.addView(editBtn, elp);
+        return card;
+    }
+
+    private String goalDeadlineText(Goal g) {
+        if (g.deadline == null || g.deadline.isEmpty()) {
+            return "未设截止";
+        }
+        if (g.isDone()) {
+            return "已完成";
+        }
+        if (Ui.isOverdue(g.deadline, false)) {
+            return "已截止 " + Ui.dateShort(g.deadline);
+        }
+        if (Store.dateAfterDays(0).equals(g.deadline)) {
+            return "今天截止";
+        }
+        return "截止 " + Ui.dateShort(g.deadline);
+    }
+
+    private ProgressBar makeProgressBar(int color, double progress) {
+        ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        pb.setMax(1000);
+        pb.setProgress((int) Math.round(progress * 1000));
+        pb.setProgressTintList(ColorStateList.valueOf(color));
+        pb.setProgressBackgroundTintList(ColorStateList.valueOf(0xFFEDEFF5));
+        pb.setMinimumHeight(dp(7));
+        pb.setMaxHeight(dp(7));
+        return pb;
+    }
+
+    // ---------------------------------------------------------------------
+    // 思维导图页
+    // ---------------------------------------------------------------------
+
+    private LinearLayout buildMapPage() {
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+
+        LinearLayout head = new LinearLayout(this);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(dp(20), dp(12), dp(20), dp(6));
+        head.addView(buildPageTitle("思维导图", "任意事项与目标之间都能建立联系"), Ui.lp(0, WRAP, 1f));
+        TextView add = Ui.button(this, "＋ 联系", Ui.PRIMARY, Color.WHITE, 12.5f);
+        add.setOnClickListener(v -> showLinkDialog(null));
+        head.addView(add);
+        page.addView(head, Ui.lp(MATCH, WRAP));
+
+        LinearLayout info = new LinearLayout(this);
+        info.setOrientation(LinearLayout.HORIZONTAL);
+        info.setGravity(Gravity.CENTER_VERTICAL);
+        info.setPadding(dp(20), 0, dp(12), dp(2));
+        mapStats = Ui.tv(this, "0 个节点 · 0 条联系", 11.5f, Ui.SUB, false);
+        info.addView(mapStats, Ui.lp(0, WRAP, 1f));
+        TextView relayout = Ui.tv(this, "重新布局", 12f, Ui.PRIMARY, true);
+        relayout.setPadding(dp(8), dp(6), dp(8), dp(6));
+        relayout.setClickable(true);
+        relayout.setOnClickListener(v -> {
+            mapView.setGraph(store.tasks(), store.goals(), store.links(), true);
+            refreshMapInfo();
+            toast("已重新布局");
+        });
+        info.addView(relayout);
+        TextView reset = Ui.tv(this, "重置视图", 12f, Ui.SUB, true);
+        reset.setPadding(dp(8), dp(6), dp(8), dp(6));
+        reset.setClickable(true);
+        reset.setOnClickListener(v -> mapView.resetView());
+        info.addView(reset);
+        page.addView(info, Ui.lp(MATCH, WRAP));
+
+        FrameLayout card = new FrameLayout(this);
+        card.setBackground(Ui.roundStroke(this, Ui.CARD, Ui.LINE, 1f, 22));
+        card.setClipToOutline(true);
+
+        mapView = new MindMapView(this);
+        card.addView(mapView, new FrameLayout.LayoutParams(MATCH, MATCH));
+        mapView.setOnNodeTapListener(id -> {
+            if (id == null || id.isEmpty()) {
+                showMapIntroDialog();
+            } else {
+                showNodeDialog(id);
+            }
+        });
+
+        TextView hint = Ui.tv(this, "双指缩放 · 拖拽平移 · 点击节点查看", 10.5f, Ui.MUTED, false);
+        FrameLayout.LayoutParams hintLp = new FrameLayout.LayoutParams(WRAP, WRAP,
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        hintLp.bottomMargin = dp(12);
+        card.addView(hint, hintLp);
+
+        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(MATCH, 0, 1f);
+        cardLp.setMargins(dp(16), dp(4), dp(16), dp(14));
+        page.addView(card, cardLp);
+        return page;
+    }
+
+    private void refreshMap() {
+        if (mapView == null) {
+            return;
+        }
+        mapView.setGraph(store.tasks(), store.goals(), store.links(), false);
+        refreshMapInfo();
+    }
+
+    private void refreshMapInfo() {
+        if (mapStats != null) {
+            int nodes = store.tasks().size() + store.goals().size();
+            mapStats.setText(nodes + " 个节点 · " + store.links().size() + " 条联系");
+        }
+    }
+
+    private void showMapIntroDialog() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(12), dp(20), dp(4));
+        TextView tv = Ui.tv(this,
+                "中心是「四象」总览，外围是所有的长期目标、短期目标和四象限事项。\n\n"
+                        + "· 颜色：紫色为长期目标，蓝色为短期目标，事项按所属象限着色，灰色表示已完成。\n"
+                        + "· 连线：标签为「推进」「属于」「支撑」「依赖」「参考」等；没有联系的内容会自动连到中心。\n"
+                        + "· 点击节点可查看详情、编辑或继续添加联系；双指缩放，单指拖拽平移。",
+                13f, Ui.SUB, false);
+        tv.setLineSpacing(dp(4), 1f);
+        box.addView(tv);
+        new AlertDialog.Builder(this)
+                .setTitle("关于这张导图")
+                .setView(box)
+                .setPositiveButton("知道了", null)
+                .show();
+    }
+
+    // ---------------------------------------------------------------------
+    // 底部导航与刷新
+    // ---------------------------------------------------------------------
+
+    private View buildBottomNav() {
+        LinearLayout wrapper = new LinearLayout(this);
+        wrapper.setOrientation(LinearLayout.VERTICAL);
+        wrapper.setBackgroundColor(Ui.CARD);
+        wrapper.setElevation(dp(6));
+        wrapper.addView(Ui.divider(this));
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(dp(8), dp(6), dp(8), dp(6));
+        String[] labels = {"四象限", "目标", "导图"};
+        int[] icons = {R.drawable.ic_quad, R.drawable.ic_goal, R.drawable.ic_map};
+        for (int i = 0; i < 3; i++) {
+            final int index = i;
+            LinearLayout item = new LinearLayout(this);
+            item.setOrientation(LinearLayout.VERTICAL);
+            item.setGravity(Gravity.CENTER);
+            item.setPadding(0, dp(4), 0, dp(4));
+            item.setClickable(true);
+            item.setFocusable(true);
+            item.setBackground(new RippleDrawable(ColorStateList.valueOf(0x16000000), null,
+                    Ui.round(this, Color.BLACK, 16)));
+            ImageView iv = new ImageView(this);
+            iv.setImageResource(icons[i]);
+            item.addView(iv, Ui.lp(dp(22), dp(22)));
+            TextView tv = Ui.tv(this, labels[i], 10.5f, Ui.SUB, false);
+            LinearLayout.LayoutParams tvLp = Ui.lp(WRAP, WRAP);
+            tvLp.topMargin = dp(3);
+            item.addView(tv, tvLp);
+            item.setOnClickListener(v -> showTab(index));
+            row.addView(item, Ui.lp(0, WRAP, 1f));
+            navIcons[i] = iv;
+            navLabels[i] = tv;
+        }
+        wrapper.addView(row, Ui.lp(MATCH, WRAP));
+        return wrapper;
+    }
+
+    private void updateNavStyle() {
+        for (int i = 0; i < 3; i++) {
+            boolean selected = i == currentTab;
+            int color = selected ? Ui.PRIMARY : 0xFF9A9EAC;
+            if (navIcons[i] != null) {
+                navIcons[i].setColorFilter(color, PorterDuff.Mode.SRC_IN);
+            }
+            if (navLabels[i] != null) {
+                navLabels[i].setTextColor(color);
+                navLabels[i].setTypeface(selected ? Ui.medium() : Typeface.DEFAULT);
+            }
+        }
+    }
+
+    private void showTab(int index) {
+        currentTab = index;
+        quadrantPage.setVisibility(index == 0 ? View.VISIBLE : View.GONE);
+        goalPage.setVisibility(index == 1 ? View.VISIBLE : View.GONE);
+        mapPage.setVisibility(index == 2 ? View.VISIBLE : View.GONE);
+        updateNavStyle();
+        if (index == 0) {
+            renderQuadrants();
+        } else if (index == 1) {
+            renderGoals();
+        } else {
+            refreshMap();
+        }
+    }
+
+    private void refreshAll() {
+        renderQuadrants();
+        renderGoals();
+        refreshMap();
+    }
+
+    // ---------------------------------------------------------------------
+    // 事项对话框
+    // ---------------------------------------------------------------------
+
+    private TextView formLabel(String text) {
+        TextView tv = Ui.tv(this, text, 12f, Ui.SUB, true);
+        LinearLayout.LayoutParams lp = Ui.lp(MATCH, WRAP);
+        lp.topMargin = dp(14);
+        lp.bottomMargin = dp(6);
+        tv.setLayoutParams(lp);
+        return tv;
+    }
+
+    private void showTaskDialog(final TaskItem existing, int presetQuadrant) {
+        final boolean isNew = existing == null;
+        final int[] quadrant = {isNew ? presetQuadrant : existing.quadrant};
+        final String[] dueDate = {isNew ? "" : (existing.dueDate == null ? "" : existing.dueDate)};
+        final Set<String> selectedGoals = new HashSet<>();
+        if (!isNew) {
+            for (Goal g : store.goalsLinkedToTask(existing.id)) {
+                selectedGoals.add(g.id);
+            }
+        }
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(6), dp(20), dp(8));
+        scroll.addView(box);
+
+        box.addView(formLabel("标题"));
+        final EditText etTitle = Ui.input(this, "要做什么？", InputType.TYPE_CLASS_TEXT);
+        etTitle.setSingleLine(true);
+        etTitle.setText(isNew ? "" : existing.title);
+        box.addView(etTitle);
+
+        box.addView(formLabel("补充说明"));
+        final EditText etNote = Ui.input(this, "写点背景或下一步（可选）",
+                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        etNote.setGravity(Gravity.TOP | Gravity.START);
+        etNote.setMinLines(2);
+        etNote.setText(isNew ? "" : existing.note);
+        box.addView(etNote);
+
+        box.addView(formLabel("象限"));
+        final TextView[] qChips = new TextView[4];
+        for (int rowIdx = 0; rowIdx < 2; rowIdx++) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            for (int colIdx = 0; colIdx < 2; colIdx++) {
+                final int q = rowIdx * 2 + colIdx;
+                TextView chip = Ui.tv(this, Ui.Q_NAMES[q], 12f, Ui.SUB, false);
+                chip.setGravity(Gravity.CENTER);
+                chip.setPadding(dp(4), dp(9), dp(4), dp(9));
+                chip.setClickable(true);
+                chip.setFocusable(true);
+                chip.setOnClickListener(v -> {
+                    quadrant[0] = q;
+                    styleQuadrantChips(qChips, quadrant[0]);
+                });
+                qChips[q] = chip;
+                LinearLayout.LayoutParams clp = Ui.lp(0, WRAP, 1f);
+                clp.setMargins(dp(3), dp(3), dp(3), dp(3));
+                row.addView(chip, clp);
+            }
+            box.addView(row, Ui.lp(MATCH, WRAP));
+        }
+        styleQuadrantChips(qChips, quadrant[0]);
+
+        box.addView(formLabel("截止日期"));
+        box.addView(buildDueRow(dueDate));
+
+        box.addView(formLabel("关联目标（点击选择，自动建立「推进」联系）"));
+        final Map<String, LinearLayout> goalRows = new HashMap<>();
+        final Map<String, TextView> goalMarks = new HashMap<>();
+        if (store.goals().isEmpty()) {
+            box.addView(Ui.tv(this, "还没有目标，可在「目标」页创建后再来关联。", 12f, Ui.MUTED, false));
+        } else {
+            for (final Goal g : store.goals()) {
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(dp(10), dp(8), dp(10), dp(8));
+                row.setClickable(true);
+                row.setFocusable(true);
+                TextView mark = new TextView(this);
+                mark.setGravity(Gravity.CENTER);
+                mark.setTextSize(11);
+                mark.setTextColor(Color.WHITE);
+                mark.setIncludeFontPadding(false);
+                row.addView(mark, Ui.lp(dp(18), dp(18)));
+                TextView typePill = Ui.pill(this,
+                        g.type == Goal.LONG ? "长期" : "短期",
+                        g.type == Goal.LONG ? Ui.PURPLE_SOFT : Ui.SKY_SOFT,
+                        g.type == Goal.LONG ? Ui.PURPLE_DARK : Ui.SKY_DARK, 10f);
+                LinearLayout.LayoutParams plp = Ui.lp(WRAP, WRAP);
+                plp.leftMargin = dp(8);
+                row.addView(typePill, plp);
+                TextView name = Ui.tv(this, g.title, 13f, Ui.INK, false);
+                LinearLayout.LayoutParams nlp = Ui.lp(0, WRAP, 1f);
+                nlp.leftMargin = dp(8);
+                row.addView(name, nlp);
+                row.setOnClickListener(v -> {
+                    if (selectedGoals.contains(g.id)) {
+                        selectedGoals.remove(g.id);
+                    } else {
+                        selectedGoals.add(g.id);
+                    }
+                    styleChoiceRow(row, mark, selectedGoals.contains(g.id));
+                });
+                LinearLayout.LayoutParams rowLp = Ui.lp(MATCH, WRAP);
+                rowLp.topMargin = dp(6);
+                box.addView(row, rowLp);
+                goalRows.put(g.id, row);
+                goalMarks.put(g.id, mark);
+                styleChoiceRow(row, mark, selectedGoals.contains(g.id));
+            }
+        }
+
+        scroll.setLayoutParams(new ViewGroup.LayoutParams(MATCH, WRAP));
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+                .setTitle(isNew ? "新建事项" : "编辑事项")
+                .setView(scroll)
+                .setPositiveButton("保存", null)
+                .setNegativeButton("取消", null);
+        if (!isNew) {
+            builder.setNeutralButton("删除", null);
+        }
+        final AlertDialog dialog = builder.create();
+        dialog.setOnShowListener(d -> {
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Ui.PRIMARY);
+            dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setTextColor(Ui.SUB);
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {
+                String title = etTitle.getText().toString().trim();
+                if (title.isEmpty()) {
+                    toast("请输入事项标题");
+                    etTitle.requestFocus();
+                    return;
+                }
+                String note = etNote.getText().toString().trim();
+                if (isNew) {
+                    TaskItem t = new TaskItem();
+                    t.id = store.newId();
+                    t.title = title;
+                    t.note = note;
+                    t.quadrant = quadrant[0];
+                    t.dueDate = dueDate[0];
+                    t.createdAt = System.currentTimeMillis();
+                    store.addTask(t);
+                    store.setTaskGoals(t.id, selectedGoals);
+                } else {
+                    existing.title = title;
+                    existing.note = note;
+                    existing.quadrant = quadrant[0];
+                    existing.dueDate = dueDate[0];
+                    store.updateTask(existing);
+                    store.setTaskGoals(existing.id, selectedGoals);
+                }
+                dialog.dismiss();
+                refreshAll();
+            });
+            if (!isNew) {
+                TextView del = dialog.getButton(DialogInterface.BUTTON_NEUTRAL);
+                del.setTextColor(Ui.RED);
+                del.setOnClickListener(v -> confirmDelete("删除事项",
+                        "确定删除「" + existing.title + "」吗？相关联系也会一并移除。",
+                        () -> {
+                            dialog.dismiss();
+                            store.deleteTask(existing.id);
+                            refreshAll();
+                        }));
+            }
+        });
+        dialog.show();
+    }
+
+    private void styleQuadrantChips(TextView[] chips, int selected) {
+        for (int i = 0; i < chips.length; i++) {
+            if (chips[i] == null) {
+                continue;
+            }
+            boolean sel = i == selected;
+            chips[i].setTextColor(sel ? Ui.Q_COLORS[i] : Ui.SUB);
+            chips[i].setTypeface(sel ? Ui.medium() : Typeface.DEFAULT);
+            chips[i].setBackground(sel
+                    ? Ui.roundStroke(this, Ui.Q_SOFT[i], Ui.Q_COLORS[i], 1.5f, 12)
+                    : Ui.roundStroke(this, Ui.SOFT, Ui.LINE, 1f, 12));
+            chips[i].invalidate();
+        }
+    }
+
+    private void styleChoiceRow(LinearLayout row, TextView mark, boolean selected) {
+        if (selected) {
+            row.setBackground(Ui.roundStroke(this, Ui.PRIMARY_SOFT, Ui.PRIMARY, 1f, 12));
+            mark.setText("✓");
+            mark.setBackground(Ui.round(this, Ui.PRIMARY, 100));
+        } else {
+            row.setBackground(Ui.roundStroke(this, Ui.CARD, Ui.LINE, 1f, 12));
+            mark.setText("");
+            mark.setBackground(Ui.roundStroke(this, Ui.CARD, 0xFFC9CDD9, 1.2f, 100));
+        }
+    }
+
+    private View buildDueRow(final String[] dateRef) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        final TextView value = Ui.tv(this, "", 13.5f, Ui.INK, false);
+        value.setPadding(dp(12), dp(10), dp(12), dp(10));
+        value.setBackground(Ui.roundStroke(this, Ui.SOFT, Ui.LINE, 1f, 12));
+        final TextView clear = Ui.tv(this, "清除", 12f, Ui.PRIMARY, true);
+        clear.setPadding(dp(12), dp(10), dp(4), dp(10));
+        final Runnable refresh = () -> {
+            boolean has = !dateRef[0].isEmpty();
+            value.setText(has ? dateRef[0] : "未设置（点击选择）");
+            value.setTextColor(has ? Ui.INK : Ui.MUTED);
+            clear.setVisibility(has ? View.VISIBLE : View.GONE);
+        };
+        value.setClickable(true);
+        value.setOnClickListener(v -> showDatePicker(dateRef[0], picked -> {
+            dateRef[0] = picked;
+            refresh.run();
+        }));
+        clear.setClickable(true);
+        clear.setOnClickListener(v -> {
+            dateRef[0] = "";
+            refresh.run();
+        });
+        row.addView(value, Ui.lp(0, WRAP, 1f));
+        row.addView(clear);
+        refresh.run();
+        return row;
+    }
+
+    private void showDatePicker(String current, final DateCallback callback) {
+        Calendar c = Calendar.getInstance();
+        if (current != null && current.length() >= 10) {
+            try {
+                SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.CHINA);
+                c.setTime(f.parse(current));
+            } catch (Exception ignored) {
+                // 使用今天作为默认日期。
+            }
+        }
+        DatePickerDialog dialog = new DatePickerDialog(this,
+                (view, year, month, dayOfMonth) -> callback.onPick(
+                        String.format(Locale.CHINA, "%04d-%02d-%02d", year, month + 1, dayOfMonth)),
+                c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH));
+        dialog.show();
+    }
+
+    private void confirmDelete(String title, String message, final Runnable onConfirm) {
+        new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(message)
+                .setPositiveButton("删除", (d, w) -> {
+                    d.dismiss();
+                    onConfirm.run();
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    // ---------------------------------------------------------------------
+    // 目标对话框、详情与进展记录
+    // ---------------------------------------------------------------------
+
+    private void showGoalDialog(final Goal existing) {
+        final boolean isNew = existing == null;
+        int defaultType = goalFilter == Goal.SHORT ? Goal.SHORT : Goal.LONG;
+        final int[] type = {isNew ? defaultType : existing.type};
+        final String[] parentId = {isNew ? "" : store.parentGoalOf(existing.id)};
+        final String[] deadline = {isNew ? "" : (existing.deadline == null ? "" : existing.deadline)};
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(6), dp(20), dp(8));
+        scroll.addView(box);
+
+        box.addView(formLabel("目标名称"));
+        final EditText etTitle = Ui.input(this, "想达成什么？", InputType.TYPE_CLASS_TEXT);
+        etTitle.setSingleLine(true);
+        etTitle.setText(isNew ? "" : existing.title);
+        box.addView(etTitle);
+
+        box.addView(formLabel("描述"));
+        final EditText etDesc = Ui.input(this, "为什么要做、怎么衡量（可选）",
+                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        etDesc.setGravity(Gravity.TOP | Gravity.START);
+        etDesc.setMinLines(2);
+        etDesc.setText(isNew ? "" : existing.desc);
+        box.addView(etDesc);
+
+        final Map<String, TextView> parentMarks = new HashMap<>();
+        final LinearLayout parentBox = new LinearLayout(this);
+
+        box.addView(formLabel("目标类型"));
+        final TextView[] typeChips = new TextView[2];
+        LinearLayout typeRow = new LinearLayout(this);
+        typeRow.setOrientation(LinearLayout.HORIZONTAL);
+        String[] typeNames = {"长期目标", "短期目标"};
+        for (int i = 0; i < 2; i++) {
+            final int t = i;
+            TextView chip = Ui.tv(this, typeNames[i], 12.5f, Ui.SUB, false);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(dp(4), dp(9), dp(4), dp(9));
+            chip.setClickable(true);
+            chip.setFocusable(true);
+            chip.setOnClickListener(v -> {
+                type[0] = t;
+                if (t == Goal.LONG) {
+                    parentId[0] = "";
+                }
+                styleGoalTypeChips(typeChips, type[0]);
+                styleParentRows(parentBox, parentMarks, parentId[0], type[0]);
+            });
+            typeChips[i] = chip;
+            LinearLayout.LayoutParams clp = Ui.lp(0, WRAP, 1f);
+            clp.setMargins(dp(3), dp(3), dp(3), dp(3));
+            typeRow.addView(chip, clp);
+        }
+        box.addView(typeRow, Ui.lp(MATCH, WRAP));
+        styleGoalTypeChips(typeChips, type[0]);
+
+        parentBox.setOrientation(LinearLayout.VERTICAL);
+        parentBox.addView(formLabel("所属长期目标（可选，建立「属于」联系）"));
+        List<Goal> longGoals = new ArrayList<>();
+        for (Goal pg : store.goals()) {
+            if (pg.type == Goal.LONG && (existing == null || !pg.id.equals(existing.id))) {
+                longGoals.add(pg);
+            }
+        }
+        if (longGoals.isEmpty()) {
+            parentBox.addView(Ui.tv(this, "暂无其他长期目标；保存后可随时在导图中添加联系。", 12f, Ui.MUTED, false));
+        } else {
+            for (final Goal pg : longGoals) {
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(dp(10), dp(8), dp(10), dp(8));
+                row.setClickable(true);
+                row.setFocusable(true);
+                TextView mark = new TextView(this);
+                mark.setGravity(Gravity.CENTER);
+                mark.setTextSize(11);
+                mark.setTextColor(Color.WHITE);
+                mark.setIncludeFontPadding(false);
+                row.addView(mark, Ui.lp(dp(18), dp(18)));
+                TextView name = Ui.tv(this, "◆ " + pg.title, 13f, Ui.INK, false);
+                LinearLayout.LayoutParams nlp = Ui.lp(0, WRAP, 1f);
+                nlp.leftMargin = dp(8);
+                row.addView(name, nlp);
+                row.setOnClickListener(v -> {
+                    if (parentId[0].equals(pg.id)) {
+                        parentId[0] = "";
+                    } else {
+                        parentId[0] = pg.id;
+                    }
+                    styleParentRows(parentBox, parentMarks, parentId[0], type[0]);
+                });
+                LinearLayout.LayoutParams rowLp = Ui.lp(MATCH, WRAP);
+                rowLp.topMargin = dp(6);
+                parentBox.addView(row, rowLp);
+                parentMarks.put(pg.id, mark);
+                styleParentRow(row, mark, parentId[0].equals(pg.id));
+            }
+        }
+        box.addView(parentBox, Ui.lp(MATCH, WRAP));
+        styleParentRows(parentBox, parentMarks, parentId[0], type[0]);
+
+        box.addView(formLabel("量化目标"));
+        LinearLayout valueRow = new LinearLayout(this);
+        valueRow.setOrientation(LinearLayout.HORIZONTAL);
+        final EditText etTarget = Ui.input(this, "目标值，如 12", InputType.TYPE_CLASS_NUMBER
+                | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        etTarget.setSingleLine(true);
+        etTarget.setText(isNew ? "" : Ui.num(existing.target));
+        valueRow.addView(etTarget, Ui.lp(0, WRAP, 1.15f));
+        final EditText etUnit = Ui.input(this, "单位，如 章", InputType.TYPE_CLASS_TEXT);
+        etUnit.setSingleLine(true);
+        etUnit.setText(isNew ? "" : existing.unit);
+        LinearLayout.LayoutParams ulp = Ui.lp(0, WRAP, 0.85f);
+        ulp.leftMargin = dp(8);
+        valueRow.addView(etUnit, ulp);
+        box.addView(valueRow, Ui.lp(MATCH, WRAP));
+
+        box.addView(formLabel("当前值（修改会直接同步，不计入进展记录）"));
+        final EditText etCurrent = Ui.input(this, "默认 0", InputType.TYPE_CLASS_NUMBER
+                | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        etCurrent.setSingleLine(true);
+        etCurrent.setText(isNew ? "" : Ui.num(existing.current));
+        box.addView(etCurrent);
+
+        box.addView(formLabel("截止日期"));
+        box.addView(buildDueRow(deadline));
+
+        scroll.setLayoutParams(new ViewGroup.LayoutParams(MATCH, WRAP));
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+                .setTitle(isNew ? "新建目标" : "编辑目标")
+                .setView(scroll)
+                .setPositiveButton("保存", null)
+                .setNegativeButton("取消", null);
+        if (!isNew) {
+            builder.setNeutralButton("删除", null);
+        }
+        final AlertDialog dialog = builder.create();
+        dialog.setOnShowListener(d -> {
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Ui.PRIMARY);
+            dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setTextColor(Ui.SUB);
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {
+                String title = etTitle.getText().toString().trim();
+                if (title.isEmpty()) {
+                    toast("请输入目标名称");
+                    etTitle.requestFocus();
+                    return;
+                }
+                double target;
+                try {
+                    target = Double.parseDouble(etTarget.getText().toString().trim().replace(',', '.'));
+                } catch (Exception e) {
+                    toast("请输入有效的目标值");
+                    etTarget.requestFocus();
+                    return;
+                }
+                if (Double.isNaN(target) || Double.isInfinite(target) || target <= 0) {
+                    toast("目标值必须大于 0");
+                    etTarget.requestFocus();
+                    return;
+                }
+                double current = 0;
+                String currentRaw = etCurrent.getText().toString().trim();
+                if (!currentRaw.isEmpty()) {
+                    try {
+                        current = Double.parseDouble(currentRaw.replace(',', '.'));
+                    } catch (Exception e) {
+                        toast("请输入有效的当前值");
+                        etCurrent.requestFocus();
+                        return;
+                    }
+                    if (Double.isNaN(current) || Double.isInfinite(current) || current < 0) {
+                        toast("当前值不能小于 0");
+                        etCurrent.focusSearch(View.FOCUS_UP);
+                        etCurrent.requestFocus();
+                        return;
+                    }
+                }
+                String desc = etDesc.getText().toString().trim();
+                String unit = etUnit.getText().toString().trim();
+                String parent = type[0] == Goal.SHORT ? parentId[0] : "";
+                if (isNew) {
+                    Goal g = new Goal();
+                    g.id = store.newId();
+                    g.title = title;
+                    g.desc = desc;
+                    g.type = type[0];
+                    g.target = target;
+                    g.current = current;
+                    g.unit = unit;
+                    g.deadline = deadline[0];
+                    g.createdAt = System.currentTimeMillis();
+                    store.addGoal(g);
+                    if (!parent.isEmpty()) {
+                        store.setGoalParent(g.id, parent);
+                    }
+                } else {
+                    boolean wasLong = existing.type == Goal.LONG;
+                    existing.title = title;
+                    existing.desc = desc;
+                    existing.type = type[0];
+                    existing.target = target;
+                    existing.current = current;
+                    existing.unit = unit;
+                    existing.deadline = deadline[0];
+                    store.updateGoal(existing);
+                    if (type[0] == Goal.SHORT && wasLong) {
+                        store.clearBelongLinksTargeting(existing.id);
+                    }
+                    store.setGoalParent(existing.id, parent);
+                }
+                dialog.dismiss();
+                refreshAll();
+            });
+            if (!isNew) {
+                TextView del = dialog.getButton(DialogInterface.BUTTON_NEUTRAL);
+                del.setTextColor(Ui.RED);
+                del.setOnClickListener(v -> confirmDelete("删除目标",
+                        "确定删除「" + existing.title + "」吗？进展记录与相关联系也会一并移除。",
+                        () -> {
+                            dialog.dismiss();
+                            store.deleteGoal(existing.id);
+                            refreshAll();
+                        }));
+            }
+        });
+        dialog.show();
+        styleParentRows(parentBox, parentMarks, parentId[0], type[0]);
+    }
+
+    private void styleGoalTypeChips(TextView[] chips, int selected) {
+        for (int i = 0; i < chips.length; i++) {
+            boolean sel = i == selected;
+            int color = i == Goal.LONG ? Ui.PURPLE : Ui.SKY;
+            int soft = i == Goal.LONG ? Ui.PURPLE_SOFT : Ui.SKY_SOFT;
+            int dark = i == Goal.LONG ? Ui.PURPLE_DARK : Ui.SKY_DARK;
+            chips[i].setTextColor(sel ? dark : Ui.SUB);
+            chips[i].setTypeface(sel ? Ui.medium() : Typeface.DEFAULT);
+            chips[i].setBackground(sel
+                    ? Ui.roundStroke(this, soft, color, 1.5f, 12)
+                    : Ui.roundStroke(this, Ui.SOFT, Ui.LINE, 1f, 12));
+        }
+    }
+
+    private void styleParentRows(LinearLayout parentBox, Map<String, TextView> marks, String parentId, int type) {
+        if (parentBox == null) {
+            return;
+        }
+        parentBox.setVisibility(type == Goal.SHORT ? View.VISIBLE : View.GONE);
+        for (Map.Entry<String, TextView> entry : marks.entrySet()) {
+            String gid = entry.getKey();
+            TextView mark = entry.getValue();
+            LinearLayout row = (LinearLayout) mark.getParent();
+            if (row != null) {
+                styleParentRow(row, mark, gid.equals(parentId));
+            }
+        }
+    }
+
+    private void styleParentRow(LinearLayout row, TextView mark, boolean selected) {
+        if (selected) {
+            row.setBackground(Ui.roundStroke(this, Ui.PURPLE_SOFT, Ui.PURPLE, 1f, 12));
+            mark.setText("✓");
+            mark.setBackground(Ui.round(this, Ui.PURPLE, 100));
+        } else {
+            row.setBackground(Ui.roundStroke(this, Ui.CARD, Ui.LINE, 1f, 12));
+            mark.setText("");
+            mark.setBackground(Ui.roundStroke(this, Ui.CARD, 0xFFC9CDD9, 1.2f, 100));
+        }
+    }
+
+    private void showGoalDetail(final String goalId) {
+        final Goal g = store.findGoal(goalId);
+        if (g == null) {
+            return;
+        }
+        final boolean done = g.isDone();
+        final boolean isLong = g.type == Goal.LONG;
+        final int typeColor = done ? Ui.GREEN : (isLong ? Ui.PURPLE : Ui.SKY);
+        final int typeSoft = done ? Ui.GREEN_SOFT : (isLong ? Ui.PURPLE_SOFT : Ui.SKY_SOFT);
+        final int typeDark = done ? 0xFF0B6B4C : (isLong ? Ui.PURPLE_DARK : Ui.SKY_DARK);
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(10), dp(20), dp(6));
+        scroll.addView(box);
+
+        LinearLayout badgeRow = new LinearLayout(this);
+        badgeRow.setOrientation(LinearLayout.HORIZONTAL);
+        badgeRow.setGravity(Gravity.CENTER_VERTICAL);
+        badgeRow.addView(Ui.pill(this, isLong ? "长期目标" : "短期目标",
+                isLong ? Ui.PURPLE_SOFT : Ui.SKY_SOFT,
+                isLong ? Ui.PURPLE_DARK : Ui.SKY_DARK, 10.5f));
+        if (done) {
+            TextView donePill = Ui.pill(this, "已达成", Ui.GREEN_SOFT, Ui.GREEN, 10.5f);
+            LinearLayout.LayoutParams dlp = Ui.lp(WRAP, WRAP);
+            dlp.leftMargin = dp(6);
+            badgeRow.addView(donePill, dlp);
+        }
+        box.addView(badgeRow, Ui.lp(MATCH, WRAP));
+
+        TextView title = Ui.tv(this, g.title, 19f, Ui.INK, true);
+        LinearLayout.LayoutParams tlp = Ui.lp(MATCH, WRAP);
+        tlp.topMargin = dp(10);
+        box.addView(title, tlp);
+
+        if (g.desc != null && !g.desc.isEmpty()) {
+            TextView desc = Ui.tv(this, g.desc, 13f, Ui.SUB, false);
+            LinearLayout.LayoutParams dlp = Ui.lp(MATCH, WRAP);
+            dlp.topMargin = dp(6);
+            box.addView(desc, dlp);
+        }
+
+        LinearLayout progressBox = new LinearLayout(this);
+        progressBox.setOrientation(LinearLayout.VERTICAL);
+        progressBox.setBackground(Ui.round(this, Ui.SOFT, 14));
+        progressBox.setPadding(dp(14), dp(12), dp(14), dp(12));
+        LinearLayout.LayoutParams pblp = Ui.lp(MATCH, WRAP);
+        pblp.topMargin = dp(14);
+        box.addView(progressBox, pblp);
+        LinearLayout pRow = new LinearLayout(this);
+        pRow.setOrientation(LinearLayout.HORIZONTAL);
+        pRow.setGravity(Gravity.CENTER_VERTICAL);
+        pRow.addView(Ui.tv(this, "当前 " + amount(g.current, g.unit) + " / " + amount(g.target, g.unit),
+                13f, Ui.INK, true), Ui.lp(0, WRAP, 1f));
+        pRow.addView(Ui.tv(this, (int) Math.round(g.progress() * 100) + "%", 14f, typeColor, true));
+        progressBox.addView(pRow, Ui.lp(MATCH, WRAP));
+        ProgressBar bar = makeProgressBar(typeColor, g.progress());
+        LinearLayout.LayoutParams blp = Ui.lp(MATCH, dp(7));
+        blp.topMargin = dp(10);
+        progressBox.addView(bar, blp);
+        boolean overdue = Ui.isOverdue(g.deadline, done);
+        TextView deadlineTv = Ui.tv(this, goalDeadlineText(g), 11.5f, overdue ? Ui.RED : Ui.SUB, overdue);
+        LinearLayout.LayoutParams ddlp = Ui.lp(MATCH, WRAP);
+        ddlp.topMargin = dp(8);
+        progressBox.addView(deadlineTv, ddlp);
+
+        box.addView(formLabel("进展记录（" + g.logs.size() + "）"));
+        if (g.logs.isEmpty()) {
+            box.addView(Ui.tv(this, "还没有进展记录，点下方「记录进展」开始积累。", 12.5f, Ui.MUTED, false));
+        } else {
+            for (int i = g.logs.size() - 1; i >= 0; i--) {
+                ProgressLog log = g.logs.get(i);
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setPadding(0, dp(8), 0, dp(8));
+                View dot = new View(this);
+                dot.setBackground(Ui.round(this, typeColor, 100));
+                LinearLayout.LayoutParams dotLp = Ui.lp(dp(8), dp(8));
+                dotLp.topMargin = dp(5);
+                row.addView(dot, dotLp);
+                LinearLayout col = new LinearLayout(this);
+                col.setOrientation(LinearLayout.VERTICAL);
+                LinearLayout.LayoutParams clp = Ui.lp(0, WRAP, 1f);
+                clp.leftMargin = dp(10);
+                row.addView(col, clp);
+                LinearLayout line1 = new LinearLayout(this);
+                line1.setOrientation(LinearLayout.HORIZONTAL);
+                line1.setGravity(Gravity.CENTER_VERTICAL);
+                String sign = log.delta >= 0 ? "+" : "";
+                String deltaText = sign + amount(log.delta, g.unit);
+                line1.addView(Ui.tv(this, deltaText, 13f, log.delta < 0 ? Ui.RED : Ui.INK, true),
+                        Ui.lp(0, WRAP, 1f));
+                line1.addView(Ui.tv(this, Ui.formatTime(log.time), 10.5f, Ui.MUTED, false));
+                col.addView(line1, Ui.lp(MATCH, WRAP));
+                if (log.note != null && !log.note.isEmpty()) {
+                    TextView note = Ui.tv(this, log.note, 12f, Ui.SUB, false);
+                    LinearLayout.LayoutParams nlp = Ui.lp(MATCH, WRAP);
+                    nlp.topMargin = dp(2);
+                    col.addView(note, nlp);
+                }
+                box.addView(row, Ui.lp(MATCH, WRAP));
+                if (i > 0) {
+                    box.addView(Ui.divider(this));
+                }
+            }
+        }
+
+        scroll.setLayoutParams(new ViewGroup.LayoutParams(MATCH, WRAP));
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(scroll)
+                .setPositiveButton("记录进展", null)
+                .setNeutralButton("编辑", null)
+                .setNegativeButton("关闭", null)
+                .create();
+        dialog.setOnShowListener(d -> {
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Ui.PRIMARY);
+            dialog.getButton(DialogInterface.BUTTON_NEUTRAL).setTextColor(Ui.PRIMARY);
+            dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setTextColor(Ui.SUB);
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {
+                dialog.dismiss();
+                showProgressDialog(g.id);
+            });
+            dialog.getButton(DialogInterface.BUTTON_NEUTRAL).setOnClickListener(v -> {
+                dialog.dismiss();
+                showGoalDialog(g);
+            });
+        });
+        dialog.show();
+    }
+
+    private void showProgressDialog(final String goalId) {
+        final Goal g = store.findGoal(goalId);
+        if (g == null) {
+            return;
+        }
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(6), dp(20), dp(8));
+        scroll.addView(box);
+
+        box.addView(Ui.tv(this, g.title, 16f, Ui.INK, true));
+        TextView summary = Ui.tv(this, "当前 " + amount(g.current, g.unit) + " / " + amount(g.target, g.unit)
+                + "（" + (int) Math.round(g.progress() * 100) + "%）", 12f, Ui.SUB, false);
+        LinearLayout.LayoutParams slp = Ui.lp(MATCH, WRAP);
+        slp.topMargin = dp(4);
+        box.addView(summary, slp);
+
+        box.addView(formLabel("本次进展（填负数可修正）"));
+        final EditText etDelta = Ui.input(this, "例如 1 或 0.5", InputType.TYPE_CLASS_NUMBER
+                | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
+        etDelta.setSingleLine(true);
+        box.addView(etDelta);
+
+        LinearLayout quick = new LinearLayout(this);
+        quick.setOrientation(LinearLayout.HORIZONTAL);
+        String[] quickVals = {"1", "2", "5", "-1"};
+        for (String qv : quickVals) {
+            TextView chip = Ui.tv(this, (qv.startsWith("-") ? qv : "+" + qv), 12f,
+                    qv.startsWith("-") ? Ui.RED : Ui.PRIMARY, true);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(0, dp(6), 0, dp(6));
+            chip.setBackground(Ui.roundStroke(this, Ui.CARD, Ui.LINE, 1f, 10));
+            chip.setClickable(true);
+            chip.setFocusable(true);
+            chip.setOnClickListener(v -> {
+                etDelta.setText(qv);
+                etDelta.setSelection(qv.length());
+            });
+            LinearLayout.LayoutParams qlp = Ui.lp(0, WRAP, 1f);
+            qlp.setMargins(dp(3), dp(8), dp(3), 0);
+            quick.addView(chip, qlp);
+        }
+        box.addView(quick, Ui.lp(MATCH, WRAP));
+
+        box.addView(formLabel("备注（可选）"));
+        final EditText etNote = Ui.input(this, "这次完成了什么？", InputType.TYPE_CLASS_TEXT);
+        etNote.setSingleLine(true);
+        box.addView(etNote);
+
+        scroll.setLayoutParams(new ViewGroup.LayoutParams(MATCH, WRAP));
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("记录进展")
+                .setView(scroll)
+                .setPositiveButton("记录", null)
+                .setNegativeButton("取消", null)
+                .create();
+        dialog.setOnShowListener(d -> {
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Ui.PRIMARY);
+            dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setTextColor(Ui.SUB);
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {
+                String raw = etDelta.getText().toString().trim().replace(',', '.');
+                double delta;
+                try {
+                    delta = Double.parseDouble(raw);
+                } catch (Exception e) {
+                    toast("请输入有效的进展数值");
+                    etDelta.requestFocus();
+                    return;
+                }
+                if (Double.isNaN(delta) || Double.isInfinite(delta) || Math.abs(delta) < 1e-9) {
+                    toast("请输入非零的进展数值");
+                    etDelta.requestFocus();
+                    return;
+                }
+                if (Math.abs(delta - Math.rint(delta)) < 1e-6) {
+                    delta = Math.rint(delta);
+                }
+                boolean wasDone = g.isDone();
+                boolean ok = store.recordProgress(g, delta, etNote.getText().toString());
+                if (!ok) {
+                    toast("进展没有变化");
+                    return;
+                }
+                dialog.dismiss();
+                toast(g.isDone() && !wasDone ? "目标已达成！" : "已记录进展");
+                refreshAll();
+            });
+        });
+        dialog.show();
+    }
+
+    // ---------------------------------------------------------------------
+    // 思维导图节点与联系对话框
+    // ---------------------------------------------------------------------
+
+    private void showNodeDialog(final String nodeId) {
+        final TaskItem task = store.findTask(nodeId);
+        final Goal goal = store.findGoal(nodeId);
+        if (task == null && goal == null) {
+            return;
+        }
+        final boolean isTask = task != null;
+        final int accent = isTask ? Ui.Q_COLORS[Math.max(0, Math.min(3, task.quadrant))]
+                : (goal.isDone() ? Ui.GREEN : (goal.type == Goal.LONG ? Ui.PURPLE : Ui.SKY));
+        final int accentSoft = isTask ? Ui.Q_SOFT[Math.max(0, Math.min(3, task.quadrant))]
+                : (goal.isDone() ? Ui.GREEN_SOFT : (goal.type == Goal.LONG ? Ui.PURPLE_SOFT : Ui.SKY_SOFT));
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(10), dp(20), dp(6));
+        scroll.addView(box);
+
+        if (isTask) {
+            box.addView(Ui.pill(this, "事项 · " + Ui.Q_NAMES[Math.max(0, Math.min(3, task.quadrant))]
+                    + (task.done ? " · 已完成" : ""), accentSoft, accent, 10.5f));
+            TextView title = Ui.tv(this, task.title, 18f, Ui.INK, true);
+            LinearLayout.LayoutParams tlp = Ui.lp(MATCH, WRAP);
+            tlp.topMargin = dp(10);
+            box.addView(title, tlp);
+            if (task.note != null && !task.note.isEmpty()) {
+                TextView note = Ui.tv(this, task.note, 13f, Ui.SUB, false);
+                LinearLayout.LayoutParams nlp = Ui.lp(MATCH, WRAP);
+                nlp.topMargin = dp(6);
+                box.addView(note, nlp);
+            }
+            String due = Ui.dueLabel(task.dueDate, task.done);
+            if (!due.isEmpty()) {
+                TextView dueTv = Ui.tv(this, "截止日期：" + task.dueDate + "（" + due + "）", 12f,
+                        Ui.isOverdue(task.dueDate, task.done) ? Ui.RED : Ui.SUB, false);
+                LinearLayout.LayoutParams dlp = Ui.lp(MATCH, WRAP);
+                dlp.topMargin = dp(6);
+                box.addView(dueTv, dlp);
+            }
+        } else {
+            box.addView(Ui.pill(this, goal.type == Goal.LONG ? "长期目标" : "短期目标",
+                    goal.type == Goal.LONG ? Ui.PURPLE_SOFT : Ui.SKY_SOFT,
+                    goal.type == Goal.LONG ? Ui.PURPLE_DARK : Ui.SKY_DARK, 10.5f));
+            TextView title = Ui.tv(this, goal.title, 18f, Ui.INK, true);
+            LinearLayout.LayoutParams tlp = Ui.lp(MATCH, WRAP);
+            tlp.topMargin = dp(10);
+            box.addView(title, tlp);
+            if (goal.desc != null && !goal.desc.isEmpty()) {
+                TextView desc = Ui.tv(this, goal.desc, 13f, Ui.SUB, false);
+                LinearLayout.LayoutParams dlp = Ui.lp(MATCH, WRAP);
+                dlp.topMargin = dp(6);
+                box.addView(desc, dlp);
+            }
+            TextView progressTv = Ui.tv(this, "当前 " + amount(goal.current, goal.unit) + " / "
+                    + amount(goal.target, goal.unit) + " · " + (int) Math.round(goal.progress() * 100) + "%"
+                    + (goal.isDone() ? " · 已达成" : ""), 12.5f, accent, true);
+            LinearLayout.LayoutParams plp = Ui.lp(MATCH, WRAP);
+            plp.topMargin = dp(10);
+            box.addView(progressTv, plp);
+            String dl = goalDeadlineText(goal);
+            if (!dl.isEmpty()) {
+                LinearLayout.LayoutParams dlp = Ui.lp(MATCH, WRAP);
+                dlp.topMargin = dp(4);
+                box.addView(Ui.tv(this, "截止：" + (goal.deadline == null || goal.deadline.isEmpty() ? "未设置" : goal.deadline),
+                        12f, Ui.SUB, false), dlp);
+            }
+        }
+
+        List<LinkItem> rels = store.linksOf(nodeId);
+        box.addView(formLabel("联系（" + rels.size() + "）"));
+        final AlertDialog[] holder = new AlertDialog[1];
+        if (rels.isEmpty()) {
+            box.addView(Ui.tv(this, "还没有联系。点击下方「添加联系」，把它和其他事项或目标连起来。",
+                    12.5f, Ui.MUTED, false));
+        } else {
+            for (final LinkItem l : rels) {
+                final boolean outgoing = l.fromId.equals(nodeId);
+                final String otherId = outgoing ? l.toId : l.fromId;
+                String otherTitle = store.titleOf(otherId);
+                String otherKind = kindLabel(store.kindOf(otherId));
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setBackground(Ui.round(this, Ui.SOFT, 12));
+                row.setPadding(dp(10), dp(8), dp(6), dp(8));
+                LinearLayout col = new LinearLayout(this);
+                col.setOrientation(LinearLayout.VERTICAL);
+                TextView line1 = Ui.tv(this, (outgoing ? "→ " : "← ") + l.label + " · " + otherKind,
+                        11.5f, linkColor(l.label), true);
+                col.addView(line1, Ui.lp(MATCH, WRAP));
+                TextView line2 = Ui.tv(this, otherTitle, 13f, Ui.INK, false);
+                line2.setMaxLines(2);
+                line2.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                LinearLayout.LayoutParams l2lp = Ui.lp(MATCH, WRAP);
+                l2lp.topMargin = dp(2);
+                col.addView(line2, l2lp);
+                row.addView(col, Ui.lp(0, WRAP, 1f));
+                TextView remove = Ui.tv(this, "移除", 11.5f, Ui.RED, true);
+                remove.setPadding(dp(8), dp(8), dp(8), dp(8));
+                remove.setClickable(true);
+                remove.setOnClickListener(v -> {
+                    if (holder[0] != null) {
+                        holder[0].dismiss();
+                    }
+                    store.deleteLink(l.id);
+                    refreshAll();
+                    showNodeDialog(nodeId);
+                });
+                row.addView(remove);
+                row.setClickable(true);
+                row.setOnClickListener(v -> {
+                    if (holder[0] != null) {
+                        holder[0].dismiss();
+                    }
+                    showNodeDialog(otherId);
+                });
+                LinearLayout.LayoutParams rlp = Ui.lp(MATCH, WRAP);
+                rlp.topMargin = dp(6);
+                box.addView(row, rlp);
+            }
+        }
+
+        scroll.setLayoutParams(new ViewGroup.LayoutParams(MATCH, WRAP));
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(scroll)
+                .setPositiveButton("编辑", null)
+                .setNeutralButton("添加联系", null)
+                .setNegativeButton("关闭", null)
+                .create();
+        holder[0] = dialog;
+        dialog.setOnShowListener(d -> {
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Ui.PRIMARY);
+            dialog.getButton(DialogInterface.BUTTON_NEUTRAL).setTextColor(Ui.PRIMARY);
+            dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setTextColor(Ui.SUB);
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {
+                dialog.dismiss();
+                if (isTask) {
+                    showTaskDialog(task, task.quadrant);
+                } else {
+                    showGoalDialog(goal);
+                }
+            });
+            dialog.getButton(DialogInterface.BUTTON_NEUTRAL).setOnClickListener(v -> {
+                dialog.dismiss();
+                showLinkDialog(nodeId);
+            });
+        });
+        dialog.show();
+    }
+
+    private void showLinkDialog(final String presetFromId) {
+        final List<String> ids = new ArrayList<>();
+        final List<String> labels = new ArrayList<>();
+        for (Goal g : store.goals()) {
+            ids.add(g.id);
+            labels.add((g.type == Goal.LONG ? "长期目标" : "短期目标") + "｜" + g.title);
+        }
+        for (TaskItem t : store.tasks()) {
+            ids.add(t.id);
+            labels.add("事项｜" + t.title);
+        }
+        if (ids.size() < 2) {
+            toast("至少需要两个事项或目标才能建立联系");
+            return;
+        }
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(6), dp(20), dp(8));
+        scroll.addView(box);
+
+        box.addView(formLabel("起点"));
+        final Spinner spFrom = new Spinner(this);
+        spFrom.setAdapter(makeSpinnerAdapter(labels));
+        box.addView(wrapSpinner(spFrom), Ui.lp(MATCH, WRAP));
+
+        box.addView(formLabel("终点"));
+        final Spinner spTo = new Spinner(this);
+        spTo.setAdapter(makeSpinnerAdapter(labels));
+        box.addView(wrapSpinner(spTo), Ui.lp(MATCH, WRAP));
+
+        int fromIndex = presetFromId == null ? 0 : Math.max(0, ids.indexOf(presetFromId));
+        spFrom.setSelection(fromIndex);
+        spTo.setSelection((fromIndex + 1) % ids.size());
+
+        box.addView(formLabel("关系标签"));
+        final EditText etLabel = Ui.input(this, "如 推进、属于、支撑", InputType.TYPE_CLASS_TEXT);
+        etLabel.setSingleLine(true);
+        etLabel.setText("推进");
+        etLabel.setSelection(etLabel.getText().length());
+        box.addView(etLabel);
+
+        LinearLayout quick = new LinearLayout(this);
+        quick.setOrientation(LinearLayout.HORIZONTAL);
+        String[] suggestions = {"推进", "属于", "支撑", "依赖", "参考"};
+        for (final String s : suggestions) {
+            TextView chip = Ui.tv(this, s, 11.5f, linkColor(s), true);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(0, dp(6), 0, dp(6));
+            chip.setBackground(Ui.roundStroke(this, Ui.SOFT, Ui.LINE, 1f, 10));
+            chip.setClickable(true);
+            chip.setFocusable(true);
+            chip.setOnClickListener(v -> {
+                etLabel.setText(s);
+                etLabel.setSelection(s.length());
+            });
+            LinearLayout.LayoutParams qlp = Ui.lp(0, WRAP, 1f);
+            qlp.setMargins(dp(2), dp(8), dp(2), 0);
+            quick.addView(chip, qlp);
+        }
+        box.addView(quick, Ui.lp(MATCH, WRAP));
+
+        TextView tip = Ui.tv(this, "标签相同且方向相同视为同一条联系；连线颜色由标签决定。", 11f, Ui.MUTED, false);
+        LinearLayout.LayoutParams tlp = Ui.lp(MATCH, WRAP);
+        tlp.topMargin = dp(10);
+        box.addView(tip, tlp);
+
+        scroll.setLayoutParams(new ViewGroup.LayoutParams(MATCH, WRAP));
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("添加联系")
+                .setView(scroll)
+                .setPositiveButton("建立联系", null)
+                .setNegativeButton("取消", null)
+                .create();
+        dialog.setOnShowListener(d -> {
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(Ui.PRIMARY);
+            dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setTextColor(Ui.SUB);
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {
+                int fi = spFrom.getSelectedItemPosition();
+                int ti = spTo.getSelectedItemPosition();
+                if (fi < 0 || ti < 0 || fi >= ids.size() || ti >= ids.size()) {
+                    return;
+                }
+                if (fi == ti) {
+                    toast("起点和终点不能相同");
+                    return;
+                }
+                String label = etLabel.getText().toString().trim();
+                if (label.isEmpty()) {
+                    label = "关联";
+                }
+                if (store.addLink(ids.get(fi), ids.get(ti), label)) {
+                    dialog.dismiss();
+                    refreshAll();
+                    toast("已建立联系");
+                } else {
+                    toast("这两个节点之间已存在相同的联系");
+                }
+            });
+        });
+        dialog.show();
+    }
+
+    private ArrayAdapter<String> makeSpinnerAdapter(List<String> labels) {
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, labels);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        return adapter;
+    }
+
+    private View wrapSpinner(Spinner spinner) {
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackground(Ui.roundStroke(this, Ui.SOFT, Ui.LINE, 1f, 12));
+        frame.setPadding(dp(4), dp(2), dp(4), dp(2));
+        spinner.setBackground(null);
+        frame.addView(spinner, new FrameLayout.LayoutParams(MATCH, WRAP));
+        return frame;
+    }
+
+    private String kindLabel(String kindKey) {
+        if ("long".equals(kindKey)) {
+            return "长期目标";
+        }
+        if ("short".equals(kindKey)) {
+            return "短期目标";
+        }
+        if ("task".equals(kindKey)) {
+            return "事项";
+        }
+        return "节点";
+    }
+
+    private static int linkColor(String label) {
+        if ("推进".equals(label)) {
+            return Ui.PRIMARY;
+        }
+        if ("属于".equals(label)) {
+            return Ui.SKY;
+        }
+        if ("支撑".equals(label)) {
+            return Ui.GREEN;
+        }
+        if ("依赖".equals(label)) {
+            return Ui.AMBER;
+        }
+        if ("参考".equals(label)) {
+            return 0xFF8B5CF6;
+        }
+        return Ui.SLATE;
+    }
+
+    private static String amount(double value, String unit) {
+        String n = Ui.num(value);
+        if (unit == null || unit.isEmpty()) {
+            return n;
+        }
+        return n + " " + unit;
+    }
+
+    private void setRowRipple(View view) {
+        view.setClickable(true);
+        view.setFocusable(true);
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x16000000), null,
+                Ui.round(this, Color.BLACK, 10)));
+    }
+
+    private static int withAlpha(int color, int alpha) {
+        return (color & 0x00FFFFFF) | ((alpha & 0xFF) << 24);
+    }
+}

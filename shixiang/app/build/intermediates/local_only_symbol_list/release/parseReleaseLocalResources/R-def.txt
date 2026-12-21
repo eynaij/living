@@ -1,0 +1,14 @@
+R_DEF: Internal format may change without notice
+local
+color background
+color icon_bg
+color primary
+drawable ic_chart
+drawable ic_goal
+drawable ic_launcher_foreground
+drawable ic_map
+drawable ic_quad
+drawable ic_timer
+mipmap ic_launcher
+string app_name
+style AppTheme

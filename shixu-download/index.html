@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>时序 · Android 下载</title>
+<style>
+  :root {
+    --bg: #f5f6f2;
+    --card: #ffffff;
+    --ink: #17352f;
+    --muted: #788680;
+    --primary: #176b5b;
+    --pale: #e5f1ec;
+    --line: #e8ece8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    padding: 28px 20px 48px;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--primary);
+    background: var(--pale);
+    border-radius: 999px;
+    padding: 5px 12px;
+    letter-spacing: .04em;
+  }
+  h1 { font-size: 32px; margin: 14px 0 6px; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(23,53,47,.05);
+  }
+  .meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  .meta span { background: #f4f6f3; border-radius: 8px; padding: 5px 10px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 56px;
+    margin-top: 18px;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 15px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .btn:active { opacity: .85; }
+  .btn svg { width: 20px; height: 20px; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  ol { margin: 0; padding-left: 20px; color: #3f534d; font-size: 14px; }
+  ol li { margin-bottom: 9px; }
+  .tip {
+    background: #fdf6e6;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #7a5a12;
+    margin-top: 4px;
+  }
+  .features { display: grid; gap: 10px; }
+  .feature {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+  }
+  .dot {
+    flex: none;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-top: 8px;
+  }
+  .feature b { display: block; font-size: 14px; }
+  .feature small { color: var(--muted); font-size: 12.5px; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 26px;
+  }
+  code {
+    background: #f4f6f3;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 12px;
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">ANDROID 应用</span>
+  <h1>时序</h1>
+  <p class="sub">记录每一段时间，看见目标如何被一步步走成。</p>
+
+  <div class="card">
+    <h2>下载安装包</h2>
+    <p class="sub" style="margin:6px 0 0;font-size:13px;">Android 8.0 及以上 · 约 37 KB</p>
+    <a class="btn" href="./shixu-v1.1.apk" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>
+      </svg>
+      下载 时序 v1.1
+    </a>
+    <div class="meta">
+      <span>版本 1.1</span>
+      <span>新增数据导出</span>
+      <span>包名 com.shixu</span>
+      <span>v2 / v3 已签名</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>安装步骤</h2>
+    <ol>
+      <li>点击上方按钮下载安装包（浏览器可能提示「此类文件可能有害」，选择仍然下载）。</li>
+      <li>在通知栏或「文件管理 → 下载」中点击 <code>shixu-v1.1.apk</code>。</li>
+      <li>如果提示「禁止安装未知来源应用」，进入设置允许该浏览器或文件管理器安装应用。</li>
+      <li>点击「安装」→「打开」，即可开始使用。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>功能一览</h2>
+    <div class="features">
+      <div class="feature"><span class="dot"></span><div><b>事情计时</b><small>选择目标与事情即可开始，支持暂停、继续与后台恢复。</small></div></div>
+      <div class="feature"><span class="dot"></span><div><b>手动补录</b><small>补记事情的开始时间、时长与备注，遗漏的记录也能补齐。</small></div></div>
+      <div class="feature"><span class="dot"></span><div><b>目标分类</b><small>自定义目标、颜色、预设事情，以及每周投入目标。</small></div></div>
+      <div class="feature"><span class="dot"></span><div><b>思维导图</b><small>从目标展开到具体事情，支持拖动与双指缩放。</small></div></div>
+      <div class="feature"><span class="dot"></span><div><b>统计复盘</b><small>日 / 周 / 月 / 年趋势、目标占比、上一期对比与文字复盘。</small></div></div>
+      <div class="feature"><span class="dot"></span><div><b>本地保存</b><small>记录与复盘均保存在手机本地，无需注册与联网。</small></div></div>
+      <div class="feature"><span class="dot"></span><div><b>迁移到时象</b><small>v1.1 新增：在「复盘」页底部导出数据文件，再到「时象」中导入，可迁移目标、时间记录与复盘笔记。</small></div></div>
+    </div>
+  </div>
+
+  <div class="tip">升级提示：本版本与原时序签名一致，装到旧版本上会保留原有数据。想合并到时象：先在时序「复盘」页底部点「导出数据文件」，再打开时象「目标」页顶部「导入」，选择刚导出的 <code>shixu-backup-*.json</code> 即可。</div>
+
+  <div class="tip">首次打开包含 5 个示例目标（自我成长、事业突破、健康活力、关系陪伴、生活美学），可在「目标」页按自己的习惯修改或新建。</div>
+
+  <footer>时序 v1.1 · 本地数据，不上传云端</footer>
+</div>
+</body>
+</html>

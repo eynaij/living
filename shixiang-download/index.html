@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B1E2C">
+<title>时象 · 四象限 · 目标 · 时间记录 · 导图 · 复盘</title>
+<style>
+  :root{
+    --bg:#F5F6FA; --card:#FFFFFF; --ink:#1B1D2A; --sub:#6F7382; --muted:#9CA0AE;
+    --line:#E8EAF2; --primary:#4F46E5; --primary-dark:#4338CA; --primary-soft:#EEF0FF;
+    --red:#E5484D; --red-soft:#FDECEC; --green:#0E9F6E; --green-soft:#E6F6F0;
+    --amber:#D97706; --amber-soft:#FEF3E2; --slate:#64748B; --slate-soft:#EEF1F5;
+    --purple:#7C3AED; --purple-soft:#F1ECFF; --sky:#0EA5E9; --sky-soft:#E6F5FE;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MIUI Sans","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+  .hero{position:relative;overflow:hidden;border-radius:28px;padding:26px 22px 24px;color:#fff;
+    background:radial-gradient(120% 90% at 100% 0%,rgba(129,140,248,.38),transparent 55%),
+      radial-gradient(90% 80% at 0% 100%,rgba(14,159,110,.28),transparent 55%),
+      linear-gradient(150deg,#2B2F44 0%,#1B1E2C 60%,#151720 100%);
+    box-shadow:0 18px 40px -18px rgba(27,29,42,.55)}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;
+    background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+    background-size:26px 26px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 75%);
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 75%)}
+  .hero > *{position:relative;z-index:1}
+  .hero-top{display:flex;align-items:center;gap:14px}
+  .logo{width:58px;height:58px;border-radius:17px;background:#11131C;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:11px;
+    box-shadow:0 10px 24px -10px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08)}
+  .logo i{display:block;border-radius:4px}
+  .logo i:nth-child(1){background:#FF6B6B}
+  .logo i:nth-child(2){background:#34D399}
+  .logo i:nth-child(3){background:#FBBF24}
+  .logo i:nth-child(4){background:#818CF8}
+  .brand h1{margin:0;font-size:28px;letter-spacing:2px;font-weight:700;line-height:1.2}
+  .brand p{margin:2px 0 0;font-size:12.5px;color:#C7CAD9;letter-spacing:.4px}
+  .lead{margin:18px 0 0;font-size:15px;color:#E6E8F2;line-height:1.7}
+  .lead b{color:#fff;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:11.5px;color:#D9DBE8;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);padding:4px 10px;border-radius:100px}
+  .download{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;
+    background:linear-gradient(135deg,#6D66F6,#4F46E5);color:#fff;text-decoration:none;
+    padding:15px 18px;border-radius:16px;font-size:16px;font-weight:600;
+    box-shadow:0 14px 28px -12px rgba(79,70,229,.85),inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .15s ease,box-shadow .15s ease}
+  .download:active{transform:scale(.985);box-shadow:0 8px 18px -10px rgba(79,70,229,.8)}
+  .download small{font-size:11.5px;font-weight:400;opacity:.85;margin-left:2px}
+  .hero-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:11.5px;color:#AEB2C4}
+  .hero-meta span::before{content:"·";margin-right:6px;color:#6B708A}
+  .hero-meta span:first-child::before{content:"";margin:0}
+
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 20px;margin-top:16px;
+    box-shadow:0 10px 30px -24px rgba(27,29,42,.35)}
+  .kicker{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:1px;color:var(--primary);background:#EEF0FF;padding:4px 10px;border-radius:100px}
+  .kicker.teal{color:#0B6B4C;background:var(--green-soft)}
+  h2{margin:12px 0 6px;font-size:21px;line-height:1.35;letter-spacing:.3px}
+  .desc{margin:0;font-size:13.5px;color:var(--sub)}
+  .mock{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#FBFBFD}
+  ul.facts{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+  ul.facts li{position:relative;padding-left:20px;font-size:13px;color:#3D4152;line-height:1.6}
+  ul.facts li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px #EEF0FF}
+  ul.facts li b{font-weight:600;color:var(--ink)}
+
+  .quad{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .q{border-radius:16px;padding:12px 11px;border:1px solid transparent}
+  .q h3{margin:0;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .q h3::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .q p{margin:6px 0 0;font-size:11.5px;color:var(--sub);line-height:1.55}
+  .q small{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:100px;background:rgba(255,255,255,.72)}
+  .q1{background:var(--red-soft);border-color:#F8D4D5;color:var(--red)} .q1 small{color:var(--red)}
+  .q2{background:var(--green-soft);border-color:#C5E8DA;color:var(--green)} .q2 small{color:var(--green)}
+  .q3{background:var(--amber-soft);border-color:#F5DFBE;color:var(--amber)} .q3 small{color:var(--amber)}
+  .q4{background:var(--slate-soft);border-color:#D9DFE7;color:var(--slate)} .q4 small{color:var(--slate)}
+
+  .rowline{display:flex;align-items:center;gap:8px}
+  .tag{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:100px}
+  .tag.purple{background:var(--purple-soft);color:#5B21B6}
+  .tag.sky{background:var(--sky-soft);color:#075985}
+  .tag.green{background:var(--green-soft);color:#0B6B4C}
+  .pct{margin-left:auto;font-size:13px;font-weight:700;color:var(--purple)}
+  .goal-mock h4{margin:9px 0 2px;font-size:14.5px;font-weight:600}
+  .bar{height:7px;border-radius:100px;background:#EDEFF5;margin-top:11px;overflow:hidden}
+  .bar i{display:block;height:100%;width:42%;border-radius:100px;background:linear-gradient(90deg,#9B7BF7,#7C3AED)}
+  .goal-mock .meta{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--sub)}
+
+  .timer{background:linear-gradient(150deg,#262B45,#1B1E2C);border-radius:18px;padding:18px;color:#fff}
+  .timer .status{display:flex;align-items:center;gap:7px;font-size:12px;color:#A5B4FC}
+  .timer .status::before{content:"";width:8px;height:8px;border-radius:50%;background:#6EE7B7}
+  .timer h4{margin:10px 0 2px;font-size:17px;font-weight:600}
+  .timer .sub{font-size:12px;color:#9AA0B8}
+  .timer .clock{font-size:38px;font-weight:300;letter-spacing:1px;text-align:center;margin:12px 0 4px}
+  .timer .btns{display:flex;gap:10px;margin-top:14px}
+  .timer .btns span{flex:1;text-align:center;border-radius:12px;padding:9px 0;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.12)}
+  .timer .btns span:last-child{flex:1.5;background:var(--primary);color:#fff}
+
+  .map-mock{border-radius:18px;border:1px solid var(--line);background:radial-gradient(circle at 20% 20%,#F7F8FF,#FFFFFF 55%);padding:6px 4px 2px}
+  .map-mock svg{display:block;width:100%;height:auto}
+  .modes{display:flex;gap:8px;margin-top:14px}
+  .modes span{flex:1;text-align:center;font-size:12px;font-weight:600;padding:8px 0;border-radius:12px;border:1px solid var(--line);color:var(--sub);background:#fff}
+  .modes span.on{background:var(--primary);border-color:var(--primary);color:#fff}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .stat{background:#FBFBFD;border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center}
+  .stat b{display:block;font-size:19px;line-height:1.2}
+  .stat span{font-size:10.5px;color:var(--sub)}
+  .bars{display:flex;align-items:flex-end;gap:7px;height:64px;margin-top:14px;padding:0 4px}
+  .bars i{flex:1;border-radius:6px 6px 3px 3px;background:var(--primary-soft)}
+  .bars i.on{background:linear-gradient(180deg,#7B74F8,#4F46E5)}
+  .quote{margin-top:12px;font-size:11.5px;color:var(--sub);background:#FBFBFD;border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+
+  .install{counter-reset:step;display:grid;gap:12px;margin-top:16px}
+  .step{display:flex;gap:12px;align-items:flex-start}
+  .step::before{counter-increment:step;content:counter(step);flex:none;width:26px;height:26px;border-radius:9px;background:#1B1D2A;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .step h4{margin:0;font-size:13.5px;font-weight:600}
+  .step p{margin:2px 0 0;font-size:12.5px;color:var(--sub)}
+  .note{margin-top:14px;font-size:12px;color:var(--sub);background:var(--amber-soft);border:1px solid #F5DFBE;border-radius:14px;padding:11px 13px}
+  footer{margin-top:22px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.8}
+  footer b{color:var(--sub);font-weight:600}
+  @media (min-width:560px){
+    .wrap{padding:26px 20px 52px}
+    .hero{padding:32px 30px 28px}
+    section.card{padding:26px 26px}
+    h2{font-size:23px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-top">
+      <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="brand">
+        <h1>时象</h1>
+        <p>时间记录 · 四象限 · 目标 · 导图 · 复盘</p>
+      </div>
+    </div>
+    <p class="lead">把「时序」的时间记录与复盘，和「四象」的四象限、目标进度与思维导图合到同一个应用里：既知道<b>该做什么</b>，也看得见<b>时间花在了哪里</b>。</p>
+    <div class="chips">
+      <span class="chip">四象限事项</span>
+      <span class="chip">长期 / 短期目标</span>
+      <span class="chip">正计时与补录</span>
+      <span class="chip">关系导图 + 时间导图</span>
+      <span class="chip">日 / 周 / 月 / 年复盘</span>
+    </div>
+    <a class="download" href="shixiang-v1.1.0.apk" download="时象-v1.1.0.apk">
+      下载安卓版 <small>v1.1.0 · 72.3 KB</small>
+    </a>
+    <div class="hero-meta">
+      <span>Android 8.0 及以上</span>
+      <span>离线可用</span>
+      <span>数据仅保存在本机</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="kicker">01 / 四象限</span>
+    <h2>重要与紧急，一眼分清</h2>
+    <p class="desc">沿用四象的 2×2 四象限视图，重要且紧急、重要不紧急、紧急不重要、不重要不紧急各占一格，可独立滚动。</p>
+    <div class="mock">
+      <div class="quad" aria-hidden="true">
+        <div class="q q1"><h3>重要且紧急</h3><p>整理复习错题<br>提交论文初稿</p><small>立即去做</small></div>
+        <div class="q q2"><h3>重要不紧急</h3><p>每天背 50 个单词<br>预约年度体检</p><small>计划去做</small></div>
+        <div class="q q3"><h3>紧急不重要</h3><p>回复社团报名消息</p><small>授权去做</small></div>
+        <div class="q q4"><h3>不重要不紧急</h3><p>整理手机相册</p><small>尽量减少</small></div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>事项管理</b>：新建、编辑、删除、切换象限、勾选完成，支持截止日期与逾期 / 今天 / 明天提醒。</li>
+      <li><b>关联目标</b>：为事项勾选要推进的目标，自动建立「推进」联系并同步到导图。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <span class="kicker teal">02 / 目标</span>
+    <h2>目标进度与每周时间目标，放在一起看</h2>
+    <p class="desc">长期 / 短期目标既有「目标值 vs 当前值」的量化进度，也有「每周时间投入」和预设事情，计时时可直接选择。</p>
+    <div class="mock goal-mock" aria-hidden="true">
+      <div class="rowline">
+        <span class="tag purple">长期目标</span>
+        <span class="pct">42%</span>
+      </div>
+      <h4>考研上岸</h4>
+      <div class="bar"><i></i></div>
+      <div class="meta"><span>当前 6 / 20 章</span><span>截止 12-31</span></div>
+      <div class="meta" style="margin-top:6px"><span>本周时间 2 小时 50 分 / 目标 14 小时</span></div>
+    </div>
+    <ul class="facts">
+      <li><b>量化与进展记录</b>：自定义目标值、当前值和单位，按增量记录进展（可填负数修正）和备注，自动生成时间线。</li>
+      <li><b>长期 / 短期与归属</b>：短期目标可归属长期目标，形成「属于」联系；可自定义目标颜色，用于统计与时间导图。</li>
+      <li><b>时间目标与预设事情</b>：为每个目标设置每周时间目标和预设事情（如刷题、背单词、晨跑），计时入口自动汇总。</li>
+      <li><b>目标详情联动</b>：在目标详情里直接查看本周投入、开始计时，或在「记录」页完成并保存。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <span class="kicker">03 / 记录</span>
+    <h2>此刻在做什么，点一下就开始计时</h2>
+    <p class="desc">从时序延续的计时与补录：正计时、暂停、继续、完成保存，也可以手动补录任意时间段。</p>
+    <div class="mock" style="padding:0;border:0;background:transparent">
+      <div class="timer" aria-hidden="true">
+        <div class="status">正在记录</div>
+        <h4>刷题</h4>
+        <div class="sub">考研上岸</div>
+        <div class="clock">00:47:23</div>
+        <div class="btns"><span>暂停</span><span>完成并保存</span></div>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>快速开始</b>：聚合所有目标的预设事情，点一下即可开始计时；输入时自动给出该目标的事情建议。</li>
+      <li><b>今日概览与最近记录</b>：显示今日已投入时长和记录次数；最近记录可点击编辑、修改所属目标、起止时间、时长与备注。</li>
+      <li><b>防误触设计</b>：放弃计时需二次确认；不足 1 秒的计时不会生成记录。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <span class="kicker">04 / 导图</span>
+    <h2>一张关系网，一棵时间树</h2>
+    <p class="desc">导图页提供两种视角：关系导图展示目标、事项与联系；时间导图展示每个目标的事情与时间投入。</p>
+    <div class="mock" style="padding:12px 12px 16px">
+      <div class="modes" aria-hidden="true"><span class="on">关系导图</span><span>时间导图</span></div>
+      <div class="map-mock" style="border:0;background:transparent;margin-top:6px" aria-hidden="true">
+        <svg viewBox="0 0 360 246" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif">
+          <path d="M150 104 C140 86 128 74 112 62" fill="none" stroke="#D3D7E2" stroke-width="1.4"/>
+          <path d="M210 104 C222 86 236 72 250 58" fill="none" stroke="#D3D7E2" stroke-width="1.4"/>
+          <path d="M150 134 C138 152 124 164 108 180" fill="none" stroke="#D3D7E2" stroke-width="1.4"/>
+          <path d="M210 134 C222 152 236 164 246 178" fill="none" stroke="#D3D7E2" stroke-width="1.4"/>
+          <path d="M128 47 C156 20 208 24 236 42" fill="none" stroke="#0E9F6E" stroke-width="1.8"/>
+          <path d="M73 66 C64 98 64 146 68 178" fill="none" stroke="#4F46E5" stroke-width="1.8"/>
+          <path d="M290 62 C298 94 298 142 294 174" fill="none" stroke="#0EA5E9" stroke-width="1.8"/>
+          <polygon points="236,42 228,42 231,36" fill="#0E9F6E"/>
+          <polygon points="68,178 64,170 71,170" fill="#4F46E5"/>
+          <polygon points="294,174 290,166 297,166" fill="#0EA5E9"/>
+          <rect x="163" y="28" width="38" height="17" rx="8.5" fill="#fff" stroke="#0E9F6E" stroke-width="1"/>
+          <text x="182" y="40" text-anchor="middle" font-size="9.5" fill="#0E9F6E" font-weight="600">支撑</text>
+          <rect x="52" y="104" width="38" height="17" rx="8.5" fill="#fff" stroke="#4F46E5" stroke-width="1"/>
+          <text x="71" y="116" text-anchor="middle" font-size="9.5" fill="#4F46E5" font-weight="600">推进</text>
+          <rect x="270" y="104" width="38" height="17" rx="8.5" fill="#fff" stroke="#0EA5E9" stroke-width="1"/>
+          <text x="289" y="116" text-anchor="middle" font-size="9.5" fill="#0EA5E9" font-weight="600">属于</text>
+          <rect x="140" y="100" width="80" height="38" rx="13" fill="#1B1D2A"/>
+          <text x="180" y="124" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">时象</text>
+          <rect x="22" y="30" width="106" height="34" rx="11" fill="#F1ECFF" stroke="#7C3AED" stroke-width="1.3"/>
+          <text x="75" y="51" text-anchor="middle" font-size="11" fill="#5B21B6" font-weight="600">◆ 考研上岸</text>
+          <rect x="236" y="26" width="102" height="34" rx="11" fill="#E6F5FE" stroke="#0EA5E9" stroke-width="1.3"/>
+          <text x="287" y="47" text-anchor="middle" font-size="11" fill="#075985" font-weight="600">◇ 每周跑步</text>
+          <rect x="14" y="178" width="110" height="34" rx="11" fill="#FDECEC" stroke="#E5484D" stroke-width="1.3"/>
+          <text x="69" y="199" text-anchor="middle" font-size="11" fill="#1B1D2A" font-weight="600">• 整理错题</text>
+          <rect x="240" y="176" width="106" height="34" rx="11" fill="#FEF3E2" stroke="#D97706" stroke-width="1.3"/>
+          <text x="293" y="197" text-anchor="middle" font-size="11" fill="#1B1D2A" font-weight="600">• 预约体检</text>
+        </svg>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>关系导图</b>：事项、短期目标、长期目标都是节点，可建立带方向与标签的联系（推进 / 属于 / 支撑 / 依赖 / 参考 / 自定义），支持缩放、拖拽、点击编辑与移除联系。</li>
+      <li><b>时间导图</b>：以目标为分支、预设事情为子节点，显示每个事情的累计时长；支持展开 / 收起目标和全部 / 今日 / 本周 / 本月 / 今年筛选。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <span class="kicker teal">05 / 复盘</span>
+    <h2>不只记录时间，也理解时间的去向</h2>
+    <p class="desc">按日、周、月、年查看总投入、日均、活跃天数、时间节奏柱状图和各目标占比，还能写下复盘笔记。</p>
+    <div class="mock" aria-hidden="true">
+      <div class="stats">
+        <div class="stat"><b style="color:var(--primary)">12.5h</b><span>本周总投入</span></div>
+        <div class="stat"><b style="color:var(--green)">5 天</b><span>活跃天数</span></div>
+        <div class="stat"><b style="color:var(--amber)">+18%</b><span>较上周变化</span></div>
+      </div>
+      <div class="bars">
+        <i style="height:35%"></i><i style="height:62%"></i><i style="height:48%"></i>
+        <i class="on" style="height:88%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:26%"></i>
+      </div>
+      <div class="quote">下一步可以关注「保持健康体魄」，当前目标完成度约 60%。尝试为它预留一个固定、可执行的小时段。</div>
+    </div>
+    <ul class="facts">
+      <li><b>多维度统计</b>：总投入、日均投入、记录次数、活跃天数，与上一周期对比。</li>
+      <li><b>目标分布与自动洞察</b>：环形图展示各目标时间占比，结合每周时间目标给出节奏提示与关注建议。</li>
+      <li><b>复盘笔记</b>：每个周期可写下自己的复盘，按对应日期区间自动保存。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <span class="kicker teal">迁移</span>
+    <h2>把时序、四象的旧数据迁进来</h2>
+    <p class="desc">v1.1.0 新增导入能力：先在旧应用里导出备份，再在时象的「目标」页顶部点「导入」选择文件。</p>
+    <div class="install">
+      <div class="step"><div><h4>更新「时序」到 v1.1，导出数据</h4><p>打开时序 →「复盘」页底部 →「导出数据文件」，得到 <code>shixu-backup-*.json</code>（含目标、时间记录、复盘笔记）。</p></div></div>
+      <div class="step"><div><h4>更新「四象」到 v1.1.0，导出数据</h4><p>打开四象 →「目标」页顶部「导出」，得到 <code>sixiang-backup-*.json</code>（含事项、目标、进展记录与联系）。</p></div></div>
+      <div class="step"><div><h4>在时象里依次导入</h4><p>打开时象 →「目标」页顶部「导入」，选择导出的文件；首次迁移建议选「覆盖当前数据」，之后可用「合并到当前数据」补充导入。时间导图、统计复盘与目标联系会自动对应。</p></div></div>
+    </div>
+    <div class="note">两个旧应用的升级包都在各自原有下载页，签名与原版一致，覆盖安装即可保留旧数据。导入完成后可在「记录」「目标」「导图」「复盘」页核对结果。</div>
+  </section>
+
+  <section class="card">
+    <span class="kicker">安装</span>
+    <h2>三步装到安卓手机上</h2>
+    <div class="install">
+      <div class="step"><div><h4>点击上方按钮下载 APK</h4><p>文件约 72.3 KB，请使用手机浏览器下载。</p></div></div>
+      <div class="step"><div><h4>打开下载的安装包</h4><p>如系统提示「未知来源」，请在设置中临时允许当前浏览器安装应用。</p></div></div>
+      <div class="step"><div><h4>开始规划与记录</h4><p>首次打开自带示例事项、目标、时间记录与联系，可直接体验，也可以全部改掉或删除。</p></div></div>
+    </div>
+    <div class="note">这是合并「时序」与「四象」功能的独立新应用「时象」，包名与签名均为全新，不会覆盖原来的时序或四象；旧应用里的数据不会自动迁移到本应用。</div>
+  </section>
+
+  <footer>
+    <b>时象 v1.1.0</b> · 无需联网，所有事项、目标、时间记录与联系都保存在手机本地<br>
+    卸载应用会同时清除本地数据，请自行留意备份
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,139 @@
+Marking color:success:2130771975 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking layout:row_history:2130968577 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:historyTitle:2130903047 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:historyMeta:2130903045 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:historyOpen:2130903046 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking color:primary_dark:2130771972 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking color:secondary:2130771974 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking color:background:2130771968 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking layout:activity_main:2130968576 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:scrollView:2130903056 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:linkInput:2130903048 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:pasteButton:2130903050 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:parseButton:2130903049 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:downloadButton:2130903042 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:playButton:2130903051 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:clearHistoryButton:2130903040 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:statusText:2130903057 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:progressText:2130903054 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:progressBar:2130903052 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:progressGroup:2130903053 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:resultCard:2130903055 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:coverImage:2130903041 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:videoTitle:2130903060 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:videoMeta:2130903059 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:emptyHistoryText:2130903043 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:historyContainer:2130903044 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking id:versionText:2130903058 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking drawable:ic_download:2130837511 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking string:notification_channel:2131099649 reachable: referenced from in_memory_r8_base_classes0.dex
+@com.lianqu.app:color/background : reachable=true
+@com.lianqu.app:color/border : reachable=false
+@com.lianqu.app:color/ink : reachable=false
+@com.lianqu.app:color/primary : reachable=false
+@com.lianqu.app:color/primary_dark : reachable=true
+@com.lianqu.app:color/primary_soft : reachable=false
+@com.lianqu.app:color/secondary : reachable=true
+@com.lianqu.app:color/success : reachable=true
+@com.lianqu.app:color/white : reachable=false
+@com.lianqu.app:drawable/bg_badge : reachable=false
+@com.lianqu.app:drawable/bg_button_primary : reachable=false
+    @com.lianqu.app:color/primary_dark
+    @com.lianqu.app:color/primary
+@com.lianqu.app:drawable/bg_button_soft : reachable=false
+    @com.lianqu.app:color/primary_soft
+@com.lianqu.app:drawable/bg_card : reachable=false
+    @com.lianqu.app:color/white
+    @com.lianqu.app:color/border
+@com.lianqu.app:drawable/bg_hero : reachable=false
+@com.lianqu.app:drawable/bg_input : reachable=false
+    @com.lianqu.app:color/primary
+    @com.lianqu.app:color/border
+@com.lianqu.app:drawable/bg_thumbnail : reachable=false
+@com.lianqu.app:drawable/ic_download : reachable=true
+@com.lianqu.app:drawable/ic_launcher_foreground : reachable=false
+@com.lianqu.app:id/clearHistoryButton : reachable=true
+@com.lianqu.app:id/coverImage : reachable=true
+@com.lianqu.app:id/downloadButton : reachable=true
+@com.lianqu.app:id/emptyHistoryText : reachable=true
+@com.lianqu.app:id/historyContainer : reachable=true
+@com.lianqu.app:id/historyMeta : reachable=true
+@com.lianqu.app:id/historyOpen : reachable=true
+@com.lianqu.app:id/historyTitle : reachable=true
+@com.lianqu.app:id/linkInput : reachable=true
+@com.lianqu.app:id/parseButton : reachable=true
+@com.lianqu.app:id/pasteButton : reachable=true
+@com.lianqu.app:id/playButton : reachable=true
+@com.lianqu.app:id/progressBar : reachable=true
+@com.lianqu.app:id/progressGroup : reachable=true
+@com.lianqu.app:id/progressText : reachable=true
+@com.lianqu.app:id/resultCard : reachable=true
+@com.lianqu.app:id/scrollView : reachable=true
+@com.lianqu.app:id/statusText : reachable=true
+@com.lianqu.app:id/versionText : reachable=true
+@com.lianqu.app:id/videoMeta : reachable=true
+@com.lianqu.app:id/videoTitle : reachable=true
+@com.lianqu.app:layout/activity_main : reachable=true
+    @com.lianqu.app:color/background
+    @com.lianqu.app:drawable/ic_download
+    @com.lianqu.app:drawable/bg_button_primary
+    @com.lianqu.app:color/ink
+    @com.lianqu.app:color/secondary
+    @com.lianqu.app:drawable/bg_hero
+    @com.lianqu.app:drawable/bg_badge
+    @com.lianqu.app:color/white
+    @com.lianqu.app:drawable/bg_card
+    @com.lianqu.app:color/primary
+    @com.lianqu.app:drawable/bg_button_soft
+    @com.lianqu.app:drawable/bg_input
+    @com.lianqu.app:color/success
+    @com.lianqu.app:drawable/bg_thumbnail
+@com.lianqu.app:layout/row_history : reachable=true
+    @com.lianqu.app:drawable/bg_card
+    @com.lianqu.app:color/ink
+    @com.lianqu.app:color/secondary
+    @com.lianqu.app:color/primary
+    @com.lianqu.app:drawable/bg_button_soft
+@com.lianqu.app:mipmap/ic_launcher : reachable=true
+    @com.lianqu.app:color/primary
+    @com.lianqu.app:drawable/ic_launcher_foreground
+@com.lianqu.app:string/app_name : reachable=true
+@com.lianqu.app:string/notification_channel : reachable=true
+@com.lianqu.app:style/AppTheme : reachable=true
+    @com.lianqu.app:color/background
+    @com.lianqu.app:color/primary
+
+The root reachable resources are:
+ color:background:2130771968
+ color:primary_dark:2130771972
+ color:secondary:2130771974
+ color:success:2130771975
+ drawable:ic_download:2130837511
+ id:clearHistoryButton:2130903040
+ id:coverImage:2130903041
+ id:downloadButton:2130903042
+ id:emptyHistoryText:2130903043
+ id:historyContainer:2130903044
+ id:historyMeta:2130903045
+ id:historyOpen:2130903046
+ id:historyTitle:2130903047
+ id:linkInput:2130903048
+ id:parseButton:2130903049
+ id:pasteButton:2130903050
+ id:playButton:2130903051
+ id:progressBar:2130903052
+ id:progressGroup:2130903053
+ id:progressText:2130903054
+ id:resultCard:2130903055
+ id:scrollView:2130903056
+ id:statusText:2130903057
+ id:versionText:2130903058
+ id:videoMeta:2130903059
+ id:videoTitle:2130903060
+ layout:activity_main:2130968576
+ layout:row_history:2130968577
+ mipmap:ic_launcher:2131034112
+ string:app_name:2131099648
+ string:notification_channel:2131099649
+ style:AppTheme:2131165184
+Unused resources are: 

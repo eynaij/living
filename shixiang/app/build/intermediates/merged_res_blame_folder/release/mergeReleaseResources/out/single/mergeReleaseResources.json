@@ -1,0 +1,34 @@
+[
+    {
+        "merged": "com.shixiang.app-release-5:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.shixiang.app-main-6:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.shixiang.app-release-5:/mipmap_ic_launcher.xml.flat",
+        "source": "com.shixiang.app-main-6:/mipmap/ic_launcher.xml"
+    },
+    {
+        "merged": "com.shixiang.app-release-5:/drawable_ic_timer.xml.flat",
+        "source": "com.shixiang.app-main-6:/drawable/ic_timer.xml"
+    },
+    {
+        "merged": "com.shixiang.app-release-5:/drawable_ic_chart.xml.flat",
+        "source": "com.shixiang.app-main-6:/drawable/ic_chart.xml"
+    },
+    {
+        "merged": "com.shixiang.app-release-5:/drawable_ic_goal.xml.flat",
+        "source": "com.shixiang.app-main-6:/drawable/ic_goal.xml"
+    },
+    {
+        "merged": "com.shixiang.app-release-5:/drawable_ic_map.xml.flat",
+        "source": "com.shixiang.app-main-6:/drawable/ic_map.xml"
+    },
+    {
+        "merged": "com.shixiang.app-release-5:/drawable_ic_quad.xml.flat",
+        "source": "com.shixiang.app-main-6:/drawable/ic_quad.xml"
+    },
+    {
+        "merged": "com.shixiang.app-release-5:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.shixiang.app-main-6:/mipmap-anydpi-v26/ic_launcher.xml"
+    }
+]
