@@ -510,8 +510,8 @@ public final class MainActivity extends Activity {
         progressText.setText("0%");
         setStatus("正在启动后台下载…", false);
         try {
-            VideoDownloadService.start(this, currentVideo.title, currentVideo.videoUrls,
-                    currentVideo.referer);
+            VideoDownloadService.start(this, currentVideo.title, currentVideo.author,
+                    currentVideo.videoUrls, currentVideo.referer);
         } catch (RuntimeException error) {
             downloadButton.setEnabled(true);
             parseButton.setEnabled(true);
@@ -576,7 +576,9 @@ public final class MainActivity extends Activity {
             TextView meta = row.findViewById(R.id.historyMeta);
             Button open = row.findViewById(R.id.historyOpen);
             title.setText(record.title);
-            meta.setText(formatSize(record.size) + "  ·  "
+            String authorPart = record.author == null || record.author.isEmpty()
+                    ? "" : "  ·  @" + record.author;
+            meta.setText(formatSize(record.size) + authorPart + "  ·  "
                     + dateFormat.format(new Date(record.downloadedAt)));
             open.setOnClickListener(new View.OnClickListener() {
                 @Override

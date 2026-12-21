@@ -80,7 +80,24 @@ final class BiliResolver {
             JSONObject data = view.getJSONObject("data");
             String title = Html.fromHtml(data.optString("title", ""), Html.FROM_HTML_MODE_LEGACY).toString().trim();
             JSONObject owner = data.optJSONObject("owner");
-            String author = owner == null ? "" : owner.optString("name", "");
+            String author = owner == null ? "" : owner.optString("name", "").trim();
+            if (author.isEmpty()) {
+                JSONArray staff = data.optJSONArray("staff");
+                if (staff != null && staff.length() > 0) {
+                    JSONObject firstStaff = staff.optJSONObject(0);
+                    if (firstStaff != null) {
+                        author = firstStaff.optString("name", "").trim();
+                    }
+                }
+            }
+            if (author.isEmpty()) {
+                author = data.optString("author", "").trim();
+            }
+            author = Html.fromHtml(author, Html.FROM_HTML_MODE_LEGACY).toString()
+                    .replaceAll("\\s+", " ").trim();
+            while (author.startsWith("@")) {
+                author = author.substring(1).trim();
+            }
             String cover = Net.asHttps(data.optString("pic", ""));
             long durationMs = data.optLong("duration", 0) * 1000L;
             String realBvid = data.optString("bvid", bvid);

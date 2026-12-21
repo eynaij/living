@@ -45,6 +45,7 @@ public final class VideoDownloadService extends Service {
     private static final String EXTRA_VIDEO_URLS = "video_urls";
     private static final String EXTRA_VIDEO_URL = "video_url";
     private static final String EXTRA_REFERER = "referer";
+    private static final String EXTRA_AUTHOR = "author";
     private static final String CHANNEL_ID = "video_downloads";
     private static final int NOTIFICATION_ID = 4101;
     private static final String TAG = "VideoDownload";
@@ -55,13 +56,15 @@ public final class VideoDownloadService extends Service {
     private ExecutorService executor;
     private NotificationManager notificationManager;
     private String activeTitle = "";
+    private String activeAuthor = "";
     private Uri activeOutput;
     private String savedHint = "已保存到 视频 / 链取";
     private String referer = "https://www.xiaohongshu.com/";
 
-    static void start(Context context, String title, ArrayList<String> urls, String referer) {
+    static void start(Context context, String title, String author, ArrayList<String> urls, String referer) {
         Intent intent = new Intent(context, VideoDownloadService.class);
         intent.putExtra(EXTRA_TITLE, title);
+        intent.putExtra(EXTRA_AUTHOR, author);
         intent.putStringArrayListExtra(EXTRA_VIDEO_URLS, urls);
         intent.putExtra(EXTRA_REFERER, referer);
         if (Build.VERSION.SDK_INT >= 26) {
@@ -113,6 +116,8 @@ public final class VideoDownloadService extends Service {
                 referer = providedReferer;
             }
             activeTitle = intent.getStringExtra(EXTRA_TITLE);
+            String providedAuthor = intent.getStringExtra(EXTRA_AUTHOR);
+            activeAuthor = providedAuthor == null ? "" : providedAuthor.trim();
         }
         if (activeTitle == null || activeTitle.trim().isEmpty()) {
             activeTitle = "小红书视频";
@@ -184,7 +189,7 @@ public final class VideoDownloadService extends Service {
                 throw new DownloadException("视频源返回异常（HTTP " + status + "）");
             }
             long total = connection.getContentLengthLong();
-            String fileName = makeFileName(activeTitle);
+            String fileName = makeFileName(activeTitle, activeAuthor);
             Uri outputUri = createOutput(fileName);
             activeOutput = outputUri;
             ContentResolver resolver = getContentResolver();
@@ -222,14 +227,14 @@ public final class VideoDownloadService extends Service {
                 throw new DownloadException("连接提前中断（" + formatSize(downloaded) + "/" + formatSize(total) + "）");
             }
             completeOutput(outputUri, downloaded);
-            DownloadRecord record = new DownloadRecord(activeTitle, fileName,
+            DownloadRecord record = new DownloadRecord(activeTitle, activeAuthor, fileName,
                     outputUri.toString(), downloaded, System.currentTimeMillis());
             HistoryStore.add(this, record);
             activeOutput = null;
             running = false;
             publish(STATUS_SUCCESS, 1000, downloaded, total, outputUri, savedHint);
             stopForeground(false);
-            showFinalNotification(true, "下载完成", activeTitle + " " + savedHint);
+            showFinalNotification(true, "下载完成", displayTitle() + " " + savedHint);
             stopSelf();
         } finally {
             if (connection != null) {
@@ -286,7 +291,7 @@ public final class VideoDownloadService extends Service {
     private Uri createOutput(String fileName) throws DownloadException {
         ContentValues values = new ContentValues();
         values.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
-        values.put(MediaStore.Video.Media.TITLE, activeTitle);
+        values.put(MediaStore.Video.Media.TITLE, mediaTitle());
         Uri collection;
         if (Build.VERSION.SDK_INT >= 29) {
             values.put(MediaStore.Video.Media.DISPLAY_NAME, fileName);
@@ -311,7 +316,7 @@ public final class VideoDownloadService extends Service {
         if (Build.VERSION.SDK_INT >= 29) {
             ContentValues fallback = new ContentValues();
             fallback.put(MediaStore.Downloads.MIME_TYPE, "video/mp4");
-            fallback.put(MediaStore.Downloads.TITLE, activeTitle);
+            fallback.put(MediaStore.Downloads.TITLE, mediaTitle());
             fallback.put(MediaStore.Downloads.DISPLAY_NAME, fileName);
             fallback.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/链取");
             fallback.put(MediaStore.Downloads.IS_PENDING, 1);
@@ -335,20 +340,52 @@ public final class VideoDownloadService extends Service {
         getContentResolver().update(uri, values, null, null);
     }
 
-    private static String makeFileName(String title) {
-        String clean = title.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "_").trim();
-        clean = clean.replaceAll("\\s+", " ");
-        if (clean.isEmpty()) {
-            clean = "小红书视频";
+    private String mediaTitle() {
+        if (activeAuthor.isEmpty()) {
+            return activeTitle;
         }
-        if (clean.length() > 48) {
-            clean = clean.substring(0, 48).trim();
+        return activeTitle + " - " + activeAuthor;
+    }
+
+    private String displayTitle() {
+        if (activeAuthor.isEmpty()) {
+            return activeTitle;
         }
-        return String.format(Locale.US, "%s-%d.mp4", clean, System.currentTimeMillis());
+        return activeTitle + " @" + activeAuthor;
+    }
+
+    private static String sanitizeNamePart(String value) {
+        if (value == null) {
+            return "";
+        }
+        String clean = value.replaceAll("\\s+", " ").trim();
+        return clean.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "_").trim();
+    }
+
+    private static String makeFileName(String title, String author) {
+        String cleanTitle = sanitizeNamePart(title);
+        String cleanAuthor = sanitizeNamePart(author);
+        while (cleanAuthor.startsWith("@")) {
+            cleanAuthor = cleanAuthor.substring(1).trim();
+        }
+        if (cleanTitle.isEmpty()) {
+            cleanTitle = "小红书视频";
+        }
+        if (cleanTitle.length() > 40) {
+            cleanTitle = cleanTitle.substring(0, 40).trim();
+        }
+        if (cleanAuthor.length() > 20) {
+            cleanAuthor = cleanAuthor.substring(0, 20).trim();
+        }
+        String base = cleanAuthor.isEmpty() ? cleanTitle : cleanTitle + "-" + cleanAuthor;
+        if (base.length() > 64) {
+            base = base.substring(0, 64).trim();
+        }
+        return String.format(Locale.US, "%s-%d.mp4", base, System.currentTimeMillis());
     }
 
     private void startDownloadForeground() {
-        Notification notification = buildNotification("正在下载", activeTitle, 0, true, true);
+        Notification notification = buildNotification("正在下载", displayTitle(), 0, true, true);
         if (Build.VERSION.SDK_INT >= 29) {
             startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
         } else {
@@ -358,7 +395,7 @@ public final class VideoDownloadService extends Service {
 
     private void showProgressNotification(int progress, boolean indeterminate) {
         notificationManager.notify(NOTIFICATION_ID,
-                buildNotification("正在下载视频", activeTitle, progress, indeterminate, true));
+                buildNotification("正在下载视频", displayTitle(), progress, indeterminate, true));
     }
 
     private void showFinalNotification(boolean success, String title, String message) {

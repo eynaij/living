@@ -32,6 +32,8 @@ final class XhsResolver {
     private static final Pattern ESCAPED_VIDEO_PATTERN = Pattern.compile(
             "(?i)\"(?:masterUrl|videoUrl|playUrl|playAddr)\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"");
     private static final Pattern RAW_URL_PATTERN = Pattern.compile("(?i)https?://[^\\s\"'<>\\\\]+");
+    private static final Pattern AUTHOR_PATTERN = Pattern.compile(
+            "\"nick(?:name|Name)\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"");
     private static final String[] VIDEO_KEYS = {"masterUrl", "videoUrl", "playUrl", "playAddr", "url"};
 
     static final class ResolveException extends Exception {
@@ -164,7 +166,7 @@ final class XhsResolver {
                         }
                         Candidate best = ordered.get(0);
                         return new ResolvedVideo(url.toString(), urls,
-                                normalizeMediaUrl(data.cover), cleanTitle(data.title), data.author,
+                                normalizeMediaUrl(data.cover), cleanTitle(data.title), cleanAuthor(data.author),
                                 "小红书", "https://www.xiaohongshu.com/",
                                 best.width, best.height,
                                 best.durationMs > 0 ? best.durationMs : data.durationMs);
@@ -251,6 +253,16 @@ final class XhsResolver {
                 Log.d(TAG, "Initial state is not plain JSON; HTML candidates retained");
             }
         }
+        if (data.author.isEmpty()) {
+            data.author = firstMeta(html, "author", "article:author", "og:article:author");
+        }
+        if (data.author.isEmpty() && initialState != null) {
+            Matcher authorMatcher = AUTHOR_PATTERN.matcher(initialState);
+            if (authorMatcher.find()) {
+                data.author = decodeJsonString(authorMatcher.group(1));
+            }
+        }
+        data.author = cleanAuthor(data.author);
 
         String directVideo = firstMeta(html, "og:video:secure_url", "og:video:url", "og:video", "twitter:player:stream");
         addCandidate(data, "og:video", directVideo, 0, 0, 0, 0);
@@ -296,10 +308,11 @@ final class XhsResolver {
                 String title = object.optString("title", "").trim();
                 String desc = object.optString("desc", "").trim();
                 data.title = !title.isEmpty() ? title : desc;
-                JSONObject user = object.optJSONObject("user");
-                if (user != null) {
-                    data.author = user.optString("nickName",
-                            user.optString("nickname", data.author));
+                if (data.author.isEmpty()) {
+                    String nickname = readNickname(object.optJSONObject("user"));
+                    if (!nickname.isEmpty()) {
+                        data.author = nickname;
+                    }
                 }
                 if (data.cover.isEmpty()) {
                     JSONArray images = object.optJSONArray("imageList");
@@ -313,9 +326,11 @@ final class XhsResolver {
                 if (data.title.isEmpty() || "小红书".equals(data.title)) {
                     data.title = object.optString("title", object.optString("desc", data.title));
                 }
-                JSONObject user = object.optJSONObject("user");
-                if (user != null) {
-                    data.author = user.optString("nickname", data.author);
+                if (data.author.isEmpty()) {
+                    String nickname = readNickname(object.optJSONObject("user"));
+                    if (!nickname.isEmpty()) {
+                        data.author = nickname;
+                    }
                 }
             }
             int width = object.optInt("width", 0);
@@ -477,6 +492,30 @@ final class XhsResolver {
         String title = decodeHtml(value).replaceAll("\\s+", " ").trim();
         title = title.replaceAll("\\s*[-_丨|]\\s*小红书\\s*$", "").trim();
         return title.isEmpty() ? "小红书视频" : title;
+    }
+
+    private static String readNickname(JSONObject user) {
+        if (user == null) {
+            return "";
+        }
+        for (String key : new String[]{"nickname", "nickName", "name", "userName"}) {
+            String value = cleanAuthor(user.optString(key, ""));
+            if (!value.isEmpty()) {
+                return value;
+            }
+        }
+        return "";
+    }
+
+    private static String cleanAuthor(String value) {
+        String author = decodeHtml(value == null ? "" : value).replaceAll("\\s+", " ").trim();
+        while (author.startsWith("@")) {
+            author = author.substring(1).trim();
+        }
+        if (author.length() > 30) {
+            author = author.substring(0, 30).trim();
+        }
+        return author;
     }
 
     private static boolean requiresVerification(String html) {
