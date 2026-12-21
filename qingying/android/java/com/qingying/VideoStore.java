@@ -9,6 +9,7 @@ import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -30,12 +31,14 @@ final class VideoStore {
                 MediaStore.Video.Media._ID,
                 MediaStore.Video.Media.DISPLAY_NAME,
                 MediaStore.Video.Media.DURATION,
-                MediaStore.Video.Media.SIZE
+                MediaStore.Video.Media.SIZE,
+                MediaStore.Video.Media.BUCKET_ID
         };
         String selection;
         String[] args;
 
         List<String> orderedIds = null;
+        boolean isRealBucket = false;
         if (FAVORITES_BUCKET.equals(bucketId)) {
             Set<String> favorites = FavoritesStore.get(context);
             if (favorites.isEmpty()) return result;
@@ -59,7 +62,15 @@ final class VideoStore {
         } else if (bucketId != null && bucketId.startsWith(CUSTOM_PREFIX)) {
             CustomFolders.CustomFolder custom = CustomFolders.find(context, bucketId);
             if (custom == null || custom.videoIds.isEmpty()) return result;
-            orderedIds = new ArrayList<>(custom.videoIds);
+            orderedIds = new ArrayList<>();
+            for (String id : custom.videoIds) {
+                try {
+                    String target = VideoFolders.targetOf(context, Long.parseLong(id));
+                    if (target == null || target.equals(bucketId)) orderedIds.add(id);
+                } catch (NumberFormatException ignored) {
+                }
+            }
+            if (orderedIds.isEmpty()) return result;
             args = orderedIds.toArray(new String[0]);
             StringBuilder sb = new StringBuilder(MediaStore.Video.Media._ID).append(" IN (");
             for (int i = 0; i < args.length; i++) {
@@ -71,6 +82,7 @@ final class VideoStore {
             selection = MediaStore.Video.Media.BUCKET_ID + " IS NULL";
             args = null;
         } else {
+            isRealBucket = true;
             selection = MediaStore.Video.Media.BUCKET_ID + "=?";
             args = new String[]{bucketId};
         }
@@ -82,16 +94,65 @@ final class VideoStore {
                 int iName = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME);
                 int iDuration = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION);
                 int iSize = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.SIZE);
+                int iBucketId = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.BUCKET_ID);
                 while (cursor.moveToNext()) {
                     Video video = new Video();
                     video.id = cursor.getLong(iId);
                     video.name = cursor.isNull(iName) ? "未命名视频" : cursor.getString(iName);
                     video.durationMs = cursor.isNull(iDuration) ? 0 : cursor.getLong(iDuration);
                     video.size = cursor.isNull(iSize) ? 0 : cursor.getLong(iSize);
+                    video.bucketId = cursor.isNull(iBucketId) ? "0" : cursor.getString(iBucketId);
                     result.add(video);
                 }
             }
         } catch (Exception ignored) {
+        }
+
+        if (isRealBucket) {
+            // 被用户移动到其他文件夹的视频，不再显示在原文件夹；再补上移动到本文件夹的视频
+            List<Video> filtered = new ArrayList<>();
+            for (Video v : result) {
+                if (VideoFolders.targetOf(context, v.id) == null) filtered.add(v);
+            }
+            result.clear();
+            result.addAll(filtered);
+
+            List<String> movedIn = new ArrayList<>();
+            for (String id : VideoFolders.idsTargeting(context, bucketId)) {
+                try {
+                    Long.parseLong(id);
+                    movedIn.add(id);
+                } catch (NumberFormatException ignored) {
+                }
+            }
+            if (!movedIn.isEmpty()) {
+                StringBuilder sb = new StringBuilder(MediaStore.Video.Media._ID).append(" IN (");
+                for (int i = 0; i < movedIn.size(); i++) {
+                    if (i > 0) sb.append(',');
+                    sb.append('?');
+                }
+                String idSelection = sb.append(')').toString();
+                try (Cursor cursor = context.getContentResolver().query(uri, projection, idSelection,
+                        movedIn.toArray(new String[0]), sort)) {
+                    if (cursor != null) {
+                        int iId = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID);
+                        int iName = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME);
+                        int iDuration = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION);
+                        int iSize = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.SIZE);
+                        int iBucketId = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.BUCKET_ID);
+                        while (cursor.moveToNext()) {
+                            Video video = new Video();
+                            video.id = cursor.getLong(iId);
+                            video.name = cursor.isNull(iName) ? "未命名视频" : cursor.getString(iName);
+                            video.durationMs = cursor.isNull(iDuration) ? 0 : cursor.getLong(iDuration);
+                            video.size = cursor.isNull(iSize) ? 0 : cursor.getLong(iSize);
+                            video.bucketId = cursor.isNull(iBucketId) ? "0" : cursor.getString(iBucketId);
+                            result.add(video);
+                        }
+                    }
+                } catch (Exception ignored) {
+                }
+            }
         }
 
         if (orderedIds != null) {
@@ -121,6 +182,7 @@ final class VideoStore {
                 MediaStore.Video.Media.DISPLAY_NAME,
                 MediaStore.Video.Media.DURATION,
                 MediaStore.Video.Media.SIZE,
+                MediaStore.Video.Media.BUCKET_ID,
                 MediaStore.Video.Media.BUCKET_DISPLAY_NAME
         };
         String sort = MediaStore.Video.Media.DATE_ADDED + " DESC";
@@ -130,6 +192,7 @@ final class VideoStore {
                 int iName = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME);
                 int iDuration = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION);
                 int iSize = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.SIZE);
+                int iBucketId = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.BUCKET_ID);
                 int iBucket = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.BUCKET_DISPLAY_NAME);
                 while (cursor.moveToNext()) {
                     Video video = new Video();
@@ -137,6 +200,7 @@ final class VideoStore {
                     video.name = cursor.isNull(iName) ? "未命名视频" : cursor.getString(iName);
                     video.durationMs = cursor.isNull(iDuration) ? 0 : cursor.getLong(iDuration);
                     video.size = cursor.isNull(iSize) ? 0 : cursor.getLong(iSize);
+                    video.bucketId = cursor.isNull(iBucketId) ? "0" : cursor.getString(iBucketId);
                     video.folderName = cursor.isNull(iBucket) ? "" : cursor.getString(iBucket);
                     result.add(video);
                 }
@@ -145,6 +209,37 @@ final class VideoStore {
         }
         sortByName(result);
         return result;
+    }
+
+    /** 按轻影内的移动记录计算实际显示的真实文件夹列表（不含最近播放、收藏与自建文件夹）。 */
+    static List<Folder> effectiveFolders(Context context) {
+        List<Video> all = queryAllVideos(context);
+        Map<String, Folder> map = new LinkedHashMap<>();
+        for (Video video : all) {
+            String target = VideoFolders.targetOf(context, video.id);
+            String bucketId;
+            String defaultName;
+            if (target != null) {
+                bucketId = target;
+                if (bucketId.startsWith(CUSTOM_PREFIX)) continue;
+                defaultName = VideoFolders.targetNameOf(context, video.id);
+            } else {
+                bucketId = video.bucketId == null || video.bucketId.isEmpty() ? "0" : video.bucketId;
+                defaultName = video.folderName;
+            }
+            if (defaultName == null || defaultName.trim().isEmpty()) defaultName = "其他视频";
+            Folder folder = map.get(bucketId);
+            if (folder == null) {
+                folder = new Folder();
+                folder.bucketId = bucketId;
+                folder.defaultName = defaultName;
+                folder.coverId = video.id;
+                map.put(bucketId, folder);
+            }
+            folder.count++;
+            folder.totalMs += Math.max(0, video.durationMs);
+        }
+        return new ArrayList<>(map.values());
     }
 
     /** 按名称排序，数字按数值比较（第 2 集排在第 10 集前面）。 */

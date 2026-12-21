@@ -79,8 +79,8 @@ public class VideoListActivity extends Activity {
             startActivity(intent);
         });
         list.setOnItemLongClickListener((parent, view, position, id) -> {
-            if (!customMode || position < 0 || position >= videos.size()) return false;
-            confirmRemoveVideo(videos.get(position));
+            if (position < 0 || position >= videos.size()) return false;
+            showVideoActions(videos.get(position));
             return true;
         });
     }
@@ -159,17 +159,113 @@ public class VideoListActivity extends Activity {
         });
     }
 
-    private void confirmRemoveVideo(final Video video) {
+    private void showVideoActions(final Video video) {
+        final String movedTarget = VideoFolders.targetOf(this, video.id);
+        List<String> options = new ArrayList<>();
+        final List<Integer> actions = new ArrayList<>();
+        options.add("移动到文件夹…");
+        actions.add(0);
+        if (customMode) {
+            options.add("移出当前文件夹");
+            actions.add(1);
+        }
+        if (movedTarget != null) {
+            options.add("恢复到原文件夹");
+            actions.add(2);
+        }
         new AlertDialog.Builder(this)
-                .setTitle("移出文件夹")
-                .setMessage("把「" + video.name + "」从自建文件夹移除？不会删除手机里的视频。")
-                .setPositiveButton("移除", (dialog, which) -> {
-                    CustomFolders.removeVideo(this, customId, String.valueOf(video.id));
-                    Toast.makeText(this, "已移出「" + video.name + "」", Toast.LENGTH_SHORT).show();
-                    loadVideos();
+                .setTitle(video.name)
+                .setItems(options.toArray(new String[0]), (dialog, which) -> {
+                    int action = actions.get(which);
+                    if (action == 0) {
+                        showMoveDialog(video);
+                    } else if (action == 1) {
+                        CustomFolders.removeVideo(this, customId, String.valueOf(video.id));
+                        String target = VideoFolders.targetOf(this, video.id);
+                        if (bucketId != null && bucketId.equals(target)) {
+                            VideoFolders.clearOverride(this, video.id);
+                        }
+                        Toast.makeText(this, "已移出「" + video.name + "」", Toast.LENGTH_SHORT).show();
+                        loadVideos();
+                    } else if (action == 2) {
+                        String target = VideoFolders.targetOf(this, video.id);
+                        if (target != null && target.startsWith(VideoStore.CUSTOM_PREFIX)) {
+                            CustomFolders.removeVideo(this, CustomFolders.idOf(target),
+                                    String.valueOf(video.id));
+                        }
+                        VideoFolders.clearOverride(this, video.id);
+                        Toast.makeText(this, "已恢复到原文件夹", Toast.LENGTH_SHORT).show();
+                        loadVideos();
+                    }
                 })
                 .setNegativeButton("取消", null)
                 .show();
+    }
+
+    private void showMoveDialog(final Video video) {
+        executor.execute(() -> {
+            final List<Folder> destinations = new ArrayList<>();
+            final List<String> labels = new ArrayList<>();
+            String currentTarget = VideoFolders.targetOf(this, video.id);
+            String currentEffective = currentTarget != null ? currentTarget : video.bucketId;
+
+            for (Folder folder : VideoStore.effectiveFolders(this)) {
+                if (folder.bucketId.equals(currentEffective) || folder.bucketId.equals(bucketId)) continue;
+                destinations.add(folder);
+                labels.add(folder.name);
+            }
+            for (CustomFolders.CustomFolder cf : CustomFolders.list(this)) {
+                if (cf.bucketId().equals(currentEffective) || cf.bucketId().equals(bucketId)) continue;
+                Folder folder = new Folder();
+                folder.bucketId = cf.bucketId();
+                folder.defaultName = cf.name;
+                String customName = FolderNames.get(this, folder.bucketId);
+                folder.name = customName.isEmpty() ? cf.name : customName;
+                folder.custom = true;
+                destinations.add(folder);
+                labels.add("自建 · " + folder.name);
+            }
+
+            runOnUiThread(() -> {
+                if (isFinishing()) return;
+                if (destinations.isEmpty()) {
+                    new AlertDialog.Builder(this)
+                            .setTitle("没有其他文件夹")
+                            .setMessage("可以先用首页右上角「＋ 新建」创建一个自建文件夹，再把视频移过去。")
+                            .setPositiveButton("知道了", null)
+                            .show();
+                    return;
+                }
+                new AlertDialog.Builder(this)
+                        .setTitle("移动「" + video.name + "」到")
+                        .setItems(labels.toArray(new String[0]),
+                                (dialog, which) -> moveVideo(video, destinations.get(which)))
+                        .setNegativeButton("取消", null)
+                        .show();
+            });
+        });
+    }
+
+    private void moveVideo(final Video video, final Folder target) {
+        String videoId = String.valueOf(video.id);
+        String targetBucket = target.bucketId;
+        boolean customTarget = targetBucket.startsWith(VideoStore.CUSTOM_PREFIX);
+
+        VideoFolders.setOverride(this, video.id, targetBucket, target.defaultName);
+        // 清理其他自建文件夹里的旧归属，再按需加入目标自建文件夹
+        for (CustomFolders.CustomFolder cf : CustomFolders.list(this)) {
+            if (customTarget && cf.bucketId().equals(targetBucket)) continue;
+            CustomFolders.removeVideo(this, cf.id, videoId);
+        }
+        if (customTarget) {
+            CustomFolders.addVideos(this, CustomFolders.idOf(targetBucket),
+                    java.util.Collections.singletonList(videoId));
+        }
+        String targetName = target.name;
+        String renamed = FolderNames.get(this, targetBucket);
+        if (!renamed.isEmpty()) targetName = renamed;
+        Toast.makeText(this, "已移动到「" + targetName + "」", Toast.LENGTH_SHORT).show();
+        loadVideos();
     }
 
     private class VideoAdapter extends BaseAdapter {
@@ -213,7 +309,11 @@ public class VideoListActivity extends Activity {
                     ((TextView) view.findViewById(R.id.meta)).setText(Fmt.size(video.size));
                 }
             } else {
-                ((TextView) view.findViewById(R.id.meta)).setText(Fmt.size(video.size));
+                String meta = Fmt.size(video.size);
+                if (VideoFolders.targetOf(VideoListActivity.this, video.id) != null) {
+                    meta += " · 已移动";
+                }
+                ((TextView) view.findViewById(R.id.meta)).setText(meta);
             }
 
             TextView star = view.findViewById(R.id.star);

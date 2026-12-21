@@ -6,4 +6,5 @@ class Video {
     long durationMs;
     long size;
     String folderName = "";
+    String bucketId = "";
 }

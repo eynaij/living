@@ -212,62 +212,36 @@ public class MainActivity extends Activity {
 
     private void loadFolders() {
         executor.execute(() -> {
-            Map<String, Folder> map = new LinkedHashMap<>();
-            Uri uri = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
-            String[] projection = {
-                    MediaStore.Video.Media._ID,
-                    MediaStore.Video.Media.DURATION,
-                    MediaStore.Video.Media.BUCKET_ID,
-                    MediaStore.Video.Media.BUCKET_DISPLAY_NAME
-            };
-            String sort = MediaStore.Video.Media.DATE_ADDED + " DESC";
-
-            try (Cursor cursor = getContentResolver().query(uri, projection, null, null, sort)) {
-                if (cursor != null) {
-                    int iId = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID);
-                    int iDuration = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION);
-                    int iBucket = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.BUCKET_ID);
-                    int iBucketName = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.BUCKET_DISPLAY_NAME);
-
-                    while (cursor.moveToNext()) {
-                        long id = cursor.getLong(iId);
-                        long duration = cursor.isNull(iDuration) ? 0 : cursor.getLong(iDuration);
-                        String bucketId = cursor.isNull(iBucket) ? "0" : cursor.getString(iBucket);
-                        String bucketName = cursor.isNull(iBucketName) ? "" : cursor.getString(iBucketName);
-
-                        Folder folder = map.get(bucketId);
-                        if (folder == null) {
-                            folder = new Folder();
-                            folder.bucketId = bucketId;
-                            String defaultName = bucketName == null || bucketName.trim().isEmpty()
-                                    ? "其他视频" : bucketName;
-                            folder.defaultName = defaultName;
-                            String customName = FolderNames.get(this, bucketId);
-                            folder.name = customName.isEmpty() ? defaultName : customName;
-                            folder.coverId = id;
-                            map.put(bucketId, folder);
-                        }
-                        folder.count++;
-                        folder.totalMs += Math.max(0, duration);
-                    }
-                }
-            } catch (Exception ignored) {
-                // 查询失败时展示空状态
+            // 真实文件夹按轻影内的移动记录计算归属：移动到别处的视频会从原文件夹消失
+            Map<String, Folder> all = new LinkedHashMap<>();
+            for (Folder source : VideoStore.effectiveFolders(this)) {
+                Folder folder = new Folder();
+                folder.bucketId = source.bucketId;
+                folder.defaultName = source.defaultName;
+                String customName = FolderNames.get(this, source.bucketId);
+                folder.name = customName.isEmpty() ? source.defaultName : customName;
+                folder.count = source.count;
+                folder.totalMs = source.totalMs;
+                folder.coverId = source.coverId;
+                all.put(folder.bucketId, folder);
             }
 
             // 自建文件夹（轻影内的虚拟文件夹），与真实文件夹一起参与拖动排序
-            Map<String, Folder> all = new LinkedHashMap<>(map);
             for (CustomFolders.CustomFolder cf : CustomFolders.list(this)) {
                 Folder folder = new Folder();
                 folder.bucketId = cf.bucketId();
                 folder.defaultName = cf.name;
                 String customName = FolderNames.get(this, folder.bucketId);
                 folder.name = customName.isEmpty() ? cf.name : customName;
-                folder.count = cf.videoIds.size();
                 folder.custom = true;
-                if (!cf.videoIds.isEmpty()) {
+                folder.coverId = -1;
+                for (String id : cf.videoIds) {
                     try {
-                        folder.coverId = Long.parseLong(cf.videoIds.get(0));
+                        long videoId = Long.parseLong(id);
+                        String target = VideoFolders.targetOf(this, videoId);
+                        if (target != null && !target.equals(folder.bucketId)) continue;
+                        folder.count++;
+                        if (folder.coverId <= 0) folder.coverId = videoId;
                     } catch (NumberFormatException ignored) {
                     }
                 }
