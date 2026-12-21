@@ -344,7 +344,7 @@ public final class VideoDownloadService extends Service {
         if (activeAuthor.isEmpty()) {
             return activeTitle;
         }
-        return activeTitle + " - " + activeAuthor;
+        return activeAuthor + " - " + activeTitle;
     }
 
     private String displayTitle() {
@@ -377,7 +377,7 @@ public final class VideoDownloadService extends Service {
         if (cleanAuthor.length() > 20) {
             cleanAuthor = cleanAuthor.substring(0, 20).trim();
         }
-        String base = cleanAuthor.isEmpty() ? cleanTitle : cleanTitle + "-" + cleanAuthor;
+        String base = cleanAuthor.isEmpty() ? cleanTitle : cleanAuthor + "-" + cleanTitle;
         if (base.length() > 64) {
             base = base.substring(0, 64).trim();
         }
