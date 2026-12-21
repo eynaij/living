@@ -319,10 +319,40 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** 松手：提交数据移动、恢复布局，并对落下的行做落位动画。 */
+    /** 松手：优先判断是否移入某个文件夹；否则按槽位提交排序并做落位动画。 */
     private void finishDrag() {
         if (!dragging) return;
         dragging = false;
+
+        // 手指停留在某个文件夹行中部 → 移入该文件夹
+        int insertTarget = hoverInto;
+        resetHoverScale();
+        if (insertTarget >= 2 && insertTarget < folders.size() && insertTarget != dragFrom
+                && dragFrom >= 2 && dragFrom < folders.size()) {
+            Folder child = folders.get(dragFrom);
+            Folder parent = folders.get(insertTarget);
+            if (FolderParents.wouldCycle(this, parent.bucketId, child.bucketId)) {
+                Toast.makeText(this, "不能把文件夹移入它自己或它的子文件夹", Toast.LENGTH_SHORT).show();
+            } else {
+                FolderParents.set(this, child.bucketId, parent.bucketId);
+                FolderOrder.remove(this, child.bucketId);
+                if (PinnedFolders.isPinned(this, child.bucketId)) {
+                    PinnedFolders.toggle(this, child.bucketId);
+                }
+                String parentName = FolderNames.get(this, parent.bucketId);
+                if (parentName.isEmpty()) parentName = parent.name;
+                Toast.makeText(this, "已把「" + child.name + "」移入「" + parentName + "」",
+                        Toast.LENGTH_SHORT).show();
+            }
+            dragFrom = -1;
+            dropPos = -1;
+            dragRowHeight = 0;
+            dragMoved = false;
+            adapter.notifyDataSetChanged();
+            loadFolders();
+            return;
+        }
+
         int target = dropPos;
         if (target < 2 || target >= folders.size()) target = dragFrom;
         if (target != dragFrom && dragFrom >= 2 && dragFrom < folders.size()) {
@@ -613,6 +643,7 @@ public class MainActivity extends Activity {
                 .setPositiveButton("删除", (dialog, which) -> {
                     CustomFolders.delete(this, id);
                     FolderOrder.remove(this, folder.bucketId);
+                    FolderParents.deleteFolder(this, folder.bucketId);
                     FolderNames.set(this, folder.bucketId, null);
                     Toast.makeText(this, "已删除文件夹「" + folder.name + "」", Toast.LENGTH_SHORT).show();
                     loadFolders();
@@ -718,6 +749,7 @@ public class MainActivity extends Activity {
             if (VideoStore.HISTORY_BUCKET.equals(folder.bucketId) && folder.count == 0) {
                 meta = "暂无记录，播放视频后自动保存";
             }
+            if (folder.subfolders > 0) meta += " · " + folder.subfolders + " 个子文件夹";
             if (folder.totalMs > 0) meta += " · " + Fmt.duration(folder.totalMs);
             ((TextView) view.findViewById(R.id.meta)).setText(meta);
             view.findViewById(R.id.pin).setVisibility(
