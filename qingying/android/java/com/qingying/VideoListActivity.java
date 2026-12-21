@@ -214,8 +214,10 @@ public class VideoListActivity extends Activity {
 
             for (Folder folder : VideoStore.effectiveFolders(this)) {
                 if (folder.bucketId.equals(currentEffective) || folder.bucketId.equals(bucketId)) continue;
+                String customName = FolderNames.get(this, folder.bucketId);
+                folder.name = customName.isEmpty() ? folder.defaultName : customName;
                 destinations.add(folder);
-                labels.add(folder.name);
+                labels.add(folder.name + " · " + folder.count + " 个视频");
             }
             for (CustomFolders.CustomFolder cf : CustomFolders.list(this)) {
                 if (cf.bucketId().equals(currentEffective) || cf.bucketId().equals(bucketId)) continue;
@@ -226,7 +228,7 @@ public class VideoListActivity extends Activity {
                 folder.name = customName.isEmpty() ? cf.name : customName;
                 folder.custom = true;
                 destinations.add(folder);
-                labels.add("自建 · " + folder.name);
+                labels.add("自建 · " + folder.name + " · " + cf.videoIds.size() + " 个视频");
             }
 
             runOnUiThread(() -> {

@@ -233,6 +233,7 @@ final class VideoStore {
                 folder = new Folder();
                 folder.bucketId = bucketId;
                 folder.defaultName = defaultName;
+                folder.name = defaultName;
                 folder.coverId = video.id;
                 map.put(bucketId, folder);
             }
