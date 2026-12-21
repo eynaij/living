@@ -7,6 +7,8 @@ import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
+import android.graphics.Canvas;
+import android.graphics.Point;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -16,6 +18,7 @@ import android.view.DragEvent;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -50,7 +53,9 @@ public class MainActivity extends Activity {
 
     private boolean dragging = false;
     private boolean dragMoved = false;
-    private String dragBucketId = null;
+    private int dragFrom = -1;
+    private int dropPos = -1;
+    private int dragRowHeight = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -87,49 +92,28 @@ public class MainActivity extends Activity {
                         Toast.LENGTH_SHORT).show();
                 return true;
             }
-            startFolderDrag(view, folder);
+            startFolderDrag(view, position);
             return true;
         });
 
         list.setOnDragListener((v, event) -> {
-            switch (event.getAction()) {
-                case DragEvent.ACTION_DRAG_STARTED:
-                    return true;
-                case DragEvent.ACTION_DRAG_LOCATION: {
-                    if (!dragging || dragBucketId == null) return true;
-                    int x = (int) event.getX();
-                    int y = (int) event.getY();
-                    int pos = list.pointToPosition(x, y);
-                    if (pos >= 2 && pos < folders.size()) {
-                        int from = findFolderIndex(dragBucketId);
-                        if (from >= 2 && from != pos) {
-                            Folder moving = folders.remove(from);
-                            folders.add(pos, moving);
-                            adapter.notifyDataSetChanged();
-                            dragMoved = true;
-                        }
-                    }
-                    int threshold = dp(72);
-                    if (y < threshold) {
-                        list.scrollListBy(-dp(16));
-                    } else if (y > list.getHeight() - threshold) {
-                        list.scrollListBy(dp(16));
-                    }
-                    return true;
-                }
-                case DragEvent.ACTION_DROP:
-                    return true;
-                case DragEvent.ACTION_DRAG_ENDED:
-                    if (dragging) {
-                        dragging = false;
-                        dragBucketId = null;
-                        if (dragMoved) saveFolderOrder();
-                        dragMoved = false;
-                    }
-                    return true;
-                default:
-                    return true;
+            int action = event.getAction();
+            if (action == DragEvent.ACTION_DRAG_STARTED) {
+                return dragging;
             }
+            if (action == DragEvent.ACTION_DRAG_LOCATION) {
+                if (dragging) {
+                    handleDragLocation((int) event.getX(), (int) event.getY());
+                }
+                return true;
+            }
+            if (action == DragEvent.ACTION_DRAG_ENDED || action == DragEvent.ACTION_DROP) {
+                if (action == DragEvent.ACTION_DRAG_ENDED) {
+                    finishDrag();
+                }
+                return true;
+            }
+            return true;
         });
 
         if (hasPermission()) loadFolders();
@@ -181,24 +165,173 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void startFolderDrag(View row, Folder folder) {
+    private void startFolderDrag(View row, int position) {
         dragging = true;
         dragMoved = false;
-        dragBucketId = folder.bucketId;
+        dragFrom = position;
+        dropPos = position;
+        dragRowHeight = row.getHeight();
         row.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-        View.DragShadowBuilder shadow = new View.DragShadowBuilder(row);
-        ClipData data = ClipData.newPlainText("folder", folder.bucketId);
-        if (!row.startDragAndDrop(data, shadow, null, 0)) {
+        row.setTranslationY(0);
+        row.setVisibility(View.INVISIBLE);
+        ClipData data = ClipData.newPlainText("folder", String.valueOf(position));
+        if (!row.startDragAndDrop(data, new LiftedShadow(row), null, 0)) {
             dragging = false;
-            dragBucketId = null;
+            dragFrom = -1;
+            dropPos = -1;
+            dragRowHeight = 0;
+            row.setVisibility(View.VISIBLE);
         }
     }
 
-    private int findFolderIndex(String bucketId) {
-        for (int i = 0; i < folders.size(); i++) {
-            if (folders.get(i).bucketId.equals(bucketId)) return i;
+    /** 拖动过程中手指所在的目标槽位（考虑行的视觉位移）。 */
+    private int targetSlotAt(int y) {
+        int first = list.getFirstVisiblePosition();
+        int count = list.getChildCount();
+        for (int i = 0; i < count; i++) {
+            View child = list.getChildAt(i);
+            int pos = first + i;
+            if (pos == dragFrom) {
+                // 手指在空槽（被拖项的占位）上：目标不变
+                if (y >= child.getTop() && y <= child.getBottom()) return dropPos;
+                continue;
+            }
+            float top = child.getTop() + child.getTranslationY();
+            float bottom = top + child.getHeight();
+            if (y < top) return clampSlot(visualSlot(pos));
+            if (y <= bottom) {
+                int slot = visualSlot(pos);
+                if (y > top + child.getHeight() / 2f) slot += 1;
+                return clampSlot(slot);
+            }
         }
-        return -1;
+        // 在所有可见行之下：贴底
+        return clampSlot(folders.size() - 1);
+    }
+
+    private int clampSlot(int slot) {
+        return Math.max(2, Math.min(slot, folders.size() - 1));
+    }
+
+    /** 该数据位置在视觉上所在的槽位（拖动期间数据不移动，行只做位移动画）。 */
+    private int visualSlot(int pos) {
+        if (pos == dragFrom) return dropPos;
+        if (dragFrom < pos && pos <= dropPos) return pos - 1;
+        if (dropPos <= pos && pos < dragFrom) return pos + 1;
+        return pos;
+    }
+
+    /** 该数据位置的行应有的视觉位移：被让位的行各移动一格。 */
+    private float targetOffset(int pos) {
+        if (!dragging || dragFrom < 0 || pos == dragFrom) return 0f;
+        float slot = slotHeight();
+        if (dragFrom < pos && pos <= dropPos) return -slot;
+        if (dropPos <= pos && pos < dragFrom) return slot;
+        return 0f;
+    }
+
+    private float slotHeight() {
+        return dragRowHeight > 0 ? dragRowHeight : dp(72);
+    }
+
+    private void handleDragLocation(int x, int y) {
+        // 拖到列表上下边缘时自动滚动
+        int threshold = dp(80);
+        if (y < threshold) {
+            list.scrollListBy(-dp(14));
+        } else if (y > list.getHeight() - threshold) {
+            list.scrollListBy(dp(14));
+        }
+
+        int slot = targetSlotAt(y);
+        if (slot != dropPos) {
+            dropPos = slot;
+            if (dropPos != dragFrom) dragMoved = true;
+            animateVisibleRows();
+        }
+    }
+
+    private void animateVisibleRows() {
+        int first = list.getFirstVisiblePosition();
+        int count = list.getChildCount();
+        for (int i = 0; i < count; i++) {
+            View child = list.getChildAt(i);
+            float target = targetOffset(first + i);
+            if (Math.abs(child.getTranslationY() - target) < 0.5f) {
+                continue;
+            }
+            child.animate()
+                    .translationY(target)
+                    .setDuration(150)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+        }
+    }
+
+    /** 松手：提交数据移动、恢复布局，并对落下的行做落位动画。 */
+    private void finishDrag() {
+        if (!dragging) return;
+        dragging = false;
+        int target = dropPos;
+        if (target < 2 || target >= folders.size()) target = dragFrom;
+        if (target != dragFrom && dragFrom >= 2 && dragFrom < folders.size()) {
+            Folder moving = folders.remove(dragFrom);
+            folders.add(target, moving);
+            dragMoved = true;
+        }
+        boolean moved = dragMoved;
+        dragFrom = -1;
+        dropPos = -1;
+        dragRowHeight = 0;
+        dragMoved = false;
+        adapter.notifyDataSetChanged();
+        if (moved) saveFolderOrder();
+        final int settlePos = target;
+        list.post(() -> settleRow(settlePos));
+    }
+
+    private void settleRow(int position) {
+        int first = list.getFirstVisiblePosition();
+        int index = position - first;
+        if (index < 0 || index >= list.getChildCount()) return;
+        View child = list.getChildAt(index);
+        if (child == null) return;
+        child.setAlpha(0.55f);
+        child.setScaleX(1.045f);
+        child.setScaleY(1.045f);
+        child.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(170)
+                .setInterpolator(new DecelerateInterpolator())
+                .start();
+    }
+
+    /** 拖影：行快照放大 5% 并居中跟随手指，营造“拎起来”的悬浮感。 */
+    private final class LiftedShadow extends View.DragShadowBuilder {
+        private final float scale = 1.05f;
+
+        LiftedShadow(View view) {
+            super(view);
+        }
+
+        @Override
+        public void onProvideShadowMetrics(Point size, Point touch) {
+            View view = getView();
+            int w = Math.round(view.getWidth() * scale);
+            int h = Math.round(view.getHeight() * scale);
+            size.set(w, h);
+            touch.set(w / 2, h / 2);
+        }
+
+        @Override
+        public void onDrawShadow(Canvas canvas) {
+            canvas.save();
+            canvas.scale(scale, scale);
+            super.onDrawShadow(canvas);
+            canvas.restore();
+        }
     }
 
     private void saveFolderOrder() {
@@ -539,6 +672,18 @@ public class MainActivity extends Activity {
                 view.findViewById(R.id.thumb).setTag(null);
                 ((ImageView) view.findViewById(R.id.thumb))
                         .setImageResource(R.drawable.ic_video);
+            }
+
+            // 拖动期间回收复用的行也要带上正确的让位位移；被拖项保持占位隐藏
+            if (dragging) {
+                view.setTranslationY(targetOffset(position));
+                view.setVisibility(position == dragFrom ? View.INVISIBLE : View.VISIBLE);
+            } else {
+                view.setTranslationY(0);
+                view.setScaleX(1f);
+                view.setScaleY(1f);
+                view.setAlpha(1f);
+                view.setVisibility(View.VISIBLE);
             }
             return view;
         }
