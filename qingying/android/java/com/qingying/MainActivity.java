@@ -56,6 +56,7 @@ public class MainActivity extends Activity {
     private int dragFrom = -1;
     private int dropPos = -1;
     private int dragRowHeight = 0;
+    private int hoverInto = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -249,6 +250,56 @@ public class MainActivity extends Activity {
             if (dropPos != dragFrom) dragMoved = true;
             animateVisibleRows();
         }
+
+        // 手指停在某个文件夹行的中部区域 → 松手时移入该文件夹（高亮提示）
+        int hover = insertTargetAt(y);
+        if (hover != hoverInto) {
+            resetHoverScale();
+            hoverInto = hover;
+            if (hoverInto >= 0) highlightHoverRow(hoverInto);
+        }
+    }
+
+    /** 返回适合“移入”的文件夹位置（手指落在该行高度 30%–70% 的中部区域），否则 -1。 */
+    private int insertTargetAt(int y) {
+        int first = list.getFirstVisiblePosition();
+        int count = list.getChildCount();
+        for (int i = 0; i < count; i++) {
+            int pos = first + i;
+            if (pos == dragFrom || pos < 2) continue;
+            View child = list.getChildAt(i);
+            float top = child.getTop() + child.getTranslationY();
+            float height = child.getHeight();
+            if (y >= top + height * 0.3f && y <= top + height * 0.7f) return pos;
+        }
+        return -1;
+    }
+
+    private void highlightHoverRow(int pos) {
+        int first = list.getFirstVisiblePosition();
+        int index = pos - first;
+        if (index < 0 || index >= list.getChildCount()) return;
+        View row = list.getChildAt(index);
+        if (row == null) return;
+        row.animate()
+                .scaleX(1.05f)
+                .scaleY(1.05f)
+                .setDuration(130)
+                .setInterpolator(new DecelerateInterpolator())
+                .start();
+    }
+
+    private void resetHoverScale() {
+        if (hoverInto < 0) return;
+        int first = list.getFirstVisiblePosition();
+        int index = hoverInto - first;
+        if (index >= 0 && index < list.getChildCount()) {
+            View row = list.getChildAt(index);
+            if (row != null) {
+                row.animate().scaleX(1f).scaleY(1f).setDuration(130).start();
+            }
+        }
+        hoverInto = -1;
     }
 
     private void animateVisibleRows() {
@@ -340,7 +391,6 @@ public class MainActivity extends Activity {
             ids.add(folders.get(i).bucketId);
         }
         FolderOrder.save(this, ids);
-        Toast.makeText(this, "已保存文件夹顺序", Toast.LENGTH_SHORT).show();
     }
 
     private void loadFolders() {
@@ -381,6 +431,20 @@ public class MainActivity extends Activity {
                 all.put(folder.bucketId, folder);
             }
 
+            // 文件夹层级：被移入其他文件夹的不再出现在顶层
+            Map<String, String> parents = FolderParents.map(this);
+            Map<String, List<Folder>> childrenOf = new LinkedHashMap<>();
+            for (Folder f : all.values()) {
+                String p = parents.get(f.bucketId);
+                if (p != null && !p.isEmpty() && all.containsKey(p)) {
+                    childrenOf.computeIfAbsent(p, k -> new ArrayList<>()).add(f);
+                }
+            }
+            for (Folder f : all.values()) {
+                List<Folder> ch = childrenOf.get(f.bucketId);
+                if (ch != null) f.subfolders = ch.size();
+            }
+
             List<Folder> result = new ArrayList<>();
 
             // 最近播放：固定显示在最顶部，没有记录时显示空态提示
@@ -414,21 +478,24 @@ public class MainActivity extends Activity {
             }
             result.add(favorites);
 
-            // 其余文件夹：按用户拖动保存的顺序排列；未记录的置顶优先，再保持原始顺序
+            // 其余顶层文件夹：按用户拖动保存的顺序排列；未记录的置顶优先，再保持原始顺序
             List<String> savedOrder = FolderOrder.get(this);
             Set<String> pinned = PinnedFolders.get(this);
             Set<String> added = new HashSet<>();
             for (String id : savedOrder) {
                 Folder folder = all.get(id);
-                if (folder != null && added.add(id)) result.add(folder);
+                if (folder != null && !parents.containsKey(id) && added.add(id)) result.add(folder);
             }
             for (Folder folder : all.values()) {
-                if (pinned.contains(folder.bucketId) && added.add(folder.bucketId)) {
+                if (pinned.contains(folder.bucketId) && !parents.containsKey(folder.bucketId)
+                        && added.add(folder.bucketId)) {
                     result.add(folder);
                 }
             }
             for (Folder folder : all.values()) {
-                if (added.add(folder.bucketId)) result.add(folder);
+                if (!parents.containsKey(folder.bucketId) && added.add(folder.bucketId)) {
+                    result.add(folder);
+                }
             }
 
             final int folderTotal = all.size();
@@ -441,7 +508,7 @@ public class MainActivity extends Activity {
                             !hasPermission());
                 } else {
                     empty.setVisibility(View.GONE);
-                    folderCount.setText("共 " + folderTotal + " 个文件夹 · 长按拖动排序");
+                    folderCount.setText("共 " + folderTotal + " 个文件夹 · 长按拖动或叠放");
                 }
             });
         });

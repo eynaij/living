@@ -5,6 +5,7 @@ class Folder {
     String name;
     String defaultName;
     int count;
+    int subfolders;
     long totalMs;
     long coverId;
     boolean custom;
