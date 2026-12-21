@@ -1,0 +1,34 @@
+Marking color:background:2130771968 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking drawable:ic_map:2130837507 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking drawable:ic_chart:2130837504 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking drawable:ic_quad:2130837508 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking drawable:ic_goal:2130837505 reachable: referenced from in_memory_r8_base_classes0.dex
+Marking drawable:ic_timer:2130837509 reachable: referenced from in_memory_r8_base_classes0.dex
+@com.shixiang.app:color/background : reachable=true
+@com.shixiang.app:color/icon_bg : reachable=false
+@com.shixiang.app:color/primary : reachable=false
+@com.shixiang.app:drawable/ic_chart : reachable=true
+@com.shixiang.app:drawable/ic_goal : reachable=true
+@com.shixiang.app:drawable/ic_launcher_foreground : reachable=false
+@com.shixiang.app:drawable/ic_map : reachable=true
+@com.shixiang.app:drawable/ic_quad : reachable=true
+@com.shixiang.app:drawable/ic_timer : reachable=true
+@com.shixiang.app:mipmap/ic_launcher : reachable=true
+    @com.shixiang.app:color/icon_bg
+    @com.shixiang.app:drawable/ic_launcher_foreground
+@com.shixiang.app:string/app_name : reachable=true
+@com.shixiang.app:style/AppTheme : reachable=true
+    @com.shixiang.app:color/background
+    @com.shixiang.app:color/primary
+
+The root reachable resources are:
+ color:background:2130771968
+ drawable:ic_chart:2130837504
+ drawable:ic_goal:2130837505
+ drawable:ic_map:2130837507
+ drawable:ic_quad:2130837508
+ drawable:ic_timer:2130837509
+ mipmap:ic_launcher:2130903040
+ string:app_name:2130968576
+ style:AppTheme:2131034112
+Unused resources are: 
