@@ -5,4 +5,5 @@ class Video {
     String name;
     long durationMs;
     long size;
+    String folderName = "";
 }

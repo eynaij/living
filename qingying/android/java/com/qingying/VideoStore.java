@@ -19,6 +19,7 @@ final class VideoStore {
 
     static final String FAVORITES_BUCKET = "__favorites__";
     static final String HISTORY_BUCKET = "__history__";
+    static final String CUSTOM_PREFIX = "__custom__";
 
     private VideoStore() { }
 
@@ -34,7 +35,7 @@ final class VideoStore {
         String selection;
         String[] args;
 
-        List<String> historyIds = null;
+        List<String> orderedIds = null;
         if (FAVORITES_BUCKET.equals(bucketId)) {
             Set<String> favorites = FavoritesStore.get(context);
             if (favorites.isEmpty()) return result;
@@ -46,10 +47,21 @@ final class VideoStore {
             }
             selection = sb.append(')').toString();
         } else if (HISTORY_BUCKET.equals(bucketId)) {
-            historyIds = PlayHistoryStore.orderedIds(context);
-            if (historyIds.isEmpty()) return result;
+            orderedIds = PlayHistoryStore.orderedIds(context);
+            if (orderedIds.isEmpty()) return result;
             StringBuilder sb = new StringBuilder(MediaStore.Video.Media._ID).append(" IN (");
-            args = historyIds.toArray(new String[0]);
+            args = orderedIds.toArray(new String[0]);
+            for (int i = 0; i < args.length; i++) {
+                if (i > 0) sb.append(',');
+                sb.append('?');
+            }
+            selection = sb.append(')').toString();
+        } else if (bucketId != null && bucketId.startsWith(CUSTOM_PREFIX)) {
+            CustomFolders.CustomFolder custom = CustomFolders.find(context, bucketId);
+            if (custom == null || custom.videoIds.isEmpty()) return result;
+            orderedIds = new ArrayList<>(custom.videoIds);
+            args = orderedIds.toArray(new String[0]);
+            StringBuilder sb = new StringBuilder(MediaStore.Video.Media._ID).append(" IN (");
             for (int i = 0; i < args.length; i++) {
                 if (i > 0) sb.append(',');
                 sb.append('?');
@@ -82,16 +94,54 @@ final class VideoStore {
         } catch (Exception ignored) {
         }
 
-        if (historyIds != null) {
-            // 播放记录按最近播放时间倒序，不按名称排序
+        if (orderedIds != null) {
+            // 播放记录按最近播放时间倒序，自建文件夹按加入顺序，不按名称排序
             Map<Long, Video> byId = new HashMap<>();
             for (Video v : result) byId.put(v.id, v);
             List<Video> ordered = new ArrayList<>();
-            for (String id : historyIds) {
-                Video v = byId.get(Long.parseLong(id));
-                if (v != null) ordered.add(v);
+            for (String id : orderedIds) {
+                try {
+                    Video v = byId.get(Long.parseLong(id));
+                    if (v != null) ordered.add(v);
+                } catch (NumberFormatException ignored) {
+                }
             }
             return ordered;
+        }
+        sortByName(result);
+        return result;
+    }
+
+    /** 查询手机里的全部视频（用于向自建文件夹添加视频）。 */
+    static List<Video> queryAllVideos(Context context) {
+        List<Video> result = new ArrayList<>();
+        Uri uri = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
+        String[] projection = {
+                MediaStore.Video.Media._ID,
+                MediaStore.Video.Media.DISPLAY_NAME,
+                MediaStore.Video.Media.DURATION,
+                MediaStore.Video.Media.SIZE,
+                MediaStore.Video.Media.BUCKET_DISPLAY_NAME
+        };
+        String sort = MediaStore.Video.Media.DATE_ADDED + " DESC";
+        try (Cursor cursor = context.getContentResolver().query(uri, projection, null, null, sort)) {
+            if (cursor != null) {
+                int iId = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID);
+                int iName = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME);
+                int iDuration = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION);
+                int iSize = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.SIZE);
+                int iBucket = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.BUCKET_DISPLAY_NAME);
+                while (cursor.moveToNext()) {
+                    Video video = new Video();
+                    video.id = cursor.getLong(iId);
+                    video.name = cursor.isNull(iName) ? "未命名视频" : cursor.getString(iName);
+                    video.durationMs = cursor.isNull(iDuration) ? 0 : cursor.getLong(iDuration);
+                    video.size = cursor.isNull(iSize) ? 0 : cursor.getLong(iSize);
+                    video.folderName = cursor.isNull(iBucket) ? "" : cursor.getString(iBucket);
+                    result.add(video);
+                }
+            }
+        } catch (Exception ignored) {
         }
         sortByName(result);
         return result;

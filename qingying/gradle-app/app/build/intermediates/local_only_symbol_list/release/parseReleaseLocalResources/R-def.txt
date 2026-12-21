@@ -23,6 +23,7 @@ drawable ic_lock_closed
 drawable ic_lock_open
 drawable ic_pin
 drawable ic_video
+id addBtn
 id back
 id back10
 id badge
@@ -47,7 +48,9 @@ id itemName
 id list
 id lockBtn
 id meta
+id more
 id name
+id newFolderBtn
 id nextBtn
 id pin
 id playBtn

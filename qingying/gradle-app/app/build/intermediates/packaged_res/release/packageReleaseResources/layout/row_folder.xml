@@ -69,9 +69,20 @@
             android:visibility="gone" />
 
         <TextView
+            android:id="@+id/more"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="2dp"
+            android:gravity="center"
+            android:text="⋯"
+            android:textColor="@color/sub"
+            android:textSize="20sp"
+            android:contentDescription="更多操作" />
+
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="2dp"
             android:text="›"
             android:textColor="@color/sub"
             android:textSize="24sp" />

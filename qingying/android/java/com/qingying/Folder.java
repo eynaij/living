@@ -7,4 +7,5 @@ class Folder {
     int count;
     long totalMs;
     long coverId;
+    boolean custom;
 }
