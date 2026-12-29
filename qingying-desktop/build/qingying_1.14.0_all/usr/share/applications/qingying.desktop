@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=轻影
+GenericName=本地视频播放器
+Comment=按文件夹整理本地视频，支持叠放成子文件夹
+Exec=/usr/bin/qingying
+Icon=qingying
+Terminal=false
+Categories=AudioVideo;Player;Video;
+Keywords=video;player;轻影;视频;

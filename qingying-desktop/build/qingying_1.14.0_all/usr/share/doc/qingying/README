@@ -1,0 +1,14 @@
+轻影桌面版（Ubuntu）
+
+启动：应用菜单搜索「轻影」，或在终端执行 qingying
+
+数据位置：
+  ~/.config/qingying/qingying.properties   文件夹名称、排序、层级、收藏、播放记录
+  ~/.cache/qingying/thumbs                 视频缩略图缓存
+  ~/.cache/qingying/durations.properties   视频时长缓存
+
+可选依赖：
+  ffmpeg  用于生成缩略图与读取时长（sudo apt install ffmpeg）
+  mpv/vlc 系统未配置默认播放器时用于播放
+
+卸载后上述配置与缓存不会被自动删除，可手动删除。

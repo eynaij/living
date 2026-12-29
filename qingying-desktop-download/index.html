@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>轻影 v1.14.0 · Ubuntu 桌面版下载</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; min-height: 100vh; padding: 34px 20px 48px; background: #0e141d; color: #f3f6fb; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .eyebrow { color: #5eead4; font-size: 13px; letter-spacing: .08em; }
+  h1 { margin: 8px 0 4px; font-size: 36px; }
+  .version { color: #98a5b5; margin: 0 0 26px; font-size: 15px; }
+  .card { background: #17202c; border: 1px solid #233044; border-radius: 20px; padding: 22px; margin-bottom: 14px; }
+  .new { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #103b36; color: #5eead4; font-size: 12px; margin-bottom: 12px; }
+  h2 { margin: 0 0 8px; font-size: 18px; }
+  p { margin: 0; color: #b5c0ce; font-size: 14px; }
+  .download { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; margin-top: 18px; border-radius: 15px; background: #14B8A6; color: #04231f; text-decoration: none; font-size: 17px; font-weight: 700; }
+  .secondary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 10px; border-radius: 14px; border: 1px solid #274156; color: #cfe3f5; text-decoration: none; font-size: 14px; }
+  .meta { margin-top: 12px; text-align: center; color: #8290a2; font-size: 12px; }
+  ol { margin: 10px 0 0; padding-left: 21px; color: #c4cdd8; font-size: 14px; }
+  li { margin-bottom: 9px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { margin: 10px 0 0; padding: 13px 15px; border-radius: 12px; background: #0b1119; border: 1px solid #1f2c3c; color: #cfe3f5; font-size: 13px; overflow-x: auto; }
+  .note { color: #dcc48d; background: #2b271c; border-color: #453c24; font-size: 13px; }
+  .shots { display: grid; gap: 12px; margin-top: 14px; }
+  .shots img { width: 100%; border-radius: 14px; border: 1px solid #233044; display: block; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .item { background: #101822; border: 1px solid #27354a; border-radius: 13px; padding: 13px; }
+  .item b { display: block; color: #e4ebf5; font-size: 13px; font-weight: 600; }
+  .item span { color: #8290a2; font-size: 12px; }
+  footer { color: #718096; text-align: center; font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">UBUNTU DESKTOP · LINUX</div>
+  <h1>轻影</h1>
+  <p class="version">v1.14.0 · 桌面版，文件夹叠放整理本地视频</p>
+
+  <section class="card">
+    <span class="new">Ubuntu 版本</span>
+    <h2>桌面版来了</h2>
+    <p>把手机上那套文件夹整理方式搬到桌面：拖动文件夹排序、把一个文件夹拖到另一个文件夹上叠成子文件夹、视频跨文件夹移动、自建文件夹与收藏。视频交给系统默认播放器播放，缩略图与时长由 ffmpeg 生成。</p>
+    <div class="grid">
+      <div class="item"><b>文件夹叠放</b><span>拖到另一行中间即成为子文件夹</span></div>
+      <div class="item"><b>跨文件夹移动</b><span>右键视频即可移动或恢复</span></div>
+      <div class="item"><b>自建文件夹</b><span>不移动真实文件，只做归类</span></div>
+      <div class="item"><b>收藏与记录</b><span>自动记录最近播放</span></div>
+    </div>
+    <a class="download" href="./qingying_1.14.0_all.deb" download>下载 .deb 安装包</a>
+    <a class="secondary" href="./qingying.jar" download>下载 jar（免安装，需 Java 17+）</a>
+    <div class="meta">Ubuntu 22.04 / 24.04 · 约 61 KB · 需要 Java 17 及以上</div>
+  </section>
+
+  <section class="card">
+    <h2>界面预览</h2>
+    <div class="shots">
+      <img src="./shot-home.jpg" alt="轻影桌面版文件夹列表">
+      <img src="./shot-detail.jpg" alt="轻影桌面版文件夹详情">
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>安装（deb）</h2>
+    <ol>
+      <li>下载 <code>qingying_1.14.0_all.deb</code>。</li>
+      <li>在下载目录打开终端，执行下面的命令（会自动补齐 Java 依赖）。</li>
+      <li>安装完成后在应用菜单搜索「轻影」，或终端执行 <code>qingying</code>。</li>
+    </ol>
+    <pre>sudo apt install ./qingying_1.14.0_all.deb</pre>
+    <p style="margin-top:14px">建议同时装 ffmpeg 以显示缩略图和时长；如果系统没有默认视频播放器，再装 mpv 或 vlc：</p>
+    <pre>sudo apt install ffmpeg mpv</pre>
+  </section>
+
+  <section class="card">
+    <h2>免安装运行（jar）</h2>
+    <pre>java -jar qingying.jar</pre>
+    <p style="margin-top:10px">需要系统已安装 Java 17 及以上：<code>sudo apt install openjdk-17-jre</code>。</p>
+  </section>
+
+  <section class="card">
+    <h2>使用方法</h2>
+    <ol>
+      <li>首次启动会自动扫描 ~/Videos、~/视频、~/Movies、~/下载、~/桌面；其他目录点右上角「＋ 目录」添加。</li>
+      <li>双击文件夹进入，双击视频用系统播放器打开。</li>
+      <li>拖动文件夹行到另一行<b>中间</b>松手＝叠成子文件夹；拖到两行<b>之间</b>＝调整顺序。</li>
+      <li>右键文件夹可重命名、置顶、移出到顶层、删除自建文件夹；右键视频可移动、收藏、恢复原文件夹。</li>
+    </ol>
+  </section>
+
+  <section class="card note">所有整理操作只在轻影内生效，不会移动、重命名或删除你磁盘上的真实视频文件。配置保存在 ~/.config/qingying，缩略图缓存在 ~/.cache/qingying，卸载后如需彻底清理可手动删除这两个目录。</section>
+  <footer>轻影 v1.14.0 · Ubuntu 桌面版</footer>
+</main>
+</body>
+</html>

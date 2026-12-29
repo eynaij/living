@@ -1,0 +1,13 @@
+Package: qingying
+Version: 1.14.0
+Section: video
+Priority: optional
+Architecture: all
+Depends: default-jre | java17-runtime | openjdk-17-jre
+Recommends: ffmpeg
+Maintainer: qingying <qingying@localhost>
+Installed-Size: 132
+Description: 轻影 - 本地视频文件夹管理器与播放器
+ 轻影把本机视频按文件夹整理，支持文件夹拖动排序、把文件夹叠放成
+ 子文件夹、视频跨文件夹移动、自建文件夹、收藏与播放记录。
+ 使用系统默认播放器播放视频，缩略图由 ffmpeg 生成（可选）。

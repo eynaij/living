@@ -1,0 +1,368 @@
+package qingying.desktop;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFileChooser;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.util.List;
+
+/** 主窗口：文件夹页与文件夹详情页两张卡片切换。 */
+final class MainWindow extends JFrame {
+
+    private final Store store = Store.get();
+    private final Library library = Library.get();
+
+    private final CardLayout cards = new CardLayout();
+    private final JPanel content = new JPanel(cards);
+    private final FolderListPanel folderPanel = new FolderListPanel();
+    private final VideoListPanel videoPanel = new VideoListPanel();
+
+    private final JLabel titleLabel = new JLabel("轻影");
+    private final JLabel subLabel = new JLabel();
+    private final JLabel status = new JLabel(" ");
+    private final JButton backButton = Theme.pill("‹ 返回", false);
+    private final JButton newFolderButton = Theme.pill("＋ 新建", true);
+
+    private final JPanel detailPage = new JPanel(new BorderLayout());
+    private final JLabel detailTitle = new JLabel();
+    private final JLabel detailMeta = new JLabel();
+    private final JPanel childBox = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+    private final JPanel childWrap = new JPanel(new BorderLayout());
+
+    private Timer statusTimer;
+
+    MainWindow() {
+        super("轻影 · 本地视频");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setMinimumSize(new Dimension(720, 520));
+        setSize(980, 740);
+        setLocationRelativeTo(null);
+        setIconImage(buildIcon());
+
+        JPanel root = new JPanel(new BorderLayout());
+        root.setBackground(Theme.BG);
+        setContentPane(root);
+
+        root.add(buildHeader(), BorderLayout.NORTH);
+        root.add(buildBody(), BorderLayout.CENTER);
+        root.add(buildStatusBar(), BorderLayout.SOUTH);
+
+        folderPanel.setListener(new FolderListPanel.Listener() {
+            @Override
+            public void openFolder(Library.Folder folder) {
+                showFolder(folder.id);
+            }
+
+            @Override
+            public void toast(String message) {
+                MainWindow.this.toast(message);
+            }
+        });
+        videoPanel.setListener(new VideoListPanel.Listener() {
+            @Override
+            public void toast(String message) {
+                MainWindow.this.toast(message);
+            }
+
+            @Override
+            public void changed() {
+                refreshAll();
+            }
+        });
+
+        getRootPane().registerKeyboardAction(e -> showHome(),
+                KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
+                javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
+
+        showHome();
+    }
+
+    private JPanel buildHeader() {
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBackground(Theme.BG);
+        header.setBorder(BorderFactory.createEmptyBorder(16, 22, 8, 22));
+
+        JPanel left = new JPanel();
+        left.setOpaque(false);
+        left.setLayout(new BoxLayout(left, BoxLayout.Y_AXIS));
+
+        JPanel titleRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        titleRow.setOpaque(false);
+        titleLabel.setFont(Theme.font(24, true));
+        titleLabel.setForeground(Theme.TEXT);
+        backButton.setVisible(false);
+        backButton.addActionListener(e -> showHome());
+        titleRow.add(backButton);
+        titleRow.add(Box.createHorizontalStrut(8));
+        titleRow.add(titleLabel);
+        left.add(titleRow);
+
+        subLabel.setFont(Theme.font(12, false));
+        subLabel.setForeground(Theme.SUB);
+        subLabel.setBorder(BorderFactory.createEmptyBorder(4, 0, 0, 0));
+        left.add(subLabel);
+        header.add(left, BorderLayout.WEST);
+
+        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        right.setOpaque(false);
+        newFolderButton.addActionListener(e -> createCustomFolder());
+        JButton addRoot = Theme.pill("＋ 目录", false);
+        addRoot.addActionListener(e -> chooseRoot());
+        JButton refresh = Theme.pill("刷新", false);
+        refresh.addActionListener(e -> {
+            library.refresh();
+            refreshAll();
+            toast("已刷新");
+        });
+        right.add(addRoot);
+        right.add(refresh);
+        right.add(newFolderButton);
+        header.add(right, BorderLayout.EAST);
+
+        return header;
+    }
+
+    private JPanel buildBody() {
+        JPanel homePage = new JPanel(new BorderLayout());
+        homePage.setOpaque(false);
+        homePage.add(folderPanel, BorderLayout.CENTER);
+        content.setOpaque(false);
+        content.add(homePage, "home");
+        content.add(buildDetailPage(), "detail");
+        return content;
+    }
+
+    private JPanel buildDetailPage() {
+        detailPage.setOpaque(false);
+        detailPage.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+
+        childBox.setOpaque(false);
+        childWrap.setOpaque(false);
+        childWrap.setBorder(BorderFactory.createEmptyBorder(0, 22, 10, 22));
+        childWrap.setVisible(false);
+        detailPage.add(childWrap, BorderLayout.NORTH);
+        detailPage.add(videoPanel, BorderLayout.CENTER);
+        return detailPage;
+    }
+
+    private JPanel buildStatusBar() {
+        JPanel bar = new JPanel(new BorderLayout());
+        bar.setBackground(Theme.BG);
+        bar.setBorder(BorderFactory.createEmptyBorder(4, 24, 10, 24));
+        status.setFont(Theme.font(12, false));
+        status.setForeground(Theme.SUB);
+        bar.add(status, BorderLayout.WEST);
+        return bar;
+    }
+
+    // ---- 页面切换 ----
+    private void showHome() {
+        cards.show(content, "home");
+        titleLabel.setText("轻影");
+        backButton.setVisible(false);
+        newFolderButton.setVisible(true);
+        library.refresh();
+        folderPanel.reload();
+        subLabel.setText("本地视频 · " + (folderPanelCount()) + " 个文件夹 · 拖动排序，叠放成子文件夹");
+    }
+
+    private int folderPanelCount() {
+        int count = 0;
+        for (Library.Folder folder : library.topFolders()) {
+            if (!Store.HISTORY.equals(folder.id) && !Store.FAVORITES.equals(folder.id)) count++;
+        }
+        return count;
+    }
+
+    private void showFolder(String bucketId) {
+        Library.Folder folder = library.folder(bucketId);
+        if (folder == null) {
+            toast("这个文件夹已经不存在了");
+            showHome();
+            return;
+        }
+        library.refresh();
+        List<Library.Folder> children = library.childFolders(bucketId);
+        videoPanel.setBucket(bucketId);
+
+        cards.show(content, "detail");
+        backButton.setVisible(true);
+        newFolderButton.setVisible(false);
+        titleLabel.setText(folder.name);
+
+        StringBuilder meta = new StringBuilder(library.videos(bucketId).size() + " 个视频");
+        if (!children.isEmpty()) meta.append(" · ").append(children.size()).append(" 个子文件夹");
+        if (folder.path != null) meta.append(" · ").append(folder.path);
+        subLabel.setText(meta.toString());
+
+        childBox.removeAll();
+        for (final Library.Folder child : children) {
+            childBox.add(childChip(child));
+        }
+        childWrap.removeAll();
+        if (!children.isEmpty()) {
+            JPanel column = new JPanel();
+            column.setOpaque(false);
+            column.setLayout(new BoxLayout(column, BoxLayout.Y_AXIS));
+
+            JLabel label = new JLabel("子文件夹 · " + children.size() + " 个");
+            label.setFont(Theme.font(11, false));
+            label.setForeground(Theme.SUB);
+            label.setBorder(BorderFactory.createEmptyBorder(0, 2, 6, 0));
+            column.add(label);
+            column.add(childBox);
+            childWrap.add(column, BorderLayout.CENTER);
+            childWrap.setVisible(true);
+        } else {
+            childWrap.setVisible(false);
+        }
+        childWrap.revalidate();
+        childWrap.repaint();
+        videoPanel.reload();
+    }
+
+    private JPanel childChip(final Library.Folder child) {
+        JPanel chip = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(java.awt.Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(Theme.CARD);
+                g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 16, 16);
+                g2.setColor(Theme.LINE);
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 16, 16);
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
+        chip.setOpaque(false);
+        chip.setBorder(BorderFactory.createEmptyBorder(8, 14, 8, 14));
+        chip.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        JLabel name = new JLabel(child.name);
+        name.setFont(Theme.font(13, true));
+        name.setForeground(Theme.TEXT);
+        JLabel meta = new JLabel(child.count + " 个视频");
+        meta.setFont(Theme.font(11, false));
+        meta.setForeground(Theme.SUB);
+        meta.setBorder(BorderFactory.createEmptyBorder(2, 0, 0, 0));
+
+        JPanel text = new JPanel();
+        text.setOpaque(false);
+        text.setLayout(new BoxLayout(text, BoxLayout.Y_AXIS));
+        text.add(name);
+        text.add(meta);
+        chip.add(text, BorderLayout.CENTER);
+        chip.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent event) {
+                showFolder(child.id);
+            }
+        });
+        return chip;
+    }
+
+    // ---- 操作 ----
+    private void createCustomFolder() {
+        String name = JOptionPane.showInputDialog(this,
+                "在轻影里新建一个自建文件夹，可自由添加本地视频，不会改动真实文件夹。",
+                "新建文件夹", JOptionPane.PLAIN_MESSAGE);
+        if (name == null) return;
+        String value = name.trim().replaceAll("\\s+", " ");
+        if (value.isEmpty()) return;
+        if (value.length() > 24) {
+            toast("名称最多 24 个字");
+            return;
+        }
+        Store.CustomFolder created = store.createCustom(value);
+        List<String> order = store.order();
+        order.add(0, created.bucketId());
+        store.saveOrder(order);
+        library.refresh();
+        folderPanel.reload();
+        showFolder(created.bucketId());
+        toast("已新建文件夹「" + value + "」");
+    }
+
+    private void chooseRoot() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+        chooser.setDialogTitle("选择要扫描的视频目录");
+        chooser.setCurrentDirectory(new File(System.getProperty("user.home", ".")));
+        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
+        File selected = chooser.getSelectedFile();
+        if (selected == null) return;
+        store.addRoot(selected.toPath());
+        library.refresh();
+        refreshAll();
+        toast("已添加扫描目录：" + selected.getAbsolutePath());
+    }
+
+    private void refreshAll() {
+        library.refresh();
+        folderPanel.reload();
+        if (backButton.isVisible()) {
+            videoPanel.reload();
+        }
+        subLabel.setText(backButton.isVisible()
+                ? library.videos(videoPanel.bucketId()).size() + " 个视频"
+                : "本地视频 · " + folderPanelCount() + " 个文件夹 · 拖动排序，叠放成子文件夹");
+    }
+
+    private void toast(String message) {
+        status.setText(message);
+        if (statusTimer != null) statusTimer.stop();
+        statusTimer = new Timer(2600, e -> status.setText(" "));
+        statusTimer.setRepeats(false);
+        statusTimer.start();
+    }
+
+    private static BufferedImage buildIcon() {
+        BufferedImage image = new BufferedImage(128, 128, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2 = image.createGraphics();
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setColor(Theme.ACCENT);
+        g2.fillRoundRect(0, 0, 128, 128, 30, 30);
+        g2.setColor(Color.WHITE);
+        int[] xs = {48, 48, 92};
+        int[] ys = {36, 92, 64};
+        g2.fillPolygon(xs, ys, 3);
+        g2.dispose();
+        return image;
+    }
+
+    static void start() {
+        Theme.install();
+        SwingUtilities.invokeLater(() -> {
+            Library.get().refresh();
+            new MainWindow().setVisible(true);
+        });
+    }
+
+    static Font font(int size, boolean bold) {
+        return Theme.font(size, bold);
+    }
+}
