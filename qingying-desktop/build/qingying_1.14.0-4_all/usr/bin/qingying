@@ -42,7 +42,13 @@ if [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ]; then
 fi
 
 : > "$LOG"
-"$JAVA_BIN" -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true \
+# Java 16 起强封装，内置播放器需要读取 AWT 的 X11 窗口号才能把画面嵌进窗口
+JAVA_MAJOR=$("$JAVA_BIN" -version 2>&1 | sed -n 's/.*version "\([0-9][0-9]*\).*/\1/p' | head -1)
+OPENS=""
+if [ -n "$JAVA_MAJOR" ] && [ "$JAVA_MAJOR" -ge 16 ] 2>/dev/null; then
+    OPENS="--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED"
+fi
+"$JAVA_BIN" $OPENS -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true \
     -Djava.awt.headless=false -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
     -jar "$JAR" "$@" >>"$LOG" 2>&1
 status=$?

@@ -108,10 +108,19 @@ final class VideoListPanel extends JPanel {
     void playSelected() {
         Library.VideoItem item = list.getSelectedValue();
         if (item == null) return;
-        boolean ok = Player.open(Paths.get(item.path));
+        java.nio.file.Path path = Paths.get(item.path);
+        if (VideoPlayerWindow.available()) {
+            VideoPlayerWindow window = VideoPlayerWindow.play(path);
+            if (window != null) {
+                if (listener != null) listener.changed();
+                return;
+            }
+        }
+        // 没装 mpv 时退回系统播放器
+        boolean ok = Player.open(path);
         if (!ok) {
             JOptionPane.showMessageDialog(this,
-                    "没有找到可用的视频播放器。\n请安装 mpv 或 vlc，例如：sudo apt install mpv",
+                    "没有找到可用的视频播放器。\n轻影内置播放器需要 mpv，请安装：sudo apt install mpv",
                     "无法播放", JOptionPane.WARNING_MESSAGE);
             return;
         }

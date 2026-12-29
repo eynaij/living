@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-VERSION=1.14.0-3
+VERSION=1.14.0-4
 JAVAC=${JAVAC:-javac}
 JAR=${JAR:-jar}
 JAVA=${JAVA:-java}
@@ -79,7 +79,13 @@ if [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ]; then
 fi
 
 : > "$LOG"
-"$JAVA_BIN" -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true \
+# Java 16 起强封装，内置播放器需要读取 AWT 的 X11 窗口号才能把画面嵌进窗口
+JAVA_MAJOR=$("$JAVA_BIN" -version 2>&1 | sed -n 's/.*version "\([0-9][0-9]*\).*/\1/p' | head -1)
+OPENS=""
+if [ -n "$JAVA_MAJOR" ] && [ "$JAVA_MAJOR" -ge 16 ] 2>/dev/null; then
+    OPENS="--add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED"
+fi
+"$JAVA_BIN" $OPENS -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true \
     -Djava.awt.headless=false -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
     -jar "$JAR" "$@" >>"$LOG" 2>&1
 status=$?
@@ -112,7 +118,7 @@ Section: video
 Priority: optional
 Architecture: all
 Depends: default-jre | java8-runtime | java11-runtime | java17-runtime | java21-runtime,
- libxtst6, libxi6, libxrender1, libfontconfig1, libfreetype6
+ mpv, libxtst6, libxi6, libxrender1, libfontconfig1, libfreetype6
 Recommends: ffmpeg, zenity
 Maintainer: qingying <qingying@localhost>
 Installed-Size: $(du -sk "$APP" | cut -f1)
@@ -132,6 +138,11 @@ cat > "$APP/usr/share/doc/qingying/README" <<'README'
   GNOME 文字缩放、KDE ScaleFactor），高分屏上不会再出现字太小。
   仍觉得小或大时，点右上角「A±」选择 100%–200%，立即生效并记住选择。
 
+播放：
+  双击视频由轻影内置播放器播放（mpv 画面嵌入轻影窗口），
+  底部可播放/暂停、±10 秒、拖动进度、调音量、全屏。
+  快捷键：空格暂停，←/→ 快退快进 5 秒，F 全屏，Esc 退出。
+
 数据位置：
   ~/.config/qingying/qingying.properties   文件夹名称、排序、层级、收藏、播放记录
   ~/.cache/qingying/thumbs                 视频缩略图缓存
@@ -139,7 +150,7 @@ cat > "$APP/usr/share/doc/qingying/README" <<'README'
 
 可选依赖：
   ffmpeg  用于生成缩略图与读取时长（sudo apt install ffmpeg）
-  mpv/vlc 系统未配置默认播放器时用于播放
+  mpv     内置播放器（安装包已自动安装，缺它时退回系统播放器）
 
 卸载后上述配置与缓存不会被自动删除，可手动删除。
 README
