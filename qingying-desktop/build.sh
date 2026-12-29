@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-VERSION=1.14.0-5
+VERSION=1.14.0-6
 JAVAC=${JAVAC:-javac}
 JAR=${JAR:-jar}
 JAVA=${JAVA:-java}
@@ -145,6 +145,7 @@ cat > "$APP/usr/share/doc/qingying/README" <<'README'
   快捷键：空格暂停，←/→ 快退快进 5 秒，Shift+←/→ 逐帧，[ ] 调倍速，
           S 截屏，F 全屏，Esc 退出全屏或关闭播放器。
   倍速会记住，下次播放沿用。
+  画面上双击暂停/继续，滚轮调音量；播放结束不关窗口，自动回到开头并暂停。
 
 数据位置：
   ~/.config/qingying/qingying.properties   文件夹名称、排序、层级、收藏、播放记录

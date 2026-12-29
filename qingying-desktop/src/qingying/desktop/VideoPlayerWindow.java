@@ -98,9 +98,10 @@ final class VideoPlayerWindow extends JFrame {
     private boolean dragging;
     private boolean fullScreen;
     private Rectangle normalBounds;
-    private boolean volumeSynced;
+    private boolean volumeSynced = true;
     private boolean speedSynced;
     private boolean playerStarted;
+    private boolean rewound;
     private double startAt;
     private double speed = 1.0;
     private volatile boolean closing;
@@ -537,6 +538,7 @@ final class VideoPlayerWindow extends JFrame {
     private void launch(long xid) {
         if (process != null) return;
         writeScript();
+        writeInputConf();
         try {
             Files.deleteIfExists(cmdFile);
             Files.deleteIfExists(statusFile);
@@ -551,9 +553,10 @@ final class VideoPlayerWindow extends JFrame {
         command.add("--osd-level=0");
         command.add("--really-quiet");
         command.add("--no-border");
-        command.add("--keep-open=no");
+        command.add("--keep-open=yes");
         command.add("--speed=" + String.format(java.util.Locale.US, "%.2f", speed));
         command.add("--script=" + scriptFile);
+        command.add("--input-conf=" + workDir.resolve("input.conf"));
         if (startAt > 0.5) {
             command.add("--start=" + String.format(java.util.Locale.US, "%.2f", startAt));
         }
@@ -641,18 +644,35 @@ final class VideoPlayerWindow extends JFrame {
                 + "    local paused = mp.get_property_bool(\"pause\") and 1 or 0\n"
                 + "    local vol = mp.get_property_number(\"volume\") or 100\n"
                 + "    local spd = mp.get_property_number(\"speed\") or 1\n"
-                + "    local text = string.format(\"S %.2f %.2f %d %.1f %.2f\", pos, dur, paused, vol, spd)\n"
+                + "    local eof = mp.get_property_bool(\"eof-reached\") and 1 or 0\n"
+                + "    local text = string.format(\"S %.2f %.2f %d %.1f %.2f %d\", pos, dur, paused, vol, spd, eof)\n"
                 + "    if text == last then return end\n"
                 + "    last = text\n"
                 + "    local out = io.open(status_path, \"w\")\n"
                 + "    if out then out:write(text) out:close() end\n"
                 + "end\n"
+                + "mp.register_event(\"end-file\", function(event)\n"
+                + "    if event.reason == \"eof\" then\n"
+                + "        mp.set_property_bool(\"pause\", true)\n"
+                + "    end\n"
+                + "end)\n"
                 + "mp.add_periodic_timer(0.1, function()\n"
                 + "    read_commands()\n"
                 + "    write_status()\n"
                 + "end)\n";
         try {
             Files.write(scriptFile, lua.getBytes(StandardCharsets.UTF_8));
+        } catch (IOException ignored) {
+        }
+    }
+
+    /** 画面上的鼠标手势交给 mpv 处理：双击暂停，滚轮调音量。 */
+    private void writeInputConf() {
+        String conf = "MBTN_LEFT_DBL cycle pause\n"
+                + "WHEEL_UP add volume 5\n"
+                + "WHEEL_DOWN add volume -5\n";
+        try {
+            Files.write(workDir.resolve("input.conf"), conf.getBytes(StandardCharsets.UTF_8));
         } catch (IOException ignored) {
         }
     }
@@ -667,15 +687,27 @@ final class VideoPlayerWindow extends JFrame {
                     position = Double.parseDouble(parts[1]);
                     duration = Double.parseDouble(parts[2]);
                     paused = "1".equals(parts[3]);
-                    if (parts.length >= 5 && !volumeSynced) {
-                        double value = Double.parseDouble(parts[4]);
-                        volume.setValue((int) Math.max(0, Math.min(100, value)));
-                        volumeSynced = true;
+                    if (parts.length >= 5) {
+                        int playerVolume = (int) Math.round(Double.parseDouble(parts[4]));
+                        if (!volume.getValueIsAdjusting()
+                                && Math.abs(volume.getValue() - playerVolume) >= 1) {
+                            volumeSynced = false;
+                            volume.setValue(playerVolume);
+                            volumeSynced = true;
+                        }
                     }
                     if (parts.length >= 6 && !speedSynced) {
                         speed = Double.parseDouble(parts[5]);
                         speedSynced = true;
                         updateSpeedLabel();
+                    }
+                    // 播放到结尾时回到开头并暂停，窗口保留
+                    boolean eof = parts.length >= 7 && "1".equals(parts[6]);
+                    if (eof && !rewound) {
+                        rewound = true;
+                        send("seekabs 0");
+                    } else if (!eof) {
+                        rewound = false;
                     }
                     updateControls();
                 }
