@@ -8,6 +8,10 @@
         "source": "com.qingying.app-android-0:/drawable/bg_controls.xml"
     },
     {
+        "merged": "com.qingying.app-release-6:/drawable_bg_plan_on.xml.flat",
+        "source": "com.qingying.app-android-0:/drawable/bg_plan_on.xml"
+    },
+    {
         "merged": "com.qingying.app-release-6:/mipmap-xhdpi_ic_launcher.png.flat",
         "source": "com.qingying.app-android-0:/mipmap-xhdpi/ic_launcher.png"
     },
@@ -18,6 +22,10 @@
     {
         "merged": "com.qingying.app-release-6:/layout_activity_player.xml.flat",
         "source": "com.qingying.app-android-0:/layout/activity_player.xml"
+    },
+    {
+        "merged": "com.qingying.app-release-6:/layout_activity_member.xml.flat",
+        "source": "com.qingying.app-android-0:/layout/activity_member.xml"
     },
     {
         "merged": "com.qingying.app-release-6:/drawable_bg_card.xml.flat",
@@ -40,12 +48,12 @@
         "source": "com.qingying.app-android-0:/mipmap-xhdpi/ic_launcher_foreground.png"
     },
     {
-        "merged": "com.qingying.app-release-6:/drawable_ic_camera.xml.flat",
-        "source": "com.qingying.app-android-0:/drawable/ic_camera.xml"
-    },
-    {
         "merged": "com.qingying.app-release-6:/drawable_ic_pin.xml.flat",
         "source": "com.qingying.app-android-0:/drawable/ic_pin.xml"
+    },
+    {
+        "merged": "com.qingying.app-release-6:/drawable_ic_camera.xml.flat",
+        "source": "com.qingying.app-android-0:/drawable/ic_camera.xml"
     },
     {
         "merged": "com.qingying.app-release-6:/layout_activity_main.xml.flat",
@@ -80,6 +88,10 @@
         "source": "com.qingying.app-android-0:/drawable/bg_pill.xml"
     },
     {
+        "merged": "com.qingying.app-release-6:/drawable_bg_plan.xml.flat",
+        "source": "com.qingying.app-android-0:/drawable/bg_plan.xml"
+    },
+    {
         "merged": "com.qingying.app-release-6:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
         "source": "com.qingying.app-android-0:/mipmap-xxxhdpi/ic_launcher_foreground.png"
     },
@@ -104,12 +116,12 @@
         "source": "com.qingying.app-android-0:/layout/row_folder.xml"
     },
     {
-        "merged": "com.qingying.app-release-6:/drawable_bg_badge.xml.flat",
-        "source": "com.qingying.app-android-0:/drawable/bg_badge.xml"
-    },
-    {
         "merged": "com.qingying.app-release-6:/mipmap-xxxhdpi_ic_launcher.png.flat",
         "source": "com.qingying.app-android-0:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.qingying.app-release-6:/drawable_bg_badge.xml.flat",
+        "source": "com.qingying.app-android-0:/drawable/bg_badge.xml"
     },
     {
         "merged": "com.qingying.app-release-6:/mipmap-hdpi_ic_launcher_foreground.png.flat",
@@ -124,11 +136,11 @@
         "source": "com.qingying.app-android-0:/drawable/bg_chip.xml"
     },
     {
-        "merged": "com.qingying.app-release-6:/drawable_bg_account.xml.flat",
-        "source": "com.qingying.app-android-0:/drawable/bg_account.xml"
-    },
-    {
         "merged": "com.qingying.app-release-6:/mipmap-anydpi-v26_ic_launcher.xml.flat",
         "source": "com.qingying.app-android-0:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.qingying.app-release-6:/drawable_bg_account.xml.flat",
+        "source": "com.qingying.app-android-0:/drawable/bg_account.xml"
     }
 ]

@@ -19,6 +19,8 @@ drawable bg_controls
 drawable bg_controls_top
 drawable bg_input
 drawable bg_pill
+drawable bg_plan
+drawable bg_plan_on
 drawable bg_thumb
 drawable ic_camera
 drawable ic_launcher_bg
@@ -29,9 +31,11 @@ drawable ic_video
 id accountBtn
 id accountsBox
 id accountsList
+id activateBtn
 id addBtn
 id back
 id back10
+id backBtn
 id badge
 id brightnessPanel
 id brightnessProgress
@@ -51,6 +55,7 @@ id forward10
 id frameNext
 id framePrev
 id gesture
+id getCodeBtn
 id grantBtn
 id hint
 id itemMark
@@ -65,6 +70,7 @@ id newFolderBtn
 id nextBtn
 id passwordInput
 id pin
+id plansBox
 id playBtn
 id playlist
 id playlistClose
@@ -75,6 +81,7 @@ id root
 id seekBar
 id speedBtn
 id star
+id statusText
 id subTitle
 id submitBtn
 id surface
@@ -86,6 +93,7 @@ id volumePanel
 id volumeProgress
 layout activity_login
 layout activity_main
+layout activity_member
 layout activity_player
 layout activity_video_list
 layout row_folder

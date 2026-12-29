@@ -1,8 +1,8 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.qingying"
-4    android:versionCode="29"
-5    android:versionName="1.15.0" >
+4    android:versionCode="30"
+5    android:versionName="1.16.0" >
 6
 7    <uses-sdk
 7-->/workspace/qingying/android/AndroidManifest.xml:7:5-74
@@ -33,7 +33,7 @@
 20-->/workspace/qingying/android/AndroidManifest.xml:18:9-35
 21
 22    <application
-22-->/workspace/qingying/android/AndroidManifest.xml:20:5-55:19
+22-->/workspace/qingying/android/AndroidManifest.xml:20:5-60:19
 23        android:allowBackup="true"
 23-->/workspace/qingying/android/AndroidManifest.xml:21:9-35
 24        android:extractNativeLibs="false"
@@ -78,24 +78,32 @@
 44-->/workspace/qingying/android/AndroidManifest.xml:41:13-55
 45        <activity
 45-->/workspace/qingying/android/AndroidManifest.xml:44:9-47:84
-46            android:name="com.qingying.VideoListActivity"
-46-->/workspace/qingying/android/AndroidManifest.xml:45:13-46
+46            android:name="com.qingying.MemberActivity"
+46-->/workspace/qingying/android/AndroidManifest.xml:45:13-43
 47            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
 47-->/workspace/qingying/android/AndroidManifest.xml:47:13-81
 48            android:exported="false" />
 48-->/workspace/qingying/android/AndroidManifest.xml:46:13-37
 49        <activity
-49-->/workspace/qingying/android/AndroidManifest.xml:49:9-54:84
-50            android:name="com.qingying.PlayerActivity"
-50-->/workspace/qingying/android/AndroidManifest.xml:50:13-43
+49-->/workspace/qingying/android/AndroidManifest.xml:49:9-52:84
+50            android:name="com.qingying.VideoListActivity"
+50-->/workspace/qingying/android/AndroidManifest.xml:50:13-46
 51            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
-51-->/workspace/qingying/android/AndroidManifest.xml:54:13-81
-52            android:exported="false"
+51-->/workspace/qingying/android/AndroidManifest.xml:52:13-81
+52            android:exported="false" />
 52-->/workspace/qingying/android/AndroidManifest.xml:51:13-37
-53            android:screenOrientation="fullSensor"
-53-->/workspace/qingying/android/AndroidManifest.xml:52:13-51
-54            android:theme="@style/PlayerTheme" />
-54-->/workspace/qingying/android/AndroidManifest.xml:53:13-47
-55    </application>
-56
-57</manifest>
+53        <activity
+53-->/workspace/qingying/android/AndroidManifest.xml:54:9-59:84
+54            android:name="com.qingying.PlayerActivity"
+54-->/workspace/qingying/android/AndroidManifest.xml:55:13-43
+55            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+55-->/workspace/qingying/android/AndroidManifest.xml:59:13-81
+56            android:exported="false"
+56-->/workspace/qingying/android/AndroidManifest.xml:56:13-37
+57            android:screenOrientation="fullSensor"
+57-->/workspace/qingying/android/AndroidManifest.xml:57:13-51
+58            android:theme="@style/PlayerTheme" />
+58-->/workspace/qingying/android/AndroidManifest.xml:58:13-47
+59    </application>
+60
+61</manifest>

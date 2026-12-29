@@ -403,6 +403,10 @@ public class VideoListActivity extends Activity {
                 .setItems(options.toArray(new String[0]), (dialog, which) -> {
                     int action = actions.get(which);
                     if (action == 0) {
+                        if (!MemberStore.isActive(this)) {
+                            MemberGate.show(this, "把视频移动到其他文件夹");
+                            return;
+                        }
                         showMoveDialog(video);
                     } else if (action == 1) {
                         CustomFolders.removeVideo(this, customId, String.valueOf(video.id));
@@ -478,6 +482,16 @@ public class VideoListActivity extends Activity {
     }
 
     private void showNewFolderThenMove(final Video video) {
+        if (MemberStore.customFolderLimitReached(this)) {
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle("自建文件夹已满")
+                    .setMessage(MemberStore.limitMessage())
+                    .setPositiveButton("了解会员", (dialog, which) ->
+                            startActivity(new Intent(this, MemberActivity.class)))
+                    .setNegativeButton("取消", null)
+                    .show();
+            return;
+        }
         final EditText input = new EditText(this);
         input.setSingleLine(true);
         input.setInputType(InputType.TYPE_CLASS_TEXT);

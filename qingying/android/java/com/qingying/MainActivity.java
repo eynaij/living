@@ -151,17 +151,34 @@ public class MainActivity extends Activity {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
-    /** 账号面板：显示当前邮箱，可切换账号或退出登录。 */
+    /** 账号面板：当前邮箱、会员状态、切换账号与退出登录。 */
     private void showAccountPanel() {
         final String email = AccountStore.currentEmail(this);
         if (email == null) return;
+        final String[] items = {
+                "会员中心 · " + memberStatus(),
+                "切换账号",
+                "退出登录"
+        };
         new AlertDialog.Builder(this)
                 .setTitle(email)
-                .setMessage("收藏、观看进度、文件夹重命名与排序都按账号分别保存，仅存在本机。")
-                .setPositiveButton("切换账号", (dialog, which) -> leaveAccount())
-                .setNeutralButton("退出登录", (dialog, which) -> confirmLogout())
+                .setItems(items, (dialog, which) -> {
+                    if (which == 0) {
+                        startActivity(new Intent(this, MemberActivity.class));
+                    } else if (which == 1) {
+                        leaveAccount();
+                    } else {
+                        confirmLogout();
+                    }
+                })
                 .setNegativeButton("取消", null)
                 .show();
+    }
+
+    private String memberStatus() {
+        if (!MemberStore.isActive(this)) return "未开通";
+        if (MemberStore.isLifetime(this)) return "永久会员";
+        return "剩余 " + MemberStore.daysLeft(this) + " 天";
     }
 
     private void confirmLogout() {
@@ -327,8 +344,9 @@ public class MainActivity extends Activity {
         return list.getChildAt(index);
     }
 
-    /** 返回适合“移入”的文件夹位置（手指落在该行高度 30%–70% 的中部区域），否则 -1。 */
+    /** 返回适合“移入”的文件夹位置（会员功能；手指落在该行 30%–70% 的中部区域），否则 -1。 */
     private int insertTargetAt(int y) {
+        if (!MemberStore.isActive(this)) return -1;
         int first = list.getFirstVisiblePosition();
         int count = list.getChildCount();
         for (int i = 0; i < count; i++) {
@@ -660,6 +678,16 @@ public class MainActivity extends Activity {
     }
 
     private void showNewFolderDialog() {
+        if (MemberStore.customFolderLimitReached(this)) {
+            new AlertDialog.Builder(this)
+                    .setTitle("自建文件夹已满")
+                    .setMessage(MemberStore.limitMessage())
+                    .setPositiveButton("了解会员", (dialog, which) ->
+                            startActivity(new Intent(this, MemberActivity.class)))
+                    .setNegativeButton("取消", null)
+                    .show();
+            return;
+        }
         final EditText input = new EditText(this);
         input.setSingleLine(true);
         input.setInputType(InputType.TYPE_CLASS_TEXT);
