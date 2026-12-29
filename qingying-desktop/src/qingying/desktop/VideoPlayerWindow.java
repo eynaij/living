@@ -142,6 +142,8 @@ final class VideoPlayerWindow extends JFrame {
         root.add(buildControls(), BorderLayout.SOUTH);
 
         bindKeys();
+        // 鼠标侧键（后退键）关闭播放器回到列表
+        BackKey.bind(this, this::closePlayer);
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowOpened(WindowEvent event) {
@@ -151,6 +153,11 @@ final class VideoPlayerWindow extends JFrame {
             @Override
             public void windowClosing(WindowEvent event) {
                 closing = true;
+            }
+
+            @Override
+            public void windowClosed(WindowEvent event) {
+                BackKey.unbind(VideoPlayerWindow.this);
             }
         });
     }
@@ -562,6 +569,7 @@ final class VideoPlayerWindow extends JFrame {
         try {
             Files.deleteIfExists(cmdFile);
             Files.deleteIfExists(statusFile);
+            Files.deleteIfExists(java.nio.file.Paths.get(statusFile.toString() + ".back"));
         } catch (IOException ignored) {
         }
         List<String> command = new ArrayList<>();
@@ -674,6 +682,11 @@ final class VideoPlayerWindow extends JFrame {
                 + "    local out = io.open(status_path, \"w\")\n"
                 + "    if out then out:write(text) out:close() end\n"
                 + "end\n"
+                + "mp.register_script_message(\"qy-back\", function()\n"
+                + "    if not status_path then return end\n"
+                + "    local out = io.open(status_path .. \".back\", \"w\")\n"
+                + "    if out then out:write(\"1\") out:close() end\n"
+                + "end)\n"
                 + "mp.register_event(\"end-file\", function(event)\n"
                 + "    if event.reason == \"eof\" then\n"
                 + "        mp.set_property_bool(\"pause\", true)\n"
@@ -689,12 +702,17 @@ final class VideoPlayerWindow extends JFrame {
         }
     }
 
-    /** 画面上的鼠标手势交给 mpv 处理：双击暂停，滚轮调音量。 */
+    /**
+     * 画面上的鼠标手势交给 mpv 处理：双击暂停，滚轮调音量。
+     * 后退/前进侧键让 mpv 通知 Lua 脚本落一个标记文件，主程序轮询到后关闭播放器。
+     */
     private void writeInputConf() {
         String conf = "MBTN_LEFT_DBL cycle pause\n"
                 + "SPACE ignore\n"
                 + "WHEEL_UP add volume 5\n"
-                + "WHEEL_DOWN add volume -5\n";
+                + "WHEEL_DOWN add volume -5\n"
+                + "MBTN_BACK script-message qy-back\n"
+                + "MBTN_FORWARD script-message qy-back\n";
         try {
             Files.write(workDir.resolve("input.conf"), conf.getBytes(StandardCharsets.UTF_8));
         } catch (IOException ignored) {
@@ -703,6 +721,16 @@ final class VideoPlayerWindow extends JFrame {
 
     private void pollStatus() {
         if (closing) return;
+        // 画面上按鼠标侧键（后退/前进）时，mpv 通过脚本落标记，这里关闭播放器回到列表
+        Path backFlag = java.nio.file.Paths.get(statusFile.toString() + ".back");
+        if (Files.exists(backFlag)) {
+            try {
+                Files.deleteIfExists(backFlag);
+            } catch (IOException ignored) {
+            }
+            closePlayer();
+            return;
+        }
         try {
             if (Files.isReadable(statusFile)) {
                 String text = new String(Files.readAllBytes(statusFile), StandardCharsets.UTF_8).trim();
@@ -870,6 +898,7 @@ final class VideoPlayerWindow extends JFrame {
         try {
             Files.deleteIfExists(cmdFile);
             Files.deleteIfExists(statusFile);
+            Files.deleteIfExists(java.nio.file.Paths.get(statusFile.toString() + ".back"));
         } catch (IOException ignored) {
         }
         super.dispose();

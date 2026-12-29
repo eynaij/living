@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-VERSION=1.14.0-9
+VERSION=1.14.0-10
 JAVAC=${JAVAC:-javac}
 JAR=${JAR:-jar}
 JAVA=${JAVA:-java}
@@ -157,6 +157,10 @@ cat > "$APP/usr/share/doc/qingying/README" <<'README'
   默认按系统缩放比例自动放大界面（读取 Xft.dpi、GDK_SCALE、
   GNOME 文字缩放、KDE ScaleFactor），高分屏上不会再出现字太小。
   仍觉得小或大时，点右上角「A±」选择 100%–200%，立即生效并记住选择。
+
+返回：
+  ESC 或鼠标侧键（后退键）从文件夹详情返回列表；
+  播放中按鼠标侧键直接关闭播放器回到视频列表。
 
 播放：
   双击视频由轻影内置播放器播放（mpv 画面嵌入轻影窗口）。

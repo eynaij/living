@@ -100,7 +100,15 @@ final class MainWindow extends JFrame {
                 KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
                 javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
 
+        // 鼠标侧键（后退键）与 ESC 一致：详情页回主页，主页不做事
+        BackKey.bind(this, this::goBack);
+
         showHome();
+    }
+
+    /** 返回上一级：详情页回文件夹列表，已在列表页则不动。 */
+    private void goBack() {
+        if (backButton.isVisible()) showHome();
     }
 
     /** 按界面缩放设置窗口尺寸，并限制在屏幕可用区域内（高分屏下不会超出屏幕）。 */

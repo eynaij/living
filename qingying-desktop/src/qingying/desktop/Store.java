@@ -70,6 +70,37 @@ final class Store {
         if (props.isEmpty()) {
             seedRoots();
         }
+        ensureHomeRoots();
+    }
+
+    /**
+     * 每次启动增量补齐主目录下的可见文件夹。
+     * 旧版本只登记了桌面、下载等少数目录，升级后用于把文档、图片等一并纳入；
+     * 用户主动移出的目录记在 roots.removed 里，不再被加回来。
+     */
+    private void ensureHomeRoots() {
+        String home = System.getProperty("user.home", ".");
+        Path homePath = Paths.get(home);
+        List<String> roots = list("roots");
+        List<String> removed = list("roots.removed");
+        boolean changed = false;
+        try (java.nio.file.DirectoryStream<Path> stream = Files.newDirectoryStream(homePath)) {
+            for (Path child : stream) {
+                String name = child.getFileName() == null ? "" : child.getFileName().toString();
+                if (name.isEmpty() || name.startsWith(".")) continue;
+                if (!Files.isDirectory(child)) continue;
+                String value = child.toAbsolutePath().toString();
+                if (roots.contains(value) || removed.contains(value)) continue;
+                roots.add(value);
+                changed = true;
+            }
+        } catch (IOException ignored) {
+        }
+        if (changed) {
+            Collections.sort(roots);
+            setList("roots", roots);
+            save();
+        }
     }
 
     /** 首次运行把主目录下所有可见文件夹加入扫描范围（文档、下载、图片等一并包含）。 */
@@ -100,6 +131,10 @@ final class Store {
     void addRoot(Path path) {
         List<String> roots = roots();
         String value = path.toString();
+        List<String> removed = list("roots.removed");
+        if (removed.remove(value)) {
+            setList("roots.removed", removed);
+        }
         if (!roots.contains(value)) {
             roots.add(value);
             setList("roots", roots);
@@ -111,6 +146,12 @@ final class Store {
         List<String> roots = roots();
         if (roots.remove(root)) {
             setList("roots", roots);
+            // 记下用户主动移出的目录，避免下次启动又被加回扫描范围
+            List<String> removed = list("roots.removed");
+            if (!removed.contains(root)) {
+                removed.add(root);
+                setList("roots.removed", removed);
+            }
             save();
         }
     }

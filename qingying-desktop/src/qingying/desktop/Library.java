@@ -22,8 +22,8 @@ final class Library {
             "mp4", "mkv", "avi", "mov", "wmv", "flv", "webm", "m4v", "ts", "m2ts",
             "mpg", "mpeg", "3gp", "rmvb", "rm", "asf", "ogv"));
 
-    private static final int MAX_DEPTH = 4;
-    private static final int MAX_FILES = 40000;
+    private static final int MAX_DEPTH = 6;
+    private static final int MAX_FILES = 200000;
 
     static final class Folder {
         String id;
