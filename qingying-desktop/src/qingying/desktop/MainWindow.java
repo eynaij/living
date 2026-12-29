@@ -159,8 +159,8 @@ final class MainWindow extends JFrame {
         addRoot.addActionListener(e -> chooseRoot());
         JButton refresh = Theme.pill("刷新", false);
         refresh.addActionListener(e -> {
-            library.refresh();
-            refreshAll();
+            toast("正在扫描…");
+            rescanAsync(this);
             toast("已刷新");
         });
         JButton scaleButton = Theme.pill("A±", false);
@@ -244,7 +244,6 @@ final class MainWindow extends JFrame {
         titleLabel.setText("轻影");
         backButton.setVisible(false);
         newFolderButton.setVisible(true);
-        library.refresh();
         folderPanel.reload();
         subLabel.setText("本地视频 · " + (folderPanelCount()) + " 个文件夹 · 拖动排序，叠放成子文件夹");
     }
@@ -264,7 +263,6 @@ final class MainWindow extends JFrame {
             showHome();
             return;
         }
-        library.refresh();
         List<Library.Folder> children = library.childFolders(bucketId);
         videoPanel.setBucket(bucketId);
 
@@ -362,7 +360,6 @@ final class MainWindow extends JFrame {
         List<String> order = store.order();
         order.add(0, created.bucketId());
         store.saveOrder(order);
-        library.refresh();
         folderPanel.reload();
         showFolder(created.bucketId());
         toast("已新建文件夹「" + value + "」");
@@ -377,13 +374,11 @@ final class MainWindow extends JFrame {
         File selected = chooser.getSelectedFile();
         if (selected == null) return;
         store.addRoot(selected.toPath());
-        library.refresh();
-        refreshAll();
         toast("已添加扫描目录：" + selected.getAbsolutePath());
+        rescanAsync(this);
     }
 
     private void refreshAll() {
-        library.refresh();
         folderPanel.reload();
         if (backButton.isVisible()) {
             videoPanel.reload();
@@ -418,9 +413,24 @@ final class MainWindow extends JFrame {
     static void start() {
         Theme.install();
         SwingUtilities.invokeLater(() -> {
-            Library.get().refresh();
-            new MainWindow().setVisible(true);
+            final MainWindow window = new MainWindow();
+            window.setVisible(true);
+            // 主目录下文件夹较多，放到后台扫描，窗口先出来
+            rescanAsync(window);
         });
+    }
+
+    private static void rescanAsync(final MainWindow window) {
+        Thread scanner = new Thread(() -> {
+            Library.get().refresh();
+            SwingUtilities.invokeLater(window::reloadAll);
+        }, "qingying-scan");
+        scanner.setDaemon(true);
+        scanner.start();
+    }
+
+    void reloadAll() {
+        refreshAll();
     }
 
     static Font font(int size, boolean bold) {

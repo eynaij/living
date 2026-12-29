@@ -5,6 +5,7 @@ GenericName=本地视频播放器
 Comment=按文件夹整理本地视频，支持叠放成子文件夹
 Exec=/usr/bin/qingying %U
 TryExec=/usr/bin/qingying
+StartupWMClass=qingying
 Icon=qingying
 Terminal=false
 Categories=AudioVideo;Player;Video;

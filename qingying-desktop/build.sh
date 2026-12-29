@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-VERSION=1.14.0-8
+VERSION=1.14.0-9
 JAVAC=${JAVAC:-javac}
 JAR=${JAR:-jar}
 JAVA=${JAVA:-java}
@@ -105,11 +105,26 @@ GenericName=本地视频播放器
 Comment=按文件夹整理本地视频，支持叠放成子文件夹
 Exec=/usr/bin/qingying %U
 TryExec=/usr/bin/qingying
+StartupWMClass=qingying
 Icon=qingying
 Terminal=false
 Categories=AudioVideo;Player;Video;
 Keywords=video;player;轻影;视频;
 DESKTOP
+
+cat > "$APP/DEBIAN/postinst" <<'POSTINST'
+#!/bin/sh
+set -e
+# 刷新应用菜单与图标缓存，装好后可以直接在应用列表里右键「添加到收藏夹」
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database -q /usr/share/applications || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+fi
+exit 0
+POSTINST
+chmod 755 "$APP/DEBIAN/postinst"
 
 cat > "$APP/DEBIAN/control" <<CONTROL
 Package: qingying
@@ -132,6 +147,11 @@ cat > "$APP/usr/share/doc/qingying/README" <<'README'
 轻影桌面版（Ubuntu）
 
 启动：应用菜单搜索「轻影」，或在终端执行 qingying
+      在应用列表里右键「轻影」→ 添加到收藏夹，即可固定到 Ubuntu 左侧 dock。
+
+扫描范围：
+  首次启动会把主目录下所有可见文件夹（Documents、Downloads、图片、视频等）
+  加入扫描范围，只显示含视频的文件夹；其他位置点右上角「＋ 目录」添加。
 
 界面缩放：
   默认按系统缩放比例自动放大界面（读取 Xft.dpi、GDK_SCALE、

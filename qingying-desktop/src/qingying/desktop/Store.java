@@ -72,15 +72,21 @@ final class Store {
         }
     }
 
-    /** 首次运行自动加入常见的视频目录，用户可在菜单里增删。 */
+    /** 首次运行把主目录下所有可见文件夹加入扫描范围（文档、下载、图片等一并包含）。 */
     private void seedRoots() {
         String home = System.getProperty("user.home", ".");
-        String[] candidates = {"Videos", "视频", "Movies", "下载", "Downloads", "桌面", "Desktop"};
+        Path homePath = Paths.get(home);
         List<String> roots = new ArrayList<>();
-        for (String name : candidates) {
-            Path path = Paths.get(home, name);
-            if (Files.isDirectory(path)) roots.add(path.toString());
+        try (java.nio.file.DirectoryStream<Path> stream = Files.newDirectoryStream(homePath)) {
+            for (Path child : stream) {
+                String name = child.getFileName() == null ? "" : child.getFileName().toString();
+                if (name.isEmpty() || name.startsWith(".")) continue;
+                if (!Files.isDirectory(child)) continue;
+                roots.add(child.toAbsolutePath().toString());
+            }
+        } catch (IOException ignored) {
         }
+        Collections.sort(roots);
         if (roots.isEmpty()) roots.add(home);
         setList("roots", roots);
         save();
