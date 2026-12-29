@@ -1,0 +1,11 @@
+--- /tmp/orig/smali/com/qingying/MemberGate.smali	2026-12-29 20:19:08.526613526 +0800
++++ decompiled/smali/com/qingying/MemberGate.smali	2026-12-29 20:18:11.123200847 +0800
+@@ -92,7 +92,7 @@
+     .line 18
+     .line 19
+     .line 20
+-    const-string p1, "\u9700\u8981\u5f00\u901a\u4f1a\u5458\u3002\n\n\u4f1a\u5458\u5305\u542b\uff1a\u6587\u4ef6\u5939\u5d4c\u5957\u3001\u89c6\u9891\u8de8\u6587\u4ef6\u5939\u79fb\u52a8\u3001\u81ea\u5efa\u6587\u4ef6\u5939\u6570\u91cf\u4e0d\u9650\u3002"
++    const-string p1, "\u9700\u8981\u5f00\u901a\u4f1a\u5458\u3002\n\n\u4f1a\u5458\u5305\u542b\uff1a\u500d\u901f\u64ad\u653e\u3001\u5c4f\u5e55\u622a\u56fe\u3001\u6587\u4ef6\u5939\u5d4c\u5957\u3001\u89c6\u9891\u8de8\u6587\u4ef6\u5939\u79fb\u52a8\u3001\u81ea\u5efa\u6587\u4ef6\u5939\u6570\u91cf\u4e0d\u9650\u3002"
+ 
+     .line 21
+     .line 22

@@ -1,0 +1,13 @@
+--- /tmp/orig/apktool.yml	2026-12-29 20:19:08.686614673 +0800
++++ decompiled/apktool.yml	2026-12-29 20:18:23.412291023 +0800
+@@ -12,8 +12,8 @@
+   forcedPackageId: 127
+   renameManifestPackage: null
+ versionInfo:
+-  versionCode: 30
+-  versionName: 1.16.0
++  versionCode: 31
++  versionName: 1.16.1
+ resourcesAreCompressed: false
+ sharedLibrary: false
+ sparseResources: false

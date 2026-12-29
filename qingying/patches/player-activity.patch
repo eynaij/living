@@ -1,0 +1,125 @@
+--- /tmp/orig/smali/com/qingying/PlayerActivity.smali	2026-12-29 20:19:08.615614164 +0800
++++ decompiled/smali/com/qingying/PlayerActivity.smali	2026-12-29 20:18:42.432426394 +0800
+@@ -1061,8 +1061,21 @@
+ .end method
+ 
+ .method private captureFrame()V
+-    .locals 4
++    .locals 5
++
++    invoke-static {p0}, Lcom/qingying/MemberStore;->isActive(Landroid/content/Context;)Z
++
++    move-result v4
++
++    if-nez v4, :member_ok
++
++    const-string v4, "\u5c4f\u5e55\u622a\u56fe"
+ 
++    invoke-static {p0, v4}, Lcom/qingying/MemberGate;->show(Landroid/app/Activity;Ljava/lang/String;)V
++
++    return-void
++
++    :member_ok
+     .line 1
+     iget-boolean v0, p0, Lcom/qingying/PlayerActivity;->prepared:Z
+ 
+@@ -1335,8 +1348,25 @@
+ .end method
+ 
+ .method private cycleSpeed()V
+-    .locals 6
++    .locals 7
++
++    invoke-static {p0}, Lcom/qingying/MemberStore;->isActive(Landroid/content/Context;)Z
+ 
++    move-result v6
++
++    if-nez v6, :member_ok
++
++    const-string v6, "\u500d\u901f\u64ad\u653e"
++
++    invoke-static {p0, v6}, Lcom/qingying/MemberGate;->show(Landroid/app/Activity;Ljava/lang/String;)V
++
++    const/4 v6, 0x1
++
++    invoke-direct {p0, v6}, Lcom/qingying/PlayerActivity;->setControlsVisible(Z)V
++
++    return-void
++
++    :member_ok
+     .line 1
+     iget-boolean v0, p0, Lcom/qingying/PlayerActivity;->speedLocked:Z
+ 
+@@ -3718,8 +3748,21 @@
+ .end method
+ 
+ .method private synthetic lambda$new$4()V
+-    .locals 3
++    .locals 4
++
++    invoke-static {p0}, Lcom/qingying/MemberStore;->isActive(Landroid/content/Context;)Z
+ 
++    move-result v3
++
++    if-nez v3, :member_ok
++
++    const-string v3, "\u500d\u901f\u64ad\u653e"
++
++    invoke-static {p0, v3}, Lcom/qingying/MemberGate;->show(Landroid/app/Activity;Ljava/lang/String;)V
++
++    return-void
++
++    :member_ok
+     .line 1
+     iget-object v0, p0, Lcom/qingying/PlayerActivity;->player:Landroid/media/MediaPlayer;
+ 
+@@ -7398,8 +7441,21 @@
+ .end method
+ 
+ .method private toggleSpeedLock()V
+-    .locals 4
++    .locals 5
++
++    invoke-static {p0}, Lcom/qingying/MemberStore;->isActive(Landroid/content/Context;)Z
++
++    move-result v4
++
++    if-nez v4, :member_ok
+ 
++    const-string v4, "\u500d\u901f\u64ad\u653e"
++
++    invoke-static {p0, v4}, Lcom/qingying/MemberGate;->show(Landroid/app/Activity;Ljava/lang/String;)V
++
++    return-void
++
++    :member_ok
+     .line 1
+     iget-boolean v0, p0, Lcom/qingying/PlayerActivity;->speedLocked:Z
+ 
+@@ -8453,7 +8509,7 @@
+ 
+ # virtual methods
+ .method public onCreate(Landroid/os/Bundle;)V
+-    .locals 4
++    .locals 5
+ 
+     .line 1
+     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
+@@ -8720,6 +8776,17 @@
+     .line 132
+     iput v0, p0, Lcom/qingying/PlayerActivity;->speed:F
+ 
++    invoke-static {p0}, Lcom/qingying/MemberStore;->isActive(Landroid/content/Context;)Z
++
++    move-result v4
++
++    if-nez v4, :speed_member_ok
++
++    const/high16 v4, 0x3f800000    # 1.0f
++
++    iput v4, p0, Lcom/qingying/PlayerActivity;->speed:F
++
++    :speed_member_ok
+     .line 133
+     .line 134
+     iget-object v0, p0, Lcom/qingying/PlayerActivity;->prefs:Landroid/content/SharedPreferences;

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="12.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="12.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="13.0sp" android:textColor="#ffdde5ee" android:ellipsize="end" android:id="@id/itemName" android:layout_width="0.0dip" android:layout_height="wrap_content" android:maxLines="2" android:layout_weight="1.0" />
+    <TextView android:textSize="12.0sp" android:textColor="@color/accent2" android:id="@id/itemMark" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▶" android:layout_marginStart="8.0dip" />
+</LinearLayout>
