@@ -2,6 +2,11 @@
 
 启动：应用菜单搜索「轻影」，或在终端执行 qingying
 
+界面缩放：
+  默认按系统缩放比例自动放大界面（读取 Xft.dpi、GDK_SCALE、
+  GNOME 文字缩放、KDE ScaleFactor），高分屏上不会再出现字太小。
+  仍觉得小或大时，点右上角「A±」选择 100%–200%，立即生效并记住选择。
+
 数据位置：
   ~/.config/qingying/qingying.properties   文件夹名称、排序、层级、收藏、播放记录
   ~/.cache/qingying/thumbs                 视频缩略图缓存

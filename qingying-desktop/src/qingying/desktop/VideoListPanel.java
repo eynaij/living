@@ -36,6 +36,14 @@ final class VideoListPanel extends JPanel {
     private static final int ROW_HEIGHT = 78;
     private static final int THUMB_WIDTH = 96;
 
+    private static int rowHeight() {
+        return Ui.px(ROW_HEIGHT);
+    }
+
+    private static int thumbWidth() {
+        return Ui.px(THUMB_WIDTH);
+    }
+
     private final DefaultListModel<Library.VideoItem> model = new DefaultListModel<>();
     private final JList<Library.VideoItem> list = new JList<>(model);
     private final Store store = Store.get();
@@ -49,7 +57,7 @@ final class VideoListPanel extends JPanel {
         setOpaque(false);
         list.setOpaque(false);
         list.setCellRenderer(new VideoRenderer());
-        list.setFixedCellHeight(ROW_HEIGHT);
+        list.setFixedCellHeight(rowHeight());
         list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         list.addMouseListener(new MouseAdapter() {
             @Override
@@ -72,7 +80,7 @@ final class VideoListPanel extends JPanel {
         scroll.setBorder(BorderFactory.createEmptyBorder());
         scroll.setOpaque(false);
         scroll.getViewport().setOpaque(false);
-        scroll.getVerticalScrollBar().setUnitIncrement(24);
+        scroll.getVerticalScrollBar().setUnitIncrement(Ui.px(24));
         add(scroll, java.awt.BorderLayout.CENTER);
     }
 
@@ -258,7 +266,7 @@ final class VideoListPanel extends JPanel {
 
         VideoRenderer() {
             setOpaque(false);
-            setBorder(BorderFactory.createEmptyBorder(4, 12, 4, 12));
+            setBorder(BorderFactory.createEmptyBorder(Ui.px(4), Ui.px(12), Ui.px(4), Ui.px(12)));
         }
 
         @Override
@@ -268,8 +276,8 @@ final class VideoListPanel extends JPanel {
             this.current = value;
             this.selected = isSelected;
             setToolTipText(value.path);
-            if (Thumbs.cached(value.path, THUMB_WIDTH * 2) == null) {
-                Thumbs.loadAsync(value.path, THUMB_WIDTH * 2, icon -> list.repaint());
+            if (Thumbs.cached(value.path, thumbWidth() * 2) == null) {
+                Thumbs.loadAsync(value.path, thumbWidth() * 2, icon -> list.repaint());
             }
             if (Thumbs.cachedDuration(value.path).isEmpty()) {
                 Thumbs.durationAsync(value.path, text -> list.repaint());
@@ -286,27 +294,27 @@ final class VideoListPanel extends JPanel {
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
                     RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
-            int left = 16;
-            int top = 4;
-            int width = getWidth() - 32;
-            int height = getHeight() - 10;
+            int left = Ui.px(16);
+            int top = Ui.px(4);
+            int width = getWidth() - Ui.px(32);
+            int height = getHeight() - Ui.px(10);
 
             g2.setColor(selected ? Theme.ACCENT_SOFT : Theme.CARD);
-            g2.fillRoundRect(left, top, width, height, 16, 16);
+            g2.fillRoundRect(left, top, width, height, Ui.px(16), Ui.px(16));
             g2.setColor(selected ? Theme.ACCENT : Theme.LINE);
             g2.setStroke(new BasicStroke(selected ? 2f : 1f));
-            g2.drawRoundRect(left, top, width, height, 16, 16);
+            g2.drawRoundRect(left, top, width, height, Ui.px(16), Ui.px(16));
 
-            int thumbHeight = height - 16;
+            int thumbHeight = height - Ui.px(16);
             int thumbWidth = (int) (thumbHeight * 16.0 / 9.0);
-            ImageIcon icon = Thumbs.cached(current.path, THUMB_WIDTH * 2);
-            int thumbLeft = left + 8;
-            int thumbTop = top + 8;
+            ImageIcon icon = Thumbs.cached(current.path, thumbWidth() * 2);
+            int thumbLeft = left + Ui.px(8);
+            int thumbTop = top + Ui.px(8);
             if (icon != null) {
                 g2.drawImage(icon.getImage(), thumbLeft, thumbTop, thumbWidth, thumbHeight, null);
             } else {
                 g2.setColor(Theme.CARD2);
-                g2.fillRoundRect(thumbLeft, thumbTop, thumbWidth, thumbHeight, 10, 10);
+                g2.fillRoundRect(thumbLeft, thumbTop, thumbWidth, thumbHeight, Ui.px(10), Ui.px(10));
                 g2.setColor(Theme.SUB);
                 g2.setFont(Theme.font(Math.max(14, thumbHeight / 2), false));
                 String symbol = "▶";
@@ -315,12 +323,12 @@ final class VideoListPanel extends JPanel {
                         thumbTop + thumbHeight / 2 + g2.getFontMetrics().getAscent() / 3);
             }
 
-            int textLeft = thumbLeft + thumbWidth + 14;
-            int textWidth = left + width - 14 - textLeft;
+            int textLeft = thumbLeft + thumbWidth + Ui.px(14);
+            int textWidth = left + width - Ui.px(14) - textLeft;
 
             g2.setFont(Theme.font(14, true));
             g2.setColor(Theme.TEXT);
-            drawClipped(g2, Library.title(current.name), textLeft, top + 30, textWidth);
+            drawClipped(g2, Library.title(current.name), textLeft, top + Ui.px(30), textWidth);
 
             g2.setFont(Theme.font(12, false));
             g2.setColor(Theme.SUB);
@@ -335,7 +343,7 @@ final class VideoListPanel extends JPanel {
                 if (meta.length() > 0) meta.append(" · ");
                 meta.append("已收藏");
             }
-            drawClipped(g2, meta.toString(), textLeft, top + 50, textWidth);
+            drawClipped(g2, meta.toString(), textLeft, top + Ui.px(52), textWidth);
 
             g2.dispose();
         }
@@ -354,7 +362,7 @@ final class VideoListPanel extends JPanel {
 
         @Override
         public Dimension getPreferredSize() {
-            return new Dimension(320, ROW_HEIGHT);
+            return new Dimension(Ui.px(320), rowHeight());
         }
     }
 }

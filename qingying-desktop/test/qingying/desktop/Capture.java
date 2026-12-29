@@ -17,7 +17,7 @@ public final class Capture {
         final MainWindow[] holder = new MainWindow[1];
         SwingUtilities.invokeAndWait(() -> {
             holder[0] = new MainWindow();
-            holder[0].setSize(1000, 720);
+            holder[0].setSize(Ui.px(1000), Ui.px(720));
             holder[0].setVisible(true);
         });
         Thread.sleep(2200);

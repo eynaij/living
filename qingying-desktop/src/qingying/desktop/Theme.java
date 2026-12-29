@@ -28,10 +28,21 @@ final class Theme {
     private Theme() { }
 
     static Font font(int size, boolean bold) {
-        return new Font(Font.SANS_SERIF, bold ? Font.BOLD : Font.PLAIN, size);
+        return new Font(Font.SANS_SERIF, bold ? Font.BOLD : Font.PLAIN, Ui.px(size));
     }
 
     static void install() {
+        Font base = font(13, false);
+        UIManager.put("defaultFont", base);
+        UIManager.put("Label.font", base);
+        UIManager.put("Button.font", base);
+        UIManager.put("Menu.font", base);
+        UIManager.put("MenuItem.font", base);
+        UIManager.put("PopupMenu.font", base);
+        UIManager.put("ToolTip.font", font(12, false));
+        UIManager.put("OptionPane.messageFont", base);
+        UIManager.put("OptionPane.buttonFont", base);
+        UIManager.put("TextField.font", base);
         UIManager.put("Panel.background", BG);
         UIManager.put("OptionPane.background", BG);
         UIManager.put("OptionPane.messageForeground", TEXT);
@@ -79,7 +90,7 @@ final class Theme {
         button.setFocusPainted(false);
         button.setForeground(primary ? Color.WHITE : TEXT);
         button.setFont(font(13, primary));
-        button.setBorder(new EmptyBorder(8, 16, 8, 16));
+        button.setBorder(new EmptyBorder(Ui.px(8), Ui.px(16), Ui.px(8), Ui.px(16)));
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return button;
     }

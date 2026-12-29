@@ -3,12 +3,15 @@ package qingying.desktop;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
+import javax.swing.JRadioButtonMenuItem;
 import javax.swing.JScrollPane;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
@@ -21,6 +24,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Graphics2D;
+import java.awt.Insets;
 import java.awt.RenderingHints;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
@@ -49,7 +53,7 @@ final class MainWindow extends JFrame {
     private final JPanel detailPage = new JPanel(new BorderLayout());
     private final JLabel detailTitle = new JLabel();
     private final JLabel detailMeta = new JLabel();
-    private final JPanel childBox = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+    private final JPanel childBox = new JPanel(new FlowLayout(FlowLayout.LEFT, Ui.px(8), 0));
     private final JPanel childWrap = new JPanel(new BorderLayout());
 
     private Timer statusTimer;
@@ -57,8 +61,7 @@ final class MainWindow extends JFrame {
     MainWindow() {
         super("轻影 · 本地视频");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setMinimumSize(new Dimension(720, 520));
-        setSize(980, 740);
+        applyWindowSize();
         setLocationRelativeTo(null);
         setIconImage(buildIcon());
 
@@ -100,10 +103,33 @@ final class MainWindow extends JFrame {
         showHome();
     }
 
+    /** 按界面缩放设置窗口尺寸，并限制在屏幕可用区域内（高分屏下不会超出屏幕）。 */
+    private void applyWindowSize() {
+        int width = Ui.px(980);
+        int height = Ui.px(740);
+        int minWidth = Ui.px(720);
+        int minHeight = Ui.px(520);
+        try {
+            java.awt.Toolkit toolkit = java.awt.Toolkit.getDefaultToolkit();
+            Dimension screen = toolkit.getScreenSize();
+            Insets insets = toolkit.getScreenInsets(getGraphicsConfiguration());
+            int maxWidth = screen.width - insets.left - insets.right;
+            int maxHeight = screen.height - insets.top - insets.bottom;
+            width = Math.min(width, maxWidth);
+            height = Math.min(height, maxHeight);
+            minWidth = Math.min(minWidth, maxWidth);
+            minHeight = Math.min(minHeight, maxHeight);
+        } catch (Throwable ignored) {
+        }
+        setMinimumSize(new Dimension(minWidth, minHeight));
+        setSize(width, height);
+    }
+
     private JPanel buildHeader() {
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(Theme.BG);
-        header.setBorder(BorderFactory.createEmptyBorder(16, 22, 8, 22));
+        header.setBorder(BorderFactory.createEmptyBorder(
+                Ui.px(16), Ui.px(22), Ui.px(8), Ui.px(22)));
 
         JPanel left = new JPanel();
         left.setOpaque(false);
@@ -116,17 +142,17 @@ final class MainWindow extends JFrame {
         backButton.setVisible(false);
         backButton.addActionListener(e -> showHome());
         titleRow.add(backButton);
-        titleRow.add(Box.createHorizontalStrut(8));
+        titleRow.add(Box.createHorizontalStrut(Ui.px(8)));
         titleRow.add(titleLabel);
         left.add(titleRow);
 
         subLabel.setFont(Theme.font(12, false));
         subLabel.setForeground(Theme.SUB);
-        subLabel.setBorder(BorderFactory.createEmptyBorder(4, 0, 0, 0));
+        subLabel.setBorder(BorderFactory.createEmptyBorder(Ui.px(4), 0, 0, 0));
         left.add(subLabel);
         header.add(left, BorderLayout.WEST);
 
-        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, Ui.px(8), 0));
         right.setOpaque(false);
         newFolderButton.addActionListener(e -> createCustomFolder());
         JButton addRoot = Theme.pill("＋ 目录", false);
@@ -137,12 +163,44 @@ final class MainWindow extends JFrame {
             refreshAll();
             toast("已刷新");
         });
+        JButton scaleButton = Theme.pill("A±", false);
+        scaleButton.setToolTipText("界面缩放");
+        scaleButton.addActionListener(e -> showScaleMenu(scaleButton));
         right.add(addRoot);
         right.add(refresh);
+        right.add(scaleButton);
         right.add(newFolderButton);
         header.add(right, BorderLayout.EAST);
 
         return header;
+    }
+
+    /** 界面缩放：跟随系统或手动指定，立即重建窗口生效。 */
+    private void showScaleMenu(JButton anchor) {
+        JPopupMenu menu = new JPopupMenu();
+        ButtonGroup group = new ButtonGroup();
+        double current = store.uiScale();
+        double[] values = {0, 1.0, 1.25, 1.5, 1.75, 2.0};
+        String[] labels = {"跟随系统（当前 " + Math.round(Ui.scale() * 100) + "%）",
+                "100%", "125%", "150%", "175%", "200%"};
+        for (int i = 0; i < values.length; i++) {
+            final double value = values[i];
+            JRadioButtonMenuItem item = new JRadioButtonMenuItem(labels[i],
+                    Double.compare(current, value) == 0);
+            item.addActionListener(e -> applyScale(value));
+            group.add(item);
+            menu.add(item);
+        }
+        menu.show(anchor, 0, anchor.getHeight() + Ui.px(4));
+    }
+
+    private void applyScale(double value) {
+        store.setUiScale(value);
+        Ui.refresh();
+        Theme.install();
+        MainWindow next = new MainWindow();
+        next.setVisible(true);
+        dispose();
     }
 
     private JPanel buildBody() {
@@ -161,7 +219,8 @@ final class MainWindow extends JFrame {
 
         childBox.setOpaque(false);
         childWrap.setOpaque(false);
-        childWrap.setBorder(BorderFactory.createEmptyBorder(0, 22, 10, 22));
+        childWrap.setBorder(BorderFactory.createEmptyBorder(
+                0, Ui.px(22), Ui.px(10), Ui.px(22)));
         childWrap.setVisible(false);
         detailPage.add(childWrap, BorderLayout.NORTH);
         detailPage.add(videoPanel, BorderLayout.CENTER);
@@ -171,7 +230,8 @@ final class MainWindow extends JFrame {
     private JPanel buildStatusBar() {
         JPanel bar = new JPanel(new BorderLayout());
         bar.setBackground(Theme.BG);
-        bar.setBorder(BorderFactory.createEmptyBorder(4, 24, 10, 24));
+        bar.setBorder(BorderFactory.createEmptyBorder(
+                Ui.px(4), Ui.px(24), Ui.px(10), Ui.px(24)));
         status.setFont(Theme.font(12, false));
         status.setForeground(Theme.SUB);
         bar.add(status, BorderLayout.WEST);
@@ -231,7 +291,7 @@ final class MainWindow extends JFrame {
             JLabel label = new JLabel("子文件夹 · " + children.size() + " 个");
             label.setFont(Theme.font(11, false));
             label.setForeground(Theme.SUB);
-            label.setBorder(BorderFactory.createEmptyBorder(0, 2, 6, 0));
+            label.setBorder(BorderFactory.createEmptyBorder(0, Ui.px(2), Ui.px(6), 0));
             column.add(label);
             column.add(childBox);
             childWrap.add(column, BorderLayout.CENTER);
@@ -251,15 +311,16 @@ final class MainWindow extends JFrame {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                 g2.setColor(Theme.CARD);
-                g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 16, 16);
+                g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, Ui.px(16), Ui.px(16));
                 g2.setColor(Theme.LINE);
-                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 16, 16);
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, Ui.px(16), Ui.px(16));
                 g2.dispose();
                 super.paintComponent(g);
             }
         };
         chip.setOpaque(false);
-        chip.setBorder(BorderFactory.createEmptyBorder(8, 14, 8, 14));
+        chip.setBorder(BorderFactory.createEmptyBorder(
+                Ui.px(8), Ui.px(14), Ui.px(8), Ui.px(14)));
         chip.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         JLabel name = new JLabel(child.name);
@@ -268,7 +329,7 @@ final class MainWindow extends JFrame {
         JLabel meta = new JLabel(child.count + " 个视频");
         meta.setFont(Theme.font(11, false));
         meta.setForeground(Theme.SUB);
-        meta.setBorder(BorderFactory.createEmptyBorder(2, 0, 0, 0));
+        meta.setBorder(BorderFactory.createEmptyBorder(Ui.px(2), 0, 0, 0));
 
         JPanel text = new JPanel();
         text.setOpaque(false);

@@ -41,6 +41,14 @@ final class FolderListPanel extends JPanel {
     private static final int ROW_HEIGHT = 96;
     private static final int THUMB_WIDTH = 112;
 
+    private static int rowHeight() {
+        return Ui.px(ROW_HEIGHT);
+    }
+
+    private static int thumbWidth() {
+        return Ui.px(THUMB_WIDTH);
+    }
+
     private final DefaultListModel<Library.Folder> model = new DefaultListModel<>();
     private final JList<Library.Folder> list = new JList<>(model);
     private final Store store = Store.get();
@@ -54,7 +62,7 @@ final class FolderListPanel extends JPanel {
 
         list.setOpaque(false);
         list.setCellRenderer(new FolderRenderer());
-        list.setFixedCellHeight(ROW_HEIGHT);
+        list.setFixedCellHeight(rowHeight());
         list.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         list.setDragEnabled(true);
         list.setDropMode(javax.swing.DropMode.ON_OR_INSERT);
@@ -83,7 +91,7 @@ final class FolderListPanel extends JPanel {
         scroll.setBorder(BorderFactory.createEmptyBorder());
         scroll.setOpaque(false);
         scroll.getViewport().setOpaque(false);
-        scroll.getVerticalScrollBar().setUnitIncrement(24);
+        scroll.getVerticalScrollBar().setUnitIncrement(Ui.px(24));
         add(scroll, java.awt.BorderLayout.CENTER);
     }
 
@@ -306,7 +314,7 @@ final class FolderListPanel extends JPanel {
 
         FolderRenderer() {
             setOpaque(false);
-            setBorder(BorderFactory.createEmptyBorder(5, 12, 5, 12));
+            setBorder(BorderFactory.createEmptyBorder(Ui.px(5), Ui.px(12), Ui.px(5), Ui.px(12)));
         }
 
         @Override
@@ -316,8 +324,8 @@ final class FolderListPanel extends JPanel {
             this.current = value;
             this.selected = isSelected;
             setToolTipText(value.path == null ? null : value.path.toString());
-            if (value.cover != null && Thumbs.cached(value.cover, THUMB_WIDTH * 2) == null) {
-                Thumbs.loadAsync(value.cover, THUMB_WIDTH * 2, icon -> list.repaint());
+            if (value.cover != null && Thumbs.cached(value.cover, thumbWidth() * 2) == null) {
+                Thumbs.loadAsync(value.cover, thumbWidth() * 2, icon -> list.repaint());
             }
             return this;
         }
@@ -331,39 +339,40 @@ final class FolderListPanel extends JPanel {
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
                     RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
-            int left = 16;
-            int top = 5;
-            int width = getWidth() - 32;
-            int height = getHeight() - 12;
+            int left = Ui.px(16);
+            int top = Ui.px(5);
+            int width = getWidth() - Ui.px(32);
+            int height = getHeight() - Ui.px(12);
 
             g2.setColor(selected ? Theme.ACCENT_SOFT : Theme.CARD);
-            g2.fillRoundRect(left, top, width, height, 18, 18);
+            g2.fillRoundRect(left, top, width, height, Ui.px(18), Ui.px(18));
             g2.setColor(selected ? Theme.ACCENT : Theme.LINE);
             g2.setStroke(new BasicStroke(selected ? 2f : 1f));
-            g2.drawRoundRect(left, top, width, height, 18, 18);
+            g2.drawRoundRect(left, top, width, height, Ui.px(18), Ui.px(18));
 
-            int thumbHeight = height - 20;
+            int thumbHeight = height - Ui.px(20);
             int thumbWidth = (int) (thumbHeight * 16.0 / 9.0);
-            ImageIcon icon = current.cover == null ? null : Thumbs.cached(current.cover, THUMB_WIDTH * 2);
+            ImageIcon icon = current.cover == null ? null : Thumbs.cached(current.cover, thumbWidth() * 2);
             if (icon != null) {
-                g2.drawImage(icon.getImage(), left + 10, top + 10, thumbWidth, thumbHeight, null);
+                g2.drawImage(icon.getImage(), left + Ui.px(10), top + Ui.px(10), thumbWidth, thumbHeight, null);
             } else {
                 g2.setColor(Theme.CARD2);
-                g2.fillRoundRect(left + 10, top + 10, thumbWidth, thumbHeight, 12, 12);
+                g2.fillRoundRect(left + Ui.px(10), top + Ui.px(10), thumbWidth, thumbHeight,
+                        Ui.px(12), Ui.px(12));
                 g2.setColor(Theme.SUB);
                 g2.setFont(Theme.font(Math.max(16, thumbHeight / 2), false));
                 String symbol = "▶";
                 int symbolWidth = g2.getFontMetrics().stringWidth(symbol);
-                g2.drawString(symbol, left + 10 + (thumbWidth - symbolWidth) / 2,
-                        top + 10 + thumbHeight / 2 + g2.getFontMetrics().getAscent() / 3);
+                g2.drawString(symbol, left + Ui.px(10) + (thumbWidth - symbolWidth) / 2,
+                        top + Ui.px(10) + thumbHeight / 2 + g2.getFontMetrics().getAscent() / 3);
             }
 
-            int textLeft = left + 10 + thumbWidth + 14;
-            int textWidth = left + width - 12 - textLeft;
+            int textLeft = left + Ui.px(10) + thumbWidth + Ui.px(14);
+            int textWidth = left + width - Ui.px(12) - textLeft;
 
             g2.setFont(Theme.font(15, true));
             g2.setColor(Theme.TEXT);
-            drawClipped(g2, current.name, textLeft, top + 34, textWidth);
+            drawClipped(g2, current.name, textLeft, top + Ui.px(34), textWidth);
 
             g2.setFont(Theme.font(12, false));
             g2.setColor(Theme.SUB);
@@ -378,13 +387,13 @@ final class FolderListPanel extends JPanel {
                 if (current.subfolders > 0) meta.append(" · ").append(current.subfolders).append(" 个子文件夹");
                 if (current.bytes > 0) meta.append(" · ").append(Thumbs.size(current.bytes));
             }
-            drawClipped(g2, meta.toString(), textLeft, top + 56, textWidth);
+            drawClipped(g2, meta.toString(), textLeft, top + Ui.px(56), textWidth);
 
             g2.setFont(Theme.font(16, false));
             g2.setColor(Theme.SUB);
             String arrow = "›";
             int arrowWidth = g2.getFontMetrics().stringWidth(arrow);
-            g2.drawString(arrow, left + width - 16 - arrowWidth, top + height / 2 + 6);
+            g2.drawString(arrow, left + width - Ui.px(16) - arrowWidth, top + height / 2 + Ui.px(6));
 
             g2.dispose();
         }
@@ -403,7 +412,7 @@ final class FolderListPanel extends JPanel {
 
         @Override
         public Dimension getPreferredSize() {
-            return new Dimension(320, ROW_HEIGHT);
+            return new Dimension(Ui.px(320), rowHeight());
         }
     }
 

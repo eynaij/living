@@ -381,6 +381,20 @@ final class Store {
         }
     }
 
+    /** 界面缩放比例，0 表示跟随系统自动检测。 */
+    double uiScale() {
+        try {
+            return Double.parseDouble(props.getProperty("ui.scale", "0"));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    void setUiScale(double value) {
+        props.setProperty("ui.scale", value <= 0 ? "0" : String.valueOf(value));
+        save();
+    }
+
     synchronized void save() {
         try (OutputStream out = Files.newOutputStream(file)) {
             props.store(out, "qingying desktop");

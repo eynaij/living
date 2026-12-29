@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>轻影 v1.14.0 · Ubuntu 桌面版下载</title>
+<title>轻影 v1.14.0-3 · Ubuntu 桌面版下载</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; min-height: 100vh; padding: 34px 20px 48px; background: #0e141d; color: #f3f6fb; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
@@ -36,26 +36,27 @@
 <main class="wrap">
   <div class="eyebrow">UBUNTU DESKTOP · LINUX</div>
   <h1>轻影</h1>
-  <p class="version">v1.14.0-2 · 桌面版，文件夹叠放整理本地视频</p>
+  <p class="version">v1.14.0-3 · 桌面版，文件夹叠放整理本地视频</p>
 
   <section class="card">
-    <span class="new">Ubuntu 版本 · 启动兼容修复</span>
+    <span class="new">Ubuntu 版本 · 高分屏字体已适配</span>
     <h2>桌面版来了</h2>
     <p>把手机上那套文件夹整理方式搬到桌面：拖动文件夹排序、把一个文件夹拖到另一个文件夹上叠成子文件夹、视频跨文件夹移动、自建文件夹与收藏。视频交给系统默认播放器播放，缩略图与时长由 ffmpeg 生成。</p>
-    <p style="margin-top:10px">1.14.0-2 修复部分机器安装后无法启动：字节码改为兼容 Java 8，启动器自动寻找可用 Java，缺库或缺显示环境时弹窗说明并写入日志。</p>
+    <p style="margin-top:10px">1.14.0-3 起界面会跟随系统缩放比例自动放大，高分屏上不再出现字太小；也可以点右上角「A±」手动选择 100%–200%。</p>
+    <p style="margin-top:10px">1.14.0-2 修复部分机器安装后无法启动：字节码兼容 Java 8，启动器自动寻找可用 Java，缺库或缺显示环境时弹窗说明并写入日志。</p>
     <div class="grid">
       <div class="item"><b>文件夹叠放</b><span>拖到另一行中间即成为子文件夹</span></div>
       <div class="item"><b>跨文件夹移动</b><span>右键视频即可移动或恢复</span></div>
       <div class="item"><b>自建文件夹</b><span>不移动真实文件，只做归类</span></div>
       <div class="item"><b>收藏与记录</b><span>自动记录最近播放</span></div>
     </div>
-    <a class="download" href="./qingying_1.14.0-2_all.deb" download>下载 .deb 安装包</a>
+    <a class="download" href="./qingying_1.14.0-3_all.deb" download>下载 .deb 安装包</a>
     <a class="secondary" href="./qingying.jar" download>下载 jar（免安装，需 Java 8+）</a>
-    <div class="meta">Ubuntu 20.04 / 22.04 / 24.04 · 约 62 KB · 需要 Java 8 及以上</div>
+    <div class="meta">Ubuntu 20.04 / 22.04 / 24.04 · 约 67 KB · 需要 Java 8 及以上</div>
   </section>
 
   <section class="card">
-    <h2>界面预览</h2>
+    <h2>界面预览（150% 缩放）</h2>
     <div class="shots">
       <img src="./shot-home.jpg" alt="轻影桌面版文件夹列表">
       <img src="./shot-detail.jpg" alt="轻影桌面版文件夹详情">
@@ -65,11 +66,11 @@
   <section class="card">
     <h2>安装（deb）</h2>
     <ol>
-      <li>下载 <code>qingying_1.14.0_all.deb</code>。</li>
+      <li>下载 <code>qingying_1.14.0-3_all.deb</code>。</li>
       <li>以下载到的文件名执行下面的命令（会自动补齐 Java 与图形库依赖）。</li>
       <li>安装完成后在应用菜单搜索「轻影」，或终端执行 <code>qingying</code>。</li>
     </ol>
-    <pre>sudo apt install ./qingying_1.14.0-2_all.deb</pre>
+    <pre>sudo apt install ./qingying_1.14.0-3_all.deb</pre>
     <p style="margin-top:14px">建议同时装 ffmpeg 以显示缩略图和时长；如果系统没有默认视频播放器，再装 mpv 或 vlc：</p>
     <pre>sudo apt install ffmpeg mpv</pre>
   </section>
@@ -78,6 +79,17 @@
     <h2>免安装运行（jar）</h2>
     <pre>java -jar qingying.jar</pre>
     <p style="margin-top:10px">需要系统已安装 Java 8 及以上：<code>sudo apt install default-jre</code>。</p>
+  </section>
+
+  <section class="card">
+    <h2>字体太小 / 高分屏适配</h2>
+    <p>轻影会读取系统缩放设置（Xft.dpi、GDK_SCALE、GNOME 文字缩放、KDE ScaleFactor），自动把字体、行高、卡片和按钮一起放大，不会出现「字大了但行挤在一起」。</p>
+    <ol>
+      <li>启动后若仍觉得小或大，点右上角 <code>A±</code>。</li>
+      <li>选择 100% / 125% / 150% / 175% / 200%，界面立即按新比例重建。</li>
+      <li>下一次启动沿用你的选择；选「跟随系统」则恢复自动检测。</li>
+    </ol>
+    <p style="margin-top:10px">窗口尺寸也会按比例放大，并自动限制在屏幕可用范围内，200% 下不会超出屏幕。</p>
   </section>
 
   <section class="card">
@@ -102,7 +114,7 @@
   </section>
 
   <section class="card note">所有整理操作只在轻影内生效，不会移动、重命名或删除你磁盘上的真实视频文件。配置保存在 ~/.config/qingying，缩略图缓存在 ~/.cache/qingying，卸载后如需彻底清理可手动删除这两个目录。</section>
-  <footer>轻影 v1.14.0-2 · Ubuntu 桌面版</footer>
+  <footer>轻影 v1.14.0-3 · Ubuntu 桌面版</footer>
 </main>
 </body>
 </html>
