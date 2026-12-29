@@ -1,0 +1,18 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        maven(url = "https://maven.aliyun.com/repository/central")
+        mavenCentral()
+    }
+}
+
+rootProject.name = "shixu"
+include(":app")
