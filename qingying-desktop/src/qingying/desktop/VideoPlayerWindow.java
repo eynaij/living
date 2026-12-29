@@ -76,15 +76,18 @@ final class VideoPlayerWindow extends JFrame {
     private final JButton plusButton = controlButton("+ 10 秒");
     private final JButton frameBackButton = controlButton("逐帧 ‹");
     private final JButton frameNextButton = controlButton("逐帧 ›");
-    private final JButton speedButton = controlButton("1.0×");
+    private final JButton speedButton = controlButton("1×");
+    private final JButton speedDownButton = controlButton("减速");
+    private final JButton speedUpButton = controlButton("加速");
     private final JButton captureButton = controlButton("截屏");
     private final JButton favoriteButton = controlButton("收藏");
     private final JButton prevButton = controlButton("‹ 上一集");
     private final JButton nextButton = controlButton("下一集 ›");
     private final JSlider volume = new JSlider(0, 100, 100);
 
-    /** 倍速档位，与手机版一致。 */
-    private static final double[] SPEEDS = {0.5, 0.75, 1.0, 1.25, 1.5, 2.0};
+    /** 倍速档位，最高 5 倍。 */
+    private static final double[] SPEEDS =
+            {0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0};
 
     private final List<Path> playlist;
     private final int index;
@@ -266,12 +269,16 @@ final class VideoPlayerWindow extends JFrame {
         frameBackButton.addActionListener(e -> send("frameback"));
         frameNextButton.addActionListener(e -> send("framestep"));
         speedButton.addActionListener(e -> cycleSpeed());
+        speedDownButton.addActionListener(e -> speedDown());
+        speedUpButton.addActionListener(e -> speedUp());
         left.add(playButton);
         left.add(minusButton);
         left.add(plusButton);
         left.add(frameBackButton);
         left.add(frameNextButton);
+        left.add(speedDownButton);
         left.add(speedButton);
+        left.add(speedUpButton);
 
         timeLabel.setFont(Theme.font(12, false));
         timeLabel.setForeground(SUB);

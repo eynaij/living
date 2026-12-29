@@ -385,7 +385,7 @@ final class Store {
     double playerSpeed() {
         try {
             double value = Double.parseDouble(props.getProperty("player.speed", "1"));
-            return value >= 0.25 && value <= 4 ? value : 1;
+            return value >= 0.25 && value <= 5 ? value : 1;
         } catch (NumberFormatException e) {
             return 1;
         }
