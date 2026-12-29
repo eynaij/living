@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="5.0dip" android:paddingBottom="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_card" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <FrameLayout android:background="@drawable/bg_thumb" android:layout_width="104.0dip" android:layout_height="64.0dip" android:clipToOutline="true">
+            <ImageView android:id="@id/thumb" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_video" android:scaleType="centerCrop" android:contentDescription="缩略图" />
+            <TextView android:textSize="10.0sp" android:textColor="#ffffffff" android:layout_gravity="end|bottom|center" android:id="@id/duration" android:background="#b3000000" android:paddingTop="1.0dip" android:paddingBottom="1.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip" android:paddingStart="5.0dip" android:paddingEnd="5.0dip" />
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="@color/text" android:ellipsize="end" android:id="@id/name" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="2" />
+            <TextView android:textSize="11.0sp" android:textColor="@color/sub" android:id="@id/meta" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" />
+        </LinearLayout>
+        <TextView android:textSize="20.0sp" android:textColor="@color/sub" android:gravity="center" android:id="@id/star" android:layout_width="40.0dip" android:layout_height="48.0dip" android:text="☆" />
+    </LinearLayout>
+</LinearLayout>
