@@ -67,60 +67,88 @@ final class Store {
             }
         } catch (IOException ignored) {
         }
-        if (props.isEmpty()) {
-            seedRoots();
-        }
-        ensureHomeRoots();
+        syncRoots();
     }
 
-    /**
-     * 每次启动增量补齐主目录下的可见文件夹。
-     * 旧版本只登记了桌面、下载等少数目录，升级后用于把文档、图片等一并纳入；
-     * 用户主动移出的目录记在 roots.removed 里，不再被加回来。
-     */
-    private void ensureHomeRoots() {
+    /** 固定只扫描桌面、下载、文档、视频、图片这五类目录（中文系统自动识别 ~/文档 等本地化目录名）。 */
+    private void syncRoots() {
         String home = System.getProperty("user.home", ".");
-        Path homePath = Paths.get(home);
+        List<String> wanted = scanTargets(Paths.get(home));
         List<String> roots = list("roots");
         List<String> removed = list("roots.removed");
+        List<String> auto = list("roots.auto");
         boolean changed = false;
-        try (java.nio.file.DirectoryStream<Path> stream = Files.newDirectoryStream(homePath)) {
-            for (Path child : stream) {
-                String name = child.getFileName() == null ? "" : child.getFileName().toString();
-                if (name.isEmpty() || name.startsWith(".")) continue;
-                if (!Files.isDirectory(child)) continue;
-                String value = child.toAbsolutePath().toString();
-                if (roots.contains(value) || removed.contains(value)) continue;
-                roots.add(value);
-                changed = true;
+        if (auto.isEmpty()) {
+            // 从旧版本升级：以前没有记录自动目录，把主目录下不在白名单里的文件夹去掉
+            String homeValue = Paths.get(home).toAbsolutePath().toString();
+            for (int i = roots.size() - 1; i >= 0; i--) {
+                Path parent = Paths.get(roots.get(i)).getParent();
+                if (parent != null && parent.toString().equals(homeValue) && !wanted.contains(roots.get(i))) {
+                    roots.remove(i);
+                    changed = true;
+                }
             }
-        } catch (IOException ignored) {
         }
-        if (changed) {
+        // 旧版本自动登记过、现已不在白名单的目录去掉；用户手动「＋ 目录」添加的路径不受影响
+        for (String previous : auto) {
+            if (wanted.contains(previous)) continue;
+            if (roots.remove(previous)) changed = true;
+        }
+        for (String dir : wanted) {
+            if (removed.contains(dir) || roots.contains(dir)) continue;
+            roots.add(dir);
+            changed = true;
+        }
+        if (changed || !auto.equals(wanted)) {
             Collections.sort(roots);
             setList("roots", roots);
+            setList("roots.auto", wanted);
             save();
         }
     }
 
-    /** 首次运行把主目录下所有可见文件夹加入扫描范围（文档、下载、图片等一并包含）。 */
-    private void seedRoots() {
-        String home = System.getProperty("user.home", ".");
-        Path homePath = Paths.get(home);
-        List<String> roots = new ArrayList<>();
-        try (java.nio.file.DirectoryStream<Path> stream = Files.newDirectoryStream(homePath)) {
-            for (Path child : stream) {
-                String name = child.getFileName() == null ? "" : child.getFileName().toString();
-                if (name.isEmpty() || name.startsWith(".")) continue;
-                if (!Files.isDirectory(child)) continue;
-                roots.add(child.toAbsolutePath().toString());
+    /** 候选目录：优先读 XDG 配置（中文系统是 ~/文档、~/下载 等），再补英文默认目录名。 */
+    private static List<String> scanTargets(Path home) {
+        List<String> names = new ArrayList<>();
+        for (String key : new String[]{"XDG_DESKTOP_DIR", "XDG_DOWNLOAD_DIR", "XDG_DOCUMENTS_DIR",
+                "XDG_VIDEOS_DIR", "XDG_PICTURES_DIR"}) {
+            String value = xdgDir(home, key);
+            if (value != null && !value.isEmpty()) names.add(value);
+        }
+        for (String name : new String[]{"Desktop", "Downloads", "Documents", "Videos", "Pictures"}) {
+            names.add(home.resolve(name).toString());
+        }
+        List<String> result = new ArrayList<>();
+        for (String name : names) {
+            Path path = Paths.get(name);
+            if (!Files.isDirectory(path)) continue;
+            String value = path.toAbsolutePath().toString();
+            if (!result.contains(value)) result.add(value);
+        }
+        return result;
+    }
+
+    private static String xdgDir(Path home, String key) {
+        Path config = home.resolve(".config").resolve("user-dirs.dirs");
+        if (!Files.isReadable(config)) return null;
+        try (java.io.BufferedReader reader = Files.newBufferedReader(config, StandardCharsets.UTF_8)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                int eq = line.indexOf('=');
+                if (eq < 0 || !line.substring(0, eq).trim().equals(key)) continue;
+                String value = line.substring(eq + 1).trim();
+                if (value.length() >= 2 && value.startsWith("\"") && value.endsWith("\"")) {
+                    value = value.substring(1, value.length() - 1);
+                }
+                // user-dirs.dirs 里用 $HOME 或 ~ 表示主目录
+                value = value.replace("$HOME", home.toString());
+                if (value.startsWith("~/")) value = home + value.substring(1);
+                return value;
             }
         } catch (IOException ignored) {
         }
-        Collections.sort(roots);
-        if (roots.isEmpty()) roots.add(home);
-        setList("roots", roots);
-        save();
+        return null;
     }
 
     // ---- 扫描根目录 ----

@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-VERSION=1.14.0-10
+VERSION=1.14.0-11
 JAVAC=${JAVAC:-javac}
 JAR=${JAR:-jar}
 JAVA=${JAVA:-java}
@@ -150,8 +150,9 @@ cat > "$APP/usr/share/doc/qingying/README" <<'README'
       在应用列表里右键「轻影」→ 添加到收藏夹，即可固定到 Ubuntu 左侧 dock。
 
 扫描范围：
-  首次启动会把主目录下所有可见文件夹（Documents、Downloads、图片、视频等）
-  加入扫描范围，只显示含视频的文件夹；其他位置点右上角「＋ 目录」添加。
+  只扫描 ~/Desktop、~/Downloads、~/Documents、~/Videos、~/Pictures
+  （中文系统自动识别 ~/桌面、~/下载、~/文档、~/视频、~/图片），
+  显示其中含视频的文件夹；其他位置点右上角「＋ 目录」添加。
 
 界面缩放：
   默认按系统缩放比例自动放大界面（读取 Xft.dpi、GDK_SCALE、
