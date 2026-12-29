@@ -210,7 +210,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         videoUri = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, currentId);
 
         // 恢复上次的播放倍速与锁定状态
-        prefs = getSharedPreferences("qingying_prefs", MODE_PRIVATE);
+        prefs = getSharedPreferences(Space.of(this, "qingying_prefs"), MODE_PRIVATE);
         speed = prefs.getFloat("speed", 1f);
         speedLocked = prefs.getBoolean("speedLocked", false);
 

@@ -64,6 +64,12 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // 未登录先进入邮箱登录页，账号决定读取哪一套收藏、进度与文件夹设置
+        if (!AccountStore.isLoggedIn(this)) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_main);
         // 浅色主题下导航栏按钮用深色
         if (Build.VERSION.SDK_INT >= 26) {
@@ -88,6 +94,17 @@ public class MainActivity extends Activity {
 
         grantBtn.setOnClickListener(v -> requestPermission());
         findViewById(R.id.newFolderBtn).setOnClickListener(v -> showNewFolderDialog());
+
+        TextView accountBtn = findViewById(R.id.accountBtn);
+        String email = AccountStore.currentEmail(this);
+        String name = AccountStore.nickname(email);
+        if (!name.isEmpty()) {
+            accountBtn.setText(new String(Character.toChars(name.codePointAt(0))).toUpperCase());
+            ((TextView) findViewById(R.id.subTitle)).setText("本地视频 · " + name);
+        } else {
+            accountBtn.setText("?");
+        }
+        accountBtn.setOnClickListener(v -> showAccountPanel());
 
         list.setOnItemLongClickListener((parent, view, position, id) -> {
             Folder folder = folders.get(position);
@@ -132,6 +149,36 @@ public class MainActivity extends Activity {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    /** 账号面板：显示当前邮箱，可切换账号或退出登录。 */
+    private void showAccountPanel() {
+        final String email = AccountStore.currentEmail(this);
+        if (email == null) return;
+        new AlertDialog.Builder(this)
+                .setTitle(email)
+                .setMessage("收藏、观看进度、文件夹重命名与排序都按账号分别保存，仅存在本机。")
+                .setPositiveButton("切换账号", (dialog, which) -> leaveAccount())
+                .setNeutralButton("退出登录", (dialog, which) -> confirmLogout())
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void confirmLogout() {
+        new AlertDialog.Builder(this)
+                .setTitle("退出登录")
+                .setMessage("退出后本账号的记录仍保留在本机，下次用同一邮箱登录即可恢复。")
+                .setPositiveButton("退出", (dialog, which) -> leaveAccount())
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void leaveAccount() {
+        AccountStore.logout(this);
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     private boolean isFixed(Folder folder) {

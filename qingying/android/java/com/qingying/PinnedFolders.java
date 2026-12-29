@@ -15,7 +15,7 @@ final class PinnedFolders {
     private PinnedFolders() { }
 
     static Set<String> get(Context context) {
-        return new HashSet<>(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return new HashSet<>(context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .getStringSet(KEY_IDS, Collections.emptySet()));
     }
 
@@ -34,7 +34,7 @@ final class PinnedFolders {
             set.add(bucketId);
             added = true;
         }
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .edit().putStringSet(KEY_IDS, set).apply();
         return added;
     }

@@ -30,7 +30,7 @@ final class CustomFolders {
 
     static synchronized List<CustomFolder> list(Context context) {
         List<CustomFolder> result = new ArrayList<>();
-        String raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        String raw = context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .getString(KEY_DATA, "");
         if (raw == null || raw.isEmpty()) return result;
         try {
@@ -70,7 +70,7 @@ final class CustomFolders {
             }
         } catch (Exception ignored) {
         }
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .edit().putString(KEY_DATA, array.toString()).apply();
     }
 

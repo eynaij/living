@@ -41,6 +41,18 @@
                 android:layout_weight="1" />
 
             <TextView
+                android:id="@+id/accountBtn"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_account"
+                android:gravity="center"
+                android:text="Z"
+                android:textColor="@color/accent2"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
                 android:id="@+id/newFolderBtn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

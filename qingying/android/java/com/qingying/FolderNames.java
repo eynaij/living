@@ -12,13 +12,13 @@ final class FolderNames {
 
     static String get(Context context, String bucketId) {
         if (bucketId == null) return "";
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .getString(bucketId, "");
     }
 
     static void set(Context context, String bucketId, String name) {
         if (bucketId == null) return;
-        SharedPreferences.Editor editor = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit();
+        SharedPreferences.Editor editor = context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE).edit();
         if (name == null || name.trim().isEmpty()) {
             editor.remove(bucketId);
         } else {

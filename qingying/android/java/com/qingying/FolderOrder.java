@@ -18,7 +18,7 @@ final class FolderOrder {
 
     static List<String> get(Context context) {
         List<String> result = new ArrayList<>();
-        String raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        String raw = context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .getString(KEY_IDS, "");
         if (raw == null || raw.isEmpty()) return result;
         try {
@@ -37,7 +37,7 @@ final class FolderOrder {
         for (String id : ids) {
             if (id != null && !id.isEmpty()) array.put(id);
         }
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .edit().putString(KEY_IDS, array.toString()).apply();
     }
 

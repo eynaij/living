@@ -27,7 +27,7 @@ final class PlayHistoryStore {
             item.put("at", System.currentTimeMillis());
             root.put(String.valueOf(id), item);
             trim(root);
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                     .edit().putString(KEY_JSON, root.toString()).apply();
         } catch (Exception ignored) {
         }
@@ -68,7 +68,7 @@ final class PlayHistoryStore {
 
     private static JSONObject read(Context context) {
         try {
-            String json = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            String json = context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                     .getString(KEY_JSON, "{}");
             return new JSONObject(json);
         } catch (Exception e) {

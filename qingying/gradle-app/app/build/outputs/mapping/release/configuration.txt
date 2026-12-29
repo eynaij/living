@@ -1,4 +1,5 @@
 # The proguard configuration file for the following section is /workspace/qingying/gradle-app/app/build/intermediates/aapt_proguard_file/release/processReleaseResources/aapt_rules.txt
+-keep class com.qingying.LoginActivity { <init>(); }
 -keep class com.qingying.MainActivity { <init>(); }
 -keep class com.qingying.PlayerActivity { <init>(); }
 -keep class com.qingying.VideoListActivity { <init>(); }

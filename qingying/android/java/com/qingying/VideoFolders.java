@@ -28,7 +28,7 @@ final class VideoFolders {
     private VideoFolders() { }
 
     private static synchronized JSONObject read(Context context) {
-        String raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        String raw = context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .getString(KEY_MOVES, "");
         if (raw == null || raw.isEmpty()) return new JSONObject();
         try {
@@ -39,7 +39,7 @@ final class VideoFolders {
     }
 
     private static synchronized void write(Context context, JSONObject object) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .edit().putString(KEY_MOVES, object.toString()).apply();
     }
 

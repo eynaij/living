@@ -19,7 +19,7 @@ final class FolderParents {
 
     static synchronized Map<String, String> map(Context context) {
         Map<String, String> result = new HashMap<>();
-        String raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        String raw = context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .getString(KEY, "");
         if (raw == null || raw.isEmpty()) return result;
         try {
@@ -80,7 +80,7 @@ final class FolderParents {
             for (Map.Entry<String, String> e : parents.entrySet()) o.put(e.getKey(), e.getValue());
         } catch (Exception ignored) {
         }
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        context.getSharedPreferences(Space.of(context, PREFS), Context.MODE_PRIVATE)
                 .edit().putString(KEY, o.toString()).apply();
     }
 }
