@@ -30,6 +30,7 @@ id badge
 id brightnessPanel
 id brightnessProgress
 id captureBtn
+id card
 id controls
 id count
 id duration

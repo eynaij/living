@@ -1,6 +1,7 @@
 package com.qingying;
 
 import android.Manifest;
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
@@ -9,6 +10,7 @@ import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Canvas;
 import android.graphics.Point;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -57,6 +59,7 @@ public class MainActivity extends Activity {
     private int dropPos = -1;
     private int dragRowHeight = 0;
     private int hoverInto = -1;
+    private GradientDrawable hoverBg;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -235,6 +238,7 @@ public class MainActivity extends Activity {
         return dragRowHeight > 0 ? dragRowHeight : dp(72);
     }
 
+    /** 夹起时手指移动：中部悬停＝准备移入，行间移动＝准备排序。 */
     private void handleDragLocation(int x, int y) {
         // 拖到列表上下边缘时自动滚动
         int threshold = dp(80);
@@ -244,20 +248,36 @@ public class MainActivity extends Activity {
             list.scrollListBy(dp(14));
         }
 
+        int hover = insertTargetAt(y);
+        if (hover != hoverInto) {
+            resetHoverScale();
+            hoverInto = hover;
+            if (hoverInto >= 0) {
+                // 准备移入：取消排序预览，把让位的行平滑移回原位
+                dropPos = dragFrom;
+                animateVisibleRows();
+                highlightHoverRow(hoverInto);
+                View row = rowAt(hoverInto);
+                if (row != null) row.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+            }
+        }
+
+        if (hoverInto >= 0) {
+            return;
+        }
+
         int slot = targetSlotAt(y);
         if (slot != dropPos) {
             dropPos = slot;
             if (dropPos != dragFrom) dragMoved = true;
             animateVisibleRows();
         }
+    }
 
-        // 手指停在某个文件夹行的中部区域 → 松手时移入该文件夹（高亮提示）
-        int hover = insertTargetAt(y);
-        if (hover != hoverInto) {
-            resetHoverScale();
-            hoverInto = hover;
-            if (hoverInto >= 0) highlightHoverRow(hoverInto);
-        }
+    private View rowAt(int position) {
+        int index = position - list.getFirstVisiblePosition();
+        if (index < 0 || index >= list.getChildCount()) return null;
+        return list.getChildAt(index);
     }
 
     /** 返回适合“移入”的文件夹位置（手指落在该行高度 30%–70% 的中部区域），否则 -1。 */
@@ -275,28 +295,55 @@ public class MainActivity extends Activity {
         return -1;
     }
 
+    /** 悬停目标：描边淡入 + 轻微放大，明确提示“松手会移入这里”。 */
     private void highlightHoverRow(int pos) {
-        int first = list.getFirstVisiblePosition();
-        int index = pos - first;
-        if (index < 0 || index >= list.getChildCount()) return;
-        View row = list.getChildAt(index);
+        View row = rowAt(pos);
         if (row == null) return;
+        final View card = row.findViewById(R.id.card);
+        if (card == null) return;
+        if (hoverBg == null) {
+            hoverBg = new GradientDrawable();
+            hoverBg.setCornerRadius(dp(16));
+            hoverBg.setColor(0x2614B8A6);
+            hoverBg.setStroke(Math.max(2, dp(2)), 0xFF14B8A6);
+        }
+        hoverBg.setAlpha(0);
+        card.setForeground(hoverBg);
         row.animate()
-                .scaleX(1.05f)
-                .scaleY(1.05f)
-                .setDuration(130)
+                .scaleX(1.02f)
+                .scaleY(1.02f)
+                .setDuration(140)
                 .setInterpolator(new DecelerateInterpolator())
                 .start();
+        ValueAnimator animator = ValueAnimator.ofInt(0, 255);
+        animator.setDuration(150);
+        animator.setInterpolator(new DecelerateInterpolator());
+        animator.addUpdateListener(a -> {
+            hoverBg.setAlpha((Integer) a.getAnimatedValue());
+            card.invalidate();
+        });
+        animator.start();
     }
 
     private void resetHoverScale() {
         if (hoverInto < 0) return;
-        int first = list.getFirstVisiblePosition();
-        int index = hoverInto - first;
-        if (index >= 0 && index < list.getChildCount()) {
-            View row = list.getChildAt(index);
-            if (row != null) {
-                row.animate().scaleX(1f).scaleY(1f).setDuration(130).start();
+        View row = rowAt(hoverInto);
+        if (row != null) {
+            final View card = row.findViewById(R.id.card);
+            row.animate()
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(120)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+            if (card != null && hoverBg != null) {
+                ValueAnimator animator = ValueAnimator.ofInt(hoverBg.getAlpha(), 0);
+                animator.setDuration(110);
+                animator.addUpdateListener(a -> {
+                    hoverBg.setAlpha((Integer) a.getAnimatedValue());
+                    card.invalidate();
+                });
+                animator.start();
             }
         }
         hoverInto = -1;
@@ -343,6 +390,27 @@ public class MainActivity extends Activity {
                 if (parentName.isEmpty()) parentName = parent.name;
                 Toast.makeText(this, "已把「" + child.name + "」移入「" + parentName + "」",
                         Toast.LENGTH_SHORT).show();
+
+                // 被移入的行：向右淡出，再从列表消失
+                final View leaving = rowAt(dragFrom);
+                if (leaving != null) {
+                    leaving.setVisibility(View.VISIBLE);
+                    leaving.setAlpha(1f);
+                    leaving.animate()
+                            .alpha(0f)
+                            .translationX(dp(30))
+                            .scaleX(0.94f)
+                            .scaleY(0.94f)
+                            .setDuration(170)
+                            .setInterpolator(new DecelerateInterpolator())
+                            .start();
+                }
+                dragFrom = -1;
+                dropPos = -1;
+                dragRowHeight = 0;
+                dragMoved = false;
+                list.postDelayed(this::loadFolders, 160);
+                return;
             }
             dragFrom = -1;
             dropPos = -1;
@@ -774,15 +842,23 @@ public class MainActivity extends Activity {
             }
 
             // 拖动期间回收复用的行也要带上正确的让位位移；被拖项保持占位隐藏
+            View cardView = view.findViewById(R.id.card);
             if (dragging) {
                 view.setTranslationY(targetOffset(position));
                 view.setVisibility(position == dragFrom ? View.INVISIBLE : View.VISIBLE);
+                if (cardView != null && position != hoverInto) {
+                    cardView.setForeground(null);
+                }
             } else {
                 view.setTranslationY(0);
+                view.setTranslationX(0);
                 view.setScaleX(1f);
                 view.setScaleY(1f);
                 view.setAlpha(1f);
                 view.setVisibility(View.VISIBLE);
+                if (cardView != null) {
+                    cardView.setForeground(null);
+                }
             }
             return view;
         }
