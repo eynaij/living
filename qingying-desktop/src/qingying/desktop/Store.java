@@ -381,6 +381,21 @@ final class Store {
         }
     }
 
+    /** 播放倍速，跨会话记住。 */
+    double playerSpeed() {
+        try {
+            double value = Double.parseDouble(props.getProperty("player.speed", "1"));
+            return value >= 0.25 && value <= 4 ? value : 1;
+        } catch (NumberFormatException e) {
+            return 1;
+        }
+    }
+
+    void setPlayerSpeed(double value) {
+        props.setProperty("player.speed", String.valueOf(value));
+        save();
+    }
+
     /** 界面缩放比例，0 表示跟随系统自动检测。 */
     double uiScale() {
         try {

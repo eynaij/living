@@ -110,7 +110,15 @@ final class VideoListPanel extends JPanel {
         if (item == null) return;
         java.nio.file.Path path = Paths.get(item.path);
         if (VideoPlayerWindow.available()) {
-            VideoPlayerWindow window = VideoPlayerWindow.play(path);
+            // 把当前列表一起传过去，播放器里可切上一集 / 下一集
+            List<java.nio.file.Path> playlist = new ArrayList<>();
+            int index = 0;
+            for (int i = 0; i < model.size(); i++) {
+                Library.VideoItem each = model.get(i);
+                playlist.add(Paths.get(each.path));
+                if (each.path.equals(item.path)) index = i;
+            }
+            VideoPlayerWindow window = VideoPlayerWindow.play(playlist, index);
             if (window != null) {
                 if (listener != null) listener.changed();
                 return;

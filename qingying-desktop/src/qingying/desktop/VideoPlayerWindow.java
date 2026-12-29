@@ -67,15 +67,31 @@ final class VideoPlayerWindow extends JFrame {
     private final Canvas canvas = new Canvas();
     private final JSlider progress = new JSlider(0, 1000, 0);
     private final JLabel timeLabel = new JLabel("00:00 / 00:00");
+    private final JLabel titleLabel = new JLabel();
+    private final JLabel hintLabel = new JLabel(" ");
     private final JButton playButton = controlButton("暂停");
     private final JButton backButton = controlButton("‹ 返回");
     private final JButton fullButton = controlButton("全屏");
     private final JButton minusButton = controlButton("− 10 秒");
     private final JButton plusButton = controlButton("+ 10 秒");
+    private final JButton frameBackButton = controlButton("逐帧 ‹");
+    private final JButton frameNextButton = controlButton("逐帧 ›");
+    private final JButton speedButton = controlButton("1.0×");
+    private final JButton captureButton = controlButton("截屏");
+    private final JButton favoriteButton = controlButton("收藏");
+    private final JButton prevButton = controlButton("‹ 上一集");
+    private final JButton nextButton = controlButton("下一集 ›");
     private final JSlider volume = new JSlider(0, 100, 100);
+
+    /** 倍速档位，与手机版一致。 */
+    private static final double[] SPEEDS = {0.5, 0.75, 1.0, 1.25, 1.5, 2.0};
+
+    private final List<Path> playlist;
+    private final int index;
 
     private Process process;
     private Timer pollTimer;
+    private Timer hintTimer;
     private double duration;
     private double position;
     private boolean paused;
@@ -83,17 +99,22 @@ final class VideoPlayerWindow extends JFrame {
     private boolean fullScreen;
     private Rectangle normalBounds;
     private boolean volumeSynced;
+    private boolean speedSynced;
     private boolean playerStarted;
     private double startAt;
+    private double speed = 1.0;
     private volatile boolean closing;
 
-    private VideoPlayerWindow(Path video, Path workDir) {
+    private VideoPlayerWindow(Path video, List<Path> playlist, int index, Path workDir) {
         super("轻影播放 · " + video.getFileName());
         this.video = video;
+        this.playlist = playlist;
+        this.index = index;
         this.workDir = workDir;
         this.cmdFile = workDir.resolve("cmd");
         this.statusFile = workDir.resolve("status");
         this.scriptFile = workDir.resolve("qyplay.lua");
+        this.speed = Store.get().playerSpeed();
 
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setBackground(DARK);
@@ -105,6 +126,11 @@ final class VideoPlayerWindow extends JFrame {
 
         canvas.setBackground(Color.BLACK);
         canvas.setPreferredSize(new Dimension(Ui.px(960), Ui.px(540)));
+        canvas.addMouseWheelListener(event -> {
+            int delta = event.getWheelRotation() < 0 ? 5 : -5;
+            volume.setValue(Math.max(0, Math.min(100, volume.getValue() + delta)));
+        });
+        root.add(buildTopBar(), BorderLayout.NORTH);
         root.add(canvas, BorderLayout.CENTER);
         root.add(buildControls(), BorderLayout.SOUTH);
 
@@ -135,13 +161,21 @@ final class VideoPlayerWindow extends JFrame {
 
     /** 打开内置播放器；重复调用会先关掉上一个。 */
     static VideoPlayerWindow play(final Path video) {
+        return play(java.util.Collections.singletonList(video), 0);
+    }
+
+    /** 按播放列表打开，支持上一集 / 下一集。 */
+    static VideoPlayerWindow play(final List<Path> playlist, final int index) {
+        if (playlist == null || playlist.isEmpty()) return null;
+        final int safeIndex = Math.max(0, Math.min(index, playlist.size() - 1));
         final VideoPlayerWindow previous = current;
         if (previous != null) previous.closePlayer();
         final Path workDir = playerDir();
         if (workDir == null) return null;
         final VideoPlayerWindow[] holder = new VideoPlayerWindow[1];
         Runnable task = () -> {
-            VideoPlayerWindow window = new VideoPlayerWindow(video, workDir);
+            VideoPlayerWindow window = new VideoPlayerWindow(
+                    playlist.get(safeIndex), playlist, safeIndex, workDir);
             current = window;
             holder[0] = window;
             window.setVisible(true);
@@ -222,14 +256,18 @@ final class VideoPlayerWindow extends JFrame {
 
         JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, Ui.px(8), 0));
         left.setOpaque(false);
-        backButton.addActionListener(e -> closePlayer());
         playButton.addActionListener(e -> send("pause"));
         minusButton.addActionListener(e -> send("seek -10"));
         plusButton.addActionListener(e -> send("seek 10"));
-        left.add(backButton);
+        frameBackButton.addActionListener(e -> send("frameback"));
+        frameNextButton.addActionListener(e -> send("framestep"));
+        speedButton.addActionListener(e -> cycleSpeed());
         left.add(playButton);
         left.add(minusButton);
         left.add(plusButton);
+        left.add(frameBackButton);
+        left.add(frameNextButton);
+        left.add(speedButton);
 
         timeLabel.setFont(Theme.font(12, false));
         timeLabel.setForeground(SUB);
@@ -247,15 +285,172 @@ final class VideoPlayerWindow extends JFrame {
         volume.addChangeListener(e -> {
             if (volumeSynced) send("volume " + volume.getValue());
         });
-        fullButton.addActionListener(e -> toggleFullScreen());
         right.add(volumeLabel);
         right.add(volume);
-        right.add(fullButton);
 
         row.add(left, BorderLayout.WEST);
         row.add(right, BorderLayout.EAST);
         bar.add(row, BorderLayout.CENTER);
         return bar;
+    }
+
+    /** 顶部条：返回、文件名、收藏、截屏、上一集 / 下一集、全屏。 */
+    private JPanel buildTopBar() {
+        JPanel bar = new JPanel(new BorderLayout());
+        bar.setBackground(BAR);
+        bar.setBorder(BorderFactory.createEmptyBorder(
+                Ui.px(8), Ui.px(16), Ui.px(8), Ui.px(16)));
+
+        JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, Ui.px(8), 0));
+        left.setOpaque(false);
+        backButton.addActionListener(e -> closePlayer());
+        titleLabel.setText(video.getFileName().toString());
+        titleLabel.setFont(Theme.font(13, true));
+        titleLabel.setForeground(TEXT);
+        hintLabel.setFont(Theme.font(11, false));
+        hintLabel.setForeground(Theme.ACCENT);
+        left.add(backButton);
+        left.add(titleLabel);
+        left.add(hintLabel);
+
+        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, Ui.px(8), 0));
+        right.setOpaque(false);
+        favoriteButton.addActionListener(e -> toggleFavorite());
+        captureButton.addActionListener(e -> captureFrame());
+        prevButton.addActionListener(e -> step(-1));
+        nextButton.addActionListener(e -> step(1));
+        fullButton.addActionListener(e -> toggleFullScreen());
+        right.add(favoriteButton);
+        right.add(captureButton);
+        right.add(prevButton);
+        right.add(nextButton);
+        right.add(fullButton);
+
+        updateFavorite();
+        updateNav();
+        updateSpeedLabel();
+
+        bar.add(left, BorderLayout.CENTER);
+        bar.add(right, BorderLayout.EAST);
+        return bar;
+    }
+
+    private void toggleFavorite() {
+        Store.get().toggleFavorite(video.toString());
+        updateFavorite();
+        hint(Store.get().isFavorite(video.toString()) ? "已加入收藏" : "已取消收藏");
+    }
+
+    private void updateFavorite() {
+        boolean favorite = Store.get().isFavorite(video.toString());
+        favoriteButton.setText(favorite ? "已收藏" : "收藏");
+    }
+
+    private void updateNav() {
+        prevButton.setEnabled(playlist != null && index > 0);
+        nextButton.setEnabled(playlist != null && index < playlist.size() - 1);
+        prevButton.setForeground(prevButton.isEnabled() ? TEXT : SUB);
+        nextButton.setForeground(nextButton.isEnabled() ? TEXT : SUB);
+    }
+
+    /** 切换到播放列表里的上一条 / 下一条。 */
+    private void step(int delta) {
+        if (playlist == null) return;
+        int target = index + delta;
+        if (target < 0 || target >= playlist.size()) return;
+        double resumeSpeed = speed;
+        closePlayer();
+        Store.get().setPlayerSpeed(resumeSpeed);
+        VideoPlayerWindow.play(playlist, target);
+    }
+
+    private void cycleSpeed() {
+        int next = 0;
+        for (int i = 0; i < SPEEDS.length; i++) {
+            if (Math.abs(SPEEDS[i] - speed) < 0.01) {
+                next = (i + 1) % SPEEDS.length;
+                break;
+            }
+        }
+        setSpeed(SPEEDS[next]);
+    }
+
+    private void speedUp() {
+        for (double value : SPEEDS) {
+            if (value > speed + 0.01) {
+                setSpeed(value);
+                return;
+            }
+        }
+    }
+
+    private void speedDown() {
+        for (int i = SPEEDS.length - 1; i >= 0; i--) {
+            if (SPEEDS[i] < speed - 0.01) {
+                setSpeed(SPEEDS[i]);
+                return;
+            }
+        }
+    }
+
+    private void setSpeed(double value) {
+        speed = value;
+        Store.get().setPlayerSpeed(value);
+        send("speed " + String.format(java.util.Locale.US, "%.2f", value));
+        updateSpeedLabel();
+        hint("倍速 " + labelOf(value));
+    }
+
+    private void updateSpeedLabel() {
+        speedButton.setText(labelOf(speed));
+    }
+
+    private static String labelOf(double value) {
+        return String.format(java.util.Locale.US, "%.2f", value).replaceAll("0+$", "")
+                .replaceAll("\\.$", "") + "×";
+    }
+
+    /** 截取当前画面到 ~/图片/轻影截图。 */
+    private void captureFrame() {
+        Path dir = pictureDir();
+        if (dir == null) {
+            hint("找不到图片目录");
+            return;
+        }
+        String base = video.getFileName().toString();
+        int dot = base.lastIndexOf('.');
+        if (dot > 0) base = base.substring(0, dot);
+        String name = base + "-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss")
+                .format(new java.util.Date()) + ".png";
+        Path target = dir.resolve(name);
+        try {
+            Files.createDirectories(dir);
+        } catch (IOException e) {
+            hint("无法创建截图目录");
+            return;
+        }
+        send("screenshot " + target.toString());
+        hint("已截屏：" + name);
+    }
+
+    private static Path pictureDir() {
+        String home = System.getProperty("user.home", ".");
+        String[][] candidates = {{"图片", "轻影截图"}, {"Pictures", "qingying"}};
+        for (String[] pair : candidates) {
+            Path dir = Paths.get(home, pair[0], pair[1]);
+            if (Files.isDirectory(dir.getParent()) || "图片".equals(pair[0])) {
+                return dir;
+            }
+        }
+        return Paths.get(home, "轻影截图");
+    }
+
+    private void hint(String message) {
+        hintLabel.setText(message);
+        if (hintTimer != null) hintTimer.stop();
+        hintTimer = new Timer(2400, e -> hintLabel.setText(" "));
+        hintTimer.setRepeats(false);
+        hintTimer.start();
     }
 
     private static JButton controlButton(String text) {
@@ -287,7 +482,12 @@ final class VideoPlayerWindow extends JFrame {
         bind(KeyEvent.VK_SPACE, 0, e -> send("pause"));
         bind(KeyEvent.VK_LEFT, 0, e -> send("seek -5"));
         bind(KeyEvent.VK_RIGHT, 0, e -> send("seek 5"));
+        bind(KeyEvent.VK_LEFT, java.awt.event.InputEvent.SHIFT_DOWN_MASK, e -> send("frameback"));
+        bind(KeyEvent.VK_RIGHT, java.awt.event.InputEvent.SHIFT_DOWN_MASK, e -> send("framestep"));
         bind(KeyEvent.VK_F, 0, e -> toggleFullScreen());
+        bind(KeyEvent.VK_S, 0, e -> captureFrame());
+        bind(KeyEvent.VK_OPEN_BRACKET, 0, e -> speedDown());
+        bind(KeyEvent.VK_CLOSE_BRACKET, 0, e -> speedUp());
         bind(KeyEvent.VK_ESCAPE, 0, e -> {
             if (fullScreen) toggleFullScreen();
             else closePlayer();
@@ -352,6 +552,7 @@ final class VideoPlayerWindow extends JFrame {
         command.add("--really-quiet");
         command.add("--no-border");
         command.add("--keep-open=no");
+        command.add("--speed=" + String.format(java.util.Locale.US, "%.2f", speed));
         command.add("--script=" + scriptFile);
         if (startAt > 0.5) {
             command.add("--start=" + String.format(java.util.Locale.US, "%.2f", startAt));
@@ -420,6 +621,14 @@ final class VideoPlayerWindow extends JFrame {
                 + "            mp.commandv(\"seek\", arg, \"absolute\")\n"
                 + "        elseif name == \"volume\" then\n"
                 + "            mp.set_property_number(\"volume\", tonumber(arg) or 100)\n"
+                + "        elseif name == \"speed\" then\n"
+                + "            mp.set_property_number(\"speed\", tonumber(arg) or 1)\n"
+                + "        elseif name == \"framestep\" then\n"
+                + "            mp.commandv(\"frame-step\")\n"
+                + "        elseif name == \"frameback\" then\n"
+                + "            mp.commandv(\"frame-back-step\")\n"
+                + "        elseif name == \"screenshot\" then\n"
+                + "            mp.commandv(\"screenshot-to-file\", arg, \"video\")\n"
                 + "        elseif name == \"quit\" then\n"
                 + "            mp.commandv(\"quit\")\n"
                 + "        end\n"
@@ -431,7 +640,8 @@ final class VideoPlayerWindow extends JFrame {
                 + "    local dur = mp.get_property_number(\"duration\") or 0\n"
                 + "    local paused = mp.get_property_bool(\"pause\") and 1 or 0\n"
                 + "    local vol = mp.get_property_number(\"volume\") or 100\n"
-                + "    local text = string.format(\"S %.2f %.2f %d %.1f\", pos, dur, paused, vol)\n"
+                + "    local spd = mp.get_property_number(\"speed\") or 1\n"
+                + "    local text = string.format(\"S %.2f %.2f %d %.1f %.2f\", pos, dur, paused, vol, spd)\n"
                 + "    if text == last then return end\n"
                 + "    last = text\n"
                 + "    local out = io.open(status_path, \"w\")\n"
@@ -461,6 +671,11 @@ final class VideoPlayerWindow extends JFrame {
                         double value = Double.parseDouble(parts[4]);
                         volume.setValue((int) Math.max(0, Math.min(100, value)));
                         volumeSynced = true;
+                    }
+                    if (parts.length >= 6 && !speedSynced) {
+                        speed = Double.parseDouble(parts[5]);
+                        speedSynced = true;
+                        updateSpeedLabel();
                     }
                     updateControls();
                 }
