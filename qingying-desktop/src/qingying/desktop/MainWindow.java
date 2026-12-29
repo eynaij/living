@@ -49,6 +49,8 @@ final class MainWindow extends JFrame {
     private final JLabel status = new JLabel(" ");
     private final JButton backButton = Theme.pill("‹ 返回", false);
     private final JButton newFolderButton = Theme.pill("＋ 新建", true);
+    /** 当前详情页所属文件夹，用于返回上一级。 */
+    private String currentFolderId;
 
     private final JPanel detailPage = new JPanel(new BorderLayout());
     private final JLabel detailTitle = new JLabel();
@@ -96,19 +98,25 @@ final class MainWindow extends JFrame {
             }
         });
 
-        getRootPane().registerKeyboardAction(e -> showHome(),
+        getRootPane().registerKeyboardAction(e -> goBack(),
                 KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
                 javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW);
 
-        // 鼠标侧键（后退键）与 ESC 一致：详情页回主页，主页不做事
+        // 鼠标侧键（后退键）逐级返回上一级
         BackKey.bind(this, this::goBack);
 
         showHome();
     }
 
-    /** 返回上一级：详情页回文件夹列表，已在列表页则不动。 */
+    /** 返回上一级：详情页逐级回父文件夹，已是顶层则回列表。 */
     private void goBack() {
-        if (backButton.isVisible()) showHome();
+        if (!backButton.isVisible()) return;
+        String parent = currentFolderId == null ? null : library.parentOf(currentFolderId);
+        if (parent != null) {
+            showFolder(parent);
+        } else {
+            showHome();
+        }
     }
 
     /** 按界面缩放设置窗口尺寸，并限制在屏幕可用区域内（高分屏下不会超出屏幕）。 */
@@ -248,6 +256,7 @@ final class MainWindow extends JFrame {
 
     // ---- 页面切换 ----
     private void showHome() {
+        currentFolderId = null;
         cards.show(content, "home");
         titleLabel.setText("轻影");
         backButton.setVisible(false);
@@ -273,6 +282,7 @@ final class MainWindow extends JFrame {
         }
         List<Library.Folder> children = library.childFolders(bucketId);
         videoPanel.setBucket(bucketId);
+        currentFolderId = bucketId;
 
         cards.show(content, "detail");
         backButton.setVisible(true);
@@ -298,6 +308,8 @@ final class MainWindow extends JFrame {
             label.setFont(Theme.font(11, false));
             label.setForeground(Theme.SUB);
             label.setBorder(BorderFactory.createEmptyBorder(0, Ui.px(2), Ui.px(6), 0));
+            label.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+            childBox.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
             column.add(label);
             column.add(childBox);
             childWrap.add(column, BorderLayout.CENTER);

@@ -265,17 +265,27 @@ final class Store {
 
     void setParent(String child, String parent) {
         props.setProperty("parent." + key(child), parent);
+        // 手动叠放后取消「强制顶层」，否则会与磁盘层级互相打架
+        props.remove("top." + key(child));
         save();
     }
 
     void clearParent(String child) {
         props.remove("parent." + key(child));
+        // 记下「显式移到顶层」，避免按磁盘层级又被自动放回父文件夹
+        props.setProperty("top." + key(child), "1");
         save();
+    }
+
+    /** 用户是否显式把这个文件夹移到了顶层。 */
+    boolean forcedTop(String id) {
+        return "1".equals(props.getProperty("top." + key(id)));
     }
 
     /** 删除文件夹时清掉它的层级、名称、排序与置顶，子文件夹自动回到顶层。 */
     void forgetFolder(String id) {
         props.remove("parent." + key(id));
+        props.remove("top." + key(id));
         props.remove("name." + key(id));
         props.remove("pin." + key(id));
         removeFromOrder(id);

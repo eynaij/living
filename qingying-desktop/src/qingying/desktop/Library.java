@@ -54,6 +54,10 @@ final class Library {
     private final Store store = Store.get();
     private Map<String, Folder> folders = new LinkedHashMap<>();
     private final Map<String, List<VideoItem>> videosByDir = new LinkedHashMap<>();
+    /** 磁盘上的目录父子关系：子目录 → 父目录（扫描时记录，用于还原层级）。 */
+    private final Map<String, String> dirParents = new LinkedHashMap<>();
+    /** 按磁盘层级推出的文件夹父子关系：folderId → 父 folderId。 */
+    private Map<String, String> autoParents = new LinkedHashMap<>();
     private int scannedFiles = 0;
 
     static synchronized Library get() {
@@ -78,6 +82,8 @@ final class Library {
     synchronized void refresh() {
         folders = new LinkedHashMap<>();
         videosByDir.clear();
+        dirParents.clear();
+        autoParents = new LinkedHashMap<>();
         scannedFiles = 0;
 
         List<String> roots = store.roots();
@@ -86,22 +92,36 @@ final class Library {
             if (Files.isDirectory(path)) walk(path, 0);
         }
 
-        Map<String, String> parents = store.parents();
-        // 真实文件夹：有直属视频，或被其它文件夹当作父级
+        Map<String, String> manualParents = store.parents();
+        // 需要显示的目录：含视频的目录，以及它到扫描根之间的所有上级目录（保证层级完整）
+        Set<String> keep = new LinkedHashSet<>();
         for (Map.Entry<String, List<VideoItem>> entry : videosByDir.entrySet()) {
-            String dir = entry.getKey();
-            if (entry.getValue().isEmpty() && !parents.containsValue(Store.FS_PREFIX + dir)) continue;
+            if (entry.getValue().isEmpty()) continue;
+            String cursor = entry.getKey();
+            while (cursor != null && keep.add(cursor)) {
+                cursor = dirParents.get(cursor);
+            }
+        }
+        // 用户手动叠放时把空目录也当作父级保留
+        for (Map.Entry<String, List<VideoItem>> entry : videosByDir.entrySet()) {
+            if (entry.getValue().isEmpty()
+                    && manualParents.containsValue(Store.FS_PREFIX + entry.getKey())) {
+                keep.add(entry.getKey());
+            }
+        }
+
+        for (String dir : keep) {
+            List<VideoItem> videos = videosByDir.get(dir);
+            if (videos == null) videos = new ArrayList<>();
             Folder folder = new Folder();
             folder.id = Store.FS_PREFIX + dir;
             folder.path = Paths.get(dir);
             folder.defaultName = folder.path.getFileName() == null
                     ? dir : folder.path.getFileName().toString();
             folder.name = store.displayName(folder.id, folder.defaultName);
-            folder.count = entry.getValue().size();
-            if (!entry.getValue().isEmpty()) {
-                folder.cover = entry.getValue().get(0).path;
-            }
-            for (VideoItem item : entry.getValue()) folder.bytes += item.size;
+            folder.count = videos.size();
+            if (!videos.isEmpty()) folder.cover = videos.get(0).path;
+            for (VideoItem item : videos) folder.bytes += item.size;
             folders.put(folder.id, folder);
         }
 
@@ -121,9 +141,22 @@ final class Library {
             folders.put(folder.id, folder);
         }
 
+        // 按磁盘层级还原父子关系：取最近的、同样会被显示的上级目录
+        for (String dir : keep) {
+            String cursor = dirParents.get(dir);
+            while (cursor != null) {
+                if (keep.contains(cursor)) {
+                    autoParents.put(Store.FS_PREFIX + dir, Store.FS_PREFIX + cursor);
+                    break;
+                }
+                cursor = dirParents.get(cursor);
+            }
+        }
+
         // 子文件夹数量
-        for (Map.Entry<String, String> entry : parents.entrySet()) {
-            Folder parent = folders.get(entry.getValue());
+        for (Folder folder : folders.values()) {
+            String parentId = parentOf(folder.id);
+            Folder parent = parentId == null ? null : folders.get(parentId);
             if (parent != null) parent.subfolders++;
         }
     }
@@ -131,14 +164,17 @@ final class Library {
     private void walk(Path dir, int depth) {
         if (depth > MAX_DEPTH || scannedFiles > MAX_FILES) return;
         String name = dir.getFileName() == null ? "" : dir.getFileName().toString();
-        if (name.startsWith(".") || name.equals("node_modules") || name.equals("lost+found")) return;
+        if (isSkipped(name)) return;
 
         List<VideoItem> videos = new ArrayList<>();
         List<Path> subdirs = new ArrayList<>();
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
             for (Path child : stream) {
+                String childName = child.getFileName() == null ? "" : child.getFileName().toString();
+                if (isSkipped(childName)) continue;
                 if (Files.isDirectory(child)) {
                     subdirs.add(child);
+                    dirParents.put(child.toString(), dir.toString());
                 } else if (isVideo(child)) {
                     VideoItem item = new VideoItem();
                     item.path = child.toString();
@@ -158,6 +194,33 @@ final class Library {
         videos.sort(Comparator.comparing((VideoItem item) -> item.name.toLowerCase(Locale.ROOT)));
         videosByDir.put(dir.toString(), videos);
         for (Path child : subdirs) walk(child, depth + 1);
+    }
+
+    /** 隐藏目录、各种 *.dir 缓存目录、依赖目录都不扫描。 */
+    private static boolean isSkipped(String name) {
+        if (name.isEmpty()) return true;
+        if (name.startsWith(".")) return true;
+        if (name.toLowerCase(Locale.ROOT).endsWith(".dir")) return true;
+        return name.equals("node_modules") || name.equals("lost+found");
+    }
+
+    /** 文件夹的实际父级：手动叠放优先，其次尊重「移出到顶层」，最后按磁盘层级。 */
+    synchronized String parentOf(String id) {
+        String manual = store.parentOf(id);
+        if (manual != null && !manual.isEmpty()) return manual;
+        if (store.forcedTop(id)) return null;
+        return autoParents.get(id);
+    }
+
+    /** 判断把 child 移入 parent 会不会成环（包含磁盘层级与手动层级）。 */
+    synchronized boolean wouldCycle(String child, String parent) {
+        String cursor = parent;
+        int guard = 0;
+        while (cursor != null && guard++ < 64) {
+            if (cursor.equals(child)) return true;
+            cursor = parentOf(cursor);
+        }
+        return false;
     }
 
     synchronized Map<String, Folder> folders() {
@@ -189,7 +252,6 @@ final class Library {
     /** 顶层文件夹：最近播放、收藏固定在最前，其余按拖动顺序、置顶优先。 */
     synchronized List<Folder> topFolders() {
         List<Folder> result = new ArrayList<>();
-        Map<String, String> parents = store.parents();
 
         Folder history = folder(Store.HISTORY);
         history.subfolders = 0;
@@ -202,17 +264,17 @@ final class Library {
         Set<String> added = new LinkedHashSet<>();
         for (String id : store.order()) {
             Folder folder = folders.get(id);
-            if (folder != null && !parents.containsKey(id) && added.add(id)) result.add(folder);
+            if (folder != null && parentOf(id) == null && added.add(id)) result.add(folder);
         }
         for (Map.Entry<String, Folder> entry : folders.entrySet()) {
             String id = entry.getKey();
-            if (store.pinned(id) && !parents.containsKey(id) && added.add(id)) {
+            if (store.pinned(id) && parentOf(id) == null && added.add(id)) {
                 result.add(entry.getValue());
             }
         }
         for (Map.Entry<String, Folder> entry : folders.entrySet()) {
             String id = entry.getKey();
-            if (!parents.containsKey(id) && added.add(id)) result.add(entry.getValue());
+            if (parentOf(id) == null && added.add(id)) result.add(entry.getValue());
         }
         return result;
     }
@@ -221,10 +283,9 @@ final class Library {
     synchronized List<Folder> childFolders(String parentId) {
         List<Folder> result = new ArrayList<>();
         List<String> order = store.order();
-        for (Map.Entry<String, String> entry : store.parents().entrySet()) {
-            if (!entry.getValue().equals(parentId)) continue;
-            Folder folder = folders.get(entry.getKey());
-            if (folder != null) result.add(folder);
+        for (Map.Entry<String, Folder> entry : folders.entrySet()) {
+            String parent = parentOf(entry.getKey());
+            if (parent != null && parent.equals(parentId)) result.add(entry.getValue());
         }
         result.sort(Comparator.comparingInt(folder -> {
             int index = order.indexOf(folder.id);

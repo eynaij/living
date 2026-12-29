@@ -164,7 +164,7 @@ final class FolderListPanel extends JPanel {
             });
             menu.add(pin);
 
-            if (store.parentOf(folder.id) != null) {
+            if (library.parentOf(folder.id) != null) {
                 JMenuItem up = new JMenuItem("移出到顶层");
                 up.addActionListener(e -> {
                     store.clearParent(folder.id);
@@ -276,7 +276,7 @@ final class FolderListPanel extends JPanel {
             if (!location.isInsert() && index >= 0 && index < model.size()) {
                 Library.Folder target = model.get(index);
                 if (target.id.equals(draggedId)) return false;
-                if (store.wouldCycle(target.id, draggedId)) {
+                if (library.wouldCycle(draggedId, target.id)) {
                     toast("不能把文件夹移入它自己或它的子文件夹");
                     return false;
                 }

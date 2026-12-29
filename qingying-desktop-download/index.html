@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>轻影 v1.14.0-11 · Ubuntu 桌面版下载</title>
+<title>轻影 v1.14.0-12 · Ubuntu 桌面版下载</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; min-height: 100vh; padding: 34px 20px 48px; background: #0e141d; color: #f3f6fb; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
@@ -36,7 +36,7 @@
 <main class="wrap">
   <div class="eyebrow">UBUNTU DESKTOP · LINUX</div>
   <h1>轻影</h1>
-  <p class="version">v1.14.0-11 · 桌面版，文件夹叠放整理本地视频</p>
+  <p class="version">v1.14.0-12 · 桌面版，文件夹叠放整理本地视频</p>
 
   <section class="card">
     <span class="new">Ubuntu 版本 · 功能对齐手机版</span>
@@ -50,6 +50,7 @@
     <p style="margin-top:10px">1.14.0-9 启动时扫描主目录下所有可见文件夹（含 Documents、Downloads 等），扫描在后台进行不卡界面；窗口类名已对齐，可把「轻影」添加到 Ubuntu dock 收藏夹。</p>
     <p style="margin-top:10px">1.14.0-10 修复升级用户 Documents 中的视频扫不到（旧配置不会自动补入新目录）；支持鼠标侧键后退返回上一级，播放中按后退键直接回列表。</p>
     <p style="margin-top:10px">1.14.0-11 扫描范围收敛为桌面、下载、文档、视频、图片五个目录（中文系统自动识别本地化目录名），其他位置用右上角「＋ 目录」手动添加。</p>
+    <p style="margin-top:10px">1.14.0-12 跳过 *.dir 缓存目录；视频按磁盘目录层级逐级展示（Documents → 2024 → 旅行），返回按钮或后退键逐级返回。</p>
     <p style="margin-top:10px">1.14.0-3 起界面跟随系统缩放比例自动放大，高分屏上不再出现字太小；也可以点右上角「A±」手动选择 100%–200%。</p>
     <p style="margin-top:10px">1.14.0-2 修复部分机器安装后无法启动：字节码兼容 Java 8，启动器自动寻找可用 Java，缺库或缺显示环境时弹窗说明并写入日志。</p>
     <div class="grid">
@@ -57,13 +58,13 @@
       <div class="item"><b>跨文件夹移动</b><span>右键视频即可移动或恢复</span></div>
       <div class="item"><b>自建文件夹</b><span>不移动真实文件，只做归类</span></div>
       <div class="item"><b>收藏与记录</b><span>自动记录最近播放</span></div>
-      <div class="item"><b>五类目录扫描</b><span>桌面/下载/文档/视频/图片</span></div>
+      <div class="item"><b>按目录层级展示</b><span>逐级进入，不把子目录拉平</span></div>
       <div class="item"><b>可固定到 dock</b><span>右键「添加到收藏夹」</span></div>
       <div class="item"><b>鼠标后退键返回</b><span>侧键返回上一级</span></div>
     </div>
-    <a class="download" href="./qingying_1.14.0-11_all.deb" download>下载 .deb 安装包</a>
+    <a class="download" href="./qingying_1.14.0-12_all.deb" download>下载 .deb 安装包</a>
     <a class="secondary" href="./qingying.jar" download>下载 jar（免安装，需 Java 8+ 与 mpv）</a>
-    <div class="meta">Ubuntu 20.04 / 22.04 / 24.04 · 约 91 KB · 需要 Java 8 及以上</div>
+    <div class="meta">Ubuntu 20.04 / 22.04 / 24.04 · 约 92 KB · 需要 Java 8 及以上</div>
   </section>
 
   <section class="card">
@@ -93,11 +94,11 @@
   <section class="card">
     <h2>安装（deb）</h2>
     <ol>
-      <li>下载 <code>qingying_1.14.0-11_all.deb</code>。</li>
+      <li>下载 <code>qingying_1.14.0-12_all.deb</code>。</li>
       <li>以下载到的文件名执行下面的命令（会自动补齐 Java、mpv 与图形库依赖）。</li>
       <li>安装完成后在应用菜单搜索「轻影」，或终端执行 <code>qingying</code>。</li>
     </ol>
-    <pre>sudo apt install ./qingying_1.14.0-11_all.deb</pre>
+    <pre>sudo apt install ./qingying_1.14.0-12_all.deb</pre>
     <p style="margin-top:14px">建议同时装 ffmpeg 以显示缩略图和时长；如果系统没有默认视频播放器，再装 mpv 或 vlc：</p>
     <pre>sudo apt install ffmpeg</pre>
   </section>
@@ -142,7 +143,7 @@
   </section>
 
   <section class="card note">所有整理操作只在轻影内生效，不会移动、重命名或删除你磁盘上的真实视频文件。配置保存在 ~/.config/qingying，缩略图缓存在 ~/.cache/qingying，卸载后如需彻底清理可手动删除这两个目录。</section>
-  <footer>轻影 v1.14.0-11 · Ubuntu 桌面版</footer>
+  <footer>轻影 v1.14.0-12 · Ubuntu 桌面版</footer>
 </main>
 </body>
 </html>
