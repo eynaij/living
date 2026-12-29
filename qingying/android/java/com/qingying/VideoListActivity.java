@@ -3,21 +3,29 @@ package com.qingying;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -31,6 +39,7 @@ public class VideoListActivity extends Activity {
     private TextView countView;
     private TextView emptyText;
     private TextView addBtn;
+    private LinearLayout childrenHeader;
     private String bucketId;
     private String folderTitle;
     private boolean customMode;
@@ -68,9 +77,14 @@ public class VideoListActivity extends Activity {
 
         ListView list = findViewById(R.id.list);
         adapter = new VideoAdapter();
+        childrenHeader = new LinearLayout(this);
+        childrenHeader.setOrientation(LinearLayout.VERTICAL);
+        list.addHeaderView(childrenHeader, null, false);
         list.setAdapter(adapter);
         list.setOnItemClickListener((parent, view, position, id) -> {
-            Video video = videos.get(position);
+            int index = position - list.getHeaderViewsCount();
+            if (index < 0 || index >= videos.size()) return;
+            Video video = videos.get(index);
             Intent intent = new Intent(this, PlayerActivity.class);
             intent.putExtra("id", video.id);
             intent.putExtra("name", video.name);
@@ -82,8 +96,9 @@ public class VideoListActivity extends Activity {
             startActivity(intent);
         });
         list.setOnItemLongClickListener((parent, view, position, id) -> {
-            if (position < 0 || position >= videos.size()) return false;
-            showVideoActions(videos.get(position));
+            int index = position - list.getHeaderViewsCount();
+            if (index < 0 || index >= videos.size()) return false;
+            showVideoActions(videos.get(index));
             return true;
         });
     }
@@ -97,14 +112,221 @@ public class VideoListActivity extends Activity {
     private void loadVideos() {
         executor.execute(() -> {
             List<Video> result = VideoStore.queryVideos(this, bucketId);
+            List<Folder> children = childFoldersOf(bucketId);
             runOnUiThread(() -> {
                 videos.clear();
+                renderChildren(children);
                 videos.addAll(result);
                 adapter.notifyDataSetChanged();
-                countView.setText(videos.size() + " 个视频");
-                emptyText.setVisibility(videos.isEmpty() ? View.VISIBLE : View.GONE);
+                countView.setText(videos.size() + " 个视频"
+                        + (children.isEmpty() ? "" : " · " + children.size() + " 个子文件夹"));
+                emptyText.setVisibility(videos.isEmpty() && children.isEmpty() ? View.VISIBLE : View.GONE);
             });
         });
+    }
+
+    /** 当前文件夹的子文件夹（真实与自建均支持嵌套，顺序沿用首页的排序记录）。 */
+    private List<Folder> childFoldersOf(String parentBucket) {
+        Map<String, String> parents = FolderParents.map(this);
+        boolean hasChildren = false;
+        for (String p : parents.values()) {
+            if (parentBucket != null && parentBucket.equals(p)) {
+                hasChildren = true;
+                break;
+            }
+        }
+        List<Folder> out = new ArrayList<>();
+        if (!hasChildren) return out;
+
+        Map<String, Folder> all = new LinkedHashMap<>();
+        for (Folder source : VideoStore.effectiveFolders(this)) {
+            Folder folder = new Folder();
+            folder.bucketId = source.bucketId;
+            folder.defaultName = source.defaultName;
+            String customName = FolderNames.get(this, source.bucketId);
+            folder.name = customName.isEmpty() ? source.defaultName : customName;
+            folder.count = source.count;
+            folder.totalMs = source.totalMs;
+            folder.coverId = source.coverId;
+            all.put(folder.bucketId, folder);
+        }
+        for (CustomFolders.CustomFolder cf : CustomFolders.list(this)) {
+            Folder folder = new Folder();
+            folder.bucketId = cf.bucketId();
+            folder.defaultName = cf.name;
+            String customName = FolderNames.get(this, folder.bucketId);
+            folder.name = customName.isEmpty() ? cf.name : customName;
+            folder.custom = true;
+            folder.coverId = -1;
+            for (String id : cf.videoIds) {
+                try {
+                    long videoId = Long.parseLong(id);
+                    String target = VideoFolders.targetOf(this, videoId);
+                    if (target != null && !target.equals(folder.bucketId)) continue;
+                    folder.count++;
+                    if (folder.coverId <= 0) folder.coverId = videoId;
+                } catch (NumberFormatException ignored) {
+                }
+            }
+            all.put(folder.bucketId, folder);
+        }
+        for (Folder f : all.values()) {
+            String p = parents.get(f.bucketId);
+            if (parentBucket != null && parentBucket.equals(p)) out.add(f);
+        }
+        // 子文件夹的子文件夹数量
+        for (Folder f : all.values()) {
+            String p = parents.get(f.bucketId);
+            if (p != null) {
+                Folder holder = all.get(p);
+                if (holder != null) holder.subfolders++;
+            }
+        }
+        List<String> order = FolderOrder.get(this);
+        out.sort(Comparator.comparingInt(f -> {
+            int i = order.indexOf(f.bucketId);
+            return i < 0 ? Integer.MAX_VALUE : i;
+        }));
+        return out;
+    }
+
+    private void renderChildren(List<Folder> children) {
+        childrenHeader.removeAllViews();
+        if (children.isEmpty()) return;
+
+        TextView label = new TextView(this);
+        label.setText("子文件夹 · " + children.size() + " 个");
+        label.setTextSize(12);
+        label.setTextColor(0xFF8A94A6);
+        LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        labelLp.leftMargin = dp(6);
+        labelLp.topMargin = dp(4);
+        labelLp.bottomMargin = dp(6);
+        childrenHeader.addView(label, labelLp);
+
+        for (final Folder child : children) {
+            View row = getLayoutInflater().inflate(R.layout.row_folder, childrenHeader, false);
+            ((TextView) row.findViewById(R.id.name)).setText(child.name);
+            String meta = (child.custom ? "自建文件夹 · " : "") + child.count + " 个视频";
+            if (child.subfolders > 0) meta += " · " + child.subfolders + " 个子文件夹";
+            if (child.totalMs > 0) meta += " · " + Fmt.duration(child.totalMs);
+            ((TextView) row.findViewById(R.id.meta)).setText(meta);
+            row.findViewById(R.id.pin).setVisibility(View.GONE);
+            row.findViewById(R.id.more).setVisibility(View.GONE);
+            if (child.coverId > 0) {
+                ThumbLoader.load(this, row.findViewById(R.id.thumb), child.coverId);
+            } else {
+                row.findViewById(R.id.thumb).setTag(null);
+                ((ImageView) row.findViewById(R.id.thumb)).setImageResource(R.drawable.ic_video);
+            }
+            row.setOnClickListener(v -> {
+                Intent intent = new Intent(this, VideoListActivity.class);
+                intent.putExtra("bucketId", child.bucketId);
+                intent.putExtra("bucketName", child.name);
+                startActivity(intent);
+            });
+            row.setOnLongClickListener(v -> {
+                showChildFolderMenu(child);
+                return true;
+            });
+            childrenHeader.addView(row);
+        }
+    }
+
+    private void showChildFolderMenu(final Folder child) {
+        List<String> options = new ArrayList<>();
+        final List<Integer> actions = new ArrayList<>();
+        options.add("移出到顶层");
+        actions.add(0);
+        options.add("重命名文件夹");
+        actions.add(1);
+        if (FolderNames.has(this, child.bucketId)) {
+            options.add("恢复原文件夹名");
+            actions.add(2);
+        }
+        if (child.custom) {
+            options.add("删除文件夹");
+            actions.add(3);
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(child.name)
+                .setItems(options.toArray(new String[0]), (dialog, which) -> {
+                    int action = actions.get(which);
+                    if (action == 0) {
+                        FolderParents.clear(this, child.bucketId);
+                        Toast.makeText(this, "已把「" + child.name + "」移出到顶层",
+                                Toast.LENGTH_SHORT).show();
+                        loadVideos();
+                    } else if (action == 1) {
+                        showChildRenameDialog(child);
+                    } else if (action == 2) {
+                        FolderNames.set(this, child.bucketId, null);
+                        Toast.makeText(this, "已恢复原文件夹名", Toast.LENGTH_SHORT).show();
+                        loadVideos();
+                    } else if (action == 3) {
+                        confirmDeleteChildFolder(child);
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void showChildRenameDialog(final Folder child) {
+        final EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setInputType(InputType.TYPE_CLASS_TEXT);
+        input.setHint("输入文件夹显示名称");
+        String current = FolderNames.get(this, child.bucketId);
+        input.setText(current.isEmpty() ? child.name : current);
+        input.setSelection(input.getText().length());
+
+        FrameLayout container = new FrameLayout(this);
+        int padding = dp(20);
+        container.setPadding(padding, padding / 3, padding, 0);
+        container.addView(input, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("重命名文件夹")
+                .setMessage("仅修改轻影内的显示名称，不会改动手机里的真实文件夹。")
+                .setView(container)
+                .setPositiveButton("保存", null)
+                .setNegativeButton("取消", null)
+                .create();
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String value = input.getText().toString().replaceAll("\\s+", " ").trim();
+            if (value.isEmpty()) {
+                input.setError("名称不能为空");
+                return;
+            }
+            if (value.length() > 24) {
+                input.setError("名称最多 24 个字");
+                return;
+            }
+            FolderNames.set(this, child.bucketId, value);
+            dialog.dismiss();
+            Toast.makeText(this, "已重命名为「" + value + "」", Toast.LENGTH_SHORT).show();
+            loadVideos();
+        });
+    }
+
+    private void confirmDeleteChildFolder(final Folder child) {
+        new AlertDialog.Builder(this)
+                .setTitle("删除文件夹")
+                .setMessage("确定删除自建文件夹「" + child.name + "」吗？其中的子文件夹会移到顶层，"
+                        + "不会删除手机里的视频。")
+                .setPositiveButton("删除", (dialog, which) -> {
+                    CustomFolders.delete(this, CustomFolders.idOf(child.bucketId));
+                    FolderOrder.remove(this, child.bucketId);
+                    FolderParents.deleteFolder(this, child.bucketId);
+                    FolderNames.set(this, child.bucketId, null);
+                    Toast.makeText(this, "已删除文件夹「" + child.name + "」", Toast.LENGTH_SHORT).show();
+                    loadVideos();
+                })
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     private void showAddVideosDialog() {
