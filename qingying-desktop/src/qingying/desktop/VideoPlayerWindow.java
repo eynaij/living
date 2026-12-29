@@ -102,6 +102,9 @@ final class VideoPlayerWindow extends JFrame {
     private boolean speedSynced;
     private boolean playerStarted;
     private boolean rewound;
+    private boolean pauseAtStart;
+    private int restartCount;
+    private long lastPauseAt;
     private double startAt;
     private double speed = 1.0;
     private volatile boolean closing;
@@ -257,7 +260,7 @@ final class VideoPlayerWindow extends JFrame {
 
         JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, Ui.px(8), 0));
         left.setOpaque(false);
-        playButton.addActionListener(e -> send("pause"));
+        playButton.addActionListener(e -> togglePause());
         minusButton.addActionListener(e -> send("seek -10"));
         plusButton.addActionListener(e -> send("seek 10"));
         frameBackButton.addActionListener(e -> send("frameback"));
@@ -476,11 +479,21 @@ final class VideoPlayerWindow extends JFrame {
         button.setBorder(BorderFactory.createEmptyBorder(
                 Ui.px(7), Ui.px(13), Ui.px(7), Ui.px(13)));
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        // 按钮不抢焦点，避免空格既触发按钮又触发窗格快捷键，导致暂停被切换两次
+        button.setFocusable(false);
         return button;
     }
 
+    /** 暂停 / 继续：短时间内的重复触发只执行一次。 */
+    private void togglePause() {
+        long now = System.currentTimeMillis();
+        if (now - lastPauseAt < 260) return;
+        lastPauseAt = now;
+        send("pause");
+    }
+
     private void bindKeys() {
-        bind(KeyEvent.VK_SPACE, 0, e -> send("pause"));
+        bind(KeyEvent.VK_SPACE, 0, e -> togglePause());
         bind(KeyEvent.VK_LEFT, 0, e -> send("seek -5"));
         bind(KeyEvent.VK_RIGHT, 0, e -> send("seek 5"));
         bind(KeyEvent.VK_LEFT, java.awt.event.InputEvent.SHIFT_DOWN_MASK, e -> send("frameback"));
@@ -559,6 +572,9 @@ final class VideoPlayerWindow extends JFrame {
         command.add("--input-conf=" + workDir.resolve("input.conf"));
         if (startAt > 0.5) {
             command.add("--start=" + String.format(java.util.Locale.US, "%.2f", startAt));
+        }
+        if (pauseAtStart) {
+            command.add("--pause=yes");
         }
         String vo = System.getProperty("qingying.mpv.vo", "");
         if (!vo.isEmpty()) command.add("--vo=" + vo);
@@ -669,6 +685,7 @@ final class VideoPlayerWindow extends JFrame {
     /** 画面上的鼠标手势交给 mpv 处理：双击暂停，滚轮调音量。 */
     private void writeInputConf() {
         String conf = "MBTN_LEFT_DBL cycle pause\n"
+                + "SPACE ignore\n"
                 + "WHEEL_UP add volume 5\n"
                 + "WHEEL_DOWN add volume -5\n";
         try {
@@ -715,11 +732,21 @@ final class VideoPlayerWindow extends JFrame {
         } catch (Exception ignored) {
         }
         if (process != null && !process.isAlive() && !closing) {
-            // 播放结束（或 mpv 异常退出）
-            closing = true;
-            if (current == this) current = null;
-            if (pollTimer != null) pollTimer.stop();
-            dispose();
+            // 画面进程意外退出时先尝试原地重启一次，避免窗口直接消失
+            if (restartCount < 1) {
+                restartCount++;
+                process = null;
+                if (pollTimer != null) pollTimer.stop();
+                playerStarted = false;
+                pauseAtStart = paused;
+                startAt = Math.max(0, position);
+                startWithRetry(0);
+            } else {
+                closing = true;
+                if (current == this) current = null;
+                if (pollTimer != null) pollTimer.stop();
+                dispose();
+            }
         }
     }
 

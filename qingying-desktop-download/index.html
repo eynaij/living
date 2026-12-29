@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>轻影 v1.14.0-6 · Ubuntu 桌面版下载</title>
+<title>轻影 v1.14.0-7 · Ubuntu 桌面版下载</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; min-height: 100vh; padding: 34px 20px 48px; background: #0e141d; color: #f3f6fb; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
@@ -36,7 +36,7 @@
 <main class="wrap">
   <div class="eyebrow">UBUNTU DESKTOP · LINUX</div>
   <h1>轻影</h1>
-  <p class="version">v1.14.0-6 · 桌面版，文件夹叠放整理本地视频</p>
+  <p class="version">v1.14.0-7 · 桌面版，文件夹叠放整理本地视频</p>
 
   <section class="card">
     <span class="new">Ubuntu 版本 · 功能对齐手机版</span>
@@ -45,6 +45,7 @@
     <p style="margin-top:10px">1.14.0-4 起双击视频由轻影自己播放：mpv 的画面嵌在轻影窗口里，播放结束自动回到列表。</p>
     <p style="margin-top:10px">1.14.0-5 补齐手机版播放器功能：逐帧前进/后退、0.5×–2× 倍速、截屏、上一集/下一集、收藏、滚轮调音量，倍速会记住。</p>
     <p style="margin-top:10px">1.14.0-6 画面上双击暂停/继续；播放结束不关窗口，自动回到开头并暂停，方便再看一遍。</p>
+    <p style="margin-top:10px">1.14.0-7 修复按空格暂停时窗口闪退：按钮不再抢焦点、暂停操作去抖；画面进程意外退出会自动重启并续播。</p>
     <p style="margin-top:10px">1.14.0-3 起界面跟随系统缩放比例自动放大，高分屏上不再出现字太小；也可以点右上角「A±」手动选择 100%–200%。</p>
     <p style="margin-top:10px">1.14.0-2 修复部分机器安装后无法启动：字节码兼容 Java 8，启动器自动寻找可用 Java，缺库或缺显示环境时弹窗说明并写入日志。</p>
     <div class="grid">
@@ -53,9 +54,9 @@
       <div class="item"><b>自建文件夹</b><span>不移动真实文件，只做归类</span></div>
       <div class="item"><b>收藏与记录</b><span>自动记录最近播放</span></div>
     </div>
-    <a class="download" href="./qingying_1.14.0-6_all.deb" download>下载 .deb 安装包</a>
+    <a class="download" href="./qingying_1.14.0-7_all.deb" download>下载 .deb 安装包</a>
     <a class="secondary" href="./qingying.jar" download>下载 jar（免安装，需 Java 8+ 与 mpv）</a>
-    <div class="meta">Ubuntu 20.04 / 22.04 / 24.04 · 约 86 KB · 需要 Java 8 及以上</div>
+    <div class="meta">Ubuntu 20.04 / 22.04 / 24.04 · 约 87 KB · 需要 Java 8 及以上</div>
   </section>
 
   <section class="card">
@@ -85,11 +86,11 @@
   <section class="card">
     <h2>安装（deb）</h2>
     <ol>
-      <li>下载 <code>qingying_1.14.0-6_all.deb</code>。</li>
+      <li>下载 <code>qingying_1.14.0-7_all.deb</code>。</li>
       <li>以下载到的文件名执行下面的命令（会自动补齐 Java、mpv 与图形库依赖）。</li>
       <li>安装完成后在应用菜单搜索「轻影」，或终端执行 <code>qingying</code>。</li>
     </ol>
-    <pre>sudo apt install ./qingying_1.14.0-6_all.deb</pre>
+    <pre>sudo apt install ./qingying_1.14.0-7_all.deb</pre>
     <p style="margin-top:14px">建议同时装 ffmpeg 以显示缩略图和时长；如果系统没有默认视频播放器，再装 mpv 或 vlc：</p>
     <pre>sudo apt install ffmpeg</pre>
   </section>
@@ -134,7 +135,7 @@
   </section>
 
   <section class="card note">所有整理操作只在轻影内生效，不会移动、重命名或删除你磁盘上的真实视频文件。配置保存在 ~/.config/qingying，缩略图缓存在 ~/.cache/qingying，卸载后如需彻底清理可手动删除这两个目录。</section>
-  <footer>轻影 v1.14.0-6 · Ubuntu 桌面版</footer>
+  <footer>轻影 v1.14.0-7 · Ubuntu 桌面版</footer>
 </main>
 </body>
 </html>
