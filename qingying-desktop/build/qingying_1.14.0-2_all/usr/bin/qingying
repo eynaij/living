@@ -1,0 +1,53 @@
+#!/bin/sh
+# 轻影启动器：自动寻找可用的 Java，失败时弹窗提示并写入日志
+JAR=/usr/lib/qingying/qingying.jar
+LOG_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/qingying"
+LOG="$LOG_DIR/launch.log"
+mkdir -p "$LOG_DIR" 2>/dev/null
+
+fail() {
+    printf '轻影启动失败：%s\n' "$1" | tee -a "$LOG" >&2
+    if [ -n "$DISPLAY" ] && command -v zenity >/dev/null 2>&1; then
+        zenity --error --title="轻影" --width=460 --text="$1" 2>/dev/null
+    elif [ -n "$DISPLAY" ] && command -v kdialog >/dev/null 2>&1; then
+        kdialog --title="轻影" --error "$1" 2>/dev/null
+    fi
+    exit 1
+}
+
+[ -r "$JAR" ] || fail "缺少程序文件 $JAR，请重新安装轻影。"
+
+if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+    JAVA_HOME_BIN="$JAVA_HOME/bin/java"
+else
+    JAVA_HOME_BIN=""
+fi
+
+JAVA_BIN=""
+for candidate in "$JAVA_HOME_BIN" "$(command -v java 2>/dev/null)" \
+        /usr/lib/jvm/*/bin/java /opt/*/bin/java /snap/*/current/bin/java; do
+    [ -n "$candidate" ] || continue
+    [ -x "$candidate" ] || continue
+    if "$candidate" -version >/dev/null 2>&1; then
+        JAVA_BIN="$candidate"
+        break
+    fi
+done
+[ -n "$JAVA_BIN" ] || fail "没有找到可用的 Java 运行环境。
+请先在终端执行：sudo apt install default-jre"
+
+if [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ]; then
+    fail "没有检测到图形桌面（DISPLAY 与 WAYLAND_DISPLAY 都为空）。
+请在 Ubuntu 桌面里启动轻影。"
+fi
+
+: > "$LOG"
+"$JAVA_BIN" -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true \
+    -Djava.awt.headless=false -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
+    -jar "$JAR" "$@" >>"$LOG" 2>&1
+status=$?
+if [ "$status" -ne 0 ]; then
+    fail "程序异常退出（状态码 $status）。日志：$LOG
+$(tail -n 4 "$LOG")"
+fi
+exit 0

@@ -36,21 +36,22 @@
 <main class="wrap">
   <div class="eyebrow">UBUNTU DESKTOP · LINUX</div>
   <h1>轻影</h1>
-  <p class="version">v1.14.0 · 桌面版，文件夹叠放整理本地视频</p>
+  <p class="version">v1.14.0-2 · 桌面版，文件夹叠放整理本地视频</p>
 
   <section class="card">
-    <span class="new">Ubuntu 版本</span>
+    <span class="new">Ubuntu 版本 · 启动兼容修复</span>
     <h2>桌面版来了</h2>
     <p>把手机上那套文件夹整理方式搬到桌面：拖动文件夹排序、把一个文件夹拖到另一个文件夹上叠成子文件夹、视频跨文件夹移动、自建文件夹与收藏。视频交给系统默认播放器播放，缩略图与时长由 ffmpeg 生成。</p>
+    <p style="margin-top:10px">1.14.0-2 修复部分机器安装后无法启动：字节码改为兼容 Java 8，启动器自动寻找可用 Java，缺库或缺显示环境时弹窗说明并写入日志。</p>
     <div class="grid">
       <div class="item"><b>文件夹叠放</b><span>拖到另一行中间即成为子文件夹</span></div>
       <div class="item"><b>跨文件夹移动</b><span>右键视频即可移动或恢复</span></div>
       <div class="item"><b>自建文件夹</b><span>不移动真实文件，只做归类</span></div>
       <div class="item"><b>收藏与记录</b><span>自动记录最近播放</span></div>
     </div>
-    <a class="download" href="./qingying_1.14.0_all.deb" download>下载 .deb 安装包</a>
-    <a class="secondary" href="./qingying.jar" download>下载 jar（免安装，需 Java 17+）</a>
-    <div class="meta">Ubuntu 22.04 / 24.04 · 约 61 KB · 需要 Java 17 及以上</div>
+    <a class="download" href="./qingying_1.14.0-2_all.deb" download>下载 .deb 安装包</a>
+    <a class="secondary" href="./qingying.jar" download>下载 jar（免安装，需 Java 8+）</a>
+    <div class="meta">Ubuntu 20.04 / 22.04 / 24.04 · 约 62 KB · 需要 Java 8 及以上</div>
   </section>
 
   <section class="card">
@@ -65,10 +66,10 @@
     <h2>安装（deb）</h2>
     <ol>
       <li>下载 <code>qingying_1.14.0_all.deb</code>。</li>
-      <li>在下载目录打开终端，执行下面的命令（会自动补齐 Java 依赖）。</li>
+      <li>以下载到的文件名执行下面的命令（会自动补齐 Java 与图形库依赖）。</li>
       <li>安装完成后在应用菜单搜索「轻影」，或终端执行 <code>qingying</code>。</li>
     </ol>
-    <pre>sudo apt install ./qingying_1.14.0_all.deb</pre>
+    <pre>sudo apt install ./qingying_1.14.0-2_all.deb</pre>
     <p style="margin-top:14px">建议同时装 ffmpeg 以显示缩略图和时长；如果系统没有默认视频播放器，再装 mpv 或 vlc：</p>
     <pre>sudo apt install ffmpeg mpv</pre>
   </section>
@@ -76,7 +77,18 @@
   <section class="card">
     <h2>免安装运行（jar）</h2>
     <pre>java -jar qingying.jar</pre>
-    <p style="margin-top:10px">需要系统已安装 Java 17 及以上：<code>sudo apt install openjdk-17-jre</code>。</p>
+    <p style="margin-top:10px">需要系统已安装 Java 8 及以上：<code>sudo apt install default-jre</code>。</p>
+  </section>
+
+  <section class="card">
+    <h2>启动不了怎么办</h2>
+    <ol>
+      <li>在终端执行 <code>qingying</code>，屏幕上看不到窗口时错误会直接打印出来。</li>
+      <li>仍然没有提示就查看日志：<code>cat ~/.cache/qingying/launch.log</code>。</li>
+      <li>提示缺少 Java：<code>sudo apt install default-jre</code>。</li>
+      <li>提示 <code>libXtst.so.6: cannot open shared object file</code> 等图形库缺失：<code>sudo apt install libxtst6 libxi6 libxrender1 libfontconfig1</code>。</li>
+      <li>桌面版已做兼容：字节码按 Java 8 生成，Ubuntu 20.04 的 Java 11 也能运行；启动器会自动在 <code>JAVA_HOME</code>、<code>/usr/lib/jvm/*</code>、<code>/opt</code> 中寻找可用的 Java。</li>
+    </ol>
   </section>
 
   <section class="card">
@@ -90,7 +102,7 @@
   </section>
 
   <section class="card note">所有整理操作只在轻影内生效，不会移动、重命名或删除你磁盘上的真实视频文件。配置保存在 ~/.config/qingying，缩略图缓存在 ~/.cache/qingying，卸载后如需彻底清理可手动删除这两个目录。</section>
-  <footer>轻影 v1.14.0 · Ubuntu 桌面版</footer>
+  <footer>轻影 v1.14.0-2 · Ubuntu 桌面版</footer>
 </main>
 </body>
 </html>

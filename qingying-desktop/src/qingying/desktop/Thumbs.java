@@ -121,13 +121,22 @@ final class Thumbs {
     }
 
     /** 视频时长文本，例如 12:34 或 1:02:33；读不到返回空串。 */
-    static String duration(String videoPath) {        String cached = DURATIONS.getProperty(videoPath);
+    static String duration(String videoPath) {
+        String cached = DURATIONS.getProperty(videoPath);
         if (cached != null) return cached;
         if (!available()) return "";
         try {
             Process process = new ProcessBuilder("ffprobe", "-v", "error",
                     "-show_entries", "format=duration", "-of", "csv=p=0", videoPath).start();
-            String text = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
+            // 逐块读取输出，兼容 Java 8 运行时
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            InputStream stream = process.getInputStream();
+            byte[] chunk = new byte[4096];
+            int count;
+            while ((count = stream.read(chunk)) > 0) {
+                buffer.write(chunk, 0, count);
+            }
+            String text = new String(buffer.toByteArray(), StandardCharsets.UTF_8).trim();
             process.waitFor();
             int dot = text.indexOf('.');
             double seconds = Double.parseDouble(dot > 0 ? text.substring(0, dot) : text);

@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-VERSION=1.14.0
+VERSION=1.14.0-2
 JAVAC=${JAVAC:-javac}
 JAR=${JAR:-jar}
 JAVA=${JAVA:-java}
@@ -11,14 +11,14 @@ JAVA=${JAVA:-java}
 rm -rf out out-test build
 mkdir -p out out-test build packaging
 
-echo "==> 编译源码"
-$JAVAC --release 17 -encoding UTF-8 -d out $(find src -name "*.java")
+echo "==> 编译源码（字节码按 Java 8，兼容 Ubuntu 20.04 及以上）"
+$JAVAC --release 8 -Xlint:-options -encoding UTF-8 -d out $(find src -name "*.java")
 
 echo "==> 打包 jar"
 $JAR --create --file build/qingying.jar --main-class qingying.desktop.App -C out .
 
 echo "==> 生成图标"
-$JAVAC --release 17 -encoding UTF-8 -cp out -d out-test test/qingying/desktop/BuildIcon.java
+$JAVAC --release 8 -Xlint:-options -encoding UTF-8 -cp out -d out-test test/qingying/desktop/BuildIcon.java
 $JAVA -cp out:out-test qingying.desktop.BuildIcon packaging/qingying.png
 
 echo "==> 组装 deb 目录"
@@ -36,7 +36,58 @@ cp packaging/qingying.png "$APP/usr/share/icons/hicolor/256x256/apps/qingying.pn
 
 cat > "$APP/usr/bin/qingying" <<'LAUNCH'
 #!/bin/sh
-exec java -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true -jar /usr/lib/qingying/qingying.jar "$@"
+# 轻影启动器：自动寻找可用的 Java，失败时弹窗提示并写入日志
+JAR=/usr/lib/qingying/qingying.jar
+LOG_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/qingying"
+LOG="$LOG_DIR/launch.log"
+mkdir -p "$LOG_DIR" 2>/dev/null
+
+fail() {
+    printf '轻影启动失败：%s\n' "$1" | tee -a "$LOG" >&2
+    if [ -n "$DISPLAY" ] && command -v zenity >/dev/null 2>&1; then
+        zenity --error --title="轻影" --width=460 --text="$1" 2>/dev/null
+    elif [ -n "$DISPLAY" ] && command -v kdialog >/dev/null 2>&1; then
+        kdialog --title="轻影" --error "$1" 2>/dev/null
+    fi
+    exit 1
+}
+
+[ -r "$JAR" ] || fail "缺少程序文件 $JAR，请重新安装轻影。"
+
+if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+    JAVA_HOME_BIN="$JAVA_HOME/bin/java"
+else
+    JAVA_HOME_BIN=""
+fi
+
+JAVA_BIN=""
+for candidate in "$JAVA_HOME_BIN" "$(command -v java 2>/dev/null)" \
+        /usr/lib/jvm/*/bin/java /opt/*/bin/java /snap/*/current/bin/java; do
+    [ -n "$candidate" ] || continue
+    [ -x "$candidate" ] || continue
+    if "$candidate" -version >/dev/null 2>&1; then
+        JAVA_BIN="$candidate"
+        break
+    fi
+done
+[ -n "$JAVA_BIN" ] || fail "没有找到可用的 Java 运行环境。
+请先在终端执行：sudo apt install default-jre"
+
+if [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ]; then
+    fail "没有检测到图形桌面（DISPLAY 与 WAYLAND_DISPLAY 都为空）。
+请在 Ubuntu 桌面里启动轻影。"
+fi
+
+: > "$LOG"
+"$JAVA_BIN" -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true \
+    -Djava.awt.headless=false -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
+    -jar "$JAR" "$@" >>"$LOG" 2>&1
+status=$?
+if [ "$status" -ne 0 ]; then
+    fail "程序异常退出（状态码 $status）。日志：$LOG
+$(tail -n 4 "$LOG")"
+fi
+exit 0
 LAUNCH
 chmod 755 "$APP/usr/bin/qingying"
 
@@ -46,7 +97,8 @@ Type=Application
 Name=轻影
 GenericName=本地视频播放器
 Comment=按文件夹整理本地视频，支持叠放成子文件夹
-Exec=/usr/bin/qingying
+Exec=/usr/bin/qingying %U
+TryExec=/usr/bin/qingying
 Icon=qingying
 Terminal=false
 Categories=AudioVideo;Player;Video;
@@ -59,8 +111,9 @@ Version: ${VERSION}
 Section: video
 Priority: optional
 Architecture: all
-Depends: default-jre | java17-runtime | openjdk-17-jre
-Recommends: ffmpeg
+Depends: default-jre | java8-runtime | java11-runtime | java17-runtime | java21-runtime,
+ libxtst6, libxi6, libxrender1, libfontconfig1, libfreetype6
+Recommends: ffmpeg, zenity
 Maintainer: qingying <qingying@localhost>
 Installed-Size: $(du -sk "$APP" | cut -f1)
 Description: 轻影 - 本地视频文件夹管理器与播放器

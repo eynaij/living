@@ -1,10 +1,11 @@
 Package: qingying
-Version: 1.14.0
+Version: 1.14.0-2
 Section: video
 Priority: optional
 Architecture: all
-Depends: default-jre | java17-runtime | openjdk-17-jre
-Recommends: ffmpeg
+Depends: default-jre | java8-runtime | java11-runtime | java17-runtime | java21-runtime,
+ libxtst6, libxi6, libxrender1, libfontconfig1, libfreetype6
+Recommends: ffmpeg, zenity
 Maintainer: qingying <qingying@localhost>
 Installed-Size: 132
 Description: 轻影 - 本地视频文件夹管理器与播放器

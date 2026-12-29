@@ -3,6 +3,7 @@ package qingying.desktop;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.List;
 
 /** 无界面逻辑自测：扫描、嵌套、排序、移动、恢复。用临时 HOME 运行，不碰真实数据。 */
@@ -67,7 +68,7 @@ public final class LogicTest {
 
         // 自建文件夹
         Store.CustomFolder custom = store.createCustom("稍后看");
-        store.addCustomVideos(custom.id, List.of(a));
+        store.addCustomVideos(custom.id, Arrays.asList(a));
         library.refresh();
         check("自建文件夹统计到视频", library.folder(custom.bucketId()).count == 1);
         store.deleteCustom(custom.id);
@@ -75,7 +76,7 @@ public final class LogicTest {
         check("删除自建文件夹", library.folder(custom.bucketId()) == null);
 
         // 排序
-        store.saveOrder(List.of(workId, rootId));
+        store.saveOrder(Arrays.asList(workId, rootId));
         List<String> order = store.order();
         check("排序保存成功", order.size() == 2 && order.get(0).equals(workId));
 
