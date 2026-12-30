@@ -1,0 +1,119 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.qingying"
+4    android:versionCode="31"
+5    android:versionName="1.16.1" >
+6
+7    <uses-sdk
+7-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:7:5-74
+8        android:minSdkVersion="24"
+8-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:7:15-41
+9        android:targetSdkVersion="36" />
+9-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:7:42-71
+10
+11    <!-- 会员支付需要访问服务端下单/查询订单 -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:10:5-67
+12-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:10:22-64
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:11:5-79
+13-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:11:22-76
+14
+15    <!-- Android 13+ 读取视频用 READ_MEDIA_VIDEO；旧版本用 READ_EXTERNAL_STORAGE -->
+16    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+16-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:14:5-75
+16-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:14:22-72
+17    <!-- Android 9 及以下保存截图需要写存储权限 -->
+18    <uses-permission
+18-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:16:5-18:38
+19        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+19-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:17:9-65
+20        android:maxSdkVersion="28" />
+20-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:18:9-35
+21    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+21-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:19:5-90
+21-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:19:22-87
+22    <uses-permission
+22-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:20:5-22:38
+23        android:name="android.permission.READ_EXTERNAL_STORAGE"
+23-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:21:9-64
+24        android:maxSdkVersion="32" />
+24-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:22:9-35
+25
+26    <application
+26-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:24:5-65:19
+27        android:allowBackup="true"
+27-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:25:9-35
+28        android:extractNativeLibs="false"
+29        android:hardwareAccelerated="true"
+29-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:26:9-43
+30        android:icon="@mipmap/ic_launcher"
+30-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:27:9-43
+31        android:label="@string/app_name"
+31-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:29:9-41
+32        android:roundIcon="@mipmap/ic_launcher"
+32-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:28:9-48
+33        android:theme="@style/AppTheme"
+33-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:31:9-40
+34        android:usesCleartextTraffic="true" >
+34-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:30:9-44
+35        <activity
+35-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:33:9-41:20
+36            android:name="com.qingying.MainActivity"
+36-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:34:13-41
+37            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+37-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:36:13-81
+38            android:exported="true" >
+38-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:35:13-36
+39            <intent-filter>
+39-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:37:13-40:29
+40                <action android:name="android.intent.action.MAIN" />
+40-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:38:17-69
+40-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:38:25-66
+41
+42                <category android:name="android.intent.category.LAUNCHER" />
+42-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:39:17-77
+42-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:39:27-74
+43            </intent-filter>
+44        </activity>
+45        <activity
+45-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:43:9-47:84
+46            android:name="com.qingying.LoginActivity"
+46-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:44:13-42
+47            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+47-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:47:13-81
+48            android:exported="false"
+48-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:45:13-37
+49            android:windowSoftInputMode="adjustResize" />
+49-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:46:13-55
+50        <activity
+50-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:49:9-52:84
+51            android:name="com.qingying.MemberActivity"
+51-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:50:13-43
+52            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+52-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:52:13-81
+53            android:exported="false" />
+53-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:51:13-37
+54        <activity
+54-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:54:9-57:84
+55            android:name="com.qingying.VideoListActivity"
+55-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:55:13-46
+56            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+56-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:57:13-81
+57            android:exported="false" />
+57-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:56:13-37
+58        <activity
+58-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:59:9-64:84
+59            android:name="com.qingying.PlayerActivity"
+59-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:60:13-43
+60            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+60-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:64:13-81
+61            android:exported="false"
+61-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:61:13-37
+62            android:screenOrientation="fullSensor"
+62-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:62:13-51
+63            android:theme="@style/PlayerTheme" />
+63-->/workspace/src116/qingying-android-src-1.16.0/android/AndroidManifest.xml:63:13-47
+64    </application>
+65
+66</manifest>

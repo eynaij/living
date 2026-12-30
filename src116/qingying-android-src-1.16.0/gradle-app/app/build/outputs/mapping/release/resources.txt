@@ -1,0 +1,260 @@
+@com.qingying:color/accent : reachable=false
+@com.qingying:color/accent2 : reachable=true
+@com.qingying:color/bg : reachable=false
+@com.qingying:color/card : reachable=false
+@com.qingying:color/card2 : reachable=false
+@com.qingying:color/icon_bg : reachable=false
+@com.qingying:color/line : reachable=false
+@com.qingying:color/nav_bar : reachable=false
+@com.qingying:color/status_bar : reachable=false
+@com.qingying:color/sub : reachable=true
+@com.qingying:color/text : reachable=true
+@com.qingying:drawable/bg_account : reachable=false
+    @com.qingying:color/accent
+@com.qingying:drawable/bg_badge : reachable=false
+@com.qingying:drawable/bg_card : reachable=false
+    @com.qingying:color/card
+    @com.qingying:color/line
+@com.qingying:drawable/bg_chip : reachable=true
+    @com.qingying:color/card
+    @com.qingying:color/line
+@com.qingying:drawable/bg_controls : reachable=false
+@com.qingying:drawable/bg_controls_top : reachable=false
+@com.qingying:drawable/bg_input : reachable=false
+    @com.qingying:color/card2
+    @com.qingying:color/line
+@com.qingying:drawable/bg_pill : reachable=false
+    @com.qingying:color/accent
+@com.qingying:drawable/bg_plan : reachable=true
+    @com.qingying:color/card
+    @com.qingying:color/line
+@com.qingying:drawable/bg_plan_on : reachable=true
+    @com.qingying:color/accent
+@com.qingying:drawable/bg_thumb : reachable=false
+    @com.qingying:color/card2
+@com.qingying:drawable/ic_camera : reachable=false
+@com.qingying:drawable/ic_launcher_bg : reachable=false
+@com.qingying:drawable/ic_lock_closed : reachable=true
+@com.qingying:drawable/ic_lock_open : reachable=true
+@com.qingying:drawable/ic_pin : reachable=false
+@com.qingying:drawable/ic_video : reachable=true
+@com.qingying:id/accountBtn : reachable=true
+@com.qingying:id/accountsBox : reachable=true
+@com.qingying:id/accountsList : reachable=true
+@com.qingying:id/activateBtn : reachable=true
+@com.qingying:id/addBtn : reachable=true
+@com.qingying:id/back : reachable=true
+@com.qingying:id/back10 : reachable=true
+@com.qingying:id/backBtn : reachable=true
+@com.qingying:id/badge : reachable=true
+@com.qingying:id/brightnessPanel : reachable=true
+@com.qingying:id/brightnessProgress : reachable=true
+@com.qingying:id/captureBtn : reachable=true
+@com.qingying:id/card : reachable=true
+@com.qingying:id/confirmInput : reachable=true
+@com.qingying:id/controls : reachable=true
+@com.qingying:id/count : reachable=true
+@com.qingying:id/duration : reachable=true
+@com.qingying:id/emailInput : reachable=true
+@com.qingying:id/empty : reachable=true
+@com.qingying:id/emptyText : reachable=true
+@com.qingying:id/errorText : reachable=true
+@com.qingying:id/favBtn : reachable=true
+@com.qingying:id/folderCount : reachable=true
+@com.qingying:id/forward10 : reachable=true
+@com.qingying:id/frameNext : reachable=true
+@com.qingying:id/framePrev : reachable=true
+@com.qingying:id/gesture : reachable=true
+@com.qingying:id/getCodeBtn : reachable=true
+@com.qingying:id/grantBtn : reachable=true
+@com.qingying:id/hint : reachable=true
+@com.qingying:id/itemMark : reachable=true
+@com.qingying:id/itemName : reachable=true
+@com.qingying:id/list : reachable=true
+@com.qingying:id/lockBtn : reachable=true
+@com.qingying:id/loginSubtitle : reachable=true
+@com.qingying:id/meta : reachable=true
+@com.qingying:id/more : reachable=true
+@com.qingying:id/name : reachable=true
+@com.qingying:id/newFolderBtn : reachable=true
+@com.qingying:id/nextBtn : reachable=true
+@com.qingying:id/passwordInput : reachable=true
+@com.qingying:id/payAlipayBtn : reachable=true
+@com.qingying:id/payHint : reachable=true
+@com.qingying:id/payWechatBtn : reachable=true
+@com.qingying:id/pin : reachable=true
+@com.qingying:id/plansBox : reachable=true
+@com.qingying:id/playBtn : reachable=true
+@com.qingying:id/playlist : reachable=true
+@com.qingying:id/playlistClose : reachable=true
+@com.qingying:id/playlistPanel : reachable=true
+@com.qingying:id/playlistTitle : reachable=true
+@com.qingying:id/prevBtn : reachable=true
+@com.qingying:id/root : reachable=true
+@com.qingying:id/seekBar : reachable=true
+@com.qingying:id/speedBtn : reachable=true
+@com.qingying:id/star : reachable=true
+@com.qingying:id/statusText : reachable=true
+@com.qingying:id/subTitle : reachable=true
+@com.qingying:id/submitBtn : reachable=true
+@com.qingying:id/surface : reachable=true
+@com.qingying:id/switchBtn : reachable=true
+@com.qingying:id/thumb : reachable=true
+@com.qingying:id/time : reachable=true
+@com.qingying:id/title : reachable=true
+@com.qingying:id/volumePanel : reachable=true
+@com.qingying:id/volumeProgress : reachable=true
+@com.qingying:layout/activity_login : reachable=true
+    @com.qingying:color/bg
+    @com.qingying:color/text
+    @com.qingying:color/sub
+    @com.qingying:drawable/bg_card
+    @com.qingying:drawable/bg_input
+    @com.qingying:drawable/bg_pill
+    @com.qingying:color/accent2
+@com.qingying:layout/activity_main : reachable=true
+    @com.qingying:color/bg
+    @com.qingying:color/text
+    @com.qingying:color/sub
+    @com.qingying:drawable/bg_account
+    @com.qingying:color/accent2
+    @com.qingying:drawable/bg_pill
+@com.qingying:layout/activity_member : reachable=true
+    @com.qingying:color/bg
+    @com.qingying:color/accent2
+    @com.qingying:color/text
+    @com.qingying:drawable/bg_card
+    @com.qingying:color/sub
+    @com.qingying:drawable/bg_pill
+    @com.qingying:drawable/bg_chip
+@com.qingying:layout/activity_player : reachable=true
+    @com.qingying:drawable/bg_controls_top
+    @com.qingying:drawable/ic_camera
+    @com.qingying:drawable/bg_controls
+    @com.qingying:drawable/bg_badge
+    @com.qingying:color/accent2
+    @com.qingying:color/accent
+    @com.qingying:drawable/ic_lock_open
+@com.qingying:layout/activity_video_list : reachable=true
+    @com.qingying:color/bg
+    @com.qingying:color/text
+    @com.qingying:color/sub
+    @com.qingying:drawable/bg_pill
+@com.qingying:layout/row_folder : reachable=true
+    @com.qingying:drawable/bg_card
+    @com.qingying:drawable/bg_thumb
+    @com.qingying:drawable/ic_video
+    @com.qingying:color/text
+    @com.qingying:color/sub
+    @com.qingying:drawable/ic_pin
+@com.qingying:layout/row_playlist_item : reachable=true
+    @com.qingying:color/accent2
+@com.qingying:layout/row_video : reachable=true
+    @com.qingying:drawable/bg_card
+    @com.qingying:drawable/bg_thumb
+    @com.qingying:drawable/ic_video
+    @com.qingying:color/text
+    @com.qingying:color/sub
+@com.qingying:mipmap/ic_launcher : reachable=true
+    @com.qingying:drawable/ic_launcher_bg
+    @com.qingying:mipmap/ic_launcher_foreground
+@com.qingying:mipmap/ic_launcher_foreground : reachable=false
+@com.qingying:string/app_name : reachable=true
+@com.qingying:style/AppTheme : reachable=true
+    @com.qingying:color/bg
+    @com.qingying:color/status_bar
+    @com.qingying:color/nav_bar
+    @com.qingying:color/accent
+@com.qingying:style/PlayerTheme : reachable=true
+    @com.qingying:color/accent
+
+The root reachable resources are:
+ color:accent2:2130771969
+ color:sub:2130771977
+ color:text:2130771978
+ drawable:bg_chip:2130837507
+ drawable:bg_plan:2130837512
+ drawable:bg_plan_on:2130837513
+ drawable:ic_lock_closed:2130837517
+ drawable:ic_lock_open:2130837518
+ drawable:ic_video:2130837520
+ id:accountBtn:2130903040
+ id:accountsBox:2130903041
+ id:accountsList:2130903042
+ id:activateBtn:2130903043
+ id:addBtn:2130903044
+ id:back:2130903045
+ id:back10:2130903046
+ id:backBtn:2130903047
+ id:badge:2130903048
+ id:brightnessPanel:2130903049
+ id:brightnessProgress:2130903050
+ id:captureBtn:2130903051
+ id:card:2130903052
+ id:confirmInput:2130903053
+ id:controls:2130903054
+ id:count:2130903055
+ id:duration:2130903056
+ id:emailInput:2130903057
+ id:empty:2130903058
+ id:emptyText:2130903059
+ id:errorText:2130903060
+ id:favBtn:2130903061
+ id:folderCount:2130903062
+ id:forward10:2130903063
+ id:frameNext:2130903064
+ id:framePrev:2130903065
+ id:gesture:2130903066
+ id:getCodeBtn:2130903067
+ id:grantBtn:2130903068
+ id:hint:2130903069
+ id:itemMark:2130903070
+ id:itemName:2130903071
+ id:list:2130903072
+ id:lockBtn:2130903073
+ id:loginSubtitle:2130903074
+ id:meta:2130903075
+ id:more:2130903076
+ id:name:2130903077
+ id:newFolderBtn:2130903078
+ id:nextBtn:2130903079
+ id:passwordInput:2130903080
+ id:payAlipayBtn:2130903081
+ id:payHint:2130903082
+ id:payWechatBtn:2130903083
+ id:pin:2130903084
+ id:plansBox:2130903085
+ id:playBtn:2130903086
+ id:playlist:2130903087
+ id:playlistClose:2130903088
+ id:playlistPanel:2130903089
+ id:playlistTitle:2130903090
+ id:prevBtn:2130903091
+ id:root:2130903092
+ id:seekBar:2130903093
+ id:speedBtn:2130903094
+ id:star:2130903095
+ id:statusText:2130903096
+ id:subTitle:2130903097
+ id:submitBtn:2130903098
+ id:surface:2130903099
+ id:switchBtn:2130903100
+ id:thumb:2130903101
+ id:time:2130903102
+ id:title:2130903103
+ id:volumePanel:2130903104
+ id:volumeProgress:2130903105
+ layout:activity_login:2130968576
+ layout:activity_main:2130968577
+ layout:activity_member:2130968578
+ layout:activity_player:2130968579
+ layout:activity_video_list:2130968580
+ layout:row_folder:2130968581
+ layout:row_playlist_item:2130968582
+ layout:row_video:2130968583
+ mipmap:ic_launcher:2131034112
+ string:app_name:2131099648
+ style:AppTheme:2131165184
+ style:PlayerTheme:2131165185
+Unused resources are: 
+ color:icon_bg:2130771973

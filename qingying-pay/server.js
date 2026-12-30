@@ -58,8 +58,8 @@ function mintCode(planId, days, serial) {
   buf.writeUInt16BE(days & 0xffff, 2);
   buf.writeUInt16BE(serial & 0xffff, 4);
   signPayload(buf.subarray(0, 6)).copy(buf, 6);
-  const raw = 'QY' + base32Encode(buf);
-  return raw.replace(/(.{4})/g, '$1-').replace(/-$/, '');
+  const raw = base32Encode(buf);
+  return `QY-${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8, 12)}-${raw.slice(12, 16)}`;
 }
 
 /** 自检用：按 App 逻辑解析并校验签名 */
