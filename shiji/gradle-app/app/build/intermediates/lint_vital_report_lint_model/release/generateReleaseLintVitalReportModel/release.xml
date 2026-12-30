@@ -27,6 +27,6 @@
       applicationId="com.shiji"
       generatedSourceFolders="build/generated/ap_generated_sources/release/out"
       generatedResourceFolders="build/generated/res/resValues/release"
-      desugaredMethodsFiles="/root/.gradle/caches/8.14.6/transforms/dd52064d88f46f791acb549f4fea8e7b/transformed/D8BackportedDesugaredMethods.txt">
+      desugaredMethodsFiles="/root/.gradle/caches/8.14.9/transforms/c66889873a0c55699477079f797759c1/transformed/D8BackportedDesugaredMethods.txt">
   </artifact>
 </variant>

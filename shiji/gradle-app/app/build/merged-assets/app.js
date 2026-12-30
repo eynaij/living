@@ -165,10 +165,11 @@
       const thisWeek = dayKey(startOfWeek(today));
       const buckets = keys.map((k) => {
         const dt = parseDay(k);
+        const isThis = k === thisWeek;
         return {
-          label: `${dt.getMonth() + 1}/${dt.getDate()}`,
+          label: isThis ? '本周' : `${dt.getMonth() + 1}/${dt.getDate()}`,
           ms: byWeek.get(k) || 0,
-          today: k === thisWeek,
+          today: isThis,
           dim: (byWeek.get(k) || 0) === 0
         };
       });
@@ -177,26 +178,28 @@
     }
 
     // month
+    // month：key 必须补零，否则字符串排序会把 10、11 月排到 2 月前面
     const byMonth = new Map();
     for (const d of days) {
       const dt = parseDay(d.date);
-      const key = `${dt.getFullYear()}-${dt.getMonth()}`;
+      const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
       byMonth.set(key, (byMonth.get(key) || 0) + d.total);
     }
     const keys = Array.from(byMonth.keys()).sort().slice(-6);
-    const thisMonth = `${today.getFullYear()}-${today.getMonth()}`;
+    const thisMonth = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
     const buckets = keys.map((k) => {
       const [y, m] = k.split('-').map(Number);
+      const isThis = k === thisMonth;
       return {
-        label: `${m + 1}月`,
+        label: isThis ? '本月' : (y === today.getFullYear() ? `${m}月` : `${String(y).slice(2)}/${m}月`),
         ms: byMonth.get(k) || 0,
-        today: k === thisMonth,
+        today: isThis,
         dim: (byMonth.get(k) || 0) === 0
       };
     });
     const range = days.filter((d) => {
       const dt = parseDay(d.date);
-      return `${dt.getFullYear()}-${dt.getMonth()}` === thisMonth;
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}` === thisMonth;
     });
     return { buckets, range };
   }

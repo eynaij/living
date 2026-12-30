@@ -289,14 +289,20 @@ public class MainActivity extends Activity {
                 if (pkg == null || total <= 0) continue;
 
                 long first = us.getFirstTimeStamp();
-                long last = us.getLastTimeUsed();
-                if (last <= first) last = first + total;
+                // 用 bucket 的结束时间算跨度；getLastTimeUsed 是最后一次使用时刻，
+                // 拿它当区间终点会把“凌晨只用了几分钟”的应用放大成几小时。
+                long last = us.getLastTimeStamp();
+                if (last <= first) last = first + 86400000L;
                 if (last < begin || first > now) continue;
 
                 // 把 [first, last] 裁剪到 [begin, now]
                 long segStart = Math.max(first, begin);
                 long segEnd = Math.min(last, now);
                 if (segEnd <= segStart) continue;
+
+                // bucket 完全落在同一个自然日内时全额计入，避免今天的数据按“已过时长/24 小时”被缩小
+                boolean singleDay = nextMidnightTs(first) >= last;
+                long span = Math.max(1L, last - first);
 
                 // 按自然日边界拆分
                 // 精确：逐天累加该段在前台占用的时间
@@ -313,7 +319,7 @@ public class MainActivity extends Activity {
                             perAppPerDay.put(pkg, arr);
                         }
                         // 按比例分摊 totalTimeInForeground
-                        long share = total * slice / Math.max(1, (last - first));
+                        long share = singleDay ? total : total * slice / span;
                         arr[idx] += share;
                     }
                     cursor = dayEndTs;
