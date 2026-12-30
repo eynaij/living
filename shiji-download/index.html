@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>时迹 v1.0.3 · 屏幕时间统计</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; min-height: 100vh; padding: 32px 20px 48px; background: #0B1220; color: #E8EEF9; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .eyebrow { color: #5EEAD4; font-size: 13px; letter-spacing: .08em; }
+  h1 { margin: 8px 0 4px; font-size: 34px; }
+  .version { color: #94A3B8; margin: 0 0 24px; font-size: 15px; }
+  .card { background: #121C2E; border: 1px solid #1E2C45; border-radius: 18px; padding: 22px; margin-bottom: 14px; }
+  h2 { margin: 0 0 10px; font-size: 17px; }
+  p { margin: 0 0 10px; font-size: 14px; color: #C7D2E3; }
+  .new { display: inline-block; background: rgba(94,234,212,.12); color: #5EEAD4; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .download { display: block; text-align: center; background: linear-gradient(90deg, #14B8A6, #0D9488); color: #04211D; font-weight: 700; font-size: 17px; text-decoration: none; padding: 16px; border-radius: 14px; margin: 18px 0 10px; }
+  .meta { color: #7E8CA3; font-size: 12px; text-align: center; }
+  ul, ol { margin: 0; padding-left: 20px; }
+  li { font-size: 14px; color: #C7D2E3; margin-bottom: 6px; }
+  .fix li { color: #B9C7DA; }
+  code { background: #0B1220; border: 1px solid #1E2C45; border-radius: 5px; padding: 1px 5px; font-size: 12px; color: #5EEAD4; }
+  footer { color: #64748B; text-align: center; font-size: 12px; margin-top: 22px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">ANDROID · 屏幕时间统计</div>
+  <h1>时迹</h1>
+  <p class="version">v1.0.3 · 按应用统计每天的手机使用时间</p>
+
+  <section class="card">
+    <span class="new">统计修复版</span>
+    <h2>下载 v1.0.3</h2>
+    <p>读取系统使用情况记录，按应用、分类汇总屏幕时间，给出最近 7 天、8 周、6 个月的趋势，以及应用排行和分类占比。</p>
+    <a class="download" href="./shiji-v1.0.3.apk" download>下载 APK（81.9 KB）</a>
+    <div class="meta">Android 8.0 及以上 · 无需联网 · 数据只在本机</div>
+  </section>
+
+  <section class="card">
+    <h2>本次修复</h2>
+    <ul class="fix">
+      <li><b>月度统计错位</b>：月份键值没补零，字符串排序把 10、11 月排到了 2 月前面，导致柱子停在几个月前、本月不高亮、「较上月」比的是老数据。已改为补零排序，并把当前月标成「本月」。</li>
+      <li><b>周/月时长偏高</b>：取数时用「最后一次使用时刻」当区间终点做比例分摊，凌晨只用了几分钟的应用会被放大成几小时，周/月误差累加后明显偏高。改用 bucket 结束时间，同一天的记录全额计入。</li>
+      <li>跨年月份在图上显示为 <code>25/12月</code>，不再和其他月份的「12月」混淆。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>安装与授权</h2>
+    <ol>
+      <li>点击上面的按钮下载 APK，用文件管理器打开安装（需要允许「安装未知应用」）。</li>
+      <li>首次打开点「去开启」，在系统设置里授予<b>使用情况访问权限</b>（设置 → 应用 → 特殊权限 → 使用情况访问）。</li>
+      <li>回到应用点右上角刷新，即可看到今天的统计。</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>说明</h2>
+    <p>统计数据每次打开时从系统实时读取，不写入数据库，也不会上传。安装新版本后，周/月合计会按修正后的算法重新计算，与旧版本的数字不同属于预期。</p>
+  </section>
+
+  <footer>时迹 · 本页仅用于分发安装包</footer>
+</main>
+</body>
+</html>
