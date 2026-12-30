@@ -18,7 +18,7 @@ import {
   openRecordSheet,
   openTodoSheet,
 } from "./sheets.js";
-import { closeSheet, confirmSheet, toast } from "./ui.js";
+import { closeSheet, confirmSheet, isSheetOpen, toast } from "./ui.js";
 import {
   $,
   addMinutes,
@@ -583,6 +583,24 @@ function tick() {
     el.textContent = fmtSeconds(seconds);
   });
 }
+
+/* --------------------------- android bridge --------------------------- */
+window.ZhishiBack = function () {
+  if (isSheetOpen()) {
+    closeSheet();
+    return true;
+  }
+  const menu = $("#fab-menu");
+  if (menu && !menu.hidden) {
+    closeFab();
+    return true;
+  }
+  if (ui.view !== "timeline") {
+    setView("timeline");
+    return true;
+  }
+  return false;
+};
 
 /* ------------------------------- boot ------------------------------- */
 store.subscribe(() => render());

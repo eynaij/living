@@ -155,7 +155,16 @@ export function groupBy(arr, fn) {
 export const percent = (value, total) => (total > 0 ? (value / total) * 100 : 0);
 
 export function downloadJSON(filename, data) {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const text = JSON.stringify(data, null, 2);
+  if (window.ZhishiAndroid && window.ZhishiAndroid.exportJSON) {
+    try {
+      window.ZhishiAndroid.exportJSON(filename, text);
+      return;
+    } catch (err) {
+      console.warn("native export failed", err);
+    }
+  }
+  const blob = new Blob([text], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
