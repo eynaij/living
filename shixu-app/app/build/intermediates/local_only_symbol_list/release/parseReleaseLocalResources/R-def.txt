@@ -1,0 +1,12 @@
+R_DEF: Internal format may change without notice
+local
+color accent
+color accent_soft
+color bg
+color ink
+color line
+color muted
+color surface
+drawable ic_launcher
+string app_name
+style AppTheme

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#FF176B5B</color>
+    <color name="accent_soft">#FFE9F2EE</color>
+    <color name="bg">#FFF6F7F4</color>
+    <color name="ink">#FF1C2B27</color>
+    <color name="line">#FFE9ECE9</color>
+    <color name="muted">#FF7D8A85</color>
+    <color name="surface">#FFFFFFFF</color>
+    <string name="app_name">时序</string>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

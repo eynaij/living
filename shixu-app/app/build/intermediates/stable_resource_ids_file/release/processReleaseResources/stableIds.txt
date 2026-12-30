@@ -1,0 +1,10 @@
+com.shixu:string/app_name = 0x7f030000
+com.shixu:drawable/ic_launcher = 0x7f020000
+com.shixu:color/surface = 0x7f010006
+com.shixu:color/muted = 0x7f010005
+com.shixu:color/line = 0x7f010004
+com.shixu:color/ink = 0x7f010003
+com.shixu:color/bg = 0x7f010002
+com.shixu:style/AppTheme = 0x7f040000
+com.shixu:color/accent_soft = 0x7f010001
+com.shixu:color/accent = 0x7f010000

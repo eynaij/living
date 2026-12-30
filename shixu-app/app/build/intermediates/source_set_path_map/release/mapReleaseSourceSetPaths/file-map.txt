@@ -1,0 +1,8 @@
+com.shixu.app-pngs-0 /workspace/shixu-app/app/build/generated/res/pngs/release
+com.shixu.app-resValues-1 /workspace/shixu-app/app/build/generated/res/resValues/release
+com.shixu.app-updated_navigation_xml-2 /workspace/shixu-app/app/build/generated/updated_navigation_xml/release
+com.shixu.app-packageReleaseResources-3 /workspace/shixu-app/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+com.shixu.app-packageReleaseResources-4 /workspace/shixu-app/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+com.shixu.app-release-5 /workspace/shixu-app/app/build/intermediates/merged_res/release/mergeReleaseResources
+com.shixu.app-main-6 /workspace/shixu-app/app/src/main/res
+com.shixu.app-release-7 /workspace/shixu-app/app/src/release/res

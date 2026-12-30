@@ -1,0 +1,62 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.shixu.app-mergeReleaseResources-2:/values/values.xml",
+            "map": [
+                {
+                    "source": "/workspace/shixu-app/app/src/main/res/values/strings.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "39",
+                        "endOffsets": "90"
+                    },
+                    "to": {
+                        "startLines": "9",
+                        "startColumns": "4",
+                        "startOffsets": "352",
+                        "endColumns": "39",
+                        "endOffsets": "387"
+                    }
+                },
+                {
+                    "source": "/workspace/shixu-app/app/src/main/res/values/styles.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "11",
+                        "endColumns": "12",
+                        "endOffsets": "649"
+                    },
+                    "to": {
+                        "startLines": "10",
+                        "startColumns": "4",
+                        "startOffsets": "392",
+                        "endLines": "19",
+                        "endColumns": "12",
+                        "endOffsets": "986"
+                    }
+                },
+                {
+                    "source": "/workspace/shixu-app/app/src/main/res/values/colors.xml",
+                    "from": {
+                        "startLines": "6,7,2,4,8,5,3",
+                        "startColumns": "4,4,4,4,4,4,4",
+                        "startOffsets": "220,263,55,138,311,178,94",
+                        "endColumns": "42,47,38,39,40,41,43",
+                        "endOffsets": "258,306,89,173,347,215,133"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8",
+                        "startColumns": "4,4,4,4,4,4,4",
+                        "startOffsets": "55,98,146,185,225,266,308",
+                        "endColumns": "42,47,38,39,40,41,43",
+                        "endOffsets": "93,141,180,220,261,303,347"
+                    }
+                }
+            ]
+        }
+    ]
+}
