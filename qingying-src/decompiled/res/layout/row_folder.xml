@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card" android:background="@drawable/bg_card" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <FrameLayout android:background="@drawable/bg_thumb" android:layout_width="64.0dip" android:layout_height="64.0dip" android:clipToOutline="true">
+            <ImageView android:id="@id/thumb" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_video" android:scaleType="centerCrop" android:contentDescription="封面" />
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+            <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/text" android:ellipsize="end" android:id="@id/name" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="1" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/sub" android:ellipsize="end" android:id="@id/meta" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:maxLines="1" />
+        </LinearLayout>
+        <ImageView android:id="@id/pin" android:visibility="gone" android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_pin" android:contentDescription="已置顶" android:layout_marginStart="8.0dip" />
+        <TextView android:textSize="20.0sp" android:textColor="@color/sub" android:gravity="center" android:id="@id/more" android:layout_width="34.0dip" android:layout_height="34.0dip" android:text="⋯" android:contentDescription="更多操作" android:layout_marginStart="2.0dip" />
+        <TextView android:textSize="24.0sp" android:textColor="@color/sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:layout_marginStart="2.0dip" />
+    </LinearLayout>
+</LinearLayout>

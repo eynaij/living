@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/root" android:background="#ff000000" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <SurfaceView android:layout_gravity="center" android:id="@id/surface" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <View android:id="@id/gesture" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:orientation="vertical" android:id="@id/controls" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_controls_top" android:paddingTop="10.0dip" android:paddingBottom="18.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="6.0dip" android:paddingEnd="12.0dip">
+            <TextView android:textSize="30.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/back" android:layout_width="48.0dip" android:layout_height="48.0dip" android:text="‹" />
+            <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:ellipsize="middle" android:id="@id/title" android:layout_width="0.0dip" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" />
+            <ImageView android:id="@id/captureBtn" android:padding="12.0dip" android:layout_width="48.0dip" android:layout_height="48.0dip" android:src="@drawable/ic_camera" android:contentDescription="截图" />
+            <TextView android:textSize="24.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/favBtn" android:layout_width="48.0dip" android:layout_height="48.0dip" android:text="☆" />
+        </LinearLayout>
+        <View android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_controls" android:paddingTop="20.0dip" android:paddingBottom="18.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="12.0sp" android:textColor="#ffdde5ee" android:id="@id/time" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="00:00 / 00:00" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/speedBtn" android:background="@drawable/bg_badge" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1x" android:paddingStart="16.0dip" android:paddingEnd="16.0dip" />
+            </LinearLayout>
+            <SeekBar android:id="@id/seekBar" android:layout_width="fill_parent" android:layout_height="28.0dip" android:layout_marginTop="2.0dip" android:progressTint="@color/accent" android:thumbTint="@color/accent2" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/prevBtn" android:layout_width="40.0dip" android:layout_height="40.0dip" android:text="⏮" />
+                <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/back10" android:layout_width="wrap_content" android:layout_height="40.0dip" android:text="−10s" android:paddingStart="8.0dip" android:paddingEnd="8.0dip" android:layout_marginStart="6.0dip" />
+                <TextView android:textSize="24.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/playBtn" android:layout_width="50.0dip" android:layout_height="44.0dip" android:text="▶" android:layout_marginStart="6.0dip" />
+                <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/forward10" android:layout_width="wrap_content" android:layout_height="40.0dip" android:text="+10s" android:paddingStart="8.0dip" android:paddingEnd="8.0dip" android:layout_marginStart="6.0dip" />
+                <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/nextBtn" android:layout_width="40.0dip" android:layout_height="40.0dip" android:text="⏭" android:layout_marginStart="6.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="#ffdde5ee" android:id="@id/framePrev" android:background="@drawable/bg_badge" android:paddingTop="5.0dip" android:paddingBottom="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="‹ 帧" android:paddingStart="10.0dip" android:paddingEnd="10.0dip" android:layout_marginStart="12.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="#ffdde5ee" android:id="@id/frameNext" android:background="@drawable/bg_badge" android:paddingTop="5.0dip" android:paddingBottom="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="帧 ›" android:paddingStart="10.0dip" android:paddingEnd="10.0dip" android:layout_marginStart="8.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:layout_gravity="end|center" android:id="@id/lockBtn" android:background="@android:color/transparent" android:padding="10.0dip" android:layout_width="48.0dip" android:layout_height="48.0dip" android:src="@drawable/ic_lock_open" android:contentDescription="锁定旋转" android:alpha="0.45" android:layout_marginEnd="10.0dip" />
+    <LinearLayout android:layout_gravity="start" android:orientation="vertical" android:id="@id/playlistPanel" android:background="#f2121822" android:visibility="gone" android:layout_width="300.0dip" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="22.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="18.0dip" android:paddingEnd="10.0dip">
+            <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/playlistTitle" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="播放列表" android:layout_weight="1.0" />
+            <TextView android:textSize="16.0sp" android:textColor="#ffdde5ee" android:gravity="center" android:id="@id/playlistClose" android:layout_width="44.0dip" android:layout_height="44.0dip" android:text="✕" />
+        </LinearLayout>
+        <ListView android:id="@id/playlist" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="0.0dip" android:divider="#1fffffff" android:dividerHeight="0.5dip" android:layout_weight="1.0" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="start|center" android:orientation="vertical" android:id="@id/brightnessPanel" android:background="@drawable/bg_badge" android:padding="14.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="96.0dip">
+        <FrameLayout android:layout_width="48.0dip" android:layout_height="160.0dip">
+            <ProgressBar android:layout_gravity="center" android:id="@id/brightnessProgress" android:layout_width="140.0dip" android:layout_height="10.0dip" android:max="1000" android:rotation="-90.0" android:progressTint="@color/accent" android:progressBackgroundTint="#40ffffff" style="?android:progressBarStyleHorizontal" />
+        </FrameLayout>
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="亮度" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="end|center" android:orientation="vertical" android:id="@id/volumePanel" android:background="@drawable/bg_badge" android:padding="14.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="96.0dip">
+        <FrameLayout android:layout_width="48.0dip" android:layout_height="160.0dip">
+            <ProgressBar android:layout_gravity="center" android:id="@id/volumeProgress" android:layout_width="140.0dip" android:layout_height="10.0dip" android:max="100" android:rotation="-90.0" android:progressTint="@color/accent" android:progressBackgroundTint="#40ffffff" style="?android:progressBarStyleHorizontal" />
+        </FrameLayout>
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="音量" />
+    </LinearLayout>
+    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_gravity="center" android:id="@id/badge" android:background="@drawable/bg_badge" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <TextView android:textSize="12.0sp" android:textColor="#ffe9eef5" android:gravity="center" android:layout_gravity="bottom|center" android:id="@id/hint" android:background="@drawable/bg_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="150.0dip" android:text="双击暂停 · 左侧调亮度 · 右侧调音量\n长按右加速（会员） · 长按左快退 · 点左看列表" />
+</FrameLayout>

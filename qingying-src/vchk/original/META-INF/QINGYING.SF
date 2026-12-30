@@ -1,0 +1,122 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: yXzXJAemfDWODGdVHnQxHlJhLkSVanCTeY++FpqXdAI=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: XyFQ4HRB263p8/KRMWzVVT50gcGLc9dRXEPrUSuMYcY=
+
+Name: classes.dex
+SHA-256-Digest: Ti2OKwitTlpGOlGmR2E+z2+bQ+n7i/4SpOaGC/EKfs4=
+
+Name: res/drawable/bg_account.xml
+SHA-256-Digest: 3GEa5PbRD8PEl8jFHv331YEAdNSZSst3YKyBAdIt0sc=
+
+Name: res/drawable/bg_badge.xml
+SHA-256-Digest: /l19fHUW4R+Cf49XAKCrscgVPcIe0xlVYgQixjVhzbs=
+
+Name: res/drawable/bg_card.xml
+SHA-256-Digest: yxQTJUUtpF4LSjh9kE5ljAd03j5EZu4YygCkRgWdcUg=
+
+Name: res/drawable/bg_chip.xml
+SHA-256-Digest: ua7YWY7i1Vd1LsTjyE5hmZM6LGtxUSTxy+NVcDUY9Lw=
+
+Name: res/drawable/bg_controls.xml
+SHA-256-Digest: WQSfkklYUz1PMuq1Q6cHBUYXoonGx/e6jWbYxRsmuJ0=
+
+Name: res/drawable/bg_controls_top.xml
+SHA-256-Digest: uzSn6GQHzkyUr+pmc/ILLCY0Vhck/a6GVEea23RTVhA=
+
+Name: res/drawable/bg_input.xml
+SHA-256-Digest: PghS12cSoumuuYSX2fo7Hl58NMgb93gFH2HDuEo6M/E=
+
+Name: res/drawable/bg_pill.xml
+SHA-256-Digest: Qxu9AWg4ur9dSkp2KpGqDfZa7nYKavsJ4Rc6IxTXhAg=
+
+Name: res/drawable/bg_plan.xml
+SHA-256-Digest: RLWiV3x4jj0+h3GUBNnASgnkE2gQ8bX6kejeu54Mln4=
+
+Name: res/drawable/bg_plan_on.xml
+SHA-256-Digest: RRSS6V52/Thbuau3AHqeWPWvKNbm8DOelXiHhtFDqtI=
+
+Name: res/drawable/bg_thumb.xml
+SHA-256-Digest: RnWvmv5Z1TnchE+D+Hz7rfQHMWq3Nbr1iGtvC96RMt4=
+
+Name: res/drawable/ic_camera.xml
+SHA-256-Digest: 2AkfwQGLie6SpkU6zKvZMpUJYD1YrGijnrzu8yys2s8=
+
+Name: res/drawable/ic_launcher_bg.xml
+SHA-256-Digest: tI/zQB57PH6C38h5aW5oMDjASLNLuL9FJgZAmc/kFTI=
+
+Name: res/drawable/ic_lock_closed.xml
+SHA-256-Digest: JR+zQv8p9/WoC1es+tVM2swhA+F63Rk9IakY+oXERms=
+
+Name: res/drawable/ic_lock_open.xml
+SHA-256-Digest: sA6T9LDy8a6pfViXONWiJdEJCDP7srrl6YK6E2xKW7E=
+
+Name: res/drawable/ic_pin.xml
+SHA-256-Digest: F476YVGH6JbBb3/VuggrQEoQJdzhDjIO5qAhw/fWft8=
+
+Name: res/drawable/ic_video.xml
+SHA-256-Digest: 7yp5gauZ98cwlheScFFyjHGN9XRAhsd0/HQjx+VF8cc=
+
+Name: res/layout/activity_login.xml
+SHA-256-Digest: 9DlvNV75NJ24MJ1A8T6K5rv8u1vamW24Se9pPiOwjLY=
+
+Name: res/layout/activity_main.xml
+SHA-256-Digest: AaTXRG08WSGDHUBWEAjdZJK075QLqemXnYZW67je94s=
+
+Name: res/layout/activity_member.xml
+SHA-256-Digest: V+RBu/twCCPvkPp71nLCVKhBeMpLj3UpIaUEQuZ9kb0=
+
+Name: res/layout/activity_player.xml
+SHA-256-Digest: OISUcY0bwbC45jdf7v3JKOcpvLJGeAfNJIq6KtjzF6s=
+
+Name: res/layout/activity_video_list.xml
+SHA-256-Digest: UUW4dg7iR/DHgSZBMUEDYP7GlsQ7XPwjuqQISSzP8Y4=
+
+Name: res/layout/row_folder.xml
+SHA-256-Digest: T6FcrTWAc9ionZnw0uGCZCDJFg4TkR+HZLi9Y53I4xY=
+
+Name: res/layout/row_playlist_item.xml
+SHA-256-Digest: KtcNq5fDf69GRRBk1RsMQ2q0gmkFRXPKx1YRVtezVsw=
+
+Name: res/layout/row_video.xml
+SHA-256-Digest: 8wh4tuxBFCsCjlgadViDSuvWPmS7ehgsWjedh1mRmSc=
+
+Name: res/mipmap-anydpi-v26/ic_launcher.xml
+SHA-256-Digest: /+z80DAO7w8wpCZyq9VIN8R76u1lm9Mfp56Ufehqwmc=
+
+Name: res/mipmap-hdpi/ic_launcher.png
+SHA-256-Digest: hGy0h4CW4cXaJ/d1tVkMu0sbGleRiUfTFWaFlFNwT/0=
+
+Name: res/mipmap-hdpi/ic_launcher_foreground.png
+SHA-256-Digest: lctlEmz+ysfMjEqKiZJiI4YltaobIR2LPVA9hAJ45FY=
+
+Name: res/mipmap-mdpi/ic_launcher.png
+SHA-256-Digest: R8G36fsZf0TEwfQ7hH8quFFpWg6DRzcaYhtlnJt92f0=
+
+Name: res/mipmap-mdpi/ic_launcher_foreground.png
+SHA-256-Digest: MLvNpXftQ1jhFS2T/TIOc5FBYaNC82bjrLy03qJqjPA=
+
+Name: res/mipmap-xhdpi/ic_launcher.png
+SHA-256-Digest: l6MkPrnFEFVSdgqSN/XEVNpGaZasgQwCqBxZPvFstzA=
+
+Name: res/mipmap-xhdpi/ic_launcher_foreground.png
+SHA-256-Digest: 5oynt1e2xxxLH2ej56li2jZbfm0FjQBRbxWlSeQYVmc=
+
+Name: res/mipmap-xxhdpi/ic_launcher.png
+SHA-256-Digest: XDUHgLqCo5Mp2KdxFd1PbyoYX+99yBcsgCFSUwi+neU=
+
+Name: res/mipmap-xxhdpi/ic_launcher_foreground.png
+SHA-256-Digest: 4RTFvmanHKdh5N63qI6AdGSpsT1OorodSp9Vf3eVc0c=
+
+Name: res/mipmap-xxxhdpi/ic_launcher.png
+SHA-256-Digest: G8+4cnJjVq4H/q1TYuTMbWUjZG0jC6NzzUB3DxTLbDQ=
+
+Name: res/mipmap-xxxhdpi/ic_launcher_foreground.png
+SHA-256-Digest: sC65+o2rxONZ7pHhka8tG32FLUU3Sba0lZWcCFeOOIg=
+
+Name: resources.arsc
+SHA-256-Digest: c4Sr8QUeojCZeMM5xgVF9f1zWwFBCJlIgBd5iZ8PBws=
+
