@@ -10,8 +10,8 @@ android {
         applicationId = "com.shixu"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "1.13"
+        versionCode = 14
+        versionName = "1.14"
     }
 
     // 固定签名：工程内自带 keystore，后续所有版本都用它，避免签名冲突

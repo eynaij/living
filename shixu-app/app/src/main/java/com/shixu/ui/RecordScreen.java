@@ -255,32 +255,27 @@ public final class RecordScreen {
         LinearLayout card = Ui.card(activity);
         int pad = Ui.dp(activity, 13);
         card.setPadding(pad, pad, pad, Ui.dp(activity, 12));
-        card.setMinimumHeight(Ui.dp(activity, 116));
+        card.setMinimumHeight(Ui.dp(activity, 96));
 
         LinearLayout top = Ui.row(activity);
         top.setGravity(Gravity.CENTER_VERTICAL);
 
-        FrameLayout icon = new FrameLayout(activity);
-        icon.setBackground(Ui.shape(Ui.alpha(color, 0.16f), 10f, activity));
-        View dot = new View(activity);
-        dot.setBackground(Ui.shape(color, 20f, activity));
-        icon.addView(dot, new FrameLayout.LayoutParams(Ui.dp(activity, 10), Ui.dp(activity, 10),
-                Gravity.CENTER));
-        top.addView(icon, new LinearLayout.LayoutParams(Ui.dp(activity, 34), Ui.dp(activity, 34)));
-        top.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1.0f));
+        // 大类颜色直接体现在事件名上
+        TextView name = Ui.strong(activity, event.name, 16f, color);
+        name.setSingleLine(true);
+        name.setEllipsize(TextUtils.TruncateAt.END);
+        top.addView(name, new LinearLayout.LayoutParams(0, -2, 1.0f));
 
         TextView action = Ui.strong(activity, running ? "■" : "＋", running ? 11f : 17f,
                 running ? 0xFFE56B6F : Theme.MUTED);
         action.setGravity(Gravity.CENTER);
         action.setBackground(Ui.shape(running ? Ui.alpha(0xFFE56B6F, 0.12f) : Theme.FIELD,
                 15f, activity));
-        top.addView(action, new LinearLayout.LayoutParams(Ui.dp(activity, 30), Ui.dp(activity, 30)));
+        LinearLayout.LayoutParams actionParams =
+                new LinearLayout.LayoutParams(Ui.dp(activity, 30), Ui.dp(activity, 30));
+        actionParams.leftMargin = Ui.dp(activity, 8);
+        top.addView(action, actionParams);
         card.addView(top, new LinearLayout.LayoutParams(-1, -2));
-
-        TextView name = Ui.strong(activity, event.name, 16f, Theme.INK);
-        name.setSingleLine(true);
-        name.setEllipsize(TextUtils.TruncateAt.END);
-        Ui.add(card, name, -1, -2, 0, 12, 0, 0);
 
         Long todayMillis = todayTotals.get(event.name);
         TextView status;
@@ -292,7 +287,7 @@ public final class RecordScreen {
             status = Ui.text(activity, todayMillis == null || todayMillis == 0
                     ? "今天 –" : "今天 " + Ui.duration(todayMillis), 11f, Theme.MUTED);
         }
-        Ui.add(card, status, -1, -2, 0, 5, 0, 0);
+        Ui.add(card, status, -1, -2, 0, 10, 0, 0);
 
         View.OnClickListener toggle = view -> {
             if (store.sessionFor(event.id) != null) {
