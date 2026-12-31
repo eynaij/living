@@ -56,11 +56,11 @@ public final class QuadrantScreen {
         }
 
         addRow(activity, page,
-                quadrant(activity, colors, "重要且紧急", "立即去做", 0xD96C6C, importantUrgent),
+                quadrant(activity, colors, "重要且紧急", "立即去做", 0xFFD96C6C, importantUrgent),
                 quadrant(activity, colors, "重要不紧急", "计划着做", Theme.ACCENT, importantCalm));
         addRow(activity, page,
-                quadrant(activity, colors, "紧急不重要", "尽快处理", 0xC79A5B, urgentOnly),
-                quadrant(activity, colors, "不重要不紧急", "尽量减少", 0x8A9691, neither));
+                quadrant(activity, colors, "紧急不重要", "尽快处理", 0xFFC79A5B, urgentOnly),
+                quadrant(activity, colors, "不重要不紧急", "尽量减少", 0xFF8A9691, neither));
 
         Ui.add(page, Ui.text(activity, "重要 / 紧急在新建或编辑事件时设置",
                 Theme.TINY, Theme.MUTED), -1, -2, 0, 6, 0, 0);
