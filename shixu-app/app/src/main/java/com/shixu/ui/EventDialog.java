@@ -6,6 +6,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import com.shixu.MainActivity;
 import com.shixu.data.Event;
@@ -48,6 +49,30 @@ public final class EventDialog {
         spinner.setSelection(selected);
         form.addView(spinner, new LinearLayout.LayoutParams(-1, Ui.dp(activity, 44)));
 
+        Ui.add(form, Ui.text(activity, "重要 / 紧急（决定四象限位置）", Theme.CAPTION, Theme.MUTED),
+                -1, -2, 0, 16, 0, 6);
+        final boolean[] flags = {event == null || event.important, event != null && event.urgent};
+        final TextView importantChip = Ui.pill(activity, "重要");
+        final TextView urgentChip = Ui.pill(activity, "紧急");
+        applyToggle(activity, importantChip, flags[0]);
+        applyToggle(activity, urgentChip, flags[1]);
+        importantChip.setOnClickListener(view -> {
+            flags[0] = !flags[0];
+            applyToggle(activity, importantChip, flags[0]);
+        });
+        urgentChip.setOnClickListener(view -> {
+            flags[1] = !flags[1];
+            applyToggle(activity, urgentChip, flags[1]);
+        });
+        LinearLayout toggles = Ui.row(activity);
+        LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(-2, -2);
+        chipParams.rightMargin = Ui.dp(activity, 8);
+        toggles.addView(importantChip, chipParams);
+        toggles.addView(urgentChip, new LinearLayout.LayoutParams(-2, -2));
+        form.addView(toggles, new LinearLayout.LayoutParams(-1, -2));
+        Ui.add(form, Ui.text(activity, "都不选即「不重要不紧急」", Theme.TINY, Theme.MUTED),
+                -1, -2, 0, 8, 0, 0);
+
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(form);
 
@@ -83,11 +108,18 @@ public final class EventDialog {
             result.id = event == null ? "event-" + System.currentTimeMillis() : event.id;
             result.name = title;
             result.goalId = goals.get(spinner.getSelectedItemPosition()).id;
+            result.important = flags[0];
+            result.urgent = flags[1];
             store.saveEvent(result);
             dialog.dismiss();
             activity.render();
             Ui.toast(activity, "事件已保存");
         });
+    }
+
+    private static void applyToggle(MainActivity activity, TextView chip, boolean on) {
+        chip.setTextColor(on ? Theme.ACCENT : Theme.MUTED);
+        chip.setBackground(Ui.shape(on ? Theme.ACCENT_SOFT : Theme.FIELD, 20f, activity));
     }
 
     private static void confirmDelete(final MainActivity activity, final Event event) {

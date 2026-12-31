@@ -17,6 +17,7 @@ import android.widget.TextView;
 import com.shixu.data.Store;
 import com.shixu.ui.GoalScreen;
 import com.shixu.ui.MindMapScreen;
+import com.shixu.ui.QuadrantScreen;
 import com.shixu.ui.RecordScreen;
 import com.shixu.ui.ReviewScreen;
 import com.shixu.ui.Theme;
@@ -30,7 +31,7 @@ import java.util.ArrayList;
 public final class MainActivity extends Activity {
 
     private static final int REQUEST_EXPORT = 4101;
-    private static final String[] TAB_TITLES = {"记录", "目标", "导图", "复盘"};
+    private static final String[] TAB_TITLES = {"记录", "目标", "导图", "四象限", "复盘"};
 
     public Store store;
     public int tab;
@@ -120,6 +121,9 @@ public final class MainActivity extends Activity {
                 break;
             case 2:
                 view = MindMapScreen.build(this);
+                break;
+            case 3:
+                view = QuadrantScreen.build(this);
                 break;
             default:
                 view = ReviewScreen.build(this);

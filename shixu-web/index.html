@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>时序 v1.9 · 下载</title>
+<style>
+  :root {
+    --bg: #F6F7F4;
+    --surface: #FFFFFF;
+    --ink: #1C2B27;
+    --muted: #7D8A85;
+    --accent: #176B5B;
+    --soft: #E9F2EE;
+    --line: #E3E8E3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 48px 20px 40px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--soft); color: var(--accent);
+    font-size: 12px; padding: 6px 12px; border-radius: 999px;
+    letter-spacing: .5px;
+  }
+  h1 { font-size: 26px; margin: 18px 0 6px; letter-spacing: -.5px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 28px; line-height: 1.6; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 22px; margin-bottom: 16px;
+  }
+  .meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; }
+  a.dl {
+    display: block; margin-top: 18px; text-align: center;
+    background: var(--accent); color: #fff; text-decoration: none;
+    padding: 15px; border-radius: 12px; font-size: 15px; font-weight: 600;
+  }
+  a.dl:active { opacity: .85; }
+  .note { font-size: 11.5px; color: var(--muted); margin-top: 12px; line-height: 1.6; text-align: center; }
+  h2 { font-size: 13px; margin: 0 0 12px; color: var(--muted); font-weight: 600; letter-spacing: .5px; }
+  ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 2; }
+  li::marker { color: var(--accent); }
+  .foot { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">ANDROID 安装包</span>
+  <h1>时序 v1.9</h1>
+  <p class="sub">极简事件计时，大类只在背后做统计。新增「四象限」，按重要与紧急给事件归位。</p>
+
+  <div class="card">
+    <div class="meta"><span>版本 <b>1.9</b></span><span>versionCode <b>9</b></span></div>
+    <div class="meta" style="margin-top:8px"><span>包名 <b>com.shixu</b></span><span>大小 <b>约 50 KB</b></span></div>
+    <a class="dl" href="shixu-v1.9.apk">下载 APK</a>
+    <p class="note">固定签名，自 1.5 起可直接覆盖升级；1.4 及更早仍需卸载一次。</p>
+  </div>
+
+  <div class="card">
+    <h2>本次更新</h2>
+    <ul>
+      <li>新增四象限页：事件按重要 / 紧急分到四个格子</li>
+      <li>新建与编辑事件时可勾选「重要」「紧急」</li>
+      <li>补录弹窗：事件按大类着色、隐藏大类、时间带单位</li>
+      <li>时长快选：30 分钟、1 小时、2 小时、3 小时</li>
+    </ul>
+  </div>
+
+  <p class="foot">时序 · 记录时间，看见去向</p>
+</div>
+</body>
+</html>

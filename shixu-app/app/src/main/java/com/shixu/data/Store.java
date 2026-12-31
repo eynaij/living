@@ -177,6 +177,8 @@ public final class Store {
             event.id = json.optString("id");
             event.name = json.optString("name");
             event.goalId = json.optString("goalId");
+            event.important = json.optBoolean("important", true);
+            event.urgent = json.optBoolean("urgent", false);
             list.add(event);
         }
         return list;
@@ -191,6 +193,8 @@ public final class Store {
                     json.put("id", UUID.randomUUID().toString());
                     json.put("name", name);
                     json.put("goalId", goal.id);
+                    json.put("important", true);
+                    json.put("urgent", false);
                     array.put(json);
                 }
             }
@@ -231,6 +235,8 @@ public final class Store {
             json.put("id", event.id);
             json.put("name", event.name);
             json.put("goalId", event.goalId);
+            json.put("important", event.important);
+            json.put("urgent", event.urgent);
             for (int i = 0; i < array.length(); i++) {
                 JSONObject item = array.optJSONObject(i);
                 if (item != null && event.id.equals(item.optString("id"))) {

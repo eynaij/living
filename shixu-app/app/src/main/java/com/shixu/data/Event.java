@@ -7,6 +7,10 @@ public final class Event {
     public String name;
     /** 所属大类（目标），仅用于统计，不在记录页展示 */
     public String goalId;
+    /** 重要程度，默认重要 */
+    public boolean important = true;
+    /** 紧急程度，默认不紧急 */
+    public boolean urgent;
 
     @Override
     public String toString() {
