@@ -144,20 +144,24 @@ public final class GoalDialog {
     }
 
     private static void confirmDelete(final MainActivity activity, final Goal goal) {
-        if (activity.store.hasEntries(goal.id)) {
-            Ui.toast(activity, "该目标已有时间记录，暂不能删除");
-            return;
-        }
+        boolean used = activity.store.hasEntries(goal.id);
+        String message = used
+                ? "“" + goal.name + "”下已有时间记录。删除后这些记录仍保留在最近记录与复盘里，但不再计入大类统计；该大类下的事件会一并删除。"
+                : "将删除“" + goal.name + "”及其下的事件。";
         new AlertDialog.Builder(activity)
-                .setTitle("删除目标？")
-                .setMessage("将删除“" + goal.name + "”及其预设事情。")
+                .setTitle("删除大类？")
+                .setMessage(message)
                 .setNegativeButton("取消", null)
                 .setPositiveButton("删除", (dialog, which) -> {
+                    String filter = activity.recordFilter;
                     if (activity.store.deleteGoal(goal.id)) {
+                        if (goal.id.equals(filter)) {
+                            activity.recordFilter = null;
+                        }
                         activity.render();
-                        Ui.toast(activity, "目标已删除");
+                        Ui.toast(activity, "大类已删除");
                     } else {
-                        Ui.toast(activity, "该目标正在使用，无法删除");
+                        Ui.toast(activity, "删除失败，请重试");
                     }
                 })
                 .show();

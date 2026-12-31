@@ -403,30 +403,54 @@ public final class Store {
         save();
     }
 
-    /** 目标被记录占用时不允许删除，返回是否删除成功。 */
+    /** 删除目标：其下事件与计时一并移除，历史记录保留但不再计入大类统计。 */
     public synchronized boolean deleteGoal(String id) {
-        if (hasEntries(id)) {
-            return false;
-        }
-        for (Session session : sessions()) {
-            if (id.equals(session.goalId)) {
-                return false;
-            }
-        }
         JSONArray array = data.optJSONArray("goals");
         if (array == null) {
             return false;
         }
+        boolean removed = false;
         try {
             JSONArray kept = new JSONArray();
             for (int i = 0; i < array.length(); i++) {
                 JSONObject item = array.optJSONObject(i);
-                if (item == null || !id.equals(item.optString("id"))) {
-                    kept.put(item);
+                if (item != null && id.equals(item.optString("id"))) {
+                    removed = true;
+                    continue;
                 }
+                kept.put(item);
             }
             data.put("goals", kept);
         } catch (JSONException ignored) {
+        }
+        if (!removed) {
+            return false;
+        }
+        JSONArray events = data.optJSONArray("events");
+        if (events != null) {
+            try {
+                JSONArray keptEvents = new JSONArray();
+                for (int i = 0; i < events.length(); i++) {
+                    JSONObject item = events.optJSONObject(i);
+                    if (item != null && id.equals(item.optString("goalId"))) {
+                        continue;
+                    }
+                    keptEvents.put(item);
+                }
+                data.put("events", keptEvents);
+            } catch (JSONException ignored) {
+            }
+        }
+        ArrayList<Session> list = sessions();
+        boolean changed = false;
+        for (int i = list.size() - 1; i >= 0; i--) {
+            if (id.equals(list.get(i).goalId)) {
+                list.remove(i);
+                changed = true;
+            }
+        }
+        if (changed) {
+            saveSessions(list);
         }
         save();
         return true;
