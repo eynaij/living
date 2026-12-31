@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-VERSION=1.14.0-12
+VERSION=1.14.0-13
 JAVAC=${JAVAC:-javac}
 JAR=${JAR:-jar}
 JAVA=${JAVA:-java}
@@ -109,6 +109,7 @@ StartupWMClass=qingying
 Icon=qingying
 Terminal=false
 Categories=AudioVideo;Player;Video;
+MimeType=video/*;
 Keywords=video;player;轻影;视频;
 DESKTOP
 
@@ -163,6 +164,11 @@ cat > "$APP/usr/share/doc/qingying/README" <<'README'
   默认按系统缩放比例自动放大界面（读取 Xft.dpi、GDK_SCALE、
   GNOME 文字缩放、KDE ScaleFactor），高分屏上不会再出现字太小。
   仍觉得小或大时，点右上角「A±」选择 100%–200%，立即生效并记住选择。
+
+外部调用：
+  用文件管理器选择「用轻影打开」视频，或执行 qingying /path/to/video.mp4，
+  会跳过文件夹列表直接进入播放界面；传入目录则直接打开该目录。
+  直接播放时关掉播放器窗口即退出程序。
 
 返回：
   ESC 或鼠标侧键（后退键）从文件夹详情返回列表；

@@ -56,6 +56,8 @@ final class VideoPlayerWindow extends JFrame {
     private static final Color BUTTON = new Color(0x18232F);
 
     private static VideoPlayerWindow current;
+    /** 从外部（文件管理器 / 命令行）直接播放时，关掉播放器就退出程序。 */
+    static boolean exitOnClose;
 
     private final Path video;
     private final Path workDir;
@@ -158,6 +160,12 @@ final class VideoPlayerWindow extends JFrame {
             @Override
             public void windowClosed(WindowEvent event) {
                 BackKey.unbind(VideoPlayerWindow.this);
+                if (!exitOnClose) return;
+                // 全屏切换、切换上一集都会先 dispose 再重建窗口，
+                // 延后一拍判断：确实没有播放器窗口了才退出程序
+                SwingUtilities.invokeLater(() -> {
+                    if (current == null && !isDisplayable()) System.exit(0);
+                });
             }
         });
     }

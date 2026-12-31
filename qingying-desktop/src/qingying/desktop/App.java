@@ -28,7 +28,7 @@ public final class App {
             } catch (Exception ignored) {
             }
         });
-        MainWindow.start();
+        MainWindow.start(args);
     }
 
     /** 把 X11 的 WM_CLASS 改成 qingying，桌面才能把运行中的窗口和启动器图标对应起来。 */

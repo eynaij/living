@@ -9,4 +9,5 @@ StartupWMClass=qingying
 Icon=qingying
 Terminal=false
 Categories=AudioVideo;Player;Video;
+MimeType=video/*;
 Keywords=video;player;轻影;视频;

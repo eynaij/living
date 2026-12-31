@@ -31,6 +31,13 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
 
 /** 主窗口：文件夹页与文件夹详情页两张卡片切换。 */
@@ -176,7 +183,7 @@ final class MainWindow extends JFrame {
         JButton refresh = Theme.pill("刷新", false);
         refresh.addActionListener(e -> {
             toast("正在扫描…");
-            rescanAsync(this);
+            rescanAsync(this, null);
             toast("已刷新");
         });
         JButton scaleButton = Theme.pill("A±", false);
@@ -395,7 +402,7 @@ final class MainWindow extends JFrame {
         if (selected == null) return;
         store.addRoot(selected.toPath());
         toast("已添加扫描目录：" + selected.getAbsolutePath());
-        rescanAsync(this);
+        rescanAsync(this, null);
     }
 
     private void refreshAll() {
@@ -430,20 +437,91 @@ final class MainWindow extends JFrame {
         return image;
     }
 
-    static void start() {
+    static void start(String[] args) {
         Theme.install();
+        final List<Path> externalVideos = new ArrayList<>();
+        final Path[] externalFolder = new Path[1];
+        if (args != null) {
+            for (String arg : args) {
+                Path path = toPath(arg);
+                if (path == null) continue;
+                if (Files.isDirectory(path)) {
+                    if (externalFolder[0] == null) externalFolder[0] = path.toAbsolutePath();
+                } else if (Files.isRegularFile(path) && Library.isVideo(path)) {
+                    externalVideos.add(path.toAbsolutePath());
+                }
+            }
+        }
+
+        if (!externalVideos.isEmpty()) {
+            // 文件管理器或命令行直接打开视频：跳过文件夹列表，直接进播放界面
+            final List<Path> playlist = playlistFor(externalVideos);
+            final int index = Math.max(0, playlist.indexOf(externalVideos.get(0)));
+            VideoPlayerWindow.exitOnClose = true;
+            SwingUtilities.invokeLater(() -> VideoPlayerWindow.play(playlist, index));
+            return;
+        }
+
+        final Path folder = externalFolder[0];
         SwingUtilities.invokeLater(() -> {
             final MainWindow window = new MainWindow();
             window.setVisible(true);
             // 主目录下文件夹较多，放到后台扫描，窗口先出来
-            rescanAsync(window);
+            rescanAsync(window, () -> {
+                if (folder != null) window.openFolderPath(folder);
+            });
         });
     }
 
-    private static void rescanAsync(final MainWindow window) {
+    /** 外部传入的参数可能是本地路径，也可能是 file:// URI。 */
+    private static Path toPath(String arg) {
+        if (arg == null) return null;
+        String value = arg.trim();
+        if (value.isEmpty() || value.startsWith("-")) return null;
+        try {
+            if (value.startsWith("file:")) return Paths.get(java.net.URI.create(value));
+            return Paths.get(value);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** 外部打开单个视频时，把同目录的其它视频一起带上，方便上一集 / 下一集。 */
+    private static List<Path> playlistFor(List<Path> opened) {
+        if (opened.size() > 1) return new ArrayList<>(new LinkedHashSet<>(opened));
+        Path first = opened.get(0);
+        Path dir = first.getParent();
+        if (dir == null) return opened;
+        List<Path> list = new ArrayList<>();
+        try (java.nio.file.DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
+            for (Path child : stream) {
+                if (Files.isRegularFile(child) && Library.isVideo(child)) list.add(child);
+            }
+        } catch (IOException ignored) {
+        }
+        list.sort(Comparator.comparing(path -> path.getFileName().toString().toLowerCase(java.util.Locale.ROOT)));
+        if (!list.contains(first)) list.add(0, first);
+        return list;
+    }
+
+    /** 外部传入目录时，切换到该目录的详情页；不在扫描范围内则先加入扫描范围。 */
+    void openFolderPath(Path dir) {
+        String bucketId = Store.FS_PREFIX + dir;
+        if (library.folder(bucketId) == null) {
+            Store.get().addRoot(dir);
+            library.refresh();
+            reloadAll();
+        }
+        if (library.folder(bucketId) != null) showFolder(bucketId);
+    }
+
+    private static void rescanAsync(final MainWindow window, final Runnable after) {
         Thread scanner = new Thread(() -> {
             Library.get().refresh();
-            SwingUtilities.invokeLater(window::reloadAll);
+            SwingUtilities.invokeLater(() -> {
+                window.reloadAll();
+                if (after != null) after.run();
+            });
         }, "qingying-scan");
         scanner.setDaemon(true);
         scanner.start();
