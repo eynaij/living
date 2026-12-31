@@ -13,6 +13,7 @@ import android.widget.TextView;
 import com.shixu.MainActivity;
 import com.shixu.data.Entry;
 import com.shixu.data.Event;
+import com.shixu.data.Goal;
 import com.shixu.data.Period;
 import com.shixu.data.Session;
 import com.shixu.data.Store;
@@ -21,6 +22,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
@@ -218,6 +220,10 @@ public final class RecordScreen {
     private static View buildGrid(final MainActivity activity, final Store store,
                                   ArrayList<Event> events, ArrayList<Session> sessions) {
         LinearLayout grid = Ui.column(activity);
+        HashMap<String, Integer> colors = new HashMap<>();
+        for (Goal goal : store.goals()) {
+            colors.put(goal.id, goal.color);
+        }
         int columns = 4;
         LinearLayout row = null;
         for (int i = 0; i < events.size(); i++) {
@@ -227,12 +233,23 @@ public final class RecordScreen {
                 grid.addView(row, new LinearLayout.LayoutParams(-1, -2));
             }
             boolean running = isRunning(sessions, event.id);
+            Integer stored = colors.get(event.goalId);
+            int color = stored == null ? Theme.ACCENT : stored;
             LinearLayout tile = Ui.column(activity);
             tile.setGravity(Gravity.CENTER);
-            tile.setBackground(Ui.shape(running ? Theme.ACCENT_SOFT : Theme.SURFACE,
+            tile.setBackground(Ui.shape(running ? Ui.alpha(color, 0.10f) : Theme.SURFACE,
                     12f, activity));
+
+            // 同一大类共用一种颜色，只做区分，不显示类名
+            View dot = new View(activity);
+            dot.setBackground(Ui.shape(color, 20f, activity));
+            LinearLayout.LayoutParams dotParams = new LinearLayout.LayoutParams(
+                    Ui.dp(activity, 8), Ui.dp(activity, 8));
+            dotParams.bottomMargin = Ui.dp(activity, 6);
+            tile.addView(dot, dotParams);
+
             TextView name = Ui.text(activity, event.name, 12.5f,
-                    running ? Theme.ACCENT : Theme.INK);
+                    running ? color : Theme.INK);
             name.setGravity(Gravity.CENTER);
             name.setSingleLine(true);
             name.setEllipsize(TextUtils.TruncateAt.END);
