@@ -126,8 +126,15 @@ public final class ReviewScreen {
         ArrayList<Column> columns = columns(tab, period);
         HashMap<String, Long> cells = new HashMap<>();
         HashMap<String, Long> eventTotals = new HashMap<>();
+        HashMap<String, ArrayList<Entry>> byTitle = new HashMap<>();
         for (Entry entry : entries) {
             long millis = Store.overlap(entry, period.from, period.to);
+            ArrayList<Entry> bucket = byTitle.get(entry.title);
+            if (bucket == null) {
+                bucket = new ArrayList<>();
+                byTitle.put(entry.title, bucket);
+            }
+            bucket.add(entry);
             Long previous = eventTotals.get(entry.title);
             eventTotals.put(entry.title, (previous == null ? 0L : previous) + millis);
             int index = columnIndex(columns, entry.start);
@@ -156,39 +163,85 @@ public final class ReviewScreen {
             allEvents = new ArrayList<>(allEvents.subList(0, 12));
         }
 
-        LinearLayout gridCard = Ui.card(activity);
-        gridCard.addView(Ui.strong(activity, "活动趋势", Theme.SECTION, Theme.INK));
-        Ui.add(gridCard, Ui.text(activity, "本期总投入 " + Ui.duration(total) + " · 实心圆点表示当天有记录",
-                Theme.META, Theme.MUTED), -1, -2, 0, 4, 0, 12);
-        if (columns.size() > 0) {
-            gridCard.addView(gridHeader(activity, columns), new LinearLayout.LayoutParams(-1, -2));
+        if (tab == Periods.WEEK) {
+            LinearLayout gridCard = Ui.card(activity);
+            gridCard.addView(Ui.strong(activity, "活动趋势", Theme.SECTION, Theme.INK));
+            Ui.add(gridCard, Ui.text(activity, "本期总投入 " + Ui.duration(total) + " · 实心圆点表示当天有记录",
+                    Theme.META, Theme.MUTED), -1, -2, 0, 4, 0, 12);
+            if (columns.size() > 0) {
+                gridCard.addView(gridHeader(activity, columns), new LinearLayout.LayoutParams(-1, -2));
+            }
+            for (Event event : allEvents) {
+                gridCard.addView(gridRow(activity, event, colors.get(event.goalId), columns, cells),
+                        new LinearLayout.LayoutParams(-1, Ui.dp(activity, 32)));
+            }
+            if (allEvents.isEmpty()) {
+                gridCard.addView(Ui.text(activity, "还没有事件，先在记录页右下角新建一个。",
+                        Theme.CAPTION, Theme.MUTED));
+            } else if (truncated) {
+                Ui.add(gridCard, Ui.text(activity, "仅显示本期投入最多的 12 个事件",
+                        Theme.TINY, Theme.MUTED), -1, -2, 0, 8, 0, 0);
+            }
+            Ui.add(page, gridCard, -1, -2, 0, 4, 0, 0);
+        } else if (tab == Periods.MONTH) {
+            Ui.add(page, Ui.text(activity, "每格一天，彩色即有记录",
+                    Theme.META, Theme.MUTED), -1, -2, 0, 2, 0, 10);
+            if (allEvents.isEmpty()) {
+                Ui.add(page, Ui.text(activity, "还没有事件，先在记录页右下角新建一个。",
+                        Theme.CAPTION, Theme.MUTED), -1, -2, 0, 0, 0, 0);
+            }
+            for (int i = 0; i < allEvents.size(); i += 2) {
+                LinearLayout row = Ui.row(activity);
+                row.setGravity(Gravity.TOP);
+                Event left = allEvents.get(i);
+                row.addView(monthCard(activity, left, colors.get(left.goalId), period,
+                        byTitle.get(left.name)), halfCell(activity, true));
+                if (i + 1 < allEvents.size()) {
+                    Event right = allEvents.get(i + 1);
+                    row.addView(monthCard(activity, right, colors.get(right.goalId), period,
+                            byTitle.get(right.name)), halfCell(activity, false));
+                } else {
+                    row.addView(new View(activity), halfCell(activity, false));
+                }
+                Ui.add(page, row, -1, -2, 0, 0, 0, 8);
+            }
+        } else {
+            Ui.add(page, Ui.text(activity, "每格一月，点击方块跳到对应月份",
+                    Theme.META, Theme.MUTED), -1, -2, 0, 2, 0, 10);
+            if (allEvents.isEmpty()) {
+                Ui.add(page, Ui.text(activity, "还没有事件，先在记录页右下角新建一个。",
+                        Theme.CAPTION, Theme.MUTED), -1, -2, 0, 0, 0, 0);
+            }
+            for (Event event : allEvents) {
+                Ui.add(page, yearCard(activity, event, colors.get(event.goalId), period,
+                        byTitle.get(event.name)), -1, -2, 0, 0, 0, 8);
+            }
         }
-        for (Event event : allEvents) {
-            gridCard.addView(gridRow(activity, event, colors.get(event.goalId), columns, cells),
-                    new LinearLayout.LayoutParams(-1, Ui.dp(activity, 32)));
-        }
-        if (allEvents.isEmpty()) {
-            gridCard.addView(Ui.text(activity, "还没有事件，先在记录页右下角新建一个。",
-                    Theme.CAPTION, Theme.MUTED));
-        } else if (truncated) {
-            Ui.add(gridCard, Ui.text(activity, "仅显示本期投入最多的 12 个事件",
-                    Theme.TINY, Theme.MUTED), -1, -2, 0, 8, 0, 0);
-        }
-        Ui.add(page, gridCard, -1, -2, 0, 4, 0, 0);
 
         /* 大类分布 */
         LinearLayout goalCard = Ui.card(activity);
         goalCard.addView(Ui.strong(activity, "大类分布", Theme.SECTION, Theme.INK));
         Ui.add(goalCard, Ui.text(activity, "大类只在统计里出现", Theme.META, Theme.MUTED),
-                -1, -2, 0, 4, 0, 10);
+                -1, -2, 0, 4, 0, 6);
         long topMillis = 0L;
         String topName = "暂无";
+        ArrayList<Long> pieValues = new ArrayList<>();
+        ArrayList<Integer> pieColors = new ArrayList<>();
         for (Goal goal : goals) {
             long millis = store.totalFor(goal.id, period.from, period.to);
+            pieValues.add(millis);
+            pieColors.add(goal.color);
             if (millis > topMillis) {
                 topMillis = millis;
                 topName = goal.name;
             }
+        }
+        PieChartView pie = new PieChartView(activity);
+        pie.setData(pieValues, pieColors, "本期总投入", Ui.duration(total));
+        Ui.add(goalCard, pie, -1, 176, 0, 0, 0, 6);
+
+        for (Goal goal : goals) {
+            long millis = store.totalFor(goal.id, period.from, period.to);
             LinearLayout row = Ui.row(activity);
             row.setGravity(Gravity.CENTER_VERTICAL);
             View dot = new View(activity);
@@ -267,6 +320,162 @@ public final class ReviewScreen {
         card.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 12), Ui.dp(activity, 16), Ui.dp(activity, 12));
         card.addView(Ui.strong(activity, value, 26f, Theme.INK));
         Ui.add(card, Ui.text(activity, label, 12f, Theme.MUTED), -1, -2, 0, 2, 0, 0);
+        return card;
+    }
+
+    private static LinearLayout.LayoutParams halfCell(MainActivity activity, boolean first) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1.0f);
+        if (first) {
+            params.rightMargin = Ui.dp(activity, 4);
+        } else {
+            params.leftMargin = Ui.dp(activity, 4);
+        }
+        return params;
+    }
+
+    private static View monthCard(MainActivity activity, Event event, Integer color,
+                                  Period period, ArrayList<Entry> items) {
+        final int accent = color == null ? Theme.ACCENT : color;
+        LinearLayout card = Ui.card(activity);
+        int pad = Ui.dp(activity, 12);
+        card.setPadding(pad, pad, pad, Ui.dp(activity, 10));
+
+        LinearLayout head = Ui.row(activity);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        View dot = new View(activity);
+        dot.setBackground(Ui.shape(accent, 20f, activity));
+        head.addView(dot, new LinearLayout.LayoutParams(Ui.dp(activity, 7), Ui.dp(activity, 7)));
+        TextView name = Ui.text(activity, event.name, 12.5f, Theme.INK);
+        name.setSingleLine(true);
+        name.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
+        nameParams.leftMargin = Ui.dp(activity, 6);
+        head.addView(name, nameParams);
+        card.addView(head, new LinearLayout.LayoutParams(-1, -2));
+
+        HashSet<Integer> recorded = new HashSet<>();
+        long sum = 0L;
+        if (items != null) {
+            for (Entry entry : items) {
+                recorded.add(Instant.ofEpochMilli(entry.start)
+                        .atZone(ZoneId.systemDefault()).getDayOfMonth());
+                sum += Store.overlap(entry, period.from, period.to);
+            }
+        }
+
+        LocalDate first = period.start;
+        int offset = first.getDayOfWeek().getValue() - 1;
+        int cells = ((offset + first.lengthOfMonth() + 6) / 7) * 7;
+        LocalDate today = LocalDate.now();
+        for (int start = 0; start < cells; start += 7) {
+            LinearLayout row = Ui.row(activity);
+            for (int i = 0; i < 7; i++) {
+                int day = start + i - offset + 1;
+                View cell = new View(activity);
+                if (day >= 1 && day <= first.lengthOfMonth()) {
+                    LocalDate date = first.withDayOfMonth(day);
+                    boolean has = recorded.contains(day);
+                    int fill;
+                    if (has) {
+                        fill = accent;
+                    } else if (date.isAfter(today)) {
+                        fill = 0xFFF1F2EE;
+                    } else {
+                        fill = Ui.alpha(accent, 0.12f);
+                    }
+                    cell.setBackground(Ui.shape(fill, 3f, activity));
+                }
+                LinearLayout.LayoutParams cellParams =
+                        new LinearLayout.LayoutParams(0, Ui.dp(activity, 12), 1.0f);
+                cellParams.setMargins(Ui.dp(activity, 1.5f), Ui.dp(activity, 1.5f),
+                        Ui.dp(activity, 1.5f), Ui.dp(activity, 1.5f));
+                row.addView(cell, cellParams);
+            }
+            Ui.add(card, row, -1, -2, 0, start == 0 ? 8 : 0, 0, 0);
+        }
+
+        Ui.add(card, Ui.text(activity, "✓ " + recorded.size() + " 天   ·   ☀ " + Ui.duration(sum),
+                10f, Theme.MUTED), -1, -2, 0, 8, 0, 0);
+        return card;
+    }
+
+    private static View yearCard(final MainActivity activity, final Event event, Integer color,
+                                 final Period period, ArrayList<Entry> items) {
+        final int accent = color == null ? Theme.ACCENT : color;
+        LinearLayout card = Ui.card(activity);
+
+        HashMap<Integer, Long> months = new HashMap<>();
+        long sum = 0L;
+        if (items != null) {
+            for (Entry entry : items) {
+                int month = Instant.ofEpochMilli(entry.start)
+                        .atZone(ZoneId.systemDefault()).getMonthValue();
+                long millis = Store.overlap(entry, period.from, period.to);
+                Long old = months.get(month);
+                months.put(month, (old == null ? 0L : old) + millis);
+                sum += millis;
+            }
+        }
+        int activeMonths = 0;
+        for (Long value : months.values()) {
+            if (value > 0) {
+                activeMonths++;
+            }
+        }
+
+        LinearLayout head = Ui.row(activity);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        View dot = new View(activity);
+        dot.setBackground(Ui.shape(accent, 20f, activity));
+        head.addView(dot, new LinearLayout.LayoutParams(Ui.dp(activity, 7), Ui.dp(activity, 7)));
+        TextView name = Ui.text(activity, event.name, 13f, Theme.INK);
+        name.setSingleLine(true);
+        name.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
+        nameParams.leftMargin = Ui.dp(activity, 8);
+        head.addView(name, nameParams);
+        TextView stats = Ui.text(activity, "✓ " + activeMonths + "   ·   ☀ " + Ui.duration(sum),
+                10.5f, Theme.MUTED);
+        head.addView(stats, new LinearLayout.LayoutParams(-2, -2));
+        card.addView(head, new LinearLayout.LayoutParams(-1, -2));
+
+        final LocalDate today = LocalDate.now();
+        LinearLayout strip = Ui.row(activity);
+        for (int month = 1; month <= 12; month++) {
+            LocalDate monthStart = LocalDate.of(period.start.getYear(), month, 1);
+            Long value = months.get(month);
+            boolean has = value != null && value > 0;
+            int fill;
+            if (has) {
+                fill = accent;
+            } else if (monthStart.isAfter(today)) {
+                fill = 0xFFF1F2EE;
+            } else {
+                fill = Ui.alpha(accent, 0.10f);
+            }
+            View cell = new View(activity);
+            cell.setBackground(Ui.shape(fill, 4f, activity));
+            final int target = month;
+            cell.setOnClickListener(view -> {
+                activity.cursor = LocalDate.of(period.start.getYear(), target, 1);
+                activity.periodTab = Periods.MONTH;
+                activity.render();
+            });
+            LinearLayout.LayoutParams cellParams =
+                    new LinearLayout.LayoutParams(0, Ui.dp(activity, 24), 1.0f);
+            cellParams.setMargins(Ui.dp(activity, 1.5f), 0, Ui.dp(activity, 1.5f), 0);
+            strip.addView(cell, cellParams);
+        }
+        Ui.add(card, strip, -1, -2, 0, 12, 0, 0);
+
+        LinearLayout labels = Ui.row(activity);
+        for (int month = 1; month <= 12; month++) {
+            TextView label = Ui.text(activity, String.valueOf(month), 8.5f, Theme.MUTED);
+            label.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
+            labels.addView(label, labelParams);
+        }
+        Ui.add(card, labels, -1, -2, 0, 3, 0, 0);
         return card;
     }
 
