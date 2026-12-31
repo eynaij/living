@@ -1,6 +1,5 @@
 package com.shixu.ui;
 
-import android.app.AlertDialog;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
@@ -17,8 +16,6 @@ import java.util.HashMap;
 
 /** 四象限：四格等高等宽，超出数量的条目折叠成「+N」。 */
 public final class QuadrantScreen {
-
-    private static final int MAX_ITEMS = 5;
 
     private QuadrantScreen() {
     }
@@ -110,36 +107,23 @@ public final class QuadrantScreen {
             return card;
         }
 
-        int shown = Math.min(MAX_ITEMS, events.size());
-        for (int i = 0; i < shown; i++) {
-            final Event event = events.get(i);
+        // 内容超出时在卡片内上下滑动查看
+        ScrollView list = new ScrollView(activity);
+        list.setVerticalScrollBarEnabled(false);
+        list.setClipToPadding(false);
+        LinearLayout items = Ui.column(activity);
+        for (final Event event : events) {
             Integer color = colors.get(event.goalId);
             TextView item = Ui.text(activity, event.name, 12.5f,
                     color == null ? Theme.INK : color);
-            item.setMaxLines(2);
+            item.setMaxLines(3);
             item.setEllipsize(TextUtils.TruncateAt.END);
             item.setPadding(0, Ui.dp(activity, 4), 0, Ui.dp(activity, 4));
             item.setOnClickListener(view -> EventDialog.show(activity, event));
-            card.addView(item, new LinearLayout.LayoutParams(-1, -2));
+            items.addView(item, new LinearLayout.LayoutParams(-1, -2));
         }
-        if (events.size() > shown) {
-            TextView more = Ui.text(activity, "还有 " + (events.size() - shown) + " 项", 11.5f, accent);
-            more.setPadding(0, Ui.dp(activity, 6), 0, 0);
-            more.setOnClickListener(view -> showAll(activity, title, events));
-            card.addView(more, new LinearLayout.LayoutParams(-1, -2));
-        }
+        list.addView(items);
+        card.addView(list, new LinearLayout.LayoutParams(-1, 0, 1.0f));
         return card;
-    }
-
-    private static void showAll(MainActivity activity, String title, final ArrayList<Event> events) {
-        String[] names = new String[events.size()];
-        for (int i = 0; i < events.size(); i++) {
-            names[i] = events.get(i).name;
-        }
-        new AlertDialog.Builder(activity)
-                .setTitle(title)
-                .setItems(names, (dialog, which) -> EventDialog.show(activity, events.get(which)))
-                .setNegativeButton("关闭", null)
-                .show();
     }
 }
