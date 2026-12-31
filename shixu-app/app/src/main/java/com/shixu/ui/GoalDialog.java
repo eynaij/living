@@ -3,7 +3,6 @@ package com.shixu.ui;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.graphics.drawable.GradientDrawable;
-import android.text.InputType;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -33,13 +32,6 @@ public final class GoalDialog {
             name.setText(goal.name);
         }
         form.addView(name, new LinearLayout.LayoutParams(-1, Ui.dp(activity, 46)));
-
-        final EditText target = Ui.input(activity, "每周目标小时数，例如：7");
-        target.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        if (goal != null) {
-            target.setText(String.valueOf(goal.weeklyTarget / 60.0d));
-        }
-        Ui.add(form, target, -1, 46, 0, 10, 0, 0);
 
         Ui.add(form, Ui.text(activity, "目标颜色", Theme.CAPTION, Theme.MUTED),
                 -1, -2, 0, 16, 0, 8);
@@ -125,22 +117,10 @@ public final class GoalDialog {
                 name.setError("请填写目标名称");
                 return;
             }
-            double hours;
-            try {
-                hours = Double.parseDouble(target.getText().toString().trim());
-            } catch (NumberFormatException e) {
-                target.setError("请输入每周目标小时数");
-                return;
-            }
-            if (hours < 0.0d || hours > 168.0d) {
-                target.setError("每周目标应在 0 到 168 小时之间");
-                return;
-            }
             Goal result = new Goal();
             result.id = goal == null ? "goal-" + System.currentTimeMillis() : goal.id;
             result.name = title;
             result.color = selected[0];
-            result.weeklyTarget = Math.round(hours * 60.0d);
             for (String item : activities.getText().toString().split("[，,、;；\\n]+")) {
                 String trimmed = item.trim();
                 if (!trimmed.isEmpty() && !result.activities.contains(trimmed)) {

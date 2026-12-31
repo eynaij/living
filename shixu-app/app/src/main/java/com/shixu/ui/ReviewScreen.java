@@ -623,27 +623,6 @@ public final class ReviewScreen {
         builder.append("\n\n有 ").append(days).append(" 天留下记录，按周期计算平均每天投入 ");
         builder.append(Ui.duration(total / span)).append("。");
 
-        Goal weakest = null;
-        double weakestRatio = Double.MAX_VALUE;
-        for (Goal goal : goals) {
-            if (goal.weeklyTarget <= 0) {
-                continue;
-            }
-            long expected = Math.round(goal.weeklyTarget * span / 7.0d) * 60000L;
-            if (expected <= 0) {
-                continue;
-            }
-            double ratio = store.totalFor(goal.id, period.from, period.to) * 1.0d / expected;
-            if (ratio < weakestRatio) {
-                weakestRatio = ratio;
-                weakest = goal;
-            }
-        }
-        if (weakest != null) {
-            builder.append("\n\n下一步可以关注「").append(weakest.name).append("」，当前目标完成度约 ");
-            builder.append(Math.round(weakestRatio * 100.0d));
-            builder.append("%。尝试为它预留一个固定、可执行的小时段。");
-        }
         return builder.toString();
     }
 
