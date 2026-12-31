@@ -1,6 +1,7 @@
 package com.shixu.ui;
 
 import android.graphics.Color;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
@@ -10,22 +11,29 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.shixu.MainActivity;
-import com.shixu.data.Bucket;
 import com.shixu.data.Entry;
+import com.shixu.data.Event;
 import com.shixu.data.Goal;
 import com.shixu.data.Period;
 import com.shixu.data.Store;
 
-import java.text.SimpleDateFormat;
+import java.time.DayOfWeek;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
-import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
 
-/** 复盘页：本期投入、节奏、目标分布与文字复盘。 */
+/** 复盘页：整体统计、事件活动网格、大类分布与文字复盘。 */
 public final class ReviewScreen {
+
+    private static final int[] TAB_VALUES = {Periods.WEEK, Periods.MONTH, Periods.YEAR};
+    private static final String[] TAB_NAMES = {"周", "月", "年"};
 
     private ReviewScreen() {
     }
@@ -34,12 +42,9 @@ public final class ReviewScreen {
         final Store store = activity.store;
         final int tab = activity.periodTab;
         final Period period = Periods.of(tab, activity.cursor);
-        final Period previous = Periods.of(tab, Periods.shift(tab, activity.cursor, -1));
         final ArrayList<Goal> goals = store.goals();
         final long total = store.total(period.from, period.to);
-        final long previousTotal = store.total(previous.from, previous.to);
         final ArrayList<Entry> entries = store.entries(period.from, period.to);
-        final int days = countDays(entries);
 
         ScrollView scroll = new ScrollView(activity);
         scroll.setFillViewport(true);
@@ -49,152 +54,173 @@ public final class ReviewScreen {
         page.setPadding(side, Ui.dp(activity, 18), side, Ui.dp(activity, 26));
         scroll.addView(page, new FrameLayout.LayoutParams(-1, -2));
 
-        page.addView(Ui.strong(activity, "统计复盘", Theme.PAGE, Theme.INK));
-        Ui.add(page, Ui.text(activity, "不只记录时间，也理解时间的意义。", Theme.META, Theme.MUTED),
-                -1, -2, 0, 5, 0, 0);
+        page.addView(Ui.strong(activity, "复盘", Theme.PAGE, Theme.INK));
+        Ui.add(page, Ui.text(activity, "不只记录时间，也看见时间落在哪里。",
+                Theme.META, Theme.MUTED), -1, -2, 0, 5, 0, 0);
+
+        /* 四个数字 */
+        LinearLayout firstStats = Ui.row(activity);
+        firstStats.addView(numberCard(activity, String.valueOf(store.events().size()), "事件总数"),
+                new LinearLayout.LayoutParams(0, Ui.dp(activity, 76), 1.0f));
+        LinearLayout.LayoutParams rightCell = new LinearLayout.LayoutParams(0, Ui.dp(activity, 76), 1.0f);
+        rightCell.leftMargin = Ui.dp(activity, 8);
+        firstStats.addView(numberCard(activity, String.valueOf(entries.size()), "记录次数"), rightCell);
+        Ui.add(page, firstStats, -1, -2, 0, 16, 0, 0);
+
+        LinearLayout secondStats = Ui.row(activity);
+        secondStats.addView(numberCard(activity, String.valueOf(countDays(store.entries())), "使用天数"),
+                new LinearLayout.LayoutParams(0, Ui.dp(activity, 76), 1.0f));
+        LinearLayout.LayoutParams rightCell2 = new LinearLayout.LayoutParams(0, Ui.dp(activity, 76), 1.0f);
+        rightCell2.leftMargin = Ui.dp(activity, 8);
+        secondStats.addView(numberCard(activity, String.valueOf(countDays(entries)), "记录天数"), rightCell2);
+        Ui.add(page, secondStats, -1, -2, 0, 8, 0, 0);
 
         /* 周期切换 */
         LinearLayout segments = Ui.row(activity);
-        segments.setBackground(Ui.shape(Theme.SURFACE, 12f, activity));
-        segments.setPadding(Ui.dp(activity, 2), Ui.dp(activity, 2),
-                Ui.dp(activity, 2), Ui.dp(activity, 2));
-        String[] names = {"日", "周", "月", "年"};
-        for (int i = 0; i < names.length; i++) {
-            final int index = i;
-            boolean active = tab == i;
-            TextView item = Ui.strong(activity, names[i], 12.5f,
-                    active ? Color.WHITE : Theme.MUTED);
+        segments.setBackground(Ui.shape(Theme.FIELD, 11f, activity));
+        int gap = Ui.dp(activity, 3);
+        segments.setPadding(gap, gap, gap, gap);
+        for (int i = 0; i < TAB_VALUES.length; i++) {
+            final int value = TAB_VALUES[i];
+            boolean active = tab == value;
+            TextView item = Ui.strong(activity, TAB_NAMES[i], 13f, active ? Theme.INK : Theme.MUTED);
             item.setGravity(Gravity.CENTER);
-            item.setBackground(Ui.shape(active ? Theme.ACCENT : 0, 10f, activity));
+            item.setBackground(Ui.shape(active ? Theme.SURFACE : 0, 9f, activity));
             item.setOnClickListener(view -> {
-                activity.periodTab = index;
+                activity.periodTab = value;
                 activity.render();
             });
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Ui.dp(activity, 32), 1.0f);
-            params.setMargins(Ui.dp(activity, 2), 0, Ui.dp(activity, 2), 0);
-            segments.addView(item, params);
+            segments.addView(item, new LinearLayout.LayoutParams(0, Ui.dp(activity, 34), 1.0f));
         }
-        Ui.add(page, segments, -1, -2, 0, 16, 0, 10);
+        Ui.add(page, segments, -1, -2, 0, 16, 0, 0);
 
+        /* 时间范围 */
         LinearLayout nav = Ui.row(activity);
-        TextView previousView = Ui.text(activity, "〈  上一期", Theme.META, Theme.ACCENT);
+        nav.setGravity(Gravity.CENTER_VERTICAL);
+        TextView previousView = Ui.text(activity, "‹", 20f, Theme.MUTED);
         previousView.setGravity(Gravity.CENTER);
         previousView.setOnClickListener(view -> {
             activity.cursor = Periods.shift(tab, activity.cursor, -1);
             activity.render();
         });
-        nav.addView(previousView, new LinearLayout.LayoutParams(0, Ui.dp(activity, 36), 1.0f));
+        nav.addView(previousView, new LinearLayout.LayoutParams(Ui.dp(activity, 40), Ui.dp(activity, 40)));
 
-        TextView label = Ui.strong(activity, period.label, Theme.BODY, Theme.INK);
+        TextView label = Ui.text(activity, rangeLabel(tab, period), 13f, Theme.INK);
         label.setGravity(Gravity.CENTER);
         label.setOnClickListener(view -> {
             activity.cursor = LocalDate.now();
             activity.render();
         });
-        nav.addView(label, new LinearLayout.LayoutParams(0, Ui.dp(activity, 36), 1.5f));
+        nav.addView(label, new LinearLayout.LayoutParams(0, Ui.dp(activity, 40), 1.0f));
 
-        TextView nextView = Ui.text(activity, "下一期  〉", Theme.META, Theme.ACCENT);
+        TextView nextView = Ui.text(activity, "›", 20f, Theme.MUTED);
         nextView.setGravity(Gravity.CENTER);
         nextView.setOnClickListener(view -> {
             activity.cursor = Periods.shift(tab, activity.cursor, 1);
             activity.render();
         });
-        nav.addView(nextView, new LinearLayout.LayoutParams(0, Ui.dp(activity, 36), 1.0f));
-        page.addView(nav);
+        nav.addView(nextView, new LinearLayout.LayoutParams(Ui.dp(activity, 40), Ui.dp(activity, 40)));
+        Ui.add(page, nav, -1, -2, 0, 6, 0, 4);
 
-        /* 总投入 */
-        LinearLayout hero = Ui.card(activity);
-        hero.setBackground(Ui.shape(Theme.ACCENT, Theme.R_CARD, activity));
-        hero.setPadding(Ui.dp(activity, 18), Ui.dp(activity, 16),
-                Ui.dp(activity, 18), Ui.dp(activity, 16));
-        hero.addView(Ui.text(activity, "本期总投入", Theme.META, Theme.ON_ACCENT_MUTED));
-        Ui.add(hero, Ui.strong(activity, Ui.duration(total), Theme.HERO, Color.WHITE),
-                -1, -2, 0, 5, 0, 6);
-        hero.addView(Ui.text(activity, deltaText(total, previousTotal), Theme.META, Theme.ON_ACCENT_MUTED));
-        Ui.add(page, hero, -1, -2, 0, 4, 0, 10);
-
-        /* 次数与天数 */
-        LinearLayout stats = Ui.row(activity);
-        stats.addView(statCard(activity, entries.size() + " 次", "时间记录"),
-                new LinearLayout.LayoutParams(0, Ui.dp(activity, 74), 1.0f));
-        LinearLayout.LayoutParams dayParams = new LinearLayout.LayoutParams(0, Ui.dp(activity, 74), 1.0f);
-        dayParams.leftMargin = Ui.dp(activity, 8);
-        stats.addView(statCard(activity, days + " 天", "有记录的日子"), dayParams);
-        page.addView(stats);
-
-        /* 投入节奏 */
-        ArrayList<Bucket> buckets = buckets(tab, period);
-        ArrayList<Long> rhythmValues = new ArrayList<>();
-        ArrayList<String> rhythmLabels = new ArrayList<>();
-        for (Bucket bucket : buckets) {
-            rhythmValues.add(store.total(bucket.from, bucket.to));
-            rhythmLabels.add(bucket.label);
+        /* 事件活动网格 */
+        ArrayList<Column> columns = columns(tab, period);
+        HashMap<String, Long> cells = new HashMap<>();
+        HashMap<String, Long> eventTotals = new HashMap<>();
+        for (Entry entry : entries) {
+            long millis = Store.overlap(entry, period.from, period.to);
+            Long previous = eventTotals.get(entry.title);
+            eventTotals.put(entry.title, (previous == null ? 0L : previous) + millis);
+            int index = columnIndex(columns, entry.start);
+            if (index >= 0) {
+                String key = entry.title + "|" + index;
+                Long old = cells.get(key);
+                cells.put(key, (old == null ? 0L : old) + millis);
+            }
         }
-        BarChart rhythm = new BarChart(activity);
-        rhythm.setUnitHours(tab != Periods.DAY);
-        rhythm.setData(rhythmValues, rhythmLabels, new ArrayList<>(), total);
 
-        LinearLayout rhythmCard = Ui.card(activity);
-        rhythmCard.addView(Ui.strong(activity, "投入节奏", Theme.SECTION, Theme.INK));
-        Ui.add(rhythmCard, Ui.text(activity, rhythmHint(tab), Theme.META, Theme.MUTED),
-                -1, -2, 0, 4, 0, 0);
-        Ui.add(rhythmCard, rhythm, -1, 160, 0, 8, 0, 0);
-        Ui.add(page, rhythmCard, -1, -2, 0, 10, 0, 0);
+        HashMap<String, Integer> colors = new HashMap<>();
+        for (Goal goal : goals) {
+            colors.put(goal.id, goal.color);
+        }
+        ArrayList<Event> allEvents = store.events();
+        allEvents.sort((left, right) -> {
+            long a = eventTotals.containsKey(left.name) ? eventTotals.get(left.name) : 0L;
+            long b = eventTotals.containsKey(right.name) ? eventTotals.get(right.name) : 0L;
+            if (a != b) {
+                return Long.compare(b, a);
+            }
+            return left.name.compareTo(right.name);
+        });
+        boolean truncated = allEvents.size() > 12;
+        if (truncated) {
+            allEvents = new ArrayList<>(allEvents.subList(0, 12));
+        }
 
-        /* 目标分布 */
-        ArrayList<Long> goalValues = new ArrayList<>();
-        ArrayList<String> goalLabels = new ArrayList<>();
-        ArrayList<Integer> goalColors = new ArrayList<>();
+        LinearLayout gridCard = Ui.card(activity);
+        gridCard.addView(Ui.strong(activity, "活动趋势", Theme.SECTION, Theme.INK));
+        Ui.add(gridCard, Ui.text(activity, "本期总投入 " + Ui.duration(total) + " · 实心圆点表示当天有记录",
+                Theme.META, Theme.MUTED), -1, -2, 0, 4, 0, 12);
+        if (columns.size() > 0) {
+            gridCard.addView(gridHeader(activity, columns), new LinearLayout.LayoutParams(-1, -2));
+        }
+        for (Event event : allEvents) {
+            gridCard.addView(gridRow(activity, event, colors.get(event.goalId), columns, cells),
+                    new LinearLayout.LayoutParams(-1, Ui.dp(activity, 32)));
+        }
+        if (allEvents.isEmpty()) {
+            gridCard.addView(Ui.text(activity, "还没有事件，先在记录页右下角新建一个。",
+                    Theme.CAPTION, Theme.MUTED));
+        } else if (truncated) {
+            Ui.add(gridCard, Ui.text(activity, "仅显示本期投入最多的 12 个事件",
+                    Theme.TINY, Theme.MUTED), -1, -2, 0, 8, 0, 0);
+        }
+        Ui.add(page, gridCard, -1, -2, 0, 4, 0, 0);
+
+        /* 大类分布 */
+        LinearLayout goalCard = Ui.card(activity);
+        goalCard.addView(Ui.strong(activity, "大类分布", Theme.SECTION, Theme.INK));
+        Ui.add(goalCard, Ui.text(activity, "大类只在统计里出现", Theme.META, Theme.MUTED),
+                -1, -2, 0, 4, 0, 10);
         long topMillis = 0L;
         String topName = "暂无";
         for (Goal goal : goals) {
             long millis = store.totalFor(goal.id, period.from, period.to);
-            goalValues.add(millis);
-            goalLabels.add(goal.name);
-            goalColors.add(goal.color);
             if (millis > topMillis) {
                 topMillis = millis;
                 topName = goal.name;
             }
-        }
-        BarChart distribution = new BarChart(activity);
-        distribution.setGoalMode(true);
-        distribution.setData(goalValues, goalLabels, goalColors, total);
-
-        LinearLayout distributionCard = Ui.card(activity);
-        distributionCard.addView(Ui.strong(activity, "目标分布", Theme.SECTION, Theme.INK));
-        Ui.add(distributionCard, Ui.text(activity, "看看时间正在塑造哪一个你", Theme.META, Theme.MUTED),
-                -1, -2, 0, 4, 0, 0);
-        Ui.add(distributionCard, distribution, -1, 160, 0, 8, 0, 4);
-
-        for (int i = 0; i < goals.size(); i++) {
-            Goal goal = goals.get(i);
-            long millis = goalValues.get(i);
             LinearLayout row = Ui.row(activity);
+            row.setGravity(Gravity.CENTER_VERTICAL);
             View dot = new View(activity);
             dot.setBackground(Ui.shape(goal.color, 20f, activity));
             row.addView(dot, new LinearLayout.LayoutParams(Ui.dp(activity, 7), Ui.dp(activity, 7)));
+
             TextView name = Ui.text(activity, goal.name, 12.5f, Theme.INK);
-            Ui.add(row, name, -2, -2, 8, 0, 0, 0);
-            LinearLayout.LayoutParams nameParams = (LinearLayout.LayoutParams) name.getLayoutParams();
-            nameParams.width = 0;
-            nameParams.weight = 1.0f;
-            name.setLayoutParams(nameParams);
+            name.setSingleLine(true);
+            name.setEllipsize(TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
+            nameParams.leftMargin = Ui.dp(activity, 8);
+            row.addView(name, nameParams);
+
             row.addView(Ui.text(activity, Ui.duration(millis), Theme.META, Theme.MUTED));
             TextView percent = Ui.strong(activity, (total == 0 ? 0 : Math.round(millis * 100.0f / total)) + "%",
                     12.5f, goal.color);
             percent.setGravity(Gravity.END);
-            LinearLayout.LayoutParams percentParams = new LinearLayout.LayoutParams(Ui.dp(activity, 44), -2);
+            LinearLayout.LayoutParams percentParams = new LinearLayout.LayoutParams(Ui.dp(activity, 42), -2);
             percentParams.leftMargin = Ui.dp(activity, 6);
             row.addView(percent, percentParams);
-            Ui.add(distributionCard, row, -1, 32, 0, 0, 0, 0);
+            Ui.add(goalCard, row, -1, 30, 0, 0, 0, 0);
         }
-        Ui.add(page, distributionCard, -1, -2, 0, 10, 0, 0);
+        if (goals.isEmpty()) {
+            goalCard.addView(Ui.text(activity, "还没有大类", Theme.CAPTION, Theme.MUTED));
+        }
+        Ui.add(page, goalCard, -1, -2, 0, 8, 0, 0);
 
         /* 文字复盘 */
+        int days = countDays(entries);
         LinearLayout reviewCard = Ui.card(activity);
         reviewCard.addView(Ui.strong(activity, "本期复盘", Theme.SECTION, Theme.INK));
-        reviewCard.addView(Ui.text(activity, "自动观察", Theme.CAPTION, Theme.ACCENT));
+        Ui.add(reviewCard, Ui.text(activity, "自动观察", Theme.CAPTION, Theme.ACCENT), -1, -2, 0, 2, 0, 0);
 
         TextView summary = Ui.text(activity, summaryText(period, total, entries.size(), days,
                 topMillis, topName, goals, store), Theme.BODY, Theme.INK);
@@ -217,7 +243,7 @@ public final class ReviewScreen {
             Ui.toast(activity, "本期复盘已保存");
         });
         reviewCard.addView(save, new LinearLayout.LayoutParams(-1, Ui.dp(activity, 44)));
-        Ui.add(page, reviewCard, -1, -2, 0, 10, 0, 0);
+        Ui.add(page, reviewCard, -1, -2, 0, 8, 0, 0);
 
         /* 导出 */
         LinearLayout export = Ui.card(activity);
@@ -230,85 +256,143 @@ public final class ReviewScreen {
         TextView exportButton = Ui.button(activity, "导出数据文件", Theme.ACCENT_SOFT, Theme.ACCENT);
         exportButton.setOnClickListener(view -> activity.exportData());
         export.addView(exportButton, new LinearLayout.LayoutParams(-1, Ui.dp(activity, 42)));
-        Ui.add(page, export, -1, -2, 0, 10, 0, 0);
+        Ui.add(page, export, -1, -2, 0, 8, 0, 0);
 
         return scroll;
     }
 
-    private static View statCard(MainActivity activity, String value, String label) {
+    private static View numberCard(MainActivity activity, String value, String label) {
         LinearLayout card = Ui.card(activity);
-        card.setGravity(Gravity.CENTER);
-        TextView number = Ui.strong(activity, value, Theme.CARD, Theme.INK);
-        number.setGravity(Gravity.CENTER);
-        card.addView(number);
-        TextView caption = Ui.text(activity, label, Theme.CAPTION, Theme.MUTED);
-        caption.setGravity(Gravity.CENTER);
-        card.addView(caption);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(Ui.dp(activity, 16), Ui.dp(activity, 12), Ui.dp(activity, 16), Ui.dp(activity, 12));
+        card.addView(Ui.strong(activity, value, 26f, Theme.INK));
+        Ui.add(card, Ui.text(activity, label, 12f, Theme.MUTED), -1, -2, 0, 2, 0, 0);
         return card;
     }
 
-    private static int countDays(ArrayList<Entry> entries) {
-        HashSet<String> days = new HashSet<>();
-        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-        for (Entry entry : entries) {
-            days.add(format.format(new Date(entry.start)));
+    private static View gridHeader(MainActivity activity, ArrayList<Column> columns) {
+        LinearLayout row = Ui.row(activity);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(new View(activity), new LinearLayout.LayoutParams(Ui.dp(activity, 100), 1));
+        for (Column column : columns) {
+            TextView label = Ui.text(activity, column.label, 10.5f, Theme.MUTED);
+            label.setGravity(Gravity.CENTER);
+            row.addView(label, new LinearLayout.LayoutParams(0, -2, 1.0f));
         }
-        return days.size();
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, Ui.dp(activity, 24));
+        row.setLayoutParams(params);
+        return row;
     }
 
-    private static String deltaText(long total, long previous) {
-        if (previous == 0) {
-            return total == 0 ? "与上一期一样，等待新的开始" : "较上一期新增 " + Ui.duration(total);
-        }
-        double delta = (total - previous) * 100.0d / previous;
-        if (Math.abs(delta) < 0.5d) {
-            return "与上一期基本持平";
-        }
-        return "较上一期" + (delta > 0 ? "增加 " : "减少 ")
-                + String.format(Locale.CHINA, "%.0f%%", Math.abs(delta));
-    }
+    private static View gridRow(MainActivity activity, final Event event, Integer color,
+                                ArrayList<Column> columns, HashMap<String, Long> cells) {
+        LinearLayout row = Ui.row(activity);
+        row.setGravity(Gravity.CENTER_VERTICAL);
 
-    private static String rhythmHint(int tab) {
-        switch (tab) {
-            case 0:
-                return "24 小时分布 · 柱顶数值为分钟";
-            case 1:
-                return "周一至周日 · 柱顶数值为小时";
-            case 2:
-                return "本月每日投入";
-            default:
-                return "逐月投入 · 柱顶数值为小时";
-        }
-    }
+        LinearLayout label = Ui.row(activity);
+        label.setGravity(Gravity.CENTER_VERTICAL);
+        View dot = new View(activity);
+        dot.setBackground(Ui.shape(color == null ? Theme.MUTED : color, 20f, activity));
+        label.addView(dot, new LinearLayout.LayoutParams(Ui.dp(activity, 7), Ui.dp(activity, 7)));
+        TextView name = Ui.text(activity, event.name, 12.5f, Theme.INK);
+        name.setSingleLine(true);
+        name.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
+        nameParams.leftMargin = Ui.dp(activity, 8);
+        nameParams.rightMargin = Ui.dp(activity, 6);
+        label.addView(name, nameParams);
+        row.addView(label, new LinearLayout.LayoutParams(Ui.dp(activity, 100), -1));
 
-    private static ArrayList<Bucket> buckets(int tab, Period period) {
-        ArrayList<Bucket> buckets = new ArrayList<>();
-        if (tab == Periods.DAY) {
-            for (int hour = 0; hour < 24; hour++) {
-                long from = period.from + hour * 3600000L;
-                buckets.add(new Bucket(String.valueOf(hour), from, from + 3600000L));
+        long now = System.currentTimeMillis();
+        for (int i = 0; i < columns.size(); i++) {
+            Column column = columns.get(i);
+            Long millis = cells.get(event.name + "|" + i);
+            boolean recorded = millis != null && millis > 0;
+            int fill;
+            if (recorded) {
+                fill = color == null ? Theme.ACCENT : color;
+            } else if (column.to > now) {
+                fill = 0xFFECEEE9;
+            } else {
+                fill = Ui.alpha(color == null ? Theme.ACCENT : color, 0.16f);
             }
-        } else if (tab == Periods.WEEK) {
+            FrameLayout cell = new FrameLayout(activity);
+            View point = new View(activity);
+            point.setBackground(Ui.shape(fill, 20f, activity));
+            FrameLayout.LayoutParams dotParams = new FrameLayout.LayoutParams(
+                    Ui.dp(activity, 9), Ui.dp(activity, 9), Gravity.CENTER);
+            cell.addView(point, dotParams);
+            if (recorded) {
+                final long value = millis;
+                final String day = column.label;
+                cell.setOnClickListener(view -> Ui.toast(activity,
+                        "「" + event.name + "」" + day + " · " + Ui.duration(value)));
+            }
+            row.addView(cell, new LinearLayout.LayoutParams(0, -1, 1.0f));
+        }
+        return row;
+    }
+
+    private static ArrayList<Column> columns(int tab, Period period) {
+        ArrayList<Column> columns = new ArrayList<>();
+        if (tab == Periods.WEEK) {
             String[] names = {"一", "二", "三", "四", "五", "六", "日"};
             for (int i = 0; i < 7; i++) {
                 LocalDate date = period.start.plusDays(i);
-                buckets.add(new Bucket(names[i], Periods.atStartOfDay(date),
+                columns.add(new Column(names[i], Periods.atStartOfDay(date),
                         Periods.atStartOfDay(date.plusDays(1L))));
             }
         } else if (tab == Periods.MONTH) {
-            for (int day = 1; day <= period.start.lengthOfMonth(); day++) {
-                LocalDate date = period.start.withDayOfMonth(day);
-                buckets.add(new Bucket(String.valueOf(day), Periods.atStartOfDay(date),
-                        Periods.atStartOfDay(date.plusDays(1L))));
+            LocalDate cursor = period.start.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+            int index = 1;
+            while (cursor.isBefore(period.end)) {
+                LocalDate from = cursor.isBefore(period.start) ? period.start : cursor;
+                LocalDate to = cursor.plusWeeks(1L);
+                if (to.isAfter(period.end)) {
+                    to = period.end;
+                }
+                columns.add(new Column(String.valueOf(index), Periods.atStartOfDay(from),
+                        Periods.atStartOfDay(to)));
+                cursor = cursor.plusWeeks(1L);
+                index++;
             }
         } else {
             for (int month = 1; month <= 12; month++) {
-                LocalDate date = LocalDate.of(period.start.getYear(), month, 1);
-                buckets.add(new Bucket(month + "月", Periods.atStartOfDay(date),
-                        Periods.atStartOfDay(date.plusMonths(1L))));
+                LocalDate from = LocalDate.of(period.start.getYear(), month, 1);
+                columns.add(new Column(String.valueOf(month), Periods.atStartOfDay(from),
+                        Periods.atStartOfDay(from.plusMonths(1L))));
             }
         }
-        return buckets;
+        return columns;
+    }
+
+    private static int columnIndex(ArrayList<Column> columns, long millis) {
+        for (int i = 0; i < columns.size(); i++) {
+            Column column = columns.get(i);
+            if (millis >= column.from && millis < column.to) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static String rangeLabel(int tab, Period period) {
+        if (tab == Periods.WEEK) {
+            DateTimeFormatter format = DateTimeFormatter.ofPattern("yyyy年MM月dd日", Locale.CHINA);
+            return period.start.format(format) + " - " + period.end.minusDays(1L).format(format);
+        }
+        if (tab == Periods.MONTH) {
+            return period.start.format(DateTimeFormatter.ofPattern("yyyy年M月", Locale.CHINA));
+        }
+        return period.start.format(DateTimeFormatter.ofPattern("yyyy年", Locale.CHINA));
+    }
+
+    private static int countDays(ArrayList<Entry> entries) {
+        HashSet<LocalDate> days = new HashSet<>();
+        for (Entry entry : entries) {
+            days.add(Instant.ofEpochMilli(entry.start).atZone(ZoneId.systemDefault()).toLocalDate());
+        }
+        return days.size();
     }
 
     private static String summaryText(Period period, long total, int count, int days,
@@ -352,5 +436,17 @@ public final class ReviewScreen {
             builder.append("%。尝试为它预留一个固定、可执行的小时段。");
         }
         return builder.toString();
+    }
+
+    private static final class Column {
+        final String label;
+        final long from;
+        final long to;
+
+        Column(String label, long from, long to) {
+            this.label = label;
+            this.from = from;
+            this.to = to;
+        }
     }
 }
