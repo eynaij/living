@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>轻影 v1.14.0-13 · Ubuntu 桌面版下载</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; min-height: 100vh; padding: 34px 20px 48px; background: #0e141d; color: #f3f6fb; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .eyebrow { color: #5eead4; font-size: 13px; letter-spacing: .08em; }
+  h1 { margin: 8px 0 4px; font-size: 36px; }
+  .version { color: #98a5b5; margin: 0 0 26px; font-size: 15px; }
+  .card { background: #17202c; border: 1px solid #233044; border-radius: 20px; padding: 22px; margin-bottom: 14px; }
+  .new { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #103b36; color: #5eead4; font-size: 12px; margin-bottom: 12px; }
+  h2 { margin: 0 0 8px; font-size: 18px; }
+  p { margin: 0; color: #b5c0ce; font-size: 14px; }
+  .download { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; margin-top: 18px; border-radius: 15px; background: #14B8A6; color: #04231f; text-decoration: none; font-size: 17px; font-weight: 700; }
+  .secondary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 10px; border-radius: 14px; border: 1px solid #274156; color: #cfe3f5; text-decoration: none; font-size: 14px; }
+  .meta { margin-top: 12px; text-align: center; color: #8290a2; font-size: 12px; }
+  ol { margin: 10px 0 0; padding-left: 21px; color: #c4cdd8; font-size: 14px; }
+  li { margin-bottom: 9px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { margin: 10px 0 0; padding: 13px 15px; border-radius: 12px; background: #0b1119; border: 1px solid #1f2c3c; color: #cfe3f5; font-size: 13px; overflow-x: auto; }
+  .note { color: #dcc48d; background: #2b271c; border-color: #453c24; font-size: 13px; }
+  .shots { display: grid; gap: 12px; margin-top: 14px; }
+  .shots img { width: 100%; border-radius: 14px; border: 1px solid #233044; display: block; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .item { background: #101822; border: 1px solid #27354a; border-radius: 13px; padding: 13px; }
+  .item b { display: block; color: #e4ebf5; font-size: 13px; font-weight: 600; }
+  .item span { color: #8290a2; font-size: 12px; }
+  footer { color: #718096; text-align: center; font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">UBUNTU DESKTOP · LINUX</div>
+  <h1>轻影</h1>
+  <p class="version">v1.14.0-13 · 桌面版，文件夹叠放整理本地视频</p>
+
+  <section class="card">
+    <span class="new">Ubuntu 版本 · 功能对齐手机版</span>
+    <h2>桌面版来了</h2>
+    <p>把手机上那套文件夹整理方式搬到桌面：拖动文件夹排序、把一个文件夹拖到另一个文件夹上叠成子文件夹、视频跨文件夹移动、自建文件夹与收藏。缩略图与时长由 ffmpeg 生成。</p>
+    <p style="margin-top:10px">1.14.0-4 起双击视频由轻影自己播放：mpv 的画面嵌在轻影窗口里，播放结束自动回到列表。</p>
+    <p style="margin-top:10px">1.14.0-5 补齐手机版播放器功能：逐帧前进/后退、0.5×–2× 倍速、截屏、上一集/下一集、收藏、滚轮调音量，倍速会记住。</p>
+    <p style="margin-top:10px">1.14.0-6 画面上双击暂停/继续；播放结束不关窗口，自动回到开头并暂停，方便再看一遍。</p>
+    <p style="margin-top:10px">1.14.0-7 修复按空格暂停时窗口闪退：按钮不再抢焦点、暂停操作去抖；画面进程意外退出会自动重启并续播。</p>
+    <p style="margin-top:10px">1.14.0-8 倍速上限提到 5×，新增「减速」「加速」按钮，可在 0.25×–5× 之间逐档调整。</p>
+    <p style="margin-top:10px">1.14.0-9 启动时扫描主目录下所有可见文件夹（含 Documents、Downloads 等），扫描在后台进行不卡界面；窗口类名已对齐，可把「轻影」添加到 Ubuntu dock 收藏夹。</p>
+    <p style="margin-top:10px">1.14.0-10 修复升级用户 Documents 中的视频扫不到（旧配置不会自动补入新目录）；支持鼠标侧键后退返回上一级，播放中按后退键直接回列表。</p>
+    <p style="margin-top:10px">1.14.0-11 扫描范围收敛为桌面、下载、文档、视频、图片五个目录（中文系统自动识别本地化目录名），其他位置用右上角「＋ 目录」手动添加。</p>
+    <p style="margin-top:10px">1.14.0-12 跳过 *.dir 缓存目录；视频按磁盘目录层级逐级展示（Documents → 2024 → 旅行），返回按钮或后退键逐级返回。</p>
+    <p style="margin-top:10px">1.14.0-13 被外部视频调用时直接进播放界面：在文件管理器里「用轻影打开」视频、或执行 <code>qingying 视频.mp4</code>，跳过文件夹列表直接播放（同目录视频自动成为上下集），关掉播放窗口即退出；传入目录则直接打开该目录的视频列表。安装包已注册 <code>video/*</code> 关联。</p>
+    <p style="margin-top:10px">1.14.0-3 起界面跟随系统缩放比例自动放大，高分屏上不再出现字太小；也可以点右上角「A±」手动选择 100%–200%。</p>
+    <p style="margin-top:10px">1.14.0-2 修复部分机器安装后无法启动：字节码兼容 Java 8，启动器自动寻找可用 Java，缺库或缺显示环境时弹窗说明并写入日志。</p>
+    <div class="grid">
+      <div class="item"><b>文件夹叠放</b><span>拖到另一行中间即成为子文件夹</span></div>
+      <div class="item"><b>跨文件夹移动</b><span>右键视频即可移动或恢复</span></div>
+      <div class="item"><b>自建文件夹</b><span>不移动真实文件，只做归类</span></div>
+      <div class="item"><b>收藏与记录</b><span>自动记录最近播放</span></div>
+      <div class="item"><b>按目录层级展示</b><span>逐级进入，不把子目录拉平</span></div>
+      <div class="item"><b>可固定到 dock</b><span>右键「添加到收藏夹」</span></div>
+      <div class="item"><b>鼠标后退键返回</b><span>侧键返回上一级</span></div>
+      <div class="item"><b>外部视频直连</b><span>命令行或文件管理器调用即播放</span></div>
+    </div>
+    <a class="download" href="./qingying_1.14.0-13_all.deb" download>下载 .deb 安装包</a>
+    <a class="secondary" href="./qingying.jar" download>下载 jar（免安装，需 Java 8+ 与 mpv）</a>
+    <div class="meta">Ubuntu 20.04 / 22.04 / 24.04 · 约 94 KB · 需要 Java 8 及以上</div>
+  </section>
+
+  <section class="card">
+    <h2>界面预览（150% 缩放）</h2>
+    <div class="shots">
+      <img src="./shot-home.jpg" alt="轻影桌面版文件夹列表">
+      <img src="./shot-detail.jpg" alt="轻影桌面版文件夹详情">
+      <img src="./shot-player.jpg" alt="轻影内置播放器">
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>内置播放器</h2>
+    <p>双击视频直接在轻影窗口里播放，mpv 只负责解码与渲染，界面和控制都是轻影自己的。</p>
+    <ol>
+      <li>播放控制：播放/暂停（也可在画面上双击）、−10 秒、+10 秒、逐帧前进/后退、拖动进度。</li>
+      <li>倍速：0.25× / 0.5× / 0.75× / 1× / 1.25× / 1.5× / 2× / 2.5× / 3× / 4× / 5×；点倍速按钮循环切换，两侧「减速」「加速」逐档调整，下次播放沿用上次倍速。</li>
+      <li>截屏：把当前画面存到 <code>~/图片/轻影截图</code>。</li>
+      <li>上一集 / 下一集：按当前文件夹里的视频顺序切换。</li>
+      <li>收藏、音量（可滚动鼠标滚轮）、全屏；全屏切换会保留播放位置。</li>
+      <li>快捷键：空格暂停，← / → 快退快进 5 秒，Shift+← / → 逐帧，[ ] 调倍速，S 截屏，F 全屏，Esc 退出。</li>
+      <li>一段视频播完不会关闭播放窗口，会自动回到第一帧并暂停，点播放即可重看。</li>
+    </ol>
+    <p style="margin-top:10px">播放器需要 mpv（deb 会作为依赖自动安装）。若手动用 jar 运行，请先 <code>sudo apt install mpv</code>；没有 mpv 时会退回系统默认播放器。</p>
+  </section>
+
+  <section class="card">
+    <h2>安装（deb）</h2>
+    <ol>
+      <li>下载 <code>qingying_1.14.0-13_all.deb</code>。</li>
+      <li>以下载到的文件名执行下面的命令（会自动补齐 Java、mpv 与图形库依赖）。</li>
+      <li>安装完成后在应用菜单搜索「轻影」，或终端执行 <code>qingying</code>。</li>
+    </ol>
+    <pre>sudo apt install ./qingying_1.14.0-13_all.deb</pre>
+    <p style="margin-top:14px">建议同时装 ffmpeg 以显示缩略图和时长；如果系统没有默认视频播放器，再装 mpv 或 vlc：</p>
+    <pre>sudo apt install ffmpeg</pre>
+  </section>
+
+  <section class="card">
+    <h2>免安装运行（jar）</h2>
+    <pre>java --add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED -jar qingying.jar</pre>
+    <p style="margin-top:10px">需要 Java 8 及以上（<code>sudo apt install default-jre</code>）与 mpv（<code>sudo apt install mpv</code>）。</p>
+    <p style="margin-top:8px">Java 8 可以直接 <code>java -jar qingying.jar</code>；Java 16 起必须带上面的 <code>--add-opens</code> 参数，内置播放器才能拿到窗口句柄把画面嵌进轻影，否则会退回系统默认播放器。deb 安装的启动器已自动处理。</p>
+  </section>
+
+  <section class="card">
+    <h2>字体太小 / 高分屏适配</h2>
+    <p>轻影会读取系统缩放设置（Xft.dpi、GDK_SCALE、GNOME 文字缩放、KDE ScaleFactor），自动把字体、行高、卡片和按钮一起放大，不会出现「字大了但行挤在一起」。</p>
+    <ol>
+      <li>启动后若仍觉得小或大，点右上角 <code>A±</code>。</li>
+      <li>选择 100% / 125% / 150% / 175% / 200%，界面立即按新比例重建。</li>
+      <li>下一次启动沿用你的选择；选「跟随系统」则恢复自动检测。</li>
+    </ol>
+    <p style="margin-top:10px">窗口尺寸也会按比例放大，并自动限制在屏幕可用范围内，200% 下不会超出屏幕。</p>
+  </section>
+
+  <section class="card">
+    <h2>启动不了怎么办</h2>
+    <ol>
+      <li>在终端执行 <code>qingying</code>，屏幕上看不到窗口时错误会直接打印出来。</li>
+      <li>仍然没有提示就查看日志：<code>cat ~/.cache/qingying/launch.log</code>。</li>
+      <li>提示缺少 Java：<code>sudo apt install default-jre</code>。</li>
+      <li>提示 <code>libXtst.so.6: cannot open shared object file</code> 等图形库缺失：<code>sudo apt install libxtst6 libxi6 libxrender1 libfontconfig1</code>。</li>
+      <li>桌面版已做兼容：字节码按 Java 8 生成，Ubuntu 20.04 的 Java 11 也能运行；启动器会自动在 <code>JAVA_HOME</code>、<code>/usr/lib/jvm/*</code>、<code>/opt</code> 中寻找可用的 Java。</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>使用方法</h2>
+    <ol>
+      <li>首次启动会自动扫描 ~/桌面、~/下载、~/文档、~/视频、~/图片五个目录；其他目录点右上角「＋ 目录」添加。</li>
+      <li>双击文件夹进入，双击视频用轻影内置播放器播放。</li>
+      <li>被外部调用：文件管理器里右键视频选「用轻影打开」，或终端执行 <code>qingying /path/video.mp4</code>，直接进播放界面；<code>qingying /path/目录</code> 直接打开该目录的视频列表。</li>
+      <li>拖动文件夹行到另一行<b>中间</b>松手＝叠成子文件夹；拖到两行<b>之间</b>＝调整顺序。</li>
+      <li>右键文件夹可重命名、置顶、移出到顶层、删除自建文件夹；右键视频可移动、收藏、恢复原文件夹。</li>
+    </ol>
+  </section>
+
+  <section class="card note">所有整理操作只在轻影内生效，不会移动、重命名或删除你磁盘上的真实视频文件。配置保存在 ~/.config/qingying，缩略图缓存在 ~/.cache/qingying，卸载后如需彻底清理可手动删除这两个目录。</section>
+  <footer>轻影 v1.14.0-13 · Ubuntu 桌面版</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,1753 @@
+# compiler: R8
+# compiler_version: 8.13.6
+# min_api: 26
+# common_typos_disable
+# {"id":"com.android.tools.r8.mapping","version":"2.2"}
+# pg_map_id: 790666a31611a70fe615b3a441ad78ab7f23fec2fb671a8723b9882d6283de30
+# pg_map_hash: SHA-256 790666a31611a70fe615b3a441ad78ab7f23fec2fb671a8723b9882d6283de30
+com.shixu.ChartView -> a.a:
+# {"id":"sourceFile","fileName":"ChartView.java"}
+    int mode -> a
+    android.graphics.Paint paint -> b
+    java.util.ArrayList values -> c
+    java.util.ArrayList labels -> d
+    java.util.ArrayList colors -> e
+    long totalMs -> f
+    1:4:void <init>(android.content.Context):24:24 -> <init>
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;)V"}
+    5:6:void <init>(android.content.Context):16:16 -> <init>
+    7:14:void <init>(android.content.Context):17:17 -> <init>
+    15:21:void <init>(android.content.Context):18:18 -> <init>
+    22:28:void <init>(android.content.Context):19:19 -> <init>
+    29:35:void <init>(android.content.Context):20:20 -> <init>
+    36:45:void <init>(android.content.Context):25:25 -> <init>
+    3:5:void onDraw(android.graphics.Canvas):48:48 -> onDraw
+    6:23:void onDraw(android.graphics.Canvas):49:49 -> onDraw
+    24:30:void drawDonut(android.graphics.Canvas):101:101 -> onDraw
+    24:30:void onDraw(android.graphics.Canvas):49 -> onDraw
+    31:37:void drawDonut(android.graphics.Canvas):102:102 -> onDraw
+    31:37:void onDraw(android.graphics.Canvas):49 -> onDraw
+    38:63:void drawDonut(android.graphics.Canvas):103:103 -> onDraw
+    38:63:void onDraw(android.graphics.Canvas):49 -> onDraw
+    64:76:void drawDonut(android.graphics.Canvas):104:104 -> onDraw
+    64:76:void onDraw(android.graphics.Canvas):49 -> onDraw
+    77:81:void drawDonut(android.graphics.Canvas):105:105 -> onDraw
+    77:81:void onDraw(android.graphics.Canvas):49 -> onDraw
+    82:95:void drawDonut(android.graphics.Canvas):106:106 -> onDraw
+    82:95:void onDraw(android.graphics.Canvas):49 -> onDraw
+    96:100:void drawDonut(android.graphics.Canvas):107:107 -> onDraw
+    96:100:void onDraw(android.graphics.Canvas):49 -> onDraw
+    101:111:void drawDonut(android.graphics.Canvas):108:108 -> onDraw
+    101:111:void onDraw(android.graphics.Canvas):49 -> onDraw
+    112:114:void drawDonut(android.graphics.Canvas):109:109 -> onDraw
+    112:114:void onDraw(android.graphics.Canvas):49 -> onDraw
+    115:124:void drawDonut(android.graphics.Canvas):110:110 -> onDraw
+    115:124:void onDraw(android.graphics.Canvas):49 -> onDraw
+    125:130:void drawDonut(android.graphics.Canvas):112:112 -> onDraw
+    125:130:void onDraw(android.graphics.Canvas):49 -> onDraw
+    131:151:void drawDonut(android.graphics.Canvas):113:113 -> onDraw
+    131:151:void onDraw(android.graphics.Canvas):49 -> onDraw
+    152:156:void drawDonut(android.graphics.Canvas):115:115 -> onDraw
+    152:156:void onDraw(android.graphics.Canvas):49 -> onDraw
+    157:184:void drawDonut(android.graphics.Canvas):116:116 -> onDraw
+    157:184:void onDraw(android.graphics.Canvas):49 -> onDraw
+    185:201:void drawDonut(android.graphics.Canvas):117:117 -> onDraw
+    185:201:void onDraw(android.graphics.Canvas):49 -> onDraw
+    202:206:void drawDonut(android.graphics.Canvas):121:121 -> onDraw
+    202:206:void onDraw(android.graphics.Canvas):49 -> onDraw
+    207:211:void drawDonut(android.graphics.Canvas):122:122 -> onDraw
+    207:211:void onDraw(android.graphics.Canvas):49 -> onDraw
+    212:216:void drawDonut(android.graphics.Canvas):123:123 -> onDraw
+    212:216:void onDraw(android.graphics.Canvas):49 -> onDraw
+    217:228:void drawDonut(android.graphics.Canvas):124:124 -> onDraw
+    217:228:void onDraw(android.graphics.Canvas):49 -> onDraw
+    229:244:void drawDonut(android.graphics.Canvas):125:125 -> onDraw
+    229:244:void onDraw(android.graphics.Canvas):49 -> onDraw
+    245:249:void drawDonut(android.graphics.Canvas):126:126 -> onDraw
+    245:249:void onDraw(android.graphics.Canvas):49 -> onDraw
+    250:258:void drawDonut(android.graphics.Canvas):127:127 -> onDraw
+    250:258:void onDraw(android.graphics.Canvas):49 -> onDraw
+    259:272:void drawDonut(android.graphics.Canvas):128:128 -> onDraw
+    259:272:void onDraw(android.graphics.Canvas):49 -> onDraw
+    273:294:void drawDonut(android.graphics.Canvas):129:129 -> onDraw
+    273:294:void onDraw(android.graphics.Canvas):49 -> onDraw
+    295:304:void drawDonut(android.graphics.Canvas):130:130 -> onDraw
+    295:304:void onDraw(android.graphics.Canvas):49 -> onDraw
+    305:312:void drawBars(android.graphics.Canvas):54:54 -> onDraw
+    305:312:void onDraw(android.graphics.Canvas):50 -> onDraw
+    313:317:void drawBars(android.graphics.Canvas):55:55 -> onDraw
+    313:317:void onDraw(android.graphics.Canvas):50 -> onDraw
+    318:322:void drawBars(android.graphics.Canvas):56:56 -> onDraw
+    318:322:void onDraw(android.graphics.Canvas):50 -> onDraw
+    323:333:void drawBars(android.graphics.Canvas):57:57 -> onDraw
+    323:333:void onDraw(android.graphics.Canvas):50 -> onDraw
+    334:344:void drawBars(android.graphics.Canvas):58:58 -> onDraw
+    334:344:void onDraw(android.graphics.Canvas):50 -> onDraw
+    345:355:void drawBars(android.graphics.Canvas):59:59 -> onDraw
+    345:355:void onDraw(android.graphics.Canvas):50 -> onDraw
+    356:372:void drawBars(android.graphics.Canvas):60:60 -> onDraw
+    356:372:void onDraw(android.graphics.Canvas):50 -> onDraw
+    373:405:void drawBars(android.graphics.Canvas):63:63 -> onDraw
+    373:405:void onDraw(android.graphics.Canvas):50 -> onDraw
+    406:419:void drawBars(android.graphics.Canvas):64:64 -> onDraw
+    406:419:void onDraw(android.graphics.Canvas):50 -> onDraw
+    420:436:void drawBars(android.graphics.Canvas):65:65 -> onDraw
+    420:436:void onDraw(android.graphics.Canvas):50 -> onDraw
+    437:445:void drawBars(android.graphics.Canvas):68:68 -> onDraw
+    437:445:void onDraw(android.graphics.Canvas):50 -> onDraw
+    446:452:void drawBars(android.graphics.Canvas):70:70 -> onDraw
+    446:452:void onDraw(android.graphics.Canvas):50 -> onDraw
+    453:479:void drawBars(android.graphics.Canvas):72:72 -> onDraw
+    453:479:void onDraw(android.graphics.Canvas):50 -> onDraw
+    480:510:void drawBars(android.graphics.Canvas):75:75 -> onDraw
+    480:510:void onDraw(android.graphics.Canvas):50 -> onDraw
+    511:534:void drawBars(android.graphics.Canvas):77:77 -> onDraw
+    511:534:void onDraw(android.graphics.Canvas):50 -> onDraw
+    535:542:void drawBars(android.graphics.Canvas):78:78 -> onDraw
+    535:542:void onDraw(android.graphics.Canvas):50 -> onDraw
+    543:574:void drawBars(android.graphics.Canvas):79:79 -> onDraw
+    543:574:void onDraw(android.graphics.Canvas):50 -> onDraw
+    575:583:void drawBars(android.graphics.Canvas):81:81 -> onDraw
+    575:583:void onDraw(android.graphics.Canvas):50 -> onDraw
+    584:588:void drawBars(android.graphics.Canvas):83:83 -> onDraw
+    584:588:void onDraw(android.graphics.Canvas):50 -> onDraw
+    589:602:void drawBars(android.graphics.Canvas):84:84 -> onDraw
+    589:602:void onDraw(android.graphics.Canvas):50 -> onDraw
+    603:614:void drawBars(android.graphics.Canvas):85:85 -> onDraw
+    603:614:void onDraw(android.graphics.Canvas):50 -> onDraw
+    615:645:void drawBars(android.graphics.Canvas):86:86 -> onDraw
+    615:645:void onDraw(android.graphics.Canvas):50 -> onDraw
+    646:653:void drawBars(android.graphics.Canvas):87:87 -> onDraw
+    646:653:void onDraw(android.graphics.Canvas):50 -> onDraw
+    654:694:void drawBars(android.graphics.Canvas):88:88 -> onDraw
+    654:694:void onDraw(android.graphics.Canvas):50 -> onDraw
+    695:714:void drawBars(android.graphics.Canvas):90:90 -> onDraw
+    695:714:void onDraw(android.graphics.Canvas):50 -> onDraw
+    715:722:void drawBars(android.graphics.Canvas):91:91 -> onDraw
+    715:722:void onDraw(android.graphics.Canvas):50 -> onDraw
+    723:727:void drawBars(android.graphics.Canvas):92:92 -> onDraw
+    723:727:void onDraw(android.graphics.Canvas):50 -> onDraw
+    728:741:void drawBars(android.graphics.Canvas):93:93 -> onDraw
+    728:741:void onDraw(android.graphics.Canvas):50 -> onDraw
+    742:746:void drawBars(android.graphics.Canvas):94:94 -> onDraw
+    742:746:void onDraw(android.graphics.Canvas):50 -> onDraw
+    747:785:void drawBars(android.graphics.Canvas):95:95 -> onDraw
+    747:785:void onDraw(android.graphics.Canvas):50 -> onDraw
+com.shixu.EditDialogs -> a.j:
+# {"id":"sourceFile","fileName":"EditDialogs.java"}
+    1:9:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):22:30 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;)Landroid/widget/ScrollView;"}
+    10:10:int com.shixu.Store.activeDays(long,long):0:0 -> a
+    10:10:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):30 -> a
+    11:14:int com.shixu.Store.activeDays(long,long):302:305 -> a
+    11:14:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):30 -> a
+    15:23:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):32:40 -> a
+    24:25:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):42:43 -> a
+    26:29:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):46:49 -> a
+    30:32:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):53:55 -> a
+    33:35:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):57:59 -> a
+    36:39:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):61:64 -> a
+    40:43:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):68:71 -> a
+    44:47:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):75:78 -> a
+    48:49:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):82:83 -> a
+    50:53:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):85:88 -> a
+    54:54:java.lang.String com.shixu.StatsPage.comparison(long,long):200:200 -> a
+    54:54:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):89 -> a
+    55:56:java.lang.String com.shixu.StatsPage.comparison(long,long):202:203 -> a
+    55:56:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):89 -> a
+    57:58:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):89:90 -> a
+    59:65:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):92:98 -> a
+    66:67:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):100:101 -> a
+    68:71:java.lang.String com.shixu.StatsPage.rhythmLabel(int):207:210 -> a
+    68:71:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):102 -> a
+    72:73:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):102:103 -> a
+    74:74:java.util.List com.shixu.TimeUtil.buckets(int,com.shixu.TimeUtil$Range):85:85 -> a
+    74:74:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):104 -> a
+    75:76:java.util.List com.shixu.TimeUtil.buckets(int,com.shixu.TimeUtil$Range):88:89 -> a
+    75:76:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):104 -> a
+    77:77:java.util.List com.shixu.TimeUtil.buckets(int,com.shixu.TimeUtil$Range):92:92 -> a
+    77:77:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):104 -> a
+    78:79:java.util.List com.shixu.TimeUtil.buckets(int,com.shixu.TimeUtil$Range):94:95 -> a
+    78:79:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):104 -> a
+    80:80:java.util.List com.shixu.TimeUtil.buckets(int,com.shixu.TimeUtil$Range):98:98 -> a
+    80:80:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):104 -> a
+    81:82:java.util.List com.shixu.TimeUtil.buckets(int,com.shixu.TimeUtil$Range):100:101 -> a
+    81:82:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):104 -> a
+    83:84:java.util.List com.shixu.TimeUtil.buckets(int,com.shixu.TimeUtil$Range):105:106 -> a
+    83:84:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):104 -> a
+    85:89:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):105:109 -> a
+    90:95:void com.shixu.ChartView.setBars(java.util.List,java.util.List):29:34 -> a
+    90:95:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):111 -> a
+    96:97:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):112:113 -> a
+    98:103:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):115:120 -> a
+    104:107:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):122:125 -> a
+    108:108:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):128:128 -> a
+    109:109:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):131:131 -> a
+    110:116:void com.shixu.ChartView.setDonut(java.util.List,java.util.List,long):38:44 -> a
+    110:116:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):132 -> a
+    117:135:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):133:151 -> a
+    136:136:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):153:153 -> a
+    137:140:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):155:158 -> a
+    141:141:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):216:216 -> a
+    141:141:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
+    142:143:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):218:219 -> a
+    142:143:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
+    144:145:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):221:222 -> a
+    144:145:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
+    146:148:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):224:226 -> a
+    146:148:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
+    149:152:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):229:232 -> a
+    149:152:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
+    153:153:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):234:234 -> a
+    153:153:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
+    154:155:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):242:243 -> a
+    154:155:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
+    156:156:java.lang.String com.shixu.StatsPage.insights(com.shixu.Store,java.util.List,com.shixu.TimeUtil$Range,long,int,int,java.lang.String,long):245:245 -> a
+    156:156:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158 -> a
+    157:159:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):158:160 -> a
+    160:161:android.view.View com.shixu.Ui.divider(android.content.Context):144:145 -> a
+    160:161:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):161 -> a
+    162:166:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):161:165 -> a
+    167:167:java.lang.String com.shixu.Store.review(java.lang.String):0:0 -> a
+    167:167:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):165 -> a
+    168:168:java.lang.String com.shixu.Store.review(java.lang.String):369:369 -> a
+    168:168:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):165 -> a
+    169:172:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):165:168 -> a
+    173:174:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):172:173 -> a
+    175:183:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity) -> a
+    184:184:java.lang.String com.shixu.Store.review(java.lang.String):369:369 -> a
+    184:184:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):165 -> a
+    185:185:int com.shixu.Store.activeDays(long,long):305:305 -> a
+    185:185:android.view.View com.shixu.StatsPage.create(com.shixu.MainActivity):30 -> a
+    1:1:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):26:26 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;La/y;)V"}
+    2:4:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):28:30 -> b
+    5:8:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):32:35 -> b
+    9:10:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):37:38 -> b
+    11:13:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):40:42 -> b
+    14:19:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):44:49 -> b
+    20:21:android.graphics.drawable.GradientDrawable com.shixu.Ui.outlined(int,int,float,android.content.Context):47:48 -> b
+    20:21:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):49 -> b
+    22:23:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):49:50 -> b
+    24:26:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):52:54 -> b
+    27:28:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):71:72 -> b
+    29:35:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):74:80 -> b
+    36:42:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):82:88 -> b
+    43:43:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):90:90 -> b
+    44:46:void entry(com.shixu.MainActivity,com.shixu.Store$Entry):92:94 -> b
+    1:1:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):142:142 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;La/z;)V"}
+    2:4:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):144:146 -> c
+    5:12:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):148:155 -> c
+    13:21:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):157:165 -> c
+    22:22:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):171:171 -> c
+    23:24:android.graphics.drawable.GradientDrawable colorDrawable(com.shixu.MainActivity,int,boolean):234:235 -> c
+    23:24:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):171 -> c
+    25:27:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):171:173 -> c
+    28:28:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):175:175 -> c
+    29:30:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):177:178 -> c
+    31:34:java.lang.String join(java.util.List):240:243 -> c
+    31:34:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):178 -> c
+    35:35:java.lang.String join(java.util.List):245:245 -> c
+    35:35:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):178 -> c
+    36:39:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):178:181 -> c
+    40:44:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):183:187 -> c
+    45:45:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):189:189 -> c
+    46:48:void goal(com.shixu.MainActivity,com.shixu.Store$Goal):197:199 -> c
+    1:6:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):188:188 -> d
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;"}
+    7:11:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):189:189 -> d
+    12:17:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):190:190 -> d
+    18:20:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):191:191 -> d
+    21:25:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):192:192 -> d
+    26:31:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):193:193 -> d
+    32:34:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):194:194 -> d
+    35:38:android.view.View com.shixu.StatsPage.metric(com.shixu.MainActivity,java.lang.String,java.lang.String):195:195 -> d
+    1:17:long com.shixu.TimeUtil.millis(java.time.LocalDate):41:41 -> e
+    1:1:com.shixu.TimeUtil$Range com.shixu.TimeUtil.range(int,java.time.LocalDate):45:45 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILjava/time/LocalDate;)La/c0;"}
+    2:2:void com.shixu.TimeUtil$Range.<init>():18:18 -> f
+    2:2:com.shixu.TimeUtil$Range com.shixu.TimeUtil.range(int,java.time.LocalDate):45 -> f
+    3:5:com.shixu.TimeUtil$Range com.shixu.TimeUtil.range(int,java.time.LocalDate):50:52 -> f
+    6:10:com.shixu.TimeUtil$Range com.shixu.TimeUtil.range(int,java.time.LocalDate):54:58 -> f
+    11:14:com.shixu.TimeUtil$Range com.shixu.TimeUtil.range(int,java.time.LocalDate):60:63 -> f
+    15:18:com.shixu.TimeUtil$Range com.shixu.TimeUtil.range(int,java.time.LocalDate):65:68 -> f
+    19:22:com.shixu.TimeUtil$Range com.shixu.TimeUtil.range(int,java.time.LocalDate):70:73 -> f
+    4:12:java.time.LocalDate com.shixu.TimeUtil.shift(int,java.time.LocalDate,int):78:78 -> g
+    13:21:java.time.LocalDate com.shixu.TimeUtil.shift(int,java.time.LocalDate,int):79:79 -> g
+    22:27:java.time.LocalDate com.shixu.TimeUtil.shift(int,java.time.LocalDate,int):80:80 -> g
+    28:32:java.time.LocalDate com.shixu.TimeUtil.shift(int,java.time.LocalDate,int):81:81 -> g
+com.shixu.EditDialogs$$ExternalSyntheticLambda0 -> a.b:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int[] com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    int com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.util.ArrayList com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$0.f$2 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$0.f$3 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    int[] com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$0.f$4 -> e
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:14:void a.EditDialogs$$ExternalSyntheticLambda0.<init>(int[],int,java.util.ArrayList,com.shixu.MainActivity,int[]):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void com.shixu.EditDialogs.lambda$goal$6(int[],int,java.util.ArrayList,com.shixu.MainActivity,int[],android.view.View):166:166 -> onClick
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/view/View;)V"}
+    9:16:void com.shixu.EditDialogs.lambda$goal$6(int[],int,java.util.ArrayList,com.shixu.MainActivity,int[],android.view.View):167:167 -> onClick
+    17:35:void com.shixu.EditDialogs.lambda$goal$6(int[],int,java.util.ArrayList,com.shixu.MainActivity,int[],android.view.View):168:168 -> onClick
+    36:45:android.graphics.drawable.GradientDrawable com.shixu.EditDialogs.colorDrawable(com.shixu.MainActivity,int,boolean):234:234 -> onClick
+    36:45:void com.shixu.EditDialogs.lambda$goal$6(int[],int,java.util.ArrayList,com.shixu.MainActivity,int[],android.view.View):168 -> onClick
+    46:54:android.graphics.drawable.GradientDrawable com.shixu.EditDialogs.colorDrawable(com.shixu.MainActivity,int,boolean):235:235 -> onClick
+    46:54:void com.shixu.EditDialogs.lambda$goal$6(int[],int,java.util.ArrayList,com.shixu.MainActivity,int[],android.view.View):168 -> onClick
+    55:61:void com.shixu.EditDialogs.lambda$goal$6(int[],int,java.util.ArrayList,com.shixu.MainActivity,int[],android.view.View):168:168 -> onClick
+com.shixu.EditDialogs$$ExternalSyntheticLambda1 -> a.c:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.Store com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$1.f$0 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/a0;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.Store$Goal com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$1.f$1 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/z;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$1.f$2 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void a.EditDialogs$$ExternalSyntheticLambda1.<init>(a.Store,a.Store$Goal,com.shixu.MainActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/a0;La/z;Lcom/shixu/MainActivity;)V"}
+    1:14:void com.shixu.EditDialogs.lambda$goal$7(com.shixu.Store,com.shixu.Store$Goal,com.shixu.MainActivity,android.content.DialogInterface,int):190:190 -> onClick
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/content/DialogInterface;I)V"}
+    15:20:void com.shixu.EditDialogs.lambda$goal$7(com.shixu.Store,com.shixu.Store$Goal,com.shixu.MainActivity,android.content.DialogInterface,int):191:191 -> onClick
+    21:27:void com.shixu.EditDialogs.confirmDeleteGoal(com.shixu.MainActivity,com.shixu.Store$Goal):249:249 -> onClick
+    21:27:void com.shixu.EditDialogs.lambda$goal$7(com.shixu.Store,com.shixu.Store$Goal,com.shixu.MainActivity,android.content.DialogInterface,int):193 -> onClick
+    28:52:void com.shixu.EditDialogs.confirmDeleteGoal(com.shixu.MainActivity,com.shixu.Store$Goal):250:250 -> onClick
+    28:52:void com.shixu.EditDialogs.lambda$goal$7(com.shixu.Store,com.shixu.Store$Goal,com.shixu.MainActivity,android.content.DialogInterface,int):193 -> onClick
+    53:59:void com.shixu.EditDialogs.confirmDeleteGoal(com.shixu.MainActivity,com.shixu.Store$Goal):251:251 -> onClick
+    53:59:void com.shixu.EditDialogs.lambda$goal$7(com.shixu.Store,com.shixu.Store$Goal,com.shixu.MainActivity,android.content.DialogInterface,int):193 -> onClick
+    60:69:void com.shixu.EditDialogs.confirmDeleteGoal(com.shixu.MainActivity,com.shixu.Store$Goal):252:252 -> onClick
+    60:69:void com.shixu.EditDialogs.lambda$goal$7(com.shixu.Store,com.shixu.Store$Goal,com.shixu.MainActivity,android.content.DialogInterface,int):193 -> onClick
+    70:75:void com.shixu.EditDialogs.confirmDeleteGoal(com.shixu.MainActivity,com.shixu.Store$Goal):253:253 -> onClick
+    70:75:void com.shixu.EditDialogs.lambda$goal$7(com.shixu.Store,com.shixu.Store$Goal,com.shixu.MainActivity,android.content.DialogInterface,int):193 -> onClick
+    76:79:void com.shixu.EditDialogs.confirmDeleteGoal(com.shixu.MainActivity,com.shixu.Store$Goal):258:258 -> onClick
+    76:79:void com.shixu.EditDialogs.lambda$goal$7(com.shixu.Store,com.shixu.Store$Goal,com.shixu.MainActivity,android.content.DialogInterface,int):193 -> onClick
+com.shixu.EditDialogs$$ExternalSyntheticLambda2 -> a.d:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    android.widget.EditText com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$2.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.EditText com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$2.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.Store$Goal com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$2.f$2 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/z;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    int[] com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$2.f$3 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.EditText com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$2.f$4 -> e
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.Store com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$2.f$5 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/a0;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.app.AlertDialog com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$2.f$6 -> g
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.EditDialogs$$InternalSyntheticLambda$2$cc2bf8dbc27aff86a21cdb7fbe6ec890a34ac502bd947583dd31e302732d0a36$2.f$7 -> h
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:1:void a.EditDialogs$$ExternalSyntheticLambda2.<init>(android.widget.EditText,android.widget.EditText,a.Store$Goal,int[],android.widget.EditText,a.Store,android.app.AlertDialog,com.shixu.MainActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/widget/EditText;Landroid/widget/EditText;La/z;[ILandroid/widget/EditText;La/a0;Landroid/app/AlertDialog;Lcom/shixu/MainActivity;)V"}
+    17:28:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):200:200 -> onClick
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/view/View;)V"}
+    29:34:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):201:201 -> onClick
+    35:40:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):202:202 -> onClick
+    41:69:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):207:207 -> onClick
+    70:76:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):216:216 -> onClick
+    77:99:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):217:217 -> onClick
+    100:102:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):218:218 -> onClick
+    103:109:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):219:219 -> onClick
+    110:115:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):220:220 -> onClick
+    116:129:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):221:221 -> onClick
+    130:134:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):222:222 -> onClick
+    135:138:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):223:223 -> onClick
+    139:160:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):224:224 -> onClick
+    161:161:void com.shixu.Store.saveGoal(com.shixu.Store$Goal):0:0 -> onClick
+    161:161:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):226 -> onClick
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    162:164:void com.shixu.Store.saveGoal(com.shixu.Store$Goal):154:154 -> onClick
+    162:164:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):226 -> onClick
+    165:167:void com.shixu.Store.saveGoal(com.shixu.Store$Goal):155:155 -> onClick
+    165:167:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):226 -> onClick
+    168:168:void com.shixu.Store.saveGoal(com.shixu.Store$Goal):156:156 -> onClick
+    168:168:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):226 -> onClick
+    169:171:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):227:227 -> onClick
+    172:174:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):228:228 -> onClick
+    175:181:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):229:229 -> onClick
+    182:183:void com.shixu.Store.saveGoal(com.shixu.Store$Goal):156:156 -> onClick
+    182:183:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):226 -> onClick
+    184:189:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):213:213 -> onClick
+    190:195:void com.shixu.EditDialogs.lambda$goal$8(android.widget.EditText,android.widget.EditText,com.shixu.Store$Goal,int[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,com.shixu.MainActivity,android.view.View):209:209 -> onClick
+com.shixu.EditDialogs$$ExternalSyntheticLambda3 -> a.e:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int a.EditDialogs$$ExternalSyntheticLambda3.$r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    long[] com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$0.f$0 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/io/Serializable;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.TextView com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$0.f$2 -> d
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:1:void a.EditDialogs$$ExternalSyntheticLambda3.<init>(com.shixu.MainActivity,java.lang.String,a.Store$Goal):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;Ljava/lang/String;La/z;)V"}
+    2:2:void a.EditDialogs$$ExternalSyntheticLambda3.<init>(long[],com.shixu.MainActivity,android.widget.TextView):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    17:18:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227:227 -> onClick
+    17:18:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+      # {"id":"com.android.tools.r8.synthesized"}
+    19:20:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):363:363 -> onClick
+    19:20:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
+    19:20:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    21:23:void com.shixu.Store$Active.<init>():51:51 -> onClick
+    21:23:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):363 -> onClick
+    21:23:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
+    21:23:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    24:25:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):364:364 -> onClick
+    24:25:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
+    24:25:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    26:27:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):365:365 -> onClick
+    26:27:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
+    26:27:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    28:33:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):366:366 -> onClick
+    28:33:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
+    28:33:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    34:35:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):367:367 -> onClick
+    34:35:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
+    34:35:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    36:37:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):368:368 -> onClick
+    36:37:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
+    36:37:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    38:44:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):369:369 -> onClick
+    38:44:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
+    38:44:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    45:48:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):370:370 -> onClick
+    45:48:void com.shixu.MainActivity.lambda$homePage$1(java.lang.String,com.shixu.Store$Goal,android.view.View):227 -> onClick
+    45:48:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    49:52:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0:0 -> onClick
+    53:57:void com.shixu.EditDialogs.lambda$entry$2(long[],com.shixu.MainActivity,android.widget.TextView,android.view.View):55:55 -> onClick
+    53:57:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    58:62:void com.shixu.EditDialogs.lambda$entry$2(long[],com.shixu.MainActivity,android.widget.TextView,android.view.View):56:56 -> onClick
+    58:62:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    63:71:void com.shixu.EditDialogs.lambda$entry$2(long[],com.shixu.MainActivity,android.widget.TextView,android.view.View):57:57 -> onClick
+    63:71:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    72:92:void com.shixu.EditDialogs.lambda$entry$2(long[],com.shixu.MainActivity,android.widget.TextView,android.view.View):69:69 -> onClick
+    72:92:void a.EditDialogs$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+com.shixu.EditDialogs$$ExternalSyntheticLambda4 -> a.f:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int a.EditDialogs$$ExternalSyntheticLambda4.$r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$1.f$0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.Store$Entry com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$1.f$1 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void a.EditDialogs$$ExternalSyntheticLambda4.<init>(com.shixu.MainActivity,java.lang.Object,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:1:void com.shixu.EditDialogs.lambda$confirmDeleteGoal$9(com.shixu.MainActivity,com.shixu.Store$Goal,android.content.DialogInterface,int):254:254 -> onClick
+    1:1:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+      # {"id":"com.android.tools.r8.synthesized"}
+    2:2:boolean com.shixu.Store.deleteGoal(java.lang.String):0:0 -> onClick
+    2:2:void com.shixu.EditDialogs.lambda$confirmDeleteGoal$9(com.shixu.MainActivity,com.shixu.Store$Goal,android.content.DialogInterface,int):254 -> onClick
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    2:2:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    3:12:boolean com.shixu.Store.deleteGoal(java.lang.String):184:193 -> onClick
+    3:12:void com.shixu.EditDialogs.lambda$confirmDeleteGoal$9(com.shixu.MainActivity,com.shixu.Store$Goal,android.content.DialogInterface,int):254 -> onClick
+    3:12:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    13:15:boolean com.shixu.Store.deleteGoal(java.lang.String):196:198 -> onClick
+    13:15:void com.shixu.EditDialogs.lambda$confirmDeleteGoal$9(com.shixu.MainActivity,com.shixu.Store$Goal,android.content.DialogInterface,int):254 -> onClick
+    13:15:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    16:16:boolean com.shixu.Store.deleteGoal(java.lang.String):200:200 -> onClick
+    16:16:void com.shixu.EditDialogs.lambda$confirmDeleteGoal$9(com.shixu.MainActivity,com.shixu.Store$Goal,android.content.DialogInterface,int):254 -> onClick
+    16:16:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    17:17:void com.shixu.EditDialogs.lambda$confirmDeleteGoal$9(com.shixu.MainActivity,com.shixu.Store$Goal,android.content.DialogInterface,int):255:255 -> onClick
+    17:17:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    18:18:void com.shixu.EditDialogs.lambda$confirmDeleteGoal$9(com.shixu.MainActivity,com.shixu.Store$Goal,android.content.DialogInterface,int):257:257 -> onClick
+    18:18:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    19:19:boolean com.shixu.Store.deleteGoal(java.lang.String):200:200 -> onClick
+    19:19:void com.shixu.EditDialogs.lambda$confirmDeleteGoal$9(com.shixu.MainActivity,com.shixu.Store$Goal,android.content.DialogInterface,int):254 -> onClick
+    19:19:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    20:20:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0:0 -> onClick
+    21:21:void com.shixu.EditDialogs.lambda$confirmDeleteEntry$5(com.shixu.MainActivity,com.shixu.Store$Entry,android.content.DialogInterface,int):135:135 -> onClick
+    21:21:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    22:22:void com.shixu.Store.deleteEntry(java.lang.String):0:0 -> onClick
+    22:22:void com.shixu.EditDialogs.lambda$confirmDeleteEntry$5(com.shixu.MainActivity,com.shixu.Store$Entry,android.content.DialogInterface,int):135 -> onClick
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    22:22:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    23:29:void com.shixu.Store.deleteEntry(java.lang.String):267:273 -> onClick
+    23:29:void com.shixu.EditDialogs.lambda$confirmDeleteEntry$5(com.shixu.MainActivity,com.shixu.Store$Entry,android.content.DialogInterface,int):135 -> onClick
+    23:29:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    30:31:void com.shixu.Store.deleteEntry(java.lang.String):276:277 -> onClick
+    30:31:void com.shixu.EditDialogs.lambda$confirmDeleteEntry$5(com.shixu.MainActivity,com.shixu.Store$Entry,android.content.DialogInterface,int):135 -> onClick
+    30:31:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    32:32:void com.shixu.Store.deleteEntry(java.lang.String):280:280 -> onClick
+    32:32:void com.shixu.EditDialogs.lambda$confirmDeleteEntry$5(com.shixu.MainActivity,com.shixu.Store$Entry,android.content.DialogInterface,int):135 -> onClick
+    32:32:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    33:34:void com.shixu.EditDialogs.lambda$confirmDeleteEntry$5(com.shixu.MainActivity,com.shixu.Store$Entry,android.content.DialogInterface,int):136:137 -> onClick
+    33:34:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    35:35:void com.shixu.Store.deleteEntry(java.lang.String):280:280 -> onClick
+    35:35:void com.shixu.EditDialogs.lambda$confirmDeleteEntry$5(com.shixu.MainActivity,com.shixu.Store$Entry,android.content.DialogInterface,int):135 -> onClick
+    35:35:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    36:36:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0:0 -> onClick
+    37:41:void com.shixu.EditDialogs.confirmDeleteEntry(com.shixu.MainActivity,com.shixu.Store$Entry):130:134 -> onClick
+    37:41:void com.shixu.EditDialogs.lambda$entry$3(com.shixu.MainActivity,com.shixu.Store$Entry,android.content.DialogInterface,int):90 -> onClick
+    37:41:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+    42:42:void com.shixu.EditDialogs.confirmDeleteEntry(com.shixu.MainActivity,com.shixu.Store$Entry):138:138 -> onClick
+    42:42:void com.shixu.EditDialogs.lambda$entry$3(com.shixu.MainActivity,com.shixu.Store$Entry,android.content.DialogInterface,int):90 -> onClick
+    42:42:void a.EditDialogs$$ExternalSyntheticLambda4.onClick(android.content.DialogInterface,int):0 -> onClick
+com.shixu.EditDialogs$$ExternalSyntheticLambda5 -> a.g:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    android.widget.EditText com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$2.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.util.List com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$2.f$1 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/util/ArrayList;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$2.f$2 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.EditText com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$2.f$3 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.Store$Entry com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$2.f$4 -> e
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/y;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.Spinner com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$2.f$5 -> f
+      # {"id":"com.android.tools.r8.synthesized"}
+    long[] com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$2.f$6 -> g
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.EditText com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$2.f$7 -> h
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.Store com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$2.f$8 -> i
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/a0;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.app.AlertDialog com.shixu.EditDialogs$$InternalSyntheticLambda$3$cce480ae6e75f4141a58a51828b0648fa6b2d3d45dd80d4f3b1180c92cbc0aa6$2.f$9 -> j
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:1:void a.EditDialogs$$ExternalSyntheticLambda5.<init>(android.widget.EditText,java.util.ArrayList,com.shixu.MainActivity,android.widget.EditText,a.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,a.Store,android.app.AlertDialog):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/widget/EditText;Ljava/util/ArrayList;Lcom/shixu/MainActivity;Landroid/widget/EditText;La/y;Landroid/widget/Spinner;[JLandroid/widget/EditText;La/a0;Landroid/app/AlertDialog;)V"}
+    3:16:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):95:95 -> onClick
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/view/View;)V"}
+    17:22:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):96:96 -> onClick
+    23:28:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):97:97 -> onClick
+    29:38:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):100:100 -> onClick
+    39:44:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):101:101 -> onClick
+    45:74:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):106:106 -> onClick
+    75:79:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):115:115 -> onClick
+    80:87:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):116:116 -> onClick
+    88:89:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):117:117 -> onClick
+    90:106:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):118:118 -> onClick
+    107:116:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):119:119 -> onClick
+    117:118:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):120:120 -> onClick
+    119:134:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):121:121 -> onClick
+    135:139:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):122:122 -> onClick
+    140:144:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):123:123 -> onClick
+    145:147:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):124:124 -> onClick
+    148:153:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):125:125 -> onClick
+    154:159:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):112:112 -> onClick
+    160:165:void com.shixu.EditDialogs.lambda$entry$4(android.widget.EditText,java.util.List,com.shixu.MainActivity,android.widget.EditText,com.shixu.Store$Entry,android.widget.Spinner,long[],android.widget.EditText,com.shixu.Store,android.app.AlertDialog,android.view.View):108:108 -> onClick
+com.shixu.EditDialogs$$ExternalSyntheticLambda7 -> a.h:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    long[] com.shixu.EditDialogs$$InternalSyntheticLambda$4$126cbbb398d08edfe7e2b991e66bf6d0f55ea6c9f3689ce602644b948e87b2c1$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.EditDialogs$$InternalSyntheticLambda$4$126cbbb398d08edfe7e2b991e66bf6d0f55ea6c9f3689ce602644b948e87b2c1$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.TextView com.shixu.EditDialogs$$InternalSyntheticLambda$4$126cbbb398d08edfe7e2b991e66bf6d0f55ea6c9f3689ce602644b948e87b2c1$0.f$2 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.util.Calendar com.shixu.EditDialogs$$InternalSyntheticLambda$4$126cbbb398d08edfe7e2b991e66bf6d0f55ea6c9f3689ce602644b948e87b2c1$0.f$3 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:12:void a.EditDialogs$$ExternalSyntheticLambda7.<init>(long[],com.shixu.MainActivity,android.widget.TextView,java.util.Calendar):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:void com.shixu.EditDialogs.lambda$entry$1(long[],com.shixu.MainActivity,android.widget.TextView,java.util.Calendar,android.widget.DatePicker,int,int,int):58:58 -> onDateSet
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/widget/DatePicker;III)V"}
+    6:12:void com.shixu.EditDialogs.lambda$entry$1(long[],com.shixu.MainActivity,android.widget.TextView,java.util.Calendar,android.widget.DatePicker,int,int,int):59:59 -> onDateSet
+    13:15:void com.shixu.EditDialogs.lambda$entry$1(long[],com.shixu.MainActivity,android.widget.TextView,java.util.Calendar,android.widget.DatePicker,int,int,int):60:60 -> onDateSet
+    16:26:void com.shixu.EditDialogs.lambda$entry$1(long[],com.shixu.MainActivity,android.widget.TextView,java.util.Calendar,android.widget.DatePicker,int,int,int):61:61 -> onDateSet
+    27:48:void com.shixu.EditDialogs.lambda$entry$1(long[],com.shixu.MainActivity,android.widget.TextView,java.util.Calendar,android.widget.DatePicker,int,int,int):68:68 -> onDateSet
+com.shixu.EditDialogs$$ExternalSyntheticLambda9 -> a.i:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    java.util.Calendar com.shixu.EditDialogs$$InternalSyntheticLambda$5$e114a9edf36bdf2a20c97d2451b830b57e2192903153290229df2ef933d3c710$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    long[] com.shixu.EditDialogs$$InternalSyntheticLambda$5$e114a9edf36bdf2a20c97d2451b830b57e2192903153290229df2ef933d3c710$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.TextView com.shixu.EditDialogs$$InternalSyntheticLambda$5$e114a9edf36bdf2a20c97d2451b830b57e2192903153290229df2ef933d3c710$0.f$2 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void a.EditDialogs$$ExternalSyntheticLambda9.<init>(java.util.Calendar,long[],android.widget.TextView):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    3:9:void com.shixu.EditDialogs.lambda$entry$0(java.util.Calendar,long[],android.widget.TextView,android.widget.TimePicker,int,int):62:62 -> onTimeSet
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/widget/TimePicker;II)V"}
+    10:15:void com.shixu.EditDialogs.lambda$entry$0(java.util.Calendar,long[],android.widget.TextView,android.widget.TimePicker,int,int):63:63 -> onTimeSet
+    16:20:void com.shixu.EditDialogs.lambda$entry$0(java.util.Calendar,long[],android.widget.TextView,android.widget.TimePicker,int,int):64:64 -> onTimeSet
+    21:23:void com.shixu.EditDialogs.lambda$entry$0(java.util.Calendar,long[],android.widget.TextView,android.widget.TimePicker,int,int):65:65 -> onTimeSet
+    24:31:void com.shixu.EditDialogs.lambda$entry$0(java.util.Calendar,long[],android.widget.TextView,android.widget.TimePicker,int,int):66:66 -> onTimeSet
+    32:41:void com.shixu.EditDialogs.lambda$entry$0(java.util.Calendar,long[],android.widget.TextView,android.widget.TimePicker,int,int):67:67 -> onTimeSet
+com.shixu.MainActivity -> com.shixu.MainActivity:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    com.shixu.Store store -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/a0;"}
+    int statsType -> b
+    java.time.LocalDate statsAnchor -> c
+    android.widget.FrameLayout content -> d
+    java.util.ArrayList navLabels -> e
+    java.util.ArrayList navIndicators -> f
+    int selectedTab -> g
+    android.widget.TextView tickingView -> h
+    android.os.Handler handler -> i
+    java.lang.Runnable ticker -> j
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/p;"}
+    int $r8$clinit -> k
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void <init>():35:35 -> <init>
+    5:6:void <init>():37:37 -> <init>
+    7:12:void <init>():38:38 -> <init>
+    13:19:void <init>():41:41 -> <init>
+    20:26:void <init>():42:42 -> <init>
+    27:37:void <init>():45:45 -> <init>
+    38:45:void <init>():46:46 -> <init>
+    1:6:android.widget.LinearLayout pageBody(android.widget.ScrollView):178:178 -> a
+    7:10:android.widget.LinearLayout pageBody(android.widget.ScrollView):179:179 -> a
+    11:23:android.widget.LinearLayout pageBody(android.widget.ScrollView):180:180 -> a
+    24:34:android.widget.LinearLayout pageBody(android.widget.ScrollView):181:181 -> a
+    1:2:void refresh():160:161 -> b
+    3:3:void refresh():163:163 -> b
+    4:6:android.widget.ScrollView scrollPage():171:173 -> b
+    4:6:android.view.View homePage():186 -> b
+    4:6:void refresh():163 -> b
+    7:10:android.view.View homePage():187:190 -> b
+    7:10:void refresh():163 -> b
+    11:12:android.view.View homePage():192:193 -> b
+    11:12:void refresh():163 -> b
+    13:13:java.lang.String com.shixu.TimeUtil.today():113:113 -> b
+    13:13:android.view.View homePage():194 -> b
+    13:13:void refresh():163 -> b
+    14:15:android.view.View homePage():194:195 -> b
+    14:15:void refresh():163 -> b
+    16:28:android.view.View homePage():197:209 -> b
+    16:28:void refresh():163 -> b
+    29:30:android.view.View homePage():211:212 -> b
+    29:30:void refresh():163 -> b
+    31:32:void buildTimerSetup(android.widget.LinearLayout):262:263 -> b
+    31:32:android.view.View homePage():212 -> b
+    31:32:void refresh():163 -> b
+    33:43:void buildTimerSetup(android.widget.LinearLayout):265:275 -> b
+    33:43:android.view.View homePage():212 -> b
+    33:43:void refresh():163 -> b
+    44:50:void buildTimerSetup(android.widget.LinearLayout):277:283 -> b
+    44:50:android.view.View homePage():212 -> b
+    44:50:void refresh():163 -> b
+    51:52:android.graphics.drawable.GradientDrawable com.shixu.Ui.outlined(int,int,float,android.content.Context):47:48 -> b
+    51:52:void buildTimerSetup(android.widget.LinearLayout):283 -> b
+    51:52:android.view.View homePage():212 -> b
+    51:52:void refresh():163 -> b
+    53:56:void buildTimerSetup(android.widget.LinearLayout):283:286 -> b
+    53:56:android.view.View homePage():212 -> b
+    53:56:void refresh():163 -> b
+    57:59:void buildTimerSetup(android.widget.LinearLayout):296:298 -> b
+    57:59:android.view.View homePage():212 -> b
+    57:59:void refresh():163 -> b
+    60:66:void buildTimerSetup(android.widget.LinearLayout):310:316 -> b
+    60:66:android.view.View homePage():212 -> b
+    60:66:void refresh():163 -> b
+    67:84:void buildRunningTimer(android.widget.LinearLayout,com.shixu.Store$Active):320:337 -> b
+    67:84:android.view.View homePage():213 -> b
+    67:84:void refresh():163 -> b
+    85:97:void buildRunningTimer(android.widget.LinearLayout,com.shixu.Store$Active):339:351 -> b
+    85:97:android.view.View homePage():213 -> b
+    85:97:void refresh():163 -> b
+    98:98:void buildRunningTimer(android.widget.LinearLayout,com.shixu.Store$Active):359:359 -> b
+    98:98:android.view.View homePage():213 -> b
+    98:98:void refresh():163 -> b
+    99:99:android.view.View homePage():214:214 -> b
+    99:99:void refresh():163 -> b
+    100:104:android.view.View homePage():217:221 -> b
+    100:104:void refresh():163 -> b
+    105:106:android.view.View homePage():223:224 -> b
+    105:106:void refresh():163 -> b
+    107:109:android.view.View homePage():226:228 -> b
+    107:109:void refresh():163 -> b
+    110:111:android.view.View homePage():232:233 -> b
+    110:111:void refresh():163 -> b
+    112:126:android.view.View homePage():236:250 -> b
+    112:126:void refresh():163 -> b
+    127:127:android.view.View homePage():252:252 -> b
+    127:127:void refresh():163 -> b
+    128:128:android.view.View homePage():254:254 -> b
+    128:128:void refresh():163 -> b
+    129:139:android.view.View entryView(com.shixu.Store$Entry):408:418 -> b
+    129:139:android.view.View homePage():254 -> b
+    129:139:void refresh():163 -> b
+    140:140:java.lang.String com.shixu.Ui.dayTime(long):197:197 -> b
+    140:140:android.view.View entryView(com.shixu.Store$Entry):418 -> b
+    140:140:android.view.View homePage():254 -> b
+    140:140:void refresh():163 -> b
+    141:146:android.view.View entryView(com.shixu.Store$Entry):418:423 -> b
+    141:146:android.view.View homePage():254 -> b
+    141:146:void refresh():163 -> b
+    147:152:android.view.View entryView(com.shixu.Store$Entry):425:430 -> b
+    147:152:android.view.View homePage():254 -> b
+    147:152:void refresh():163 -> b
+    153:153:android.view.View homePage():255:255 -> b
+    153:153:void refresh():163 -> b
+    154:156:android.widget.ScrollView scrollPage():171:173 -> b
+    154:156:android.view.View goalsPage():435 -> b
+    154:156:void refresh():164 -> b
+    157:166:android.view.View goalsPage():436:445 -> b
+    157:166:void refresh():164 -> b
+    167:168:android.view.View goalsPage():447:448 -> b
+    167:168:void refresh():164 -> b
+    169:175:android.view.View goalsPage():450:456 -> b
+    169:175:void refresh():164 -> b
+    176:179:android.widget.ProgressBar com.shixu.Ui.progress(android.content.Context,int):136:139 -> b
+    176:179:android.view.View goalsPage():457 -> b
+    176:179:void refresh():164 -> b
+    180:182:android.view.View goalsPage():458:460 -> b
+    180:182:void refresh():164 -> b
+    183:197:android.view.View goalsPage():462:476 -> b
+    183:197:void refresh():164 -> b
+    198:205:android.view.View goalsPage():478:485 -> b
+    198:205:void refresh():164 -> b
+    206:209:android.widget.ProgressBar com.shixu.Ui.progress(android.content.Context,int):136:139 -> b
+    206:209:android.view.View goalsPage():485 -> b
+    206:209:void refresh():164 -> b
+    210:217:android.view.View goalsPage():486:493 -> b
+    210:217:void refresh():164 -> b
+    218:222:android.view.View goalsPage():495:499 -> b
+    218:222:void refresh():164 -> b
+    223:242:android.view.View mindMapPage():505:524 -> b
+    223:242:void refresh():165 -> b
+    243:246:android.view.View mindMapPage():530:533 -> b
+    243:246:void refresh():165 -> b
+    247:248:void refresh():166:167 -> b
+    1:4:void selectTab(int):149:149 -> c
+    5:17:void selectTab(int):150:150 -> c
+    18:33:void selectTab(int):152:152 -> c
+    34:48:void selectTab(int):153:153 -> c
+    49:68:void selectTab(int):154:154 -> c
+    69:72:void selectTab(int):156:156 -> c
+    1:13:void onActivityResult(int,int,android.content.Intent):96:96 -> onActivityResult
+    14:21:void onActivityResult(int,int,android.content.Intent):98:98 -> onActivityResult
+    22:35:void onActivityResult(int,int,android.content.Intent):101:101 -> onActivityResult
+    36:37:void onActivityResult(int,int,android.content.Intent):103:103 -> onActivityResult
+    38:38:java.lang.String com.shixu.Store.exportData():0:0 -> onActivityResult
+    38:38:void onActivityResult(int,int,android.content.Intent):103 -> onActivityResult
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    39:45:java.lang.String com.shixu.Store.exportData():384:384 -> onActivityResult
+    39:45:void onActivityResult(int,int,android.content.Intent):103 -> onActivityResult
+    46:54:void onActivityResult(int,int,android.content.Intent):103:103 -> onActivityResult
+    55:57:void onActivityResult(int,int,android.content.Intent):104:104 -> onActivityResult
+    58:62:void onActivityResult(int,int,android.content.Intent):105:105 -> onActivityResult
+    63:69:void onActivityResult(int,int,android.content.Intent):110:110 -> onActivityResult
+    70:71:java.lang.String com.shixu.Store.exportData():384:384 -> onActivityResult
+    70:71:void onActivityResult(int,int,android.content.Intent):103 -> onActivityResult
+    72:79:void onActivityResult(int,int,android.content.Intent):102:102 -> onActivityResult
+    80:86:void onActivityResult(int,int,android.content.Intent):107:107 -> onActivityResult
+    87:95:void onActivityResult(int,int,android.content.Intent):110:110 -> onActivityResult
+    96:97:void onActivityResult(int,int,android.content.Intent):112:112 -> onActivityResult
+    1:3:void onCreate(android.os.Bundle):57:57 -> onCreate
+    4:6:com.shixu.Store com.shixu.Store.get(android.content.Context):0:0 -> onCreate
+    4:6:void onCreate(android.os.Bundle):58 -> onCreate
+    7:25:com.shixu.Store com.shixu.Store.get(android.content.Context):79:79 -> onCreate
+    7:25:void onCreate(android.os.Bundle):58 -> onCreate
+    26:28:com.shixu.Store com.shixu.Store.get(android.content.Context):80:80 -> onCreate
+    26:28:void onCreate(android.os.Bundle):58 -> onCreate
+    29:30:void onCreate(android.os.Bundle):58:58 -> onCreate
+    31:34:void onCreate(android.os.Bundle):59:59 -> onCreate
+    35:40:void onCreate(android.os.Bundle):60:60 -> onCreate
+    41:43:void onCreate(android.os.Bundle):61:61 -> onCreate
+    44:52:void onCreate(android.os.Bundle):62:62 -> onCreate
+    53:56:void onCreate(android.os.Bundle):64:64 -> onCreate
+    57:59:void onCreate(android.os.Bundle):65:65 -> onCreate
+    60:66:void onCreate(android.os.Bundle):66:66 -> onCreate
+    67:77:void onCreate(android.os.Bundle):67:67 -> onCreate
+    78:81:android.view.View buildNavigation():121:121 -> onCreate
+    78:81:void onCreate(android.os.Bundle):68 -> onCreate
+    82:84:android.view.View buildNavigation():122:122 -> onCreate
+    82:84:void onCreate(android.os.Bundle):68 -> onCreate
+    85:89:android.view.View com.shixu.Ui.divider(android.content.Context):144:144 -> onCreate
+    85:89:android.view.View buildNavigation():123 -> onCreate
+    85:89:void onCreate(android.os.Bundle):68 -> onCreate
+    90:94:android.view.View com.shixu.Ui.divider(android.content.Context):145:145 -> onCreate
+    90:94:android.view.View buildNavigation():123 -> onCreate
+    90:94:void onCreate(android.os.Bundle):68 -> onCreate
+    95:106:android.view.View buildNavigation():123:123 -> onCreate
+    95:106:void onCreate(android.os.Bundle):68 -> onCreate
+    107:110:android.view.View buildNavigation():124:124 -> onCreate
+    107:110:void onCreate(android.os.Bundle):68 -> onCreate
+    111:126:android.view.View buildNavigation():125:125 -> onCreate
+    111:126:void onCreate(android.os.Bundle):68 -> onCreate
+    127:132:android.view.View buildNavigation():128:128 -> onCreate
+    127:132:void onCreate(android.os.Bundle):68 -> onCreate
+    133:136:android.view.View buildNavigation():129:129 -> onCreate
+    133:136:void onCreate(android.os.Bundle):68 -> onCreate
+    137:139:android.view.View buildNavigation():130:130 -> onCreate
+    137:139:void onCreate(android.os.Bundle):68 -> onCreate
+    140:148:android.view.View buildNavigation():131:131 -> onCreate
+    140:148:void onCreate(android.os.Bundle):68 -> onCreate
+    149:153:android.view.View buildNavigation():132:132 -> onCreate
+    149:153:void onCreate(android.os.Bundle):68 -> onCreate
+    154:164:android.view.View buildNavigation():133:133 -> onCreate
+    154:164:void onCreate(android.os.Bundle):68 -> onCreate
+    165:184:android.view.View buildNavigation():134:134 -> onCreate
+    165:184:void onCreate(android.os.Bundle):68 -> onCreate
+    185:194:android.view.View buildNavigation():135:135 -> onCreate
+    185:194:void onCreate(android.os.Bundle):68 -> onCreate
+    195:197:android.view.View buildNavigation():136:136 -> onCreate
+    195:197:void onCreate(android.os.Bundle):68 -> onCreate
+    198:205:android.view.View buildNavigation():137:137 -> onCreate
+    198:205:void onCreate(android.os.Bundle):68 -> onCreate
+    206:211:android.view.View buildNavigation():138:138 -> onCreate
+    206:211:void onCreate(android.os.Bundle):68 -> onCreate
+    212:214:android.view.View buildNavigation():139:139 -> onCreate
+    212:214:void onCreate(android.os.Bundle):68 -> onCreate
+    215:219:android.view.View buildNavigation():140:140 -> onCreate
+    215:219:void onCreate(android.os.Bundle):68 -> onCreate
+    220:224:android.view.View buildNavigation():141:141 -> onCreate
+    220:224:void onCreate(android.os.Bundle):68 -> onCreate
+    225:235:android.view.View buildNavigation():142:142 -> onCreate
+    225:235:void onCreate(android.os.Bundle):68 -> onCreate
+    236:243:android.view.View buildNavigation():144:144 -> onCreate
+    236:243:void onCreate(android.os.Bundle):68 -> onCreate
+    244:257:void onCreate(android.os.Bundle):68:68 -> onCreate
+    258:260:void onCreate(android.os.Bundle):69:69 -> onCreate
+    261:264:void onCreate(android.os.Bundle):70:70 -> onCreate
+    265:266:com.shixu.Store com.shixu.Store.get(android.content.Context):80:80 -> onCreate
+    265:266:void onCreate(android.os.Bundle):58 -> onCreate
+    1:7:void onPause():116:116 -> onPause
+    8:11:void onPause():117:117 -> onPause
+    1:3:void onResume():74:74 -> onResume
+    4:10:void onResume():75:75 -> onResume
+    11:13:void onResume():76:76 -> onResume
+    14:27:void onResume():77:77 -> onResume
+com.shixu.MainActivity$$ExternalSyntheticLambda0 -> a.k:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int a.MainActivity$$ExternalSyntheticLambda0.$r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.MainActivity$$InternalSyntheticLambda$1$01d81af6c513851ebf266adffc29a4f60adfcabf17c79c0d0ea793d6b3a2ff6c$0.f$0 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Landroid/view/KeyEvent$Callback;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void a.MainActivity$$ExternalSyntheticLambda0.<init>(android.view.KeyEvent$Callback,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    13:14:void com.shixu.MindMapView.resetView():88:88 -> onClick
+    13:14:void com.shixu.MainActivity.lambda$mindMapPage$11(com.shixu.MindMapView,android.view.View):523 -> onClick
+    13:14:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+      # {"id":"com.android.tools.r8.synthesized"}
+    15:17:void com.shixu.MindMapView.resetView():89:89 -> onClick
+    15:17:void com.shixu.MainActivity.lambda$mindMapPage$11(com.shixu.MindMapView,android.view.View):523 -> onClick
+    15:17:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    18:21:void com.shixu.MindMapView.resetView():90:90 -> onClick
+    18:21:void com.shixu.MainActivity.lambda$mindMapPage$11(com.shixu.MindMapView,android.view.View):523 -> onClick
+    18:21:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    22:23:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    24:26:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181:181 -> onClick
+    24:26:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    27:33:void com.shixu.MainActivity.exportBackup():83:83 -> onClick
+    27:33:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    27:33:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    34:38:void com.shixu.MainActivity.exportBackup():84:84 -> onClick
+    34:38:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    34:38:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    39:43:void com.shixu.MainActivity.exportBackup():85:85 -> onClick
+    39:43:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    39:43:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    44:61:void com.shixu.MainActivity.exportBackup():86:86 -> onClick
+    44:61:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    44:61:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    62:87:void com.shixu.MainActivity.exportBackup():87:87 -> onClick
+    62:87:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    62:87:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    88:91:void com.shixu.MainActivity.exportBackup():89:89 -> onClick
+    88:91:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    88:91:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    92:97:void com.shixu.MainActivity.exportBackup():91:91 -> onClick
+    92:97:void com.shixu.StatsPage.lambda$create$5(com.shixu.MainActivity,android.view.View):181 -> onClick
+    92:97:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    98:99:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    100:105:void com.shixu.StatsPage.lambda$create$2(com.shixu.MainActivity,android.view.View):72:72 -> onClick
+    100:105:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    106:109:void com.shixu.StatsPage.lambda$create$2(com.shixu.MainActivity,android.view.View):73:73 -> onClick
+    106:109:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    110:111:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    112:120:void com.shixu.MainActivity.finishTimer():389:389 -> onClick
+    112:120:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    112:120:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    121:134:void com.shixu.MainActivity.finishTimer():391:391 -> onClick
+    121:134:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    121:134:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    135:140:void com.shixu.MainActivity.finishTimer():393:393 -> onClick
+    135:140:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    135:140:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    141:145:void com.shixu.MainActivity.finishTimer():396:396 -> onClick
+    141:145:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    141:145:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    146:149:void com.shixu.MainActivity.finishTimer():397:397 -> onClick
+    146:149:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    146:149:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    150:153:void com.shixu.MainActivity.finishTimer():398:398 -> onClick
+    150:153:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    150:153:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    154:157:void com.shixu.MainActivity.finishTimer():399:399 -> onClick
+    154:157:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    154:157:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    158:159:void com.shixu.MainActivity.finishTimer():400:400 -> onClick
+    158:159:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    158:159:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    160:164:void com.shixu.MainActivity.finishTimer():401:401 -> onClick
+    160:164:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    160:164:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    165:169:void com.shixu.MainActivity.finishTimer():402:402 -> onClick
+    165:169:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    165:169:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    170:190:void com.shixu.MainActivity.finishTimer():403:403 -> onClick
+    170:190:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    170:190:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    191:194:void com.shixu.MainActivity.finishTimer():404:404 -> onClick
+    191:194:void com.shixu.MainActivity.lambda$buildRunningTimer$5(android.view.View):344 -> onClick
+    191:194:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    195:196:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    197:205:void com.shixu.MainActivity.togglePause():374:374 -> onClick
+    197:205:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    197:205:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    206:209:void com.shixu.MainActivity.togglePause():376:376 -> onClick
+    206:209:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    206:209:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    210:213:void com.shixu.MainActivity.togglePause():377:377 -> onClick
+    210:213:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    210:213:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    214:220:void com.shixu.MainActivity.togglePause():378:378 -> onClick
+    214:220:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    214:220:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    221:223:void com.shixu.MainActivity.togglePause():379:379 -> onClick
+    221:223:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    221:223:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    224:226:void com.shixu.MainActivity.togglePause():381:381 -> onClick
+    224:226:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    224:226:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    227:228:void com.shixu.MainActivity.togglePause():382:382 -> onClick
+    227:228:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    227:228:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    229:233:void com.shixu.MainActivity.togglePause():384:384 -> onClick
+    229:233:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    229:233:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    234:237:void com.shixu.MainActivity.togglePause():385:385 -> onClick
+    234:237:void com.shixu.MainActivity.lambda$buildRunningTimer$4(android.view.View):341 -> onClick
+    234:237:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    238:244:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    245:248:void com.shixu.MainActivity.lambda$buildTimerSetup$3(android.view.View):312:312 -> onClick
+    245:248:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    249:252:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    253:259:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):351:351 -> onClick
+    253:259:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    260:265:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):352:352 -> onClick
+    260:265:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    266:271:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):353:353 -> onClick
+    266:271:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    272:280:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):354:354 -> onClick
+    272:280:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    281:286:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):355:355 -> onClick
+    281:286:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    287:290:void com.shixu.MainActivity.lambda$buildRunningTimer$7(android.view.View):358:358 -> onClick
+    287:290:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+    291:297:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0:0 -> onClick
+    298:302:void com.shixu.MainActivity.lambda$goalsPage$9(android.view.View):443:443 -> onClick
+    298:302:void a.MainActivity$$ExternalSyntheticLambda0.onClick(android.view.View):0 -> onClick
+com.shixu.MainActivity$$ExternalSyntheticLambda1 -> a.m:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int a.MainActivity$$ExternalSyntheticLambda1.$r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.MainActivity$$InternalSyntheticLambda$1$01d81af6c513851ebf266adffc29a4f60adfcabf17c79c0d0ea793d6b3a2ff6c$1.f$0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.Store$Goal com.shixu.MainActivity$$InternalSyntheticLambda$1$01d81af6c513851ebf266adffc29a4f60adfcabf17c79c0d0ea793d6b3a2ff6c$1.f$1 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void a.MainActivity$$ExternalSyntheticLambda1.<init>(com.shixu.MainActivity,java.lang.Object,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    17:20:void com.shixu.MainActivity.lambda$entryView$8(com.shixu.Store$Entry,android.view.View):430:430 -> onClick
+    17:20:void a.MainActivity$$ExternalSyntheticLambda1.onClick(android.view.View):0 -> onClick
+      # {"id":"com.android.tools.r8.synthesized"}
+    21:27:void a.MainActivity$$ExternalSyntheticLambda1.onClick(android.view.View):0:0 -> onClick
+    28:32:void com.shixu.MainActivity.lambda$goalsPage$10(com.shixu.Store$Goal,android.view.View):498:498 -> onClick
+    28:32:void a.MainActivity$$ExternalSyntheticLambda1.onClick(android.view.View):0 -> onClick
+com.shixu.MainActivity$$ExternalSyntheticLambda11 -> a.l:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.MainActivity$$InternalSyntheticLambda$3$3cfebc2924b1746d1ae0360ee502ad8cd153ef71b0f5b8c71da945bc64e67ba2$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void a.MainActivity$$ExternalSyntheticLambda11.<init>(com.shixu.MainActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void com.shixu.MainActivity.lambda$buildRunningTimer$6(android.content.DialogInterface,int):356:356 -> onClick
+    9:12:void com.shixu.MainActivity.lambda$buildRunningTimer$6(android.content.DialogInterface,int):357:357 -> onClick
+com.shixu.MainActivity$$ExternalSyntheticLambda3 -> a.n:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int a.MainActivity$$ExternalSyntheticLambda3.$r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.MainActivity$$InternalSyntheticLambda$1$9908e151e559d42400b69edaf77b7ae894f0f72bb08cc176fdf60de3e18ede74$0.f$0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    int com.shixu.MainActivity$$InternalSyntheticLambda$1$9908e151e559d42400b69edaf77b7ae894f0f72bb08cc176fdf60de3e18ede74$0.f$1 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void a.MainActivity$$ExternalSyntheticLambda3.<init>(com.shixu.MainActivity,int,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    10:18:void com.shixu.StatsPage.lambda$create$3(com.shixu.MainActivity,int,android.view.View):79:79 -> onClick
+    10:18:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+      # {"id":"com.android.tools.r8.synthesized"}
+    19:22:void com.shixu.StatsPage.lambda$create$3(com.shixu.MainActivity,int,android.view.View):80:80 -> onClick
+    19:22:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    23:31:void com.shixu.StatsPage.lambda$create$1(com.shixu.MainActivity,int,android.view.View):65:65 -> onClick
+    23:31:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    32:35:void com.shixu.StatsPage.lambda$create$1(com.shixu.MainActivity,int,android.view.View):66:66 -> onClick
+    32:35:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    36:37:void com.shixu.StatsPage.lambda$create$0(com.shixu.MainActivity,int,android.view.View):50:50 -> onClick
+    36:37:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    38:41:void com.shixu.StatsPage.lambda$create$0(com.shixu.MainActivity,int,android.view.View):51:51 -> onClick
+    38:41:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+    42:43:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0:0 -> onClick
+    44:48:void com.shixu.MainActivity.lambda$buildNavigation$0(int,android.view.View):131:131 -> onClick
+    44:48:void a.MainActivity$$ExternalSyntheticLambda3.onClick(android.view.View):0 -> onClick
+com.shixu.MainActivity$$ExternalSyntheticLambda6 -> a.o:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int a.MainActivity$$ExternalSyntheticLambda6.$r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.shixu.MainActivity com.shixu.MainActivity$$InternalSyntheticLambda$2$49f9d340d4c1e6f390987091eaed01cdff954bf36f2bffcda300efc1c8394207$0.f$0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.util.List com.shixu.MainActivity$$InternalSyntheticLambda$2$49f9d340d4c1e6f390987091eaed01cdff954bf36f2bffcda300efc1c8394207$0.f$1 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.AutoCompleteTextView com.shixu.MainActivity$$InternalSyntheticLambda$2$49f9d340d4c1e6f390987091eaed01cdff954bf36f2bffcda300efc1c8394207$0.f$2 -> d
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/lang/Object;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.widget.Spinner com.shixu.MainActivity$$InternalSyntheticLambda$2$49f9d340d4c1e6f390987091eaed01cdff954bf36f2bffcda300efc1c8394207$0.f$3 -> e
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Landroid/view/View;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:1:void a.MainActivity$$ExternalSyntheticLambda6.<init>(a.Store,a.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/a0;La/c0;Landroid/widget/EditText;Lcom/shixu/MainActivity;)V"}
+    2:2:void a.MainActivity$$ExternalSyntheticLambda6.<init>(com.shixu.MainActivity,java.util.ArrayList,android.widget.AutoCompleteTextView,android.widget.Spinner):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    20:33:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):169:169 -> onClick
+    20:33:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+      # {"id":"com.android.tools.r8.synthesized"}
+    34:34:void com.shixu.Store.saveReview(java.lang.String,java.lang.String):0:0 -> onClick
+    34:34:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):169 -> onClick
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    34:34:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    35:44:void com.shixu.Store.saveReview(java.lang.String,java.lang.String):374:374 -> onClick
+    35:44:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):169 -> onClick
+    35:44:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    45:54:void com.shixu.Store.saveReview(java.lang.String,java.lang.String):375:375 -> onClick
+    45:54:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):169 -> onClick
+    45:54:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    55:59:void com.shixu.Store.saveReview(java.lang.String,java.lang.String):376:376 -> onClick
+    55:59:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):169 -> onClick
+    55:59:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    60:66:void com.shixu.Store.saveReview(java.lang.String,java.lang.String):377:377 -> onClick
+    60:66:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):169 -> onClick
+    60:66:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    67:70:void com.shixu.Store.saveReview(java.lang.String,java.lang.String):378:378 -> onClick
+    67:70:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):169 -> onClick
+    67:70:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    71:72:void com.shixu.Store.saveReview(java.lang.String,java.lang.String):379:379 -> onClick
+    71:72:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):169 -> onClick
+    71:72:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    73:73:void com.shixu.Store.saveReview(java.lang.String,java.lang.String):381:381 -> onClick
+    73:73:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):169 -> onClick
+    73:73:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    74:79:void com.shixu.StatsPage.lambda$create$4(com.shixu.Store,com.shixu.TimeUtil$Range,android.widget.EditText,com.shixu.MainActivity,android.view.View):170:170 -> onClick
+    74:79:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    80:95:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0:0 -> onClick
+    96:101:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):299:299 -> onClick
+    96:101:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    102:107:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):300:300 -> onClick
+    102:107:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    108:119:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):303:303 -> onClick
+    108:119:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    120:125:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):304:304 -> onClick
+    120:125:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    126:131:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):305:305 -> onClick
+    126:131:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    132:143:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308:308 -> onClick
+    132:143:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    144:145:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):363:363 -> onClick
+    144:145:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
+    144:145:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    146:148:void com.shixu.Store$Active.<init>():51:51 -> onClick
+    146:148:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):363 -> onClick
+    146:148:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
+    146:148:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    149:150:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):364:364 -> onClick
+    149:150:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
+    149:150:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    151:152:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):365:365 -> onClick
+    151:152:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
+    151:152:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    153:158:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):366:366 -> onClick
+    153:158:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
+    153:158:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    159:161:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):367:367 -> onClick
+    159:161:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
+    159:161:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    162:163:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):368:368 -> onClick
+    162:163:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
+    162:163:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    164:168:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):369:369 -> onClick
+    164:168:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
+    164:168:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+    169:172:void com.shixu.MainActivity.startTimer(java.lang.String,java.lang.String):370:370 -> onClick
+    169:172:void com.shixu.MainActivity.lambda$buildTimerSetup$2(java.util.List,android.widget.AutoCompleteTextView,android.widget.Spinner,android.view.View):308 -> onClick
+    169:172:void a.MainActivity$$ExternalSyntheticLambda6.onClick(android.view.View):0 -> onClick
+com.shixu.MainActivity$1 -> a.p:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    com.shixu.MainActivity this$0 -> a
+    1:6:void <init>(com.shixu.MainActivity):46:46 -> <init>
+    1:6:android.widget.TextView com.shixu.MainActivity.access$000(com.shixu.MainActivity):35:35 -> run
+    1:6:void run():48 -> run
+    7:14:void run():49:49 -> run
+    15:16:android.widget.TextView com.shixu.MainActivity.access$000(com.shixu.MainActivity):35:35 -> run
+    15:16:void run():50 -> run
+    17:31:void run():50:50 -> run
+    32:35:android.os.Handler com.shixu.MainActivity.access$100(com.shixu.MainActivity):35:35 -> run
+    32:35:void run():52 -> run
+    36:39:void run():52:52 -> run
+com.shixu.MainActivity$2 -> a.q:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    java.util.List val$goals -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Ljava/util/ArrayList;"}
+    android.widget.AutoCompleteTextView val$activityInput -> b
+    com.shixu.MainActivity this$0 -> c
+    1:10:void <init>(com.shixu.MainActivity,java.util.List,android.widget.AutoCompleteTextView):286:286 -> <init>
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;Ljava/util/ArrayList;Landroid/widget/AutoCompleteTextView;)V"}
+    1:3:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):288:290 -> onItemSelected
+    4:4:java.util.List com.shixu.Store.activityNames(java.lang.String):0:0 -> onItemSelected
+    4:4:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):290 -> onItemSelected
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    5:9:java.util.List com.shixu.Store.activityNames(java.lang.String):327:331 -> onItemSelected
+    5:9:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):290 -> onItemSelected
+    10:10:java.util.List com.shixu.Store.activityNames(java.lang.String):333:333 -> onItemSelected
+    10:10:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):290 -> onItemSelected
+    11:12:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):290:291 -> onItemSelected
+    13:13:java.util.List com.shixu.Store.activityNames(java.lang.String):333:333 -> onItemSelected
+    13:13:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):290 -> onItemSelected
+    1:1:void onNothingSelected(android.widget.AdapterView):293:293 -> onNothingSelected
+com.shixu.MainActivity$3 -> a.r:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    com.shixu.MindMapView val$map -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/u;"}
+    1:6:void <init>(com.shixu.MainActivity,com.shixu.MindMapView):524:524 -> <init>
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/u;)V"}
+    1:4:void com.shixu.MindMapView.setPeriod(int):82:82 -> onItemSelected
+    1:4:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):526 -> onItemSelected
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    5:7:void com.shixu.MindMapView.setPeriod(int):83:83 -> onItemSelected
+    5:7:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):526 -> onItemSelected
+    8:11:void com.shixu.MindMapView.setPeriod(int):84:84 -> onItemSelected
+    8:11:void onItemSelected(android.widget.AdapterView,android.view.View,int,long):526 -> onItemSelected
+    1:1:void onNothingSelected(android.widget.AdapterView):528:528 -> onNothingSelected
+com.shixu.MindMapView -> a.u:
+# {"id":"sourceFile","fileName":"MindMapView.java"}
+    com.shixu.Store store -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/a0;"}
+    android.graphics.Paint paint -> b
+    android.graphics.Paint textPaint -> c
+    java.util.ArrayList nodes -> d
+    android.view.ScaleGestureDetector scaleDetector -> e
+    int period -> f
+    java.lang.String expandedGoal -> g
+    float scale -> h
+    float offsetX -> i
+    float offsetY -> j
+    float downX -> k
+    float downY -> l
+    float lastX -> m
+    float lastY -> n
+    boolean moved -> o
+    float contentWidth -> p
+    float contentHeight -> q
+    boolean initialized -> r
+    1:3:void <init>(android.content.Context,com.shixu.Store):61:61 -> <init>
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;La/a0;)V"}
+    4:11:void <init>(android.content.Context,com.shixu.Store):42:42 -> <init>
+    12:18:void <init>(android.content.Context,com.shixu.Store):43:43 -> <init>
+    19:27:void <init>(android.content.Context,com.shixu.Store):44:44 -> <init>
+    28:29:void <init>(android.content.Context,com.shixu.Store):48:48 -> <init>
+    30:34:void <init>(android.content.Context,com.shixu.Store):62:62 -> <init>
+    35:41:void <init>(android.content.Context,com.shixu.Store):63:63 -> <init>
+    42:44:void <init>(android.content.Context,com.shixu.Store):64:64 -> <init>
+    45:49:void <init>(android.content.Context,com.shixu.Store):65:65 -> <init>
+    50:61:void <init>(android.content.Context,com.shixu.Store):66:66 -> <init>
+    62:65:void <init>(android.content.Context,com.shixu.Store):78:78 -> <init>
+    3:6:void clampOffset():321:321 -> a
+    7:11:void clampOffset():322:322 -> a
+    12:29:void clampOffset():323:323 -> a
+    30:47:void clampOffset():324:324 -> a
+    48:59:void clampOffset():325:325 -> a
+    60:64:void clampOffset():326:326 -> a
+    65:82:void clampOffset():327:327 -> a
+    83:99:void clampOffset():328:328 -> a
+    100:112:void clampOffset():329:329 -> a
+    1:10:float dp(float):333:333 -> b
+    1:9:java.lang.String fit(java.lang.String,float,float):249:249 -> c
+    10:18:java.lang.String fit(java.lang.String,float,float):250:250 -> c
+    19:23:java.lang.String fit(java.lang.String,float,float):251:251 -> c
+    24:58:java.lang.String fit(java.lang.String,float,float):252:252 -> c
+    59:78:java.lang.String fit(java.lang.String,float,float):253:253 -> c
+    1:1:void rebuild():105:105 -> d
+    2:2:long[] range():94:94 -> d
+    2:2:void rebuild():106 -> d
+    3:4:long[] range():100:101 -> d
+    3:4:void rebuild():106 -> d
+    5:18:void rebuild():107:120 -> d
+    19:21:void rebuild():122:124 -> d
+    22:22:java.util.List com.shixu.Store.activityTotals(java.lang.String,long,long):0:0 -> d
+    22:22:void rebuild():124 -> d
+      # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
+    23:30:java.util.List com.shixu.Store.activityTotals(java.lang.String,long,long):309:316 -> d
+    23:30:void rebuild():124 -> d
+    31:33:java.util.List com.shixu.Store.activityTotals(java.lang.String,long,long):318:320 -> d
+    31:33:void rebuild():124 -> d
+    34:36:void com.shixu.Store$ActivityTotal.<init>(java.lang.String,long):67:69 -> d
+    34:36:java.util.List com.shixu.Store.activityTotals(java.lang.String,long,long):320 -> d
+    34:36:void rebuild():124 -> d
+    37:37:java.util.List com.shixu.Store.activityTotals(java.lang.String,long,long):320:320 -> d
+    37:37:void rebuild():124 -> d
+    38:39:java.util.List com.shixu.Store.activityTotals(java.lang.String,long,long):322:323 -> d
+    38:39:void rebuild():124 -> d
+    40:43:void rebuild():124:127 -> d
+    44:45:void rebuild():129:130 -> d
+    46:49:void rebuild():132:135 -> d
+    50:52:void rebuild():137:139 -> d
+    53:55:void rebuild():141:143 -> d
+    56:56:void rebuild():146:146 -> d
+    57:57:void rebuild():148:148 -> d
+    58:60:void rebuild():151:153 -> d
+    61:61:void rebuild():155:155 -> d
+    1:13:void resetTransform():167:167 -> e
+    14:45:void resetTransform():168:168 -> e
+    46:51:void resetTransform():169:169 -> e
+    52:56:void resetTransform():170:170 -> e
+    57:81:void resetTransform():171:171 -> e
+    82:85:void resetTransform():172:172 -> e
+    1:6:void text(android.graphics.Canvas,java.lang.String,float,float,float,int,boolean):240:245 -> f
+    5:7:void onDraw(android.graphics.Canvas):184:184 -> onDraw
+    8:10:void onDraw(android.graphics.Canvas):185:185 -> onDraw
+    11:17:void onDraw(android.graphics.Canvas):186:186 -> onDraw
+    18:22:void onDraw(android.graphics.Canvas):187:187 -> onDraw
+    23:43:void onDraw(android.graphics.Canvas):188:188 -> onDraw
+    44:48:void onDraw(android.graphics.Canvas):189:189 -> onDraw
+    49:60:void onDraw(android.graphics.Canvas):190:190 -> onDraw
+    61:78:void onDraw(android.graphics.Canvas):191:191 -> onDraw
+    79:83:void onDraw(android.graphics.Canvas):192:192 -> onDraw
+    84:89:void onDraw(android.graphics.Canvas):193:193 -> onDraw
+    90:93:void onDraw(android.graphics.Canvas):194:194 -> onDraw
+    94:97:void onDraw(android.graphics.Canvas):195:195 -> onDraw
+    98:107:void onDraw(android.graphics.Canvas):196:196 -> onDraw
+    108:112:void onDraw(android.graphics.Canvas):198:198 -> onDraw
+    113:120:void onDraw(android.graphics.Canvas):199:199 -> onDraw
+    121:123:void onDraw(android.graphics.Canvas):200:200 -> onDraw
+    124:127:void onDraw(android.graphics.Canvas):201:201 -> onDraw
+    128:142:void onDraw(android.graphics.Canvas):203:203 -> onDraw
+    143:147:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):208:208 -> onDraw
+    143:147:void onDraw(android.graphics.Canvas):203 -> onDraw
+    148:159:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):209:209 -> onDraw
+    148:159:void onDraw(android.graphics.Canvas):203 -> onDraw
+    160:164:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):210:210 -> onDraw
+    160:164:void onDraw(android.graphics.Canvas):203 -> onDraw
+    165:179:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):211:211 -> onDraw
+    165:179:void onDraw(android.graphics.Canvas):203 -> onDraw
+    180:212:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):212:212 -> onDraw
+    180:212:void onDraw(android.graphics.Canvas):203 -> onDraw
+    213:235:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):213:213 -> onDraw
+    213:235:void onDraw(android.graphics.Canvas):203 -> onDraw
+    236:244:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):214:214 -> onDraw
+    236:244:void onDraw(android.graphics.Canvas):203 -> onDraw
+    245:256:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):213:213 -> onDraw
+    245:256:void onDraw(android.graphics.Canvas):203 -> onDraw
+    257:259:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):216:216 -> onDraw
+    257:259:void onDraw(android.graphics.Canvas):203 -> onDraw
+    260:272:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):217:217 -> onDraw
+    260:272:void onDraw(android.graphics.Canvas):203 -> onDraw
+    273:280:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):218:218 -> onDraw
+    273:280:void onDraw(android.graphics.Canvas):203 -> onDraw
+    281:290:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):219:219 -> onDraw
+    281:290:void onDraw(android.graphics.Canvas):203 -> onDraw
+    291:297:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):220:220 -> onDraw
+    291:297:void onDraw(android.graphics.Canvas):203 -> onDraw
+    298:310:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):221:221 -> onDraw
+    298:310:void onDraw(android.graphics.Canvas):203 -> onDraw
+    311:313:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):222:222 -> onDraw
+    311:313:void onDraw(android.graphics.Canvas):203 -> onDraw
+    314:316:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):223:223 -> onDraw
+    314:316:void onDraw(android.graphics.Canvas):203 -> onDraw
+    317:342:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):224:224 -> onDraw
+    317:342:void onDraw(android.graphics.Canvas):203 -> onDraw
+    343:374:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):225:225 -> onDraw
+    343:374:void onDraw(android.graphics.Canvas):203 -> onDraw
+    375:395:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):226:226 -> onDraw
+    375:395:void onDraw(android.graphics.Canvas):203 -> onDraw
+    396:398:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):225:225 -> onDraw
+    396:398:void onDraw(android.graphics.Canvas):203 -> onDraw
+    399:432:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):227:227 -> onDraw
+    399:432:void onDraw(android.graphics.Canvas):203 -> onDraw
+    433:472:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):228:228 -> onDraw
+    433:472:void onDraw(android.graphics.Canvas):203 -> onDraw
+    473:479:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):230:230 -> onDraw
+    473:479:void onDraw(android.graphics.Canvas):203 -> onDraw
+    480:494:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):231:231 -> onDraw
+    480:494:void onDraw(android.graphics.Canvas):203 -> onDraw
+    495:519:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):232:232 -> onDraw
+    495:519:void onDraw(android.graphics.Canvas):203 -> onDraw
+    520:535:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):233:233 -> onDraw
+    520:535:void onDraw(android.graphics.Canvas):203 -> onDraw
+    536:544:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):232:232 -> onDraw
+    536:544:void onDraw(android.graphics.Canvas):203 -> onDraw
+    545:561:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):234:234 -> onDraw
+    545:561:void onDraw(android.graphics.Canvas):203 -> onDraw
+    562:579:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):235:235 -> onDraw
+    562:579:void onDraw(android.graphics.Canvas):203 -> onDraw
+    580:591:void drawNode(android.graphics.Canvas,com.shixu.MindMapView$Node):234:234 -> onDraw
+    580:591:void onDraw(android.graphics.Canvas):203 -> onDraw
+    592:595:void onDraw(android.graphics.Canvas):204:204 -> onDraw
+    1:3:void onSizeChanged(int,int,int,int):159:159 -> onSizeChanged
+    4:12:void onSizeChanged(int,int,int,int):160:160 -> onSizeChanged
+    13:14:void onSizeChanged(int,int,int,int):161:161 -> onSizeChanged
+    15:18:void onSizeChanged(int,int,int,int):162:162 -> onSizeChanged
+    1:5:boolean onTouchEvent(android.view.MotionEvent):257:257 -> onTouchEvent
+    6:13:boolean onTouchEvent(android.view.MotionEvent):258:258 -> onTouchEvent
+    14:21:boolean onTouchEvent(android.view.MotionEvent):259:259 -> onTouchEvent
+    22:29:boolean onTouchEvent(android.view.MotionEvent):260:260 -> onTouchEvent
+    30:31:boolean onTouchEvent(android.view.MotionEvent):261:261 -> onTouchEvent
+    32:39:boolean onTouchEvent(android.view.MotionEvent):262:262 -> onTouchEvent
+    40:46:boolean onTouchEvent(android.view.MotionEvent):263:263 -> onTouchEvent
+    47:49:boolean onTouchEvent(android.view.MotionEvent):264:264 -> onTouchEvent
+    50:62:boolean onTouchEvent(android.view.MotionEvent):265:265 -> onTouchEvent
+    63:66:boolean onTouchEvent(android.view.MotionEvent):266:266 -> onTouchEvent
+    67:70:boolean onTouchEvent(android.view.MotionEvent):267:267 -> onTouchEvent
+    71:106:boolean onTouchEvent(android.view.MotionEvent):268:268 -> onTouchEvent
+    107:116:boolean onTouchEvent(android.view.MotionEvent):269:269 -> onTouchEvent
+    117:125:boolean onTouchEvent(android.view.MotionEvent):270:270 -> onTouchEvent
+    126:134:boolean onTouchEvent(android.view.MotionEvent):271:271 -> onTouchEvent
+    135:137:boolean onTouchEvent(android.view.MotionEvent):272:272 -> onTouchEvent
+    138:140:boolean onTouchEvent(android.view.MotionEvent):273:273 -> onTouchEvent
+    141:142:boolean onTouchEvent(android.view.MotionEvent):275:275 -> onTouchEvent
+    143:145:boolean onTouchEvent(android.view.MotionEvent):276:276 -> onTouchEvent
+    146:151:boolean onTouchEvent(android.view.MotionEvent):277:277 -> onTouchEvent
+    152:161:boolean onTouchEvent(android.view.MotionEvent):278:278 -> onTouchEvent
+    162:169:boolean onTouchEvent(android.view.MotionEvent):279:279 -> onTouchEvent
+    170:175:void handleTap(float,float):295:295 -> onTouchEvent
+    170:175:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    176:179:void handleTap(float,float):296:296 -> onTouchEvent
+    176:179:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    180:188:void handleTap(float,float):297:297 -> onTouchEvent
+    180:188:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    189:194:void handleTap(float,float):298:298 -> onTouchEvent
+    189:194:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    195:209:void handleTap(float,float):299:299 -> onTouchEvent
+    195:209:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    210:214:void handleTap(float,float):300:300 -> onTouchEvent
+    210:214:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    215:222:void handleTap(float,float):301:301 -> onTouchEvent
+    215:222:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    223:224:void handleTap(float,float):302:302 -> onTouchEvent
+    223:224:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    225:227:void handleTap(float,float):303:303 -> onTouchEvent
+    225:227:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    228:232:void handleTap(float,float):304:304 -> onTouchEvent
+    228:232:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    233:234:void handleTap(float,float):306:306 -> onTouchEvent
+    233:234:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    235:237:void handleTap(float,float):307:307 -> onTouchEvent
+    235:237:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    238:267:void focusExpanded():176:176 -> onTouchEvent
+    238:267:void handleTap(float,float):308 -> onTouchEvent
+    238:267:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    268:277:void focusExpanded():177:177 -> onTouchEvent
+    268:277:void handleTap(float,float):308 -> onTouchEvent
+    268:277:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    278:280:void focusExpanded():178:178 -> onTouchEvent
+    278:280:void handleTap(float,float):308 -> onTouchEvent
+    278:280:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    281:307:void focusExpanded():179:179 -> onTouchEvent
+    281:307:void handleTap(float,float):308 -> onTouchEvent
+    281:307:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    308:310:void focusExpanded():180:180 -> onTouchEvent
+    308:310:void handleTap(float,float):308 -> onTouchEvent
+    308:310:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    311:322:void handleTap(float,float):309:309 -> onTouchEvent
+    311:322:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    323:358:void handleTap(float,float):312:312 -> onTouchEvent
+    323:358:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    359:360:void resetView():88:88 -> onTouchEvent
+    359:360:void handleTap(float,float):314 -> onTouchEvent
+    359:360:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    361:363:void resetView():89:89 -> onTouchEvent
+    361:363:void handleTap(float,float):314 -> onTouchEvent
+    361:363:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    364:366:void resetView():90:90 -> onTouchEvent
+    364:366:void handleTap(float,float):314 -> onTouchEvent
+    364:366:boolean onTouchEvent(android.view.MotionEvent):279 -> onTouchEvent
+    367:369:boolean performClick():290:290 -> onTouchEvent
+    367:369:boolean onTouchEvent(android.view.MotionEvent):280 -> onTouchEvent
+    370:377:boolean onTouchEvent(android.view.MotionEvent):282:282 -> onTouchEvent
+    378:384:boolean onTouchEvent(android.view.MotionEvent):283:283 -> onTouchEvent
+    385:392:boolean onTouchEvent(android.view.MotionEvent):284:284 -> onTouchEvent
+    1:5:boolean performClick():290:290 -> performClick
+com.shixu.MindMapView$1 -> a.s:
+# {"id":"sourceFile","fileName":"MindMapView.java"}
+    com.shixu.MindMapView this$0 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/u;"}
+    1:6:void <init>(com.shixu.MindMapView):66:66 -> <init>
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/u;)V"}
+    1:4:float com.shixu.MindMapView.access$000(com.shixu.MindMapView):17:17 -> onScale
+    1:4:boolean onScale(android.view.ScaleGestureDetector):68 -> onScale
+    5:23:boolean onScale(android.view.ScaleGestureDetector):69:69 -> onScale
+    24:25:float com.shixu.MindMapView.access$002(com.shixu.MindMapView,float):17:17 -> onScale
+    24:25:boolean onScale(android.view.ScaleGestureDetector):69 -> onScale
+    26:28:float com.shixu.MindMapView.access$000(com.shixu.MindMapView):17:17 -> onScale
+    26:28:boolean onScale(android.view.ScaleGestureDetector):70 -> onScale
+    29:36:boolean onScale(android.view.ScaleGestureDetector):71:71 -> onScale
+    37:41:float com.shixu.MindMapView.access$100(com.shixu.MindMapView):17:17 -> onScale
+    37:41:boolean onScale(android.view.ScaleGestureDetector):71 -> onScale
+    42:43:float com.shixu.MindMapView.access$102(com.shixu.MindMapView,float):17:17 -> onScale
+    42:43:boolean onScale(android.view.ScaleGestureDetector):71 -> onScale
+    44:51:boolean onScale(android.view.ScaleGestureDetector):72:72 -> onScale
+    52:56:float com.shixu.MindMapView.access$200(com.shixu.MindMapView):17:17 -> onScale
+    52:56:boolean onScale(android.view.ScaleGestureDetector):72 -> onScale
+    57:58:float com.shixu.MindMapView.access$202(com.shixu.MindMapView,float):17:17 -> onScale
+    57:58:boolean onScale(android.view.ScaleGestureDetector):72 -> onScale
+    59:61:void com.shixu.MindMapView.access$300(com.shixu.MindMapView):17:17 -> onScale
+    59:61:boolean onScale(android.view.ScaleGestureDetector):73 -> onScale
+    62:66:boolean onScale(android.view.ScaleGestureDetector):74:74 -> onScale
+com.shixu.MindMapView$Node -> a.t:
+# {"id":"sourceFile","fileName":"MindMapView.java"}
+    int type -> a
+    java.lang.String id -> b
+    java.lang.String title -> c
+    long duration -> d
+    int color -> e
+    android.graphics.RectF rect -> f
+    com.shixu.MindMapView$Node parent -> g
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/t;"}
+    1:3:void <init>(int,java.lang.String,java.lang.String,long,int,com.shixu.MindMapView$Node):31:31 -> <init>
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILjava/lang/String;Ljava/lang/String;JILa/t;)V"}
+    4:5:void <init>(int,java.lang.String,java.lang.String,long,int,com.shixu.MindMapView$Node):32:32 -> <init>
+    6:7:void <init>(int,java.lang.String,java.lang.String,long,int,com.shixu.MindMapView$Node):33:33 -> <init>
+    8:9:void <init>(int,java.lang.String,java.lang.String,long,int,com.shixu.MindMapView$Node):34:34 -> <init>
+    10:11:void <init>(int,java.lang.String,java.lang.String,long,int,com.shixu.MindMapView$Node):35:35 -> <init>
+    12:13:void <init>(int,java.lang.String,java.lang.String,long,int,com.shixu.MindMapView$Node):36:36 -> <init>
+    14:16:void <init>(int,java.lang.String,java.lang.String,long,int,com.shixu.MindMapView$Node):37:37 -> <init>
+com.shixu.Store -> a.a0:
+# {"id":"sourceFile","fileName":"Store.java"}
+    android.content.SharedPreferences preferences -> a
+    org.json.JSONObject root -> b
+    com.shixu.Store instance -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/a0;"}
+    1:3:void <init>(android.content.Context):83:83 -> <init>
+    4:12:void <init>(android.content.Context):84:84 -> <init>
+    13:28:void <init>(android.content.Context):86:86 -> <init>
+    29:35:void <init>(android.content.Context):88:88 -> <init>
+    36:45:void <init>(android.content.Context):90:90 -> <init>
+    46:52:void seed():95:95 -> <init>
+    46:52:void <init>(android.content.Context):90 -> <init>
+    53:60:void seed():96:96 -> <init>
+    53:60:void <init>(android.content.Context):90 -> <init>
+    61:72:void seed():97:97 -> <init>
+    61:72:void <init>(android.content.Context):90 -> <init>
+    73:84:void seed():98:98 -> <init>
+    73:84:void <init>(android.content.Context):90 -> <init>
+    85:109:void seed():99:99 -> <init>
+    85:109:void <init>(android.content.Context):90 -> <init>
+    110:134:void seed():101:101 -> <init>
+    110:134:void <init>(android.content.Context):90 -> <init>
+    135:159:void seed():103:103 -> <init>
+    135:159:void <init>(android.content.Context):90 -> <init>
+    160:184:void seed():105:105 -> <init>
+    160:184:void <init>(android.content.Context):90 -> <init>
+    185:209:void seed():107:107 -> <init>
+    185:209:void <init>(android.content.Context):90 -> <init>
+    210:213:void seed():109:109 -> <init>
+    210:213:void <init>(android.content.Context):90 -> <init>
+    2:11:com.shixu.Store$Active active():337:337 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()La/w;"}
+    12:14:com.shixu.Store$Active active():338:338 -> a
+    15:16:com.shixu.Store$Active active():339:339 -> a
+    17:19:void com.shixu.Store$Active.<init>():51:51 -> a
+    17:19:com.shixu.Store$Active active():339 -> a
+    20:27:com.shixu.Store$Active active():340:340 -> a
+    28:35:com.shixu.Store$Active active():341:341 -> a
+    36:43:com.shixu.Store$Active active():342:342 -> a
+    44:51:com.shixu.Store$Active active():343:343 -> a
+    52:59:com.shixu.Store$Active active():344:344 -> a
+    60:68:com.shixu.Store$Active active():345:345 -> a
+    69:73:com.shixu.Store$Active active():346:346 -> a
+    2:6:java.util.List entries():210:210 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Ljava/util/ArrayList;"}
+    7:16:java.util.List entries():211:211 -> b
+    17:19:java.util.List entries():212:212 -> b
+    20:25:java.util.List entries():213:213 -> b
+    26:32:java.util.List entries():214:214 -> b
+    33:37:java.util.List entries():216:216 -> b
+    38:45:java.util.List entries():217:217 -> b
+    46:53:java.util.List entries():218:218 -> b
+    54:61:java.util.List entries():219:219 -> b
+    62:69:java.util.List entries():220:220 -> b
+    70:77:java.util.List entries():221:221 -> b
+    78:87:java.util.List entries():222:222 -> b
+    88:95:java.util.List entries():223:223 -> b
+    96:104:java.util.List entries():225:225 -> b
+    105:108:java.util.List entries():226:226 -> b
+    2:6:java.util.List entries(long,long):230:230 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(JJ)Ljava/util/ArrayList;"}
+    7:25:java.util.List entries(long,long):231:231 -> c
+    26:41:java.util.List entries(long,long):232:232 -> c
+    42:45:java.util.List entries(long,long):234:234 -> c
+    1:5:com.shixu.Store$Goal goal(java.lang.String,java.lang.String,java.lang.String,long,java.lang.String[]):115:115 -> d
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J[Ljava/lang/String;)La/z;"}
+    6:7:com.shixu.Store$Goal goal(java.lang.String,java.lang.String,java.lang.String,long,java.lang.String[]):116:116 -> d
+    8:9:com.shixu.Store$Goal goal(java.lang.String,java.lang.String,java.lang.String,long,java.lang.String[]):117:117 -> d
+    10:15:com.shixu.Store$Goal goal(java.lang.String,java.lang.String,java.lang.String,long,java.lang.String[]):118:118 -> d
+    16:17:com.shixu.Store$Goal goal(java.lang.String,java.lang.String,java.lang.String,long,java.lang.String[]):119:119 -> d
+    18:23:com.shixu.Store$Goal goal(java.lang.String,java.lang.String,java.lang.String,long,java.lang.String[]):120:120 -> d
+    2:32:com.shixu.Store$Goal goalById(java.lang.String):149:149 -> e
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;)La/z;"}
+    33:37:com.shixu.Store$Goal goalById(java.lang.String):150:150 -> e
+    2:6:java.util.List goals():125:125 -> f
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()Ljava/util/ArrayList;"}
+    7:16:java.util.List goals():126:126 -> f
+    17:20:java.util.List goals():127:127 -> f
+    21:26:java.util.List goals():128:128 -> f
+    27:33:java.util.List goals():129:129 -> f
+    34:38:java.util.List goals():131:131 -> f
+    39:46:java.util.List goals():132:132 -> f
+    47:54:java.util.List goals():133:133 -> f
+    55:68:java.util.List goals():134:134 -> f
+    69:78:java.util.List goals():135:135 -> f
+    79:87:java.util.List goals():136:136 -> f
+    88:93:java.util.List goals():138:138 -> f
+    94:101:java.util.List goals():139:139 -> f
+    102:118:java.util.List goals():140:140 -> f
+    119:124:java.util.List goals():143:143 -> f
+    125:128:java.util.List goals():145:145 -> f
+    2:34:boolean hasEntries(java.lang.String):205:205 -> g
+    35:38:boolean hasEntries(java.lang.String):206:206 -> g
+    1:11:long overlap(com.shixu.Store$Entry,long,long):283:283 -> h
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/y;JJ)J"}
+    12:27:long overlap(com.shixu.Store$Entry,long,long):284:284 -> h
+    1:22:void save():388:388 -> i
+    4:13:void saveActive(com.shixu.Store$Active):352:352 -> j
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/w;)V"}
+    14:18:void saveActive(com.shixu.Store$Active):354:354 -> j
+    19:25:void saveActive(com.shixu.Store$Active):355:355 -> j
+    26:32:void saveActive(com.shixu.Store$Active):356:356 -> j
+    33:39:void saveActive(com.shixu.Store$Active):357:357 -> j
+    40:46:void saveActive(com.shixu.Store$Active):358:358 -> j
+    47:53:void saveActive(com.shixu.Store$Active):359:359 -> j
+    54:60:void saveActive(com.shixu.Store$Active):360:360 -> j
+    61:67:void saveActive(com.shixu.Store$Active):361:361 -> j
+    68:71:void saveActive(com.shixu.Store$Active):363:363 -> j
+    72:73:void saveActive(com.shixu.Store$Active):364:364 -> j
+    74:75:void saveActive(com.shixu.Store$Active):366:366 -> j
+    2:25:void saveEntry(com.shixu.Store$Entry):239:239 -> k
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/y;)V"}
+    26:35:void saveEntry(com.shixu.Store$Entry):240:240 -> k
+    36:40:void saveEntry(com.shixu.Store$Entry):242:242 -> k
+    41:47:void saveEntry(com.shixu.Store$Entry):243:243 -> k
+    48:52:void saveEntry(com.shixu.Store$Entry):245:245 -> k
+    53:59:void saveEntry(com.shixu.Store$Entry):246:246 -> k
+    60:66:void saveEntry(com.shixu.Store$Entry):247:247 -> k
+    67:73:void saveEntry(com.shixu.Store$Entry):248:248 -> k
+    74:80:void saveEntry(com.shixu.Store$Entry):249:249 -> k
+    81:87:void saveEntry(com.shixu.Store$Entry):250:250 -> k
+    88:99:void saveEntry(com.shixu.Store$Entry):251:251 -> k
+    100:105:void saveEntry(com.shixu.Store$Entry):252:252 -> k
+    106:111:void saveEntry(com.shixu.Store$Entry):253:253 -> k
+    112:125:void saveEntry(com.shixu.Store$Entry):254:254 -> k
+    126:128:void saveEntry(com.shixu.Store$Entry):255:255 -> k
+    129:131:void saveEntry(com.shixu.Store$Entry):256:256 -> k
+    132:136:void saveEntry(com.shixu.Store$Entry):257:257 -> k
+    137:139:void saveEntry(com.shixu.Store$Entry):260:260 -> k
+    140:143:void saveEntry(com.shixu.Store$Entry):261:261 -> k
+    144:145:void saveEntry(com.shixu.Store$Entry):262:262 -> k
+    146:147:void saveEntry(com.shixu.Store$Entry):264:264 -> k
+    1:12:void saveGoalInternal(com.shixu.Store$Goal):160:160 -> l
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/z;)V"}
+    13:17:void saveGoalInternal(com.shixu.Store$Goal):162:162 -> l
+    18:22:void saveGoalInternal(com.shixu.Store$Goal):163:163 -> l
+    23:27:void saveGoalInternal(com.shixu.Store$Goal):165:165 -> l
+    28:32:void saveGoalInternal(com.shixu.Store$Goal):166:166 -> l
+    33:39:void saveGoalInternal(com.shixu.Store$Goal):167:167 -> l
+    40:46:void saveGoalInternal(com.shixu.Store$Goal):168:168 -> l
+    47:53:void saveGoalInternal(com.shixu.Store$Goal):169:169 -> l
+    54:66:void saveGoalInternal(com.shixu.Store$Goal):170:170 -> l
+    67:72:void saveGoalInternal(com.shixu.Store$Goal):171:171 -> l
+    73:78:void saveGoalInternal(com.shixu.Store$Goal):172:172 -> l
+    79:90:void saveGoalInternal(com.shixu.Store$Goal):173:173 -> l
+    91:97:void saveGoalInternal(com.shixu.Store$Goal):174:174 -> l
+    98:101:void saveGoalInternal(com.shixu.Store$Goal):178:178 -> l
+    2:30:long total(long,long):289:289 -> m
+    31:34:long total(long,long):290:290 -> m
+    2:22:long totalForGoal(java.lang.String,long,long):295:295 -> n
+    23:38:long totalForGoal(java.lang.String,long,long):296:296 -> n
+    39:42:long totalForGoal(java.lang.String,long,long):298:298 -> n
+com.shixu.Store$$ExternalSyntheticLambda0 -> a.v:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int a.Store$$ExternalSyntheticLambda0.$r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void a.Store$$ExternalSyntheticLambda0.<init>(int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    10:18:int com.shixu.Store.lambda$entries$0(com.shixu.Store$Entry,com.shixu.Store$Entry):225:225 -> compare
+    10:18:int a.Store$$ExternalSyntheticLambda0.compare(java.lang.Object,java.lang.Object):0 -> compare
+      # {"id":"com.android.tools.r8.synthesized"}
+    19:22:int a.Store$$ExternalSyntheticLambda0.compare(java.lang.Object,java.lang.Object):0:0 -> compare
+    23:32:int com.shixu.Store.lambda$activityTotals$1(com.shixu.Store$ActivityTotal,com.shixu.Store$ActivityTotal):322:322 -> compare
+    23:32:int a.Store$$ExternalSyntheticLambda0.compare(java.lang.Object,java.lang.Object):0 -> compare
+com.shixu.Store$Active -> a.w:
+# {"id":"sourceFile","fileName":"Store.java"}
+    java.lang.String title -> a
+    java.lang.String goalId -> b
+    long startedAt -> c
+    long accumulatedMs -> d
+    long resumedAt -> e
+    boolean running -> f
+    1:17:long elapsed(long):60:60 -> a
+com.shixu.Store$ActivityTotal -> a.x:
+# {"id":"sourceFile","fileName":"Store.java"}
+    java.lang.String name -> a
+    long durationMs -> b
+com.shixu.Store$Entry -> a.y:
+# {"id":"sourceFile","fileName":"Store.java"}
+    java.lang.String id -> a
+    java.lang.String title -> b
+    java.lang.String goalId -> c
+    long startMs -> d
+    long durationMs -> e
+    java.lang.String note -> f
+    1:3:void <init>():42:42 -> <init>
+    4:8:void <init>():48:48 -> <init>
+com.shixu.Store$Goal -> a.z:
+# {"id":"sourceFile","fileName":"Store.java"}
+    java.lang.String id -> a
+    java.lang.String name -> b
+    int color -> c
+    long weeklyTargetMinutes -> d
+    java.util.ArrayList activities -> e
+    1:3:void <init>():24:24 -> <init>
+    4:11:void <init>():29:29 -> <init>
+com.shixu.TimeUtil$Bucket -> a.b0:
+# {"id":"sourceFile","fileName":"TimeUtil.java"}
+    java.lang.String label -> a
+    long startMs -> b
+    long endMs -> c
+    1:3:void <init>(java.lang.String,long,long):31:31 -> <init>
+    4:5:void <init>(java.lang.String,long,long):32:32 -> <init>
+    6:7:void <init>(java.lang.String,long,long):33:33 -> <init>
+    8:10:void <init>(java.lang.String,long,long):34:34 -> <init>
+com.shixu.TimeUtil$Range -> a.c0:
+# {"id":"sourceFile","fileName":"TimeUtil.java"}
+    java.time.LocalDate date -> a
+    java.time.LocalDate endDate -> b
+    long startMs -> c
+    long endMs -> d
+    java.lang.String label -> e
+    java.lang.String key -> f
+com.shixu.Ui -> a.d0:
+# {"id":"sourceFile","fileName":"Ui.java"}
+    int BG -> a
+    int INK -> b
+    int MUTED -> c
+    int PRIMARY -> d
+    int PALE -> e
+    int LINE -> f
+    int GOLD -> g
+    1:8:void <clinit>():24:24 -> <clinit>
+    9:16:void <clinit>():26:26 -> <clinit>
+    17:24:void <clinit>():27:27 -> <clinit>
+    25:32:void <clinit>():28:28 -> <clinit>
+    33:40:void <clinit>():29:29 -> <clinit>
+    41:48:void <clinit>():30:30 -> <clinit>
+    49:57:void <clinit>():31:31 -> <clinit>
+    1:4:void add(android.widget.LinearLayout,android.view.View,int,int,int,int,int,int):159:162 -> a
+    5:5:void add(android.widget.LinearLayout,android.view.View,int,int,int,int,int,int):161:161 -> a
+    6:6:void add(android.widget.LinearLayout,android.view.View,int,int,int,int,int,int):163:163 -> a
+    1:4:android.widget.TextView bold(android.content.Context,java.lang.String,float,int):63:63 -> b
+    5:15:android.widget.TextView bold(android.content.Context,java.lang.String,float,int):64:64 -> b
+    3:8:android.widget.TextView button(android.content.Context,java.lang.String,int,int):91:91 -> c
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;Ljava/lang/String;II)Landroid/widget/TextView;"}
+    9:13:android.widget.TextView button(android.content.Context,java.lang.String,int,int):92:92 -> c
+    14:22:android.widget.TextView button(android.content.Context,java.lang.String,int,int):93:93 -> c
+    23:36:android.widget.TextView button(android.content.Context,java.lang.String,int,int):94:94 -> c
+    37:40:android.widget.TextView button(android.content.Context,java.lang.String,int,int):95:95 -> c
+    41:57:android.widget.TextView button(android.content.Context,java.lang.String,int,int):96:96 -> c
+    58:60:android.widget.TextView button(android.content.Context,java.lang.String,int,int):97:97 -> c
+    61:64:android.widget.TextView button(android.content.Context,java.lang.String,int,int):98:98 -> c
+    1:6:android.widget.LinearLayout card(android.content.Context):82:82 -> d
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;)Landroid/widget/LinearLayout;"}
+    7:10:android.widget.LinearLayout card(android.content.Context):83:83 -> d
+    11:16:android.widget.LinearLayout card(android.content.Context):84:84 -> d
+    17:25:android.widget.LinearLayout card(android.content.Context):85:85 -> d
+    26:34:android.widget.LinearLayout card(android.content.Context):86:86 -> d
+    3:8:android.widget.TextView chip(android.content.Context,java.lang.String,int):103:103 -> e
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;Ljava/lang/String;I)Landroid/widget/TextView;"}
+    9:12:android.widget.TextView chip(android.content.Context,java.lang.String,int):104:104 -> e
+    13:17:android.widget.TextView chip(android.content.Context,java.lang.String,int):105:105 -> e
+    18:41:android.widget.TextView chip(android.content.Context,java.lang.String,int):106:106 -> e
+    42:55:android.widget.TextView chip(android.content.Context,java.lang.String,int):107:107 -> e
+    3:9:java.lang.String clock(long):188:188 -> f
+    10:44:java.lang.String clock(long):189:189 -> f
+    1:6:android.widget.LinearLayout column(android.content.Context):69:69 -> g
+    7:10:android.widget.LinearLayout column(android.content.Context):70:70 -> g
+    1:19:java.lang.String dateTime(long):193:193 -> h
+    1:16:int dp(android.content.Context,float):36:36 -> i
+    4:15:java.lang.String duration(long):172:172 -> j
+    16:23:java.lang.String duration(long):173:173 -> j
+    24:25:java.lang.String duration(long):174:174 -> j
+    26:30:java.lang.String duration(long):175:175 -> j
+    31:50:java.lang.String duration(long):176:176 -> j
+    51:70:java.lang.String duration(long):177:177 -> j
+    71:94:java.lang.String duration(long):178:178 -> j
+    1:7:android.widget.EditText input(android.content.Context,java.lang.String):112:112 -> k
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;Ljava/lang/String;)Landroid/widget/EditText;"}
+    8:10:android.widget.EditText input(android.content.Context,java.lang.String):113:113 -> k
+    11:15:android.widget.EditText input(android.content.Context,java.lang.String):114:114 -> k
+    16:24:android.widget.EditText input(android.content.Context,java.lang.String):115:115 -> k
+    25:28:android.widget.EditText input(android.content.Context,java.lang.String):116:116 -> k
+    29:33:android.widget.EditText input(android.content.Context,java.lang.String):117:117 -> k
+    34:45:android.widget.EditText input(android.content.Context,java.lang.String):118:118 -> k
+    46:62:android.widget.EditText input(android.content.Context,java.lang.String):119:119 -> k
+    63:70:android.widget.EditText input(android.content.Context,java.lang.String):120:120 -> k
+    1:5:android.widget.EditText multiline(android.content.Context,java.lang.String):125:125 -> l
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lcom/shixu/MainActivity;Ljava/lang/String;)Landroid/widget/EditText;"}
+    6:9:android.widget.EditText multiline(android.content.Context,java.lang.String):126:126 -> l
+    10:14:android.widget.EditText multiline(android.content.Context,java.lang.String):127:127 -> l
+    15:20:android.widget.EditText multiline(android.content.Context,java.lang.String):128:128 -> l
+    21:25:android.widget.EditText multiline(android.content.Context,java.lang.String):129:129 -> l
+    26:47:android.widget.EditText multiline(android.content.Context,java.lang.String):130:130 -> l
+    48:51:android.widget.EditText multiline(android.content.Context,java.lang.String):131:131 -> l
+    1:5:android.graphics.drawable.GradientDrawable rounded(int,float,android.content.Context):40:40 -> m
+    6:8:android.graphics.drawable.GradientDrawable rounded(int,float,android.content.Context):41:41 -> m
+    9:17:android.graphics.drawable.GradientDrawable rounded(int,float,android.content.Context):42:42 -> m
+    1:6:android.widget.LinearLayout row(android.content.Context):75:75 -> n
+    7:11:android.widget.LinearLayout row(android.content.Context):76:76 -> n
+    12:15:android.widget.LinearLayout row(android.content.Context):77:77 -> n
+    4:10:java.lang.String shortDuration(long):182:182 -> o
+    11:28:java.lang.String shortDuration(long):183:183 -> o
+    29:49:java.lang.String shortDuration(long):184:184 -> o
+    1:5:android.widget.TextView text(android.content.Context,java.lang.String,float,int):53:53 -> p
+    6:8:android.widget.TextView text(android.content.Context,java.lang.String,float,int):54:54 -> p
+    9:11:android.widget.TextView text(android.content.Context,java.lang.String,float,int):55:55 -> p
+    12:16:android.widget.TextView text(android.content.Context,java.lang.String,float,int):56:56 -> p
+    17:23:android.widget.TextView text(android.content.Context,java.lang.String,float,int):57:57 -> p
+    24:27:android.widget.TextView text(android.content.Context,java.lang.String,float,int):58:58 -> p
+    2:9:void toast(android.content.Context,java.lang.String):201:201 -> q
+    4:24:int withAlpha(int,float):150:150 -> r

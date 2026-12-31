@@ -1,0 +1,10 @@
+com.sixiang.app:mipmap/ic_launcher = 0x7f030000
+com.sixiang.app:drawable/ic_quad = 0x7f020003
+com.sixiang.app:style/AppTheme = 0x7f050000
+com.sixiang.app:string/app_name = 0x7f040000
+com.sixiang.app:drawable/ic_map = 0x7f020002
+com.sixiang.app:drawable/ic_launcher_foreground = 0x7f020001
+com.sixiang.app:drawable/ic_goal = 0x7f020000
+com.sixiang.app:color/icon_bg = 0x7f010001
+com.sixiang.app:color/primary = 0x7f010002
+com.sixiang.app:color/background = 0x7f010000

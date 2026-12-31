@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2130">
+<title>四象 · 四象限 · 目标 · 思维导图</title>
+<style>
+  :root{
+    --bg:#F5F6FA; --card:#FFFFFF; --ink:#1B1D2A; --sub:#6F7382; --muted:#9CA0AE;
+    --line:#E8EAF2; --primary:#4F46E5; --primary-dark:#4338CA;
+    --red:#E5484D; --red-soft:#FDECEC; --green:#0E9F6E; --green-soft:#E6F6F0;
+    --amber:#D97706; --amber-soft:#FEF3E2; --slate:#64748B; --slate-soft:#EEF1F5;
+    --purple:#7C3AED; --purple-soft:#F1ECFF; --sky:#0EA5E9; --sky-soft:#E6F5FE;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MIUI Sans","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+  .hero{
+    position:relative;overflow:hidden;border-radius:28px;padding:26px 22px 24px;color:#fff;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(129,140,248,.35), transparent 55%),
+      radial-gradient(90% 80% at 0% 100%, rgba(52,211,153,.22), transparent 55%),
+      linear-gradient(150deg,#2B2F44 0%,#1B1E2C 60%,#151720 100%);
+    box-shadow:0 18px 40px -18px rgba(27,29,42,.55);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+    background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+    background-size:26px 26px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 75%);
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 75%);
+  }
+  .hero > *{position:relative;z-index:1}
+  .hero-top{display:flex;align-items:center;gap:14px}
+  .logo{
+    width:58px;height:58px;border-radius:17px;background:#11131C;flex:none;
+    display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:11px;
+    box-shadow:0 10px 24px -10px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .logo i{display:block;border-radius:4px}
+  .logo i:nth-child(1){background:#FF6B6B}
+  .logo i:nth-child(2){background:#34D399}
+  .logo i:nth-child(3){background:#FBBF24}
+  .logo i:nth-child(4){background:#818CF8}
+  .brand h1{margin:0;font-size:28px;letter-spacing:2px;font-weight:700;line-height:1.2}
+  .brand p{margin:2px 0 0;font-size:12.5px;color:#C7CAD9;letter-spacing:.5px}
+  .lead{margin:18px 0 0;font-size:15px;color:#E6E8F2;line-height:1.7}
+  .lead b{color:#fff;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:11.5px;color:#D9DBE8;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);padding:4px 10px;border-radius:100px}
+  .download{
+    display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;
+    background:linear-gradient(135deg,#6D66F6,#4F46E5);color:#fff;text-decoration:none;
+    padding:15px 18px;border-radius:16px;font-size:16px;font-weight:600;
+    box-shadow:0 14px 28px -12px rgba(79,70,229,.85), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .download:active{transform:scale(.985);box-shadow:0 8px 18px -10px rgba(79,70,229,.8)}
+  .download small{font-size:11.5px;font-weight:400;opacity:.85;margin-left:2px}
+  .hero-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:11.5px;color:#AEB2C4}
+  .hero-meta span::before{content:"·";margin-right:6px;color:#6B708A}
+  .hero-meta span:first-child::before{content:"";margin:0}
+
+  section.card{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:22px 20px;margin-top:16px;box-shadow:0 10px 30px -24px rgba(27,29,42,.35);
+  }
+  .kicker{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:1px;color:var(--primary);background:#EEF0FF;padding:4px 10px;border-radius:100px}
+  h2{margin:12px 0 6px;font-size:21px;line-height:1.35;letter-spacing:.3px}
+  .desc{margin:0;font-size:13.5px;color:var(--sub)}
+
+  .quad{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+  .q{border-radius:16px;padding:12px 11px;border:1px solid transparent}
+  .q h3{margin:0;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .q h3::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .q p{margin:6px 0 0;font-size:11.5px;color:var(--sub);line-height:1.55}
+  .q small{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:100px;background:rgba(255,255,255,.72)}
+  .q1{background:var(--red-soft);border-color:#F8D4D5;color:var(--red)} .q1 small{color:var(--red)}
+  .q2{background:var(--green-soft);border-color:#C5E8DA;color:var(--green)} .q2 small{color:var(--green)}
+  .q3{background:var(--amber-soft);border-color:#F5DFBE;color:var(--amber)} .q3 small{color:var(--amber)}
+  .q4{background:var(--slate-soft);border-color:#D9DFE7;color:var(--slate)} .q4 small{color:var(--slate)}
+
+  .goal-mock{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#FBFBFD}
+  .goal-mock .row{display:flex;align-items:center;gap:8px}
+  .tag{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:100px}
+  .tag.purple{background:var(--purple-soft);color:#5B21B6}
+  .tag.sky{background:var(--sky-soft);color:#075985}
+  .tag.green{background:var(--green-soft);color:var(--green)}
+  .goal-mock .pct{margin-left:auto;font-size:13px;font-weight:700;color:var(--purple)}
+  .goal-mock h4{margin:9px 0 2px;font-size:14.5px;font-weight:600}
+  .bar{height:7px;border-radius:100px;background:#EDEFF5;margin-top:11px;overflow:hidden}
+  .bar i{display:block;height:100%;width:42%;border-radius:100px;background:linear-gradient(90deg,#9B7BF7,#7C3AED)}
+  .goal-mock .meta{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--sub)}
+  .goal-mock .log{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--sub)}
+  .goal-mock .log b{color:var(--ink)}
+  .goal-mock .log span{margin-left:auto;color:var(--muted)}
+
+  .map-mock{margin-top:18px;border-radius:18px;border:1px solid var(--line);background:
+    radial-gradient(circle at 20% 20%, #F7F8FF, #FFFFFF 55%);padding:6px 4px 2px}
+  .map-mock svg{display:block;width:100%;height:auto}
+
+  ul.facts{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+  ul.facts li{position:relative;padding-left:20px;font-size:13px;color:#3D4152;line-height:1.6}
+  ul.facts li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px #EEF0FF}
+  ul.facts li b{font-weight:600;color:var(--ink)}
+
+  .install{counter-reset:step;display:grid;gap:12px;margin-top:16px}
+  .step{display:flex;gap:12px;align-items:flex-start}
+  .step::before{counter-increment:step;content:counter(step);flex:none;width:26px;height:26px;border-radius:9px;background:#1B1D2A;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .step h4{margin:0;font-size:13.5px;font-weight:600}
+  .step p{margin:2px 0 0;font-size:12.5px;color:var(--sub)}
+  footer{margin-top:22px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.8}
+  footer b{color:var(--sub);font-weight:600}
+  @media (min-width:560px){
+    .wrap{padding:26px 20px 52px}
+    .hero{padding:32px 30px 28px}
+    section.card{padding:26px 26px}
+    h2{font-size:23px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero-top">
+      <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="brand">
+        <h1>四象</h1>
+        <p>四象限 · 目标追踪 · 思维导图</p>
+      </div>
+    </div>
+    <p class="lead">把要做的事放进<b>重要 / 紧急</b>四象限，用<b>长期与短期目标</b>记录期望和实际进展，再把所有事项与目标连成一张<b>思维导图</b>。</p>
+    <div class="chips">
+      <span class="chip">艾森豪威尔四象限</span>
+      <span class="chip">长期 / 短期目标</span>
+      <span class="chip">目标 vs 实际</span>
+      <span class="chip">关系型思维导图</span>
+    </div>
+    <a class="download" href="sixiang-v1.1.0.apk" download="四象-v1.1.0.apk">
+      下载安卓版 <small>v1.1.0 · 47.4 KB</small>
+    </a>
+    <div class="hero-meta">
+      <span>Android 7.0 及以上</span>
+      <span>离线可用</span>
+      <span>数据仅保存在本机</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="kicker">01 / 四象限</span>
+    <h2>先做重要的事，再处理紧急的事</h2>
+    <p class="desc">按下拉式四象限视图组织所有待办，每个格子里都能独立滚动，重要与紧急一眼分清。</p>
+    <div class="quad" aria-hidden="true">
+      <div class="q q1">
+        <h3>重要且紧急</h3>
+        <p>整理复习错题<br>提交论文初稿</p>
+        <small>立即去做</small>
+      </div>
+      <div class="q q2">
+        <h3>重要不紧急</h3>
+        <p>每天背 50 个单词<br>预约年度体检</p>
+        <small>计划去做</small>
+      </div>
+      <div class="q q3">
+        <h3>紧急不重要</h3>
+        <p>回复社团报名消息</p>
+        <small>授权去做</small>
+      </div>
+      <div class="q q4">
+        <h3>不重要不紧急</h3>
+        <p>整理手机相册</p>
+        <small>尽量减少</small>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>四象限自由切换</b>：新建或编辑事项时直接选择所属象限，也可设置截止日期。</li>
+      <li><b>完成与截止提醒</b>：勾选即完成，逾期 / 今天 / 明天截止用不同颜色标注，顶部实时显示完成进度。</li>
+      <li><b>关联到目标</b>：为事项勾选要推进的目标，自动建立「推进」联系。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <span class="kicker">02 / 目标</span>
+    <h2>长期方向，拆成短期行动，记得记录进展</h2>
+    <p class="desc">每个目标都有目标值和当前值，用增量记录每一步真实完成情况，进度条与时间线自动更新。</p>
+    <div class="goal-mock" aria-hidden="true">
+      <div class="row">
+        <span class="tag purple">长期目标</span>
+        <span class="pct">42%</span>
+      </div>
+      <h4>考研上岸</h4>
+      <div class="bar"><i></i></div>
+      <div class="meta"><span>当前 6 / 20 章</span><span>截止 12-31</span></div>
+      <div class="log"><b>+2 章</b> 完成高数第一章梳理 <span>12-18 20:15</span></div>
+    </div>
+    <ul class="facts">
+      <li><b>长期目标 / 短期目标</b>：分类管理，短期目标可归属到某个长期目标，自动形成「属于」联系。</li>
+      <li><b>目标值 vs 实际值</b>：自定义数值与单位（章、次、小时……），实时计算百分比进度，达成后自动标记。</li>
+      <li><b>进展记录</b>：每次记录增加量（可填负数修正）和备注，详情页按时间倒序展示完整进展时间线。</li>
+      <li><b>导出迁移</b>：v1.1.0 起目标页顶部新增「导出」，可导出 JSON 备份并在「时象」中导入，把事项、目标、进展记录与联系一并迁移。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <span class="kicker">03 / 思维导图</span>
+    <h2>让所有事项和目标，连成一张网</h2>
+    <p class="desc">中心节点汇总全局，目标与事项按类型、象限着色。任意两个节点之间都能建立带方向的联系。</p>
+    <div class="map-mock" aria-hidden="true">
+      <svg viewBox="0 0 360 246" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif">
+        <path d="M150 104 C140 86 128 74 112 62" fill="none" stroke="#D3D7E2" stroke-width="1.4"/>
+        <path d="M210 104 C222 86 236 72 250 58" fill="none" stroke="#D3D7E2" stroke-width="1.4"/>
+        <path d="M150 134 C138 152 124 164 108 180" fill="none" stroke="#D3D7E2" stroke-width="1.4"/>
+        <path d="M210 134 C222 152 236 164 246 178" fill="none" stroke="#D3D7E2" stroke-width="1.4"/>
+        <path d="M128 47 C156 20 208 24 236 42" fill="none" stroke="#0E9F6E" stroke-width="1.8"/>
+        <path d="M73 66 C64 98 64 146 68 178" fill="none" stroke="#4F46E5" stroke-width="1.8"/>
+        <path d="M290 62 C298 94 298 142 294 174" fill="none" stroke="#0EA5E9" stroke-width="1.8"/>
+        <polygon points="236,42 228,42 231,36" fill="#0E9F6E"/>
+        <polygon points="68,178 64,170 71,170" fill="#4F46E5"/>
+        <polygon points="294,174 290,166 297,166" fill="#0EA5E9"/>
+        <rect x="163" y="28" width="38" height="17" rx="8.5" fill="#fff" stroke="#0E9F6E" stroke-width="1"/>
+        <text x="182" y="40" text-anchor="middle" font-size="9.5" fill="#0E9F6E" font-weight="600">支撑</text>
+        <rect x="52" y="104" width="38" height="17" rx="8.5" fill="#fff" stroke="#4F46E5" stroke-width="1"/>
+        <text x="71" y="116" text-anchor="middle" font-size="9.5" fill="#4F46E5" font-weight="600">推进</text>
+        <rect x="270" y="104" width="38" height="17" rx="8.5" fill="#fff" stroke="#0EA5E9" stroke-width="1"/>
+        <text x="289" y="116" text-anchor="middle" font-size="9.5" fill="#0EA5E9" font-weight="600">属于</text>
+
+        <rect x="140" y="100" width="80" height="38" rx="13" fill="#1B1D2A"/>
+        <text x="180" y="124" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">四象</text>
+
+        <rect x="22" y="30" width="106" height="34" rx="11" fill="#F1ECFF" stroke="#7C3AED" stroke-width="1.3"/>
+        <text x="75" y="51" text-anchor="middle" font-size="11" fill="#5B21B6" font-weight="600">◆ 考研上岸</text>
+
+        <rect x="236" y="26" width="102" height="34" rx="11" fill="#E6F5FE" stroke="#0EA5E9" stroke-width="1.3"/>
+        <text x="287" y="47" text-anchor="middle" font-size="11" fill="#075985" font-weight="600">◇ 每周跑步</text>
+
+        <rect x="14" y="178" width="110" height="34" rx="11" fill="#FDECEC" stroke="#E5484D" stroke-width="1.3"/>
+        <text x="69" y="199" text-anchor="middle" font-size="11" fill="#1B1D2A" font-weight="600">• 整理错题</text>
+
+        <rect x="240" y="176" width="106" height="34" rx="11" fill="#FEF3E2" stroke="#D97706" stroke-width="1.3"/>
+        <text x="293" y="197" text-anchor="middle" font-size="11" fill="#1B1D2A" font-weight="600">• 预约体检</text>
+      </svg>
+    </div>
+    <ul class="facts">
+      <li><b>任意节点建立联系</b>：事项、短期目标、长期目标之间都能连线，支持「推进 / 属于 / 支撑 / 依赖 / 参考」等标签与自定义标签。</li>
+      <li><b>自动布局与交互</b>：力导向布局让节点紧凑不重叠；双指缩放、单指拖拽平移，点击节点查看详情、编辑或直接管理联系。</li>
+      <li><b>颜色即含义</b>：紫色长期目标、蓝色短期目标、事项按象限着色，已完成自动变灰，有向箭头显示联系方向。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <span class="kicker">安装</span>
+    <h2>三步装到安卓手机上</h2>
+    <div class="install">
+      <div class="step">
+        <div>
+          <h4>点击上方按钮下载 APK</h4>
+          <p>文件约 47.4 KB，请使用手机浏览器下载。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h4>打开下载的安装包</h4>
+          <p>如系统提示「未知来源」，请在设置中临时允许当前浏览器安装应用。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h4>开始规划</h4>
+          <p>首次打开自带一组示例数据，可直接体验四象限、目标进度与思维导图，也可以全部改掉或删除。</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:var(--sub);background:var(--primary-soft);border:1px solid #DDE0FB;border-radius:14px;padding:11px 13px">迁移提示：v1.1.0 与旧版签名一致，可直接覆盖安装并保留原数据。若要把数据合并进「时象」，请先在四象「目标」页顶部点「导出」保存 <b>sixiang-backup-*.json</b>，再到时象的「目标」页顶部点「导入」。</div>
+  </section>
+
+  <footer>
+    <b>四象 v1.1.0</b> · 无需联网，所有事项、目标与联系都保存在手机本地<br>
+    卸载应用会同时清除本地数据，请自行留意备份
+  </footer>
+
+</main>
+</body>
+</html>

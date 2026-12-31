@@ -1,0 +1,12 @@
+com.shixiang.app:string/app_name = 0x7f040000
+com.shixiang.app:drawable/ic_quad = 0x7f020004
+com.shixiang.app:drawable/ic_timer = 0x7f020005
+com.shixiang.app:mipmap/ic_launcher = 0x7f030000
+com.shixiang.app:drawable/ic_launcher_foreground = 0x7f020002
+com.shixiang.app:drawable/ic_map = 0x7f020003
+com.shixiang.app:drawable/ic_chart = 0x7f020000
+com.shixiang.app:color/primary = 0x7f010002
+com.shixiang.app:drawable/ic_goal = 0x7f020001
+com.shixiang.app:style/AppTheme = 0x7f050000
+com.shixiang.app:color/icon_bg = 0x7f010001
+com.shixiang.app:color/background = 0x7f010000

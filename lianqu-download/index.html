@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7fa">
+  <meta name="description" content="链取：复制小红书或 B站分享链接，解析公开视频并保存到手机视频目录。">
+  <title>链取 · 小红书与 B站 公开视频下载</title>
+  <style>
+    :root{--coral:#ff5b68;--coral-dark:#e94957;--ink:#1d1e26;--muted:#777985;--line:#ececf2;--bg:#f7f7fa}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+    a{-webkit-tap-highlight-color:transparent}.wrap{width:min(100%,680px);margin:auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom))}
+    .brand{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--coral);box-shadow:0 8px 24px #ff5b6830}
+    .logo svg{width:26px;height:26px;fill:#fff}.name{font-size:25px;font-weight:750;letter-spacing:.04em}.sub{font-size:12px;color:var(--muted);margin-top:-3px}.version{margin-left:auto;color:#999ba5;font-size:12px}
+    .hero{position:relative;overflow:hidden;margin-top:24px;padding:30px 26px;border-radius:26px;background:linear-gradient(135deg,#282b38,#171820);color:#fff;box-shadow:0 18px 50px #20233020}
+    .hero:after{content:"";position:absolute;width:180px;height:180px;border:38px solid #ffffff08;border-radius:50%;right:-90px;top:-75px}.badge{display:inline-block;padding:4px 11px;border-radius:99px;background:#ffffff12;color:#ffe8ea;font-size:12px}
+    h1{position:relative;z-index:1;margin:20px 0 12px;font-size:clamp(29px,7vw,40px);line-height:1.28;letter-spacing:-.04em}.hero p{position:relative;z-index:1;margin:0;color:#bfc1cc;font-size:14px;max-width:460px}
+    .download{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:22px;padding:15px 20px;border-radius:16px;background:var(--coral);color:#fff;text-decoration:none;font-size:17px;font-weight:700;box-shadow:0 10px 26px #ff5b6835;transition:.2s}
+    .download:active{background:var(--coral-dark);transform:scale(.985)}.download svg{width:21px;height:21px;fill:currentColor}.file{text-align:center;color:#9698a2;font-size:12px;margin:10px 0 0}
+    .card{margin-top:16px;padding:22px;border:1px solid var(--line);border-radius:21px;background:#fff}.card h2{margin:0 0 16px;font-size:18px;line-height:1.4}.steps{display:grid;gap:17px}
+    .step{display:flex;gap:14px;align-items:flex-start}.num{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:10px;background:#fff0f2;color:var(--coral);font-size:13px;font-weight:750}.step b{display:block;font-size:15px}.step p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{padding:15px;border-radius:15px;background:#f8f8fa}.feature b{display:block;font-size:14px}.feature span{color:var(--muted);font-size:12px}.notice{border-left:3px solid var(--coral);padding-left:13px;color:var(--muted);font-size:13px}.notice b{color:var(--ink)}
+    footer{text-align:center;color:#999ba5;font-size:11px;margin-top:22px;line-height:1.9}@media(min-width:560px){.wrap{padding-top:34px}.hero{padding:34px}.card{padding:26px}.features{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3h2v10h4l-5 5-5-5h4V3zM5 19h14v2H5z"/></svg></div>
+      <div><div class="name">链取</div><div class="sub">小红书 · B站 公开视频下载</div></div>
+      <div class="version">Android · v1.2.4</div>
+    </header>
+
+    <section class="hero">
+      <span class="badge">小红书 / B站 · 无需登录</span>
+      <h1>链接复制好，<br>视频轻松保存。</h1>
+      <p>自动识别剪贴板中的小红书或 B站分享链接，也支持系统分享。解析、下载、保存，在一个页面完成。</p>
+      <a class="download" href="./lianqu-v1.2.4.apk" download="链取-v1.2.4.apk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10h4l-5 5-5-5h4V3zM5 19h14v2H5z"/></svg>
+        下载链取 APK
+      </a>
+      <div class="file">已签名安装包 · 约 42 KB · 支持 Android 7.0 及以上</div>
+    </section>
+
+    <section class="card">
+      <h2>三步保存公开视频</h2>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><div><b>复制分享链接</b><p>小红书笔记或 B站视频，选择“复制链接”，分享文字可以直接保留。</p></div></div>
+        <div class="step"><span class="num">02</span><div><b>打开链取，自动解析</b><p>回到 App 会识别剪贴板；也可在小红书中选择“分享 → 链取”。</p></div></div>
+        <div class="step"><span class="num">03</span><div><b>确认预览并下载</b><p>视频保存到系统“视频 / 链取”目录，文件名自动以作者（UP主）名字开头、后接标题，下载记录中可直接播放。</p></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>为简单下载而设计</h2>
+      <div class="features">
+        <div class="feature"><b>双平台</b><span>小红书 / B站</span></div>
+        <div class="feature"><b>多条线路</b><span>失败自动换源重试</span></div>
+        <div class="feature"><b>系统保存</b><span>相册与视频目录</span></div>
+        <div class="feature"><b>本地记录</b><span>最近 30 条可播放</span></div>
+      </div>
+    </section>
+
+    <section class="card notice">
+      <b>安装与使用提示</b><br>
+      浏览器下载后，按系统提示允许“安装未知来源应用”。支持无需登录的公开视频：小红书优先最高清晰度，B站为音视频合一的 mp4（常见 720P/480P，更高清晰度需登录或会员，不做绕过）；部分链接可能因平台验证或风控无法解析。请只保存你有权使用的内容，并尊重原创与版权。
+    </section>
+
+    <footer>链取与小红书无任何隶属或合作关系。<br>本页面不收集链接、账号或下载记录。</footer>
+  </main>
+</body>
+</html>

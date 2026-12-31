@@ -1,0 +1,2 @@
+-keep class com.lianqu.app.MainActivity { <init>(); }
+-keep class com.lianqu.app.VideoDownloadService { <init>(); }

@@ -1,0 +1,9 @@
+@com.shixu:drawable/ic_launcher : reachable=true
+@com.shixu:string/app_name : reachable=true
+@com.shixu:style/AppTheme : reachable=true
+
+The root reachable resources are:
+ drawable:ic_launcher:2130771968
+ string:app_name:2130837504
+ style:AppTheme:2130903040
+Unused resources are: 

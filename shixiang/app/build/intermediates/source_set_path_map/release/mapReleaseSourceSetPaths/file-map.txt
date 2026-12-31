@@ -1,0 +1,9 @@
+com.shixiang.app-pngs-0 /workspace/shixiang/app/build/generated/res/pngs/release
+com.shixiang.app-resValues-1 /workspace/shixiang/app/build/generated/res/resValues/release
+com.shixiang.app-updated_navigation_xml-2 /workspace/shixiang/app/build/generated/updated_navigation_xml/release
+com.shixiang.app-packageReleaseResources-3 /workspace/shixiang/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+com.shixiang.app-packageReleaseResources-4 /workspace/shixiang/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+com.shixiang.app-merged-not-compiled-resources-5 /workspace/shixiang/app/build/intermediates/merged-not-compiled-resources/release
+com.shixiang.app-release-6 /workspace/shixiang/app/build/intermediates/merged_res/release/mergeReleaseResources
+com.shixiang.app-main-7 /workspace/shixiang/app/src/main/res
+com.shixiang.app-release-8 /workspace/shixiang/app/src/release/res
