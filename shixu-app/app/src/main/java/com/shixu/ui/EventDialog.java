@@ -101,7 +101,7 @@ public final class EventDialog {
                 return;
             }
             if (goals.isEmpty()) {
-                Ui.toast(activity, "请先在「目标」里创建一个大类");
+                Ui.toast(activity, "请先点首页上方的「＋ 大类」新建一个大类");
                 return;
             }
             Event result = new Event();

@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -20,14 +21,12 @@ import com.shixu.data.Store;
 
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
 
-/** 记录页：只有进行中的计时、事件网格与新增入口，大类不在这里出现。 */
+/** 首页：大类筛选 + 事件卡片计时 + 最近记录，大类与事件都在这页管理。 */
 public final class RecordScreen {
 
     private RecordScreen() {
@@ -36,46 +35,115 @@ public final class RecordScreen {
     public static View build(final MainActivity activity) {
         final Store store = activity.store;
         final Period today = Periods.of(Periods.DAY, LocalDate.now());
-        final ArrayList<Event> events = store.events();
+        final ArrayList<Goal> goals = store.goals();
+        final ArrayList<Event> allEvents = store.events();
         final ArrayList<Session> sessions = store.sessions();
 
-        FrameLayout root = new FrameLayout(activity);
+        final HashMap<String, Integer> colors = new HashMap<>();
+        for (Goal goal : goals) {
+            colors.put(goal.id, goal.color);
+        }
+        final HashMap<String, Long> todayTotals = new HashMap<>();
+        for (Entry entry : store.entries(today.from, today.to)) {
+            Long previous = todayTotals.get(entry.title);
+            todayTotals.put(entry.title, (previous == null ? 0L : previous)
+                    + Store.overlap(entry, today.from, today.to));
+        }
 
         ScrollView scroll = new ScrollView(activity);
         scroll.setFillViewport(true);
         scroll.setClipToPadding(false);
         LinearLayout page = Ui.column(activity);
         int side = Ui.dp(activity, 20);
-        page.setPadding(side, Ui.dp(activity, 18), side, Ui.dp(activity, 96));
+        page.setPadding(side, Ui.dp(activity, 16), side, Ui.dp(activity, 26));
         scroll.addView(page, new FrameLayout.LayoutParams(-1, -2));
-        root.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
 
-        page.addView(Ui.strong(activity, "记录", Theme.PAGE, Theme.INK));
-        String dateText = LocalDate.now().format(
-                DateTimeFormatter.ofPattern("M月d日 EEE", Locale.CHINA))
-                + "  ·  今天 " + Ui.duration(store.total(today.from, today.to));
-        Ui.add(page, Ui.text(activity, dateText, Theme.META, Theme.MUTED), -1, -2, 0, 6, 0, 0);
+        /* 标题与新建 */
+        LinearLayout header = Ui.row(activity);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout titleBlock = Ui.column(activity);
+        titleBlock.addView(Ui.strong(activity, "时序", 27f, Theme.INK));
+        Ui.add(titleBlock, Ui.text(activity, "今天 " + Ui.duration(store.total(today.from, today.to)),
+                11.5f, Theme.MUTED), -1, -2, 0, 3, 0, 0);
+        header.addView(titleBlock, new LinearLayout.LayoutParams(0, -2, 1.0f));
 
-        final HashMap<String, TextView> timers = new HashMap<>();
-        if (!sessions.isEmpty()) {
-            sectionHeader(activity, page, "正在进行", null, 20);
-            for (Session session : sessions) {
-                page.addView(buildSessionRow(activity, store, session, timers));
+        TextView add = Ui.text(activity, "＋", 26f, Theme.INK);
+        add.setGravity(Gravity.CENTER);
+        add.setClickable(true);
+        add.setPadding(Ui.dp(activity, 8), Ui.dp(activity, 2), Ui.dp(activity, 4), Ui.dp(activity, 2));
+        add.setOnClickListener(view -> EventDialog.show(activity, null));
+        header.addView(add, new LinearLayout.LayoutParams(-2, Ui.dp(activity, 40)));
+        page.addView(header, new LinearLayout.LayoutParams(-1, -2));
+
+        /* 大类筛选 */
+        HorizontalScrollView strip = new HorizontalScrollView(activity);
+        strip.setHorizontalScrollBarEnabled(false);
+        LinearLayout chips = Ui.row(activity);
+        chips.setPadding(0, 0, Ui.dp(activity, 4), 0);
+        chips.addView(filterChip(activity, "全部", Theme.INK, activity.recordFilter == null, false),
+                chipParams(activity, 0));
+        for (final Goal goal : goals) {
+            boolean active = goal.id.equals(activity.recordFilter);
+            TextView chip = filterChip(activity, goal.name, goal.color, active, true);
+            chip.setOnClickListener(view -> {
+                activity.recordFilter = active ? null : goal.id;
+                activity.render();
+            });
+            chip.setOnLongClickListener(view -> {
+                GoalDialog.show(activity, goal);
+                return true;
+            });
+            chips.addView(chip, chipParams(activity, Ui.dp(activity, 8)));
+        }
+        TextView newGoal = filterChip(activity, "＋ 大类", Theme.MUTED, false, false);
+        newGoal.setOnClickListener(view -> GoalDialog.show(activity, null));
+        chips.addView(newGoal, chipParams(activity, Ui.dp(activity, 8)));
+        chips.getChildAt(0).setOnClickListener(view -> {
+            activity.recordFilter = null;
+            activity.render();
+        });
+        strip.addView(chips);
+        Ui.add(page, strip, -1, -2, -Ui.dp(activity, 20), 14, -Ui.dp(activity, 20), 0);
+
+        /* 事件卡片 */
+        ArrayList<Event> shown = new ArrayList<>();
+        for (Event event : allEvents) {
+            if (activity.recordFilter == null || activity.recordFilter.equals(event.goalId)) {
+                shown.add(event);
             }
         }
 
-        sectionHeader(activity, page, "事件", "点击开始 · 长按编辑",
-                sessions.isEmpty() ? 24 : 20);
-        page.addView(buildGrid(activity, store, events, sessions));
-        if (events.isEmpty()) {
-            Ui.add(page, Ui.text(activity, "还没有事件，点右下角的「+」添加一个。",
-                    Theme.META, Theme.MUTED), -1, -2, 0, 8, 0, 0);
+        final HashMap<String, TextView> clocks = new HashMap<>();
+        LinearLayout grid = Ui.column(activity);
+        for (int i = 0; i < shown.size(); i += 2) {
+            LinearLayout row = Ui.row(activity);
+            row.setGravity(Gravity.TOP);
+            Event left = shown.get(i);
+            row.addView(eventCard(activity, store, left, colors.get(left.goalId),
+                    sessions, todayTotals, clocks), cardCell(activity, true));
+            if (i + 1 < shown.size()) {
+                Event right = shown.get(i + 1);
+                row.addView(eventCard(activity, store, right, colors.get(right.goalId),
+                        sessions, todayTotals, clocks), cardCell(activity, false));
+            } else {
+                row.addView(new View(activity), cardCell(activity, false));
+            }
+            Ui.add(grid, row, -1, -2, 0, 0, 0, 8);
+        }
+        Ui.add(page, grid, -1, -2, 0, 14, 0, 0);
+
+        if (shown.isEmpty()) {
+            Ui.add(page, Ui.text(activity, allEvents.isEmpty()
+                            ? "还没有事件，点右上角「＋」新建一个，再选个所属大类。"
+                            : "这个大类还没有事件，点右上角「＋」添加。",
+                    Theme.META, Theme.MUTED), -1, -2, 0, 4, 0, 0);
         }
 
+        /* 最近记录 */
         ArrayList<Entry> entries = store.entries();
         int limit = Math.min(8, entries.size());
         if (limit > 0) {
-            sectionHeader(activity, page, "最近记录", "补录", 26);
+            sectionHeader(activity, page, "最近记录", 26);
             for (int i = 0; i < limit; i++) {
                 if (i > 0) {
                     page.addView(Ui.divider(activity), new LinearLayout.LayoutParams(-1, Ui.dp(activity, 1f)));
@@ -84,123 +152,158 @@ public final class RecordScreen {
             }
         }
 
-        TextView add = Ui.strong(activity, "+", 26f, Color.WHITE);
-        add.setGravity(Gravity.CENTER);
-        add.setClickable(true);
-        add.setContentDescription("新建事件");
-        add.setBackground(Ui.shape(Theme.ACCENT, 26f, activity));
-        add.setOnClickListener(view -> EventDialog.show(activity, null));
-        FrameLayout.LayoutParams fabParams = new FrameLayout.LayoutParams(
-                Ui.dp(activity, 52), Ui.dp(activity, 52), Gravity.BOTTOM | Gravity.END);
-        fabParams.setMargins(0, 0, Ui.dp(activity, 20), Ui.dp(activity, 24));
-        root.addView(add, fabParams);
-
         activity.onTick = () -> {
             long now = System.currentTimeMillis();
             for (Session session : store.sessions()) {
-                TextView clock = timers.get(key(session));
+                TextView clock = clocks.get(session.eventId);
                 if (clock != null) {
                     clock.setText(Ui.clock(session.elapsed(now)));
                 }
             }
         };
-        return root;
+        return scroll;
     }
 
-    /** 小节标题：左侧标题，右侧可选的操作文字。 */
+    private static LinearLayout.LayoutParams chipParams(MainActivity activity, int leftMargin) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, Ui.dp(activity, 34));
+        params.leftMargin = leftMargin;
+        return params;
+    }
+
+    private static TextView filterChip(MainActivity activity, String label, int color,
+                                       boolean active, boolean withDot) {
+        TextView chip = active
+                ? Ui.strong(activity, label, 13f, Color.WHITE)
+                : Ui.text(activity, label, 13f, Theme.INK);
+        chip.setGravity(Gravity.CENTER);
+        chip.setSingleLine(true);
+        chip.setEllipsize(TextUtils.TruncateAt.END);
+        chip.setPadding(Ui.dp(activity, 14), 0, Ui.dp(activity, 14), 0);
+        if (active) {
+            chip.setBackground(Ui.shape(Theme.INK, 17f, activity));
+        } else {
+            chip.setBackground(Ui.outlined(Theme.SURFACE, 0xFFE3E8E3, 17f, activity));
+        }
+        if (withDot) {
+            chip.setCompoundDrawablePadding(Ui.dp(activity, 6));
+            chip.setCompoundDrawablesWithIntrinsicBounds(dotDrawable(activity, color), null, null, null);
+        }
+        chip.setClickable(true);
+        return chip;
+    }
+
+    private static android.graphics.drawable.Drawable dotDrawable(MainActivity activity, int color) {
+        android.graphics.drawable.GradientDrawable dot = new android.graphics.drawable.GradientDrawable();
+        dot.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        dot.setColor(color);
+        int size = Ui.dp(activity, 8);
+        dot.setSize(size, size);
+        return dot;
+    }
+
+    private static LinearLayout.LayoutParams cardCell(MainActivity activity, boolean first) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1.0f);
+        if (first) {
+            params.rightMargin = Ui.dp(activity, 5);
+        } else {
+            params.leftMargin = Ui.dp(activity, 5);
+        }
+        return params;
+    }
+
+    private static View eventCard(final MainActivity activity, final Store store, final Event event,
+                                  Integer storedColor, ArrayList<Session> sessions,
+                                  HashMap<String, Long> todayTotals,
+                                  HashMap<String, TextView> clocks) {
+        final int color = storedColor == null ? Theme.ACCENT : storedColor;
+        Session session = null;
+        for (Session item : sessions) {
+            if (event.id.equals(item.eventId)) {
+                session = item;
+                break;
+            }
+        }
+        final boolean running = session != null;
+
+        LinearLayout card = Ui.card(activity);
+        int pad = Ui.dp(activity, 13);
+        card.setPadding(pad, pad, pad, Ui.dp(activity, 12));
+        card.setMinimumHeight(Ui.dp(activity, 116));
+
+        LinearLayout top = Ui.row(activity);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+
+        FrameLayout icon = new FrameLayout(activity);
+        icon.setBackground(Ui.shape(Ui.alpha(color, 0.16f), 10f, activity));
+        View dot = new View(activity);
+        dot.setBackground(Ui.shape(color, 20f, activity));
+        icon.addView(dot, new FrameLayout.LayoutParams(Ui.dp(activity, 10), Ui.dp(activity, 10),
+                Gravity.CENTER));
+        top.addView(icon, new LinearLayout.LayoutParams(Ui.dp(activity, 34), Ui.dp(activity, 34)));
+        top.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1.0f));
+
+        TextView action = Ui.strong(activity, running ? "■" : "＋", running ? 11f : 17f,
+                running ? 0xFFE56B6F : Theme.MUTED);
+        action.setGravity(Gravity.CENTER);
+        action.setBackground(Ui.shape(running ? Ui.alpha(0xFFE56B6F, 0.12f) : Theme.FIELD,
+                15f, activity));
+        top.addView(action, new LinearLayout.LayoutParams(Ui.dp(activity, 30), Ui.dp(activity, 30)));
+        card.addView(top, new LinearLayout.LayoutParams(-1, -2));
+
+        TextView name = Ui.strong(activity, event.name, 16f, Theme.INK);
+        name.setSingleLine(true);
+        name.setEllipsize(TextUtils.TruncateAt.END);
+        Ui.add(card, name, -1, -2, 0, 12, 0, 0);
+
+        Long todayMillis = todayTotals.get(event.name);
+        TextView status;
+        if (running) {
+            status = Ui.text(activity, Ui.clock(session.elapsed(System.currentTimeMillis())),
+                    12f, color);
+            clocks.put(event.id, status);
+        } else {
+            status = Ui.text(activity, todayMillis == null || todayMillis == 0
+                    ? "今天 –" : "今天 " + Ui.duration(todayMillis), 11f, Theme.MUTED);
+        }
+        Ui.add(card, status, -1, -2, 0, 5, 0, 0);
+
+        View.OnClickListener toggle = view -> {
+            if (store.sessionFor(event.id) != null) {
+                stopSession(activity, store, event);
+            } else {
+                start(activity, store, event);
+            }
+        };
+        card.setOnClickListener(toggle);
+        action.setOnClickListener(toggle);
+        card.setOnLongClickListener(view -> {
+            EventDialog.show(activity, event);
+            return true;
+        });
+        return card;
+    }
+
     private static void sectionHeader(final MainActivity activity, LinearLayout page,
-                                      String title, String action, float topMargin) {
+                                      String title, float topMargin) {
         LinearLayout header = Ui.row(activity);
         header.addView(Ui.strong(activity, title, Theme.SECTION, Theme.INK),
                 new LinearLayout.LayoutParams(0, -2, 1.0f));
-        if (action != null) {
-            TextView actionView = Ui.text(activity, action, Theme.TINY, Theme.MUTED);
-            if ("补录".equals(action)) {
-                actionView.setTextColor(Theme.ACCENT);
-                actionView.setTextSize(Theme.META);
-                actionView.setPadding(Ui.dp(activity, 10), Ui.dp(activity, 4),
-                        0, Ui.dp(activity, 4));
-                actionView.setOnClickListener(view -> EntryDialog.show(activity, null));
-            }
-            header.addView(actionView);
+        TextView action = Ui.text(activity, "补录", Theme.META, Theme.ACCENT);
+        action.setPadding(Ui.dp(activity, 10), Ui.dp(activity, 4), 0, Ui.dp(activity, 4));
+        action.setOnClickListener(view -> EntryDialog.show(activity, null));
+        header.addView(action);
+        Ui.add(page, header, -1, -2, 0, topMargin, 0, 6);
+    }
+
+    private static void stopSession(final MainActivity activity, final Store store, Event event) {
+        Session target = store.sessionFor(event.id);
+        if (target == null) {
+            return;
         }
-        Ui.add(page, header, -1, -2, 0, topMargin, 0, 10);
-    }
-
-    private static String key(Session session) {
-        return session.eventId == null || session.eventId.isEmpty()
-                ? session.title : session.eventId;
-    }
-
-    private static View buildSessionRow(final MainActivity activity, final Store store,
-                                        final Session session, HashMap<String, TextView> timers) {
-        LinearLayout row = Ui.row(activity);
-        row.setBackground(Ui.shape(Theme.SURFACE, 12f, activity));
-        int padH = Ui.dp(activity, 14);
-        row.setPadding(padH, Ui.dp(activity, 10), Ui.dp(activity, 8), Ui.dp(activity, 10));
-
-        LinearLayout left = Ui.column(activity);
-        left.addView(Ui.strong(activity, session.title, Theme.ITEM, Theme.INK));
-        TextView clock = Ui.text(activity, Ui.clock(session.elapsed(System.currentTimeMillis())),
-                20f, Theme.INK);
-        clock.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
-        clock.setLineSpacing(0.0f, 1.0f);
-        Ui.add(left, clock, -1, -2, 0, 2, 0, 0);
-        row.addView(left, new LinearLayout.LayoutParams(0, -2, 1.0f));
-        timers.put(key(session), clock);
-
-        TextView toggle = circleButton(activity, session.running ? "❚❚" : "▶",
-                Theme.ACCENT_SOFT, Theme.ACCENT, 13f);
-        toggle.setOnClickListener(view -> {
-            ArrayList<Session> list = store.sessions();
-            long now = System.currentTimeMillis();
-            for (Session item : list) {
-                if (key(item).equals(key(session))) {
-                    if (item.running) {
-                        item.accumulated = item.elapsed(now);
-                        item.running = false;
-                    } else {
-                        item.resumedAt = now;
-                        item.running = true;
-                    }
-                }
-            }
-            store.saveSessions(list);
-            activity.render();
-        });
-        LinearLayout.LayoutParams toggleParams = new LinearLayout.LayoutParams(
-                Ui.dp(activity, 36), Ui.dp(activity, 36));
-        toggleParams.leftMargin = Ui.dp(activity, 8);
-        row.addView(toggle, toggleParams);
-
-        TextView stop = circleButton(activity, "■", Ui.alpha(0xFFE56B6F, 0.12f),
-                0xFFE56B6F, 11f);
-        stop.setOnClickListener(view -> stopSession(activity, store, session));
-        LinearLayout.LayoutParams stopParams = new LinearLayout.LayoutParams(
-                Ui.dp(activity, 36), Ui.dp(activity, 36));
-        stopParams.leftMargin = Ui.dp(activity, 8);
-        row.addView(stop, stopParams);
-
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-        params.bottomMargin = Ui.dp(activity, 8);
-        row.setLayoutParams(params);
-        return row;
-    }
-
-    private static TextView circleButton(MainActivity activity, String label,
-                                         int background, int foreground, float size) {
-        TextView view = Ui.strong(activity, label, size, foreground);
-        view.setGravity(Gravity.CENTER);
-        view.setClickable(true);
-        view.setBackground(Ui.shape(background, 18f, activity));
-        return view;
-    }
-
-    private static void stopSession(final MainActivity activity, final Store store, Session target) {
         long elapsed = target.elapsed(System.currentTimeMillis());
         ArrayList<Session> list = store.sessions();
         for (int i = list.size() - 1; i >= 0; i--) {
-            if (key(list.get(i)).equals(key(target))) {
+            if (event.id.equals(list.get(i).eventId)) {
                 list.remove(i);
             }
         }
@@ -217,80 +320,7 @@ public final class RecordScreen {
         activity.render();
     }
 
-    private static View buildGrid(final MainActivity activity, final Store store,
-                                  ArrayList<Event> events, ArrayList<Session> sessions) {
-        LinearLayout grid = Ui.column(activity);
-        HashMap<String, Integer> colors = new HashMap<>();
-        for (Goal goal : store.goals()) {
-            colors.put(goal.id, goal.color);
-        }
-        int columns = 4;
-        LinearLayout row = null;
-        for (int i = 0; i < events.size(); i++) {
-            final Event event = events.get(i);
-            if (i % columns == 0) {
-                row = Ui.row(activity);
-                grid.addView(row, new LinearLayout.LayoutParams(-1, -2));
-            }
-            boolean running = isRunning(sessions, event.id);
-            Integer stored = colors.get(event.goalId);
-            int color = stored == null ? Theme.ACCENT : stored;
-            LinearLayout tile = Ui.column(activity);
-            tile.setGravity(Gravity.CENTER);
-            tile.setBackground(Ui.shape(running ? Ui.alpha(color, 0.10f) : Theme.SURFACE,
-                    12f, activity));
-
-            // 同一大类共用一种颜色，直接体现在事件名上
-            TextView name = Ui.text(activity, event.name, 12.5f, color);
-            if (running) {
-                name.setTypeface(android.graphics.Typeface.create("sans-serif",
-                        android.graphics.Typeface.BOLD));
-            }
-            name.setGravity(Gravity.CENTER);
-            name.setSingleLine(true);
-            name.setEllipsize(TextUtils.TruncateAt.END);
-            tile.addView(name, new LinearLayout.LayoutParams(-1, -2));
-            tile.setClickable(true);
-            tile.setOnClickListener(view -> start(activity, store, event));
-            tile.setOnLongClickListener(view -> {
-                EventDialog.show(activity, event);
-                return true;
-            });
-
-            LinearLayout.LayoutParams tileParams = new LinearLayout.LayoutParams(
-                    0, Ui.dp(activity, 64), 1.0f);
-            tileParams.setMargins(Ui.dp(activity, 4), 0, Ui.dp(activity, 4), Ui.dp(activity, 8));
-            row.addView(tile, tileParams);
-        }
-        if (row != null) {
-            int remainder = events.size() % columns;
-            if (remainder != 0) {
-                for (int i = 0; i < columns - remainder; i++) {
-                    LinearLayout.LayoutParams emptyParams = new LinearLayout.LayoutParams(
-                            0, Ui.dp(activity, 64), 1.0f);
-                    emptyParams.setMargins(Ui.dp(activity, 4), 0,
-                            Ui.dp(activity, 4), Ui.dp(activity, 8));
-                    row.addView(new View(activity), emptyParams);
-                }
-            }
-        }
-        return grid;
-    }
-
-    private static boolean isRunning(ArrayList<Session> sessions, String eventId) {
-        for (Session session : sessions) {
-            if (eventId.equals(session.eventId)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     private static void start(final MainActivity activity, final Store store, Event event) {
-        if (store.sessionFor(event.id) != null) {
-            Ui.toast(activity, event.name + " 正在计时");
-            return;
-        }
         Session session = new Session();
         session.eventId = event.id;
         session.title = event.name;

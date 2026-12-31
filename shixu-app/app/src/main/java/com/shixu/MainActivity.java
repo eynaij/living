@@ -15,7 +15,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.shixu.data.Store;
-import com.shixu.ui.GoalScreen;
 import com.shixu.ui.MindMapScreen;
 import com.shixu.ui.QuadrantScreen;
 import com.shixu.ui.RecordScreen;
@@ -31,10 +30,12 @@ import java.util.ArrayList;
 public final class MainActivity extends Activity {
 
     private static final int REQUEST_EXPORT = 4101;
-    private static final String[] TAB_TITLES = {"记录", "目标", "导图", "四象限", "复盘"};
+    private static final String[] TAB_TITLES = {"记录", "导图", "四象限", "复盘"};
 
     public Store store;
     public int tab;
+    /** 记录页当前筛选的大类，null 表示全部 */
+    public String recordFilter;
     /** 复盘页当前周期：0 日 / 1 周 / 2 月 / 3 年 */
     public int periodTab = 1;
     public LocalDate cursor = LocalDate.now();
@@ -117,12 +118,9 @@ public final class MainActivity extends Activity {
                 view = RecordScreen.build(this);
                 break;
             case 1:
-                view = GoalScreen.build(this);
-                break;
-            case 2:
                 view = MindMapScreen.build(this);
                 break;
-            case 3:
+            case 2:
                 view = QuadrantScreen.build(this);
                 break;
             default:
