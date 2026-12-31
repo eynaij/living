@@ -101,6 +101,23 @@ public final class EntryDialog {
         durationRow.addView(unit, unitParams);
         form.addView(durationRow, new LinearLayout.LayoutParams(-1, -2));
 
+        // 常见时长，点一下直接填入
+        LinearLayout presets = Ui.row(activity);
+        final int[] presetMinutes = {30, 60, 120, 180};
+        final String[] presetLabels = {"30分钟", "1小时", "2小时", "3小时"};
+        for (int i = 0; i < presetLabels.length; i++) {
+            final int value = presetMinutes[i];
+            TextView chip = Ui.pill(activity, presetLabels[i]);
+            chip.setOnClickListener(view -> {
+                minutes.setText(String.valueOf(value));
+                minutes.setSelection(minutes.getText().length());
+            });
+            LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(-2, -2);
+            chipParams.rightMargin = Ui.dp(activity, 8);
+            presets.addView(chip, chipParams);
+        }
+        Ui.add(form, presets, -1, -2, 0, 10, 0, 0);
+
         final EditText note = Ui.textArea(activity, "备注：这段时间完成了什么？");
         if (entry != null) {
             note.setText(entry.note);
@@ -177,18 +194,6 @@ public final class EntryDialog {
                     activity.store.deleteEntry(entry.id);
                     activity.render();
                     Ui.toast(activity, "记录已删除");
-                })
-                .show();
-    }
-
-    static void confirmDiscard(final MainActivity activity, final Store store) {
-        new AlertDialog.Builder(activity)
-                .setTitle("放弃本次计时？")
-                .setMessage("本次经过的时间将不会保存。")
-                .setNegativeButton("继续记录", null)
-                .setPositiveButton("放弃", (dialog, which) -> {
-                    store.setSession(null);
-                    activity.render();
                 })
                 .show();
     }
