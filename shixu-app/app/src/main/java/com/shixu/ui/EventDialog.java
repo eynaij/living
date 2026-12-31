@@ -73,6 +73,23 @@ public final class EventDialog {
         Ui.add(form, Ui.text(activity, "都不选即「不重要不紧急」", Theme.TINY, Theme.MUTED),
                 -1, -2, 0, 8, 0, 0);
 
+        final AlertDialog[] holder = new AlertDialog[1];
+        if (event != null) {
+            TextView archive = Ui.text(activity, event.archived ? "取消归档" : "归档该事件",
+                    Theme.CAPTION, Theme.ACCENT);
+            archive.setPadding(0, Ui.dp(activity, 16), 0, Ui.dp(activity, 2));
+            archive.setOnClickListener(view -> {
+                event.archived = !event.archived;
+                store.saveEvent(event);
+                if (holder[0] != null) {
+                    holder[0].dismiss();
+                }
+                activity.render();
+                Ui.toast(activity, event.archived ? "事件已归档" : "已取消归档");
+            });
+            form.addView(archive);
+        }
+
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(form);
 
@@ -85,6 +102,7 @@ public final class EventDialog {
             builder.setNeutralButton("删除", null);
         }
         final AlertDialog dialog = builder.create();
+        holder[0] = dialog;
         dialog.show();
 
         if (event != null) {

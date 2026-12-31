@@ -7,6 +7,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
+import android.app.AlertDialog;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -24,6 +25,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 
 /** 首页：大类筛选 + 事件卡片计时 + 最近记录，大类与事件都在这页管理。 */
@@ -35,8 +37,8 @@ public final class RecordScreen {
     public static View build(final MainActivity activity) {
         final Store store = activity.store;
         final Period today = Periods.of(Periods.DAY, LocalDate.now());
-        final ArrayList<Goal> goals = store.goals();
-        final ArrayList<Event> allEvents = store.events();
+        final ArrayList<Goal> goals = store.activeGoals();
+        final ArrayList<Event> allEvents = store.activeEvents();
         final ArrayList<Session> sessions = store.sessions();
 
         final HashMap<String, Integer> colors = new HashMap<>();
@@ -155,6 +157,26 @@ public final class RecordScreen {
                 }
                 page.addView(buildEntryRow(activity, entries.get(i)));
             }
+        }
+
+        ArrayList<Event> archivedEvents = new ArrayList<>();
+        for (Event event : store.events()) {
+            if (event.archived) {
+                archivedEvents.add(event);
+            }
+        }
+        ArrayList<Goal> archivedGoals = new ArrayList<>();
+        for (Goal goal : store.goals()) {
+            if (goal.archived) {
+                archivedGoals.add(goal);
+            }
+        }
+        if (!archivedEvents.isEmpty() || !archivedGoals.isEmpty()) {
+            TextView archived = Ui.text(activity, "已归档 " + archivedGoals.size() + " 个大类 · "
+                    + archivedEvents.size() + " 个事件", Theme.TINY, Theme.MUTED);
+            archived.setPadding(0, Ui.dp(activity, 18), 0, 0);
+            archived.setOnClickListener(view -> showArchive(activity, archivedGoals, archivedEvents));
+            page.addView(archived);
         }
 
         activity.onTick = () -> {
@@ -338,6 +360,38 @@ public final class RecordScreen {
             return true;
         });
         return card;
+    }
+
+    private static void showArchive(final MainActivity activity, final List<Goal> goals,
+                                    final List<Event> events) {
+        final ArrayList<Object> items = new ArrayList<>();
+        ArrayList<String> labels = new ArrayList<>();
+        for (Goal goal : goals) {
+            items.add(goal);
+            labels.add("大类 · " + goal.name);
+        }
+        for (Event event : events) {
+            items.add(event);
+            labels.add("事件 · " + event.name);
+        }
+        new AlertDialog.Builder(activity)
+                .setTitle("已归档，点一下恢复")
+                .setItems(labels.toArray(new String[0]), (dialog, which) -> {
+                    Object item = items.get(which);
+                    if (item instanceof Goal) {
+                        Goal goal = (Goal) item;
+                        goal.archived = false;
+                        activity.store.saveGoal(goal);
+                    } else if (item instanceof Event) {
+                        Event event = (Event) item;
+                        event.archived = false;
+                        activity.store.saveEvent(event);
+                    }
+                    activity.render();
+                    Ui.toast(activity, "已恢复");
+                })
+                .setNegativeButton("关闭", null)
+                .show();
     }
 
     private static void sectionHeader(final MainActivity activity, LinearLayout page,

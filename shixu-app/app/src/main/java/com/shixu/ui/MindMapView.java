@@ -29,7 +29,7 @@ public final class MindMapView extends View {
     private final ScaleGestureDetector scaleDetector;
 
     private int filter;
-    private String expandedGoalId;
+    private final java.util.HashSet<String> collapsedGoals = new java.util.HashSet<>();
 
     private float scale = 1.0f;
     private float offsetX;
@@ -75,7 +75,7 @@ public final class MindMapView extends View {
     }
 
     public void reset() {
-        expandedGoalId = null;
+        collapsedGoals.clear();
         layoutNodes();
         centerView();
     }
@@ -114,8 +114,9 @@ public final class MindMapView extends View {
                 store.total(from, to), Theme.ACCENT, null);
         nodes.add(root);
 
-        for (Goal goal : store.goals()) {
-            boolean expanded = goal.id.equals(expandedGoalId);
+        for (Goal goal : store.activeGoals()) {
+            // 默认全部展开，仅用户手动收起的才折叠
+            boolean expanded = !collapsedGoals.contains(goal.id);
             ArrayList<ActivitySum> activities = expanded
                     ? store.activities(goal.id, from, to) : new ArrayList<>();
             float block = expanded ? px(60) * Math.max(1, activities.size()) : goalHeight;
@@ -151,7 +152,7 @@ public final class MindMapView extends View {
         }
 
         contentHeight = Math.max(px(360), px(10) + cursor);
-        contentWidth = px(expandedGoalId == null ? 372 : 580);
+        contentWidth = px(580);
         float centerY = contentHeight / 2.0f;
         root.rect = new RectF(px(18), centerY - rootHeight / 2.0f, px(18) + rootWidth,
                 centerY + rootHeight / 2.0f);
@@ -248,7 +249,7 @@ public final class MindMapView extends View {
                 drawLabel(canvas, ellipsize(node.label, 13f, rect.width() - px(34)),
                         rect.centerX() + px(4), rect.centerY() - px(7), 13f, Theme.INK, true);
                 String hint = Ui.shortDuration(node.millis)
-                        + (node.id.equals(expandedGoalId) ? "  ·  收起" : "  ·  展开");
+                        + (collapsedGoals.contains(node.id) ? "  ·  展开" : "  ·  收起");
                 drawLabel(canvas, hint, rect.centerX() + px(4), rect.centerY() + px(9), 9f,
                         node.color, false);
             } else {
@@ -336,12 +337,12 @@ public final class MindMapView extends View {
                 continue;
             }
             if (node.type == MindMapNode.GOAL) {
-                if (node.id.equals(expandedGoalId)) {
-                    expandedGoalId = null;
+                if (collapsedGoals.contains(node.id)) {
+                    collapsedGoals.remove(node.id);
                     layoutNodes();
                     centerView();
                 } else {
-                    expandedGoalId = node.id;
+                    collapsedGoals.add(node.id);
                     layoutNodes();
                     scale = Math.max(0.78f, Math.min(0.9f, getWidth() / px(400)));
                     offsetX = -px(160) * scale;
@@ -354,7 +355,7 @@ public final class MindMapView extends View {
             } else if (node.type == MindMapNode.ACTIVITY && node.millis > 0) {
                 Ui.toast(getContext(), node.label + " · " + Ui.duration(node.millis));
             } else if (node.type == MindMapNode.ROOT) {
-                expandedGoalId = null;
+                collapsedGoals.clear();
                 layoutNodes();
                 centerView();
             }

@@ -60,7 +60,7 @@ public final class ReviewScreen {
 
         /* 四个数字 */
         LinearLayout firstStats = Ui.row(activity);
-        firstStats.addView(numberCard(activity, String.valueOf(store.events().size()), "事件总数"),
+        firstStats.addView(numberCard(activity, String.valueOf(store.activeEvents().size()), "事件总数"),
                 new LinearLayout.LayoutParams(0, Ui.dp(activity, 76), 1.0f));
         LinearLayout.LayoutParams rightCell = new LinearLayout.LayoutParams(0, Ui.dp(activity, 76), 1.0f);
         rightCell.leftMargin = Ui.dp(activity, 8);

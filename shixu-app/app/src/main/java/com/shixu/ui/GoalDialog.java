@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 
 import com.shixu.MainActivity;
 import com.shixu.data.Goal;
@@ -79,6 +80,23 @@ public final class GoalDialog {
         }
         Ui.add(form, activities, -1, -2, 0, 16, 0, 4);
 
+        final AlertDialog[] holder = new AlertDialog[1];
+        if (goal != null) {
+            TextView archive = Ui.text(activity, goal.archived ? "取消归档" : "归档该大类",
+                    Theme.CAPTION, Theme.ACCENT);
+            archive.setPadding(0, Ui.dp(activity, 16), 0, Ui.dp(activity, 2));
+            archive.setOnClickListener(view -> {
+                goal.archived = !goal.archived;
+                store.saveGoal(goal);
+                if (holder[0] != null) {
+                    holder[0].dismiss();
+                }
+                activity.render();
+                Ui.toast(activity, goal.archived ? "大类已归档" : "已取消归档");
+            });
+            form.addView(archive);
+        }
+
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(form);
 
@@ -91,6 +109,7 @@ public final class GoalDialog {
             builder.setNeutralButton("删除", null);
         }
         final AlertDialog dialog = builder.create();
+        holder[0] = dialog;
         dialog.show();
 
         if (goal != null) {

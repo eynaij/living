@@ -11,4 +11,6 @@ public final class Goal {
     /** 每周目标时长（分钟） */
     public long weeklyTarget;
     public final ArrayList<String> activities = new ArrayList<>();
+    /** 是否已归档，归档后不在首页与四象限出现 */
+    public boolean archived;
 }

@@ -179,6 +179,7 @@ public final class Store {
             event.goalId = json.optString("goalId");
             event.important = json.optBoolean("important", true);
             event.urgent = json.optBoolean("urgent", false);
+            event.archived = json.optBoolean("archived", false);
             list.add(event);
         }
         return list;
@@ -237,6 +238,7 @@ public final class Store {
             json.put("goalId", event.goalId);
             json.put("important", event.important);
             json.put("urgent", event.urgent);
+            json.put("archived", event.archived);
             for (int i = 0; i < array.length(); i++) {
                 JSONObject item = array.optJSONObject(i);
                 if (item != null && event.id.equals(item.optString("id"))) {
@@ -321,6 +323,7 @@ public final class Store {
             goal.name = json.optString("name");
             goal.color = json.optInt("color", Color.parseColor("#176B5B"));
             goal.weeklyTarget = json.optLong("target", 0L);
+            goal.archived = json.optBoolean("archived", false);
             JSONArray activities = json.optJSONArray("activities");
             if (activities != null) {
                 for (int j = 0; j < activities.length(); j++) {
@@ -468,6 +471,7 @@ public final class Store {
             json.put("name", goal.name);
             json.put("color", goal.color);
             json.put("target", goal.weeklyTarget);
+            json.put("archived", goal.archived);
             json.put("activities", new JSONArray(goal.activities));
             for (int i = 0; i < array.length(); i++) {
                 JSONObject item = array.optJSONObject(i);
@@ -539,6 +543,28 @@ public final class Store {
         } catch (JSONException ignored) {
         }
         save();
+    }
+
+    /** 未归档的事件。 */
+    public synchronized ArrayList<Event> activeEvents() {
+        ArrayList<Event> list = new ArrayList<>();
+        for (Event event : events()) {
+            if (!event.archived) {
+                list.add(event);
+            }
+        }
+        return list;
+    }
+
+    /** 未归档的大类。 */
+    public synchronized ArrayList<Goal> activeGoals() {
+        ArrayList<Goal> list = new ArrayList<>();
+        for (Goal goal : goals()) {
+            if (!goal.archived) {
+                list.add(goal);
+            }
+        }
+        return list;
     }
 
     public synchronized String exportJson() {

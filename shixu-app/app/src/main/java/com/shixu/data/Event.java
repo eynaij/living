@@ -11,6 +11,8 @@ public final class Event {
     public boolean important = true;
     /** 紧急程度，默认不紧急 */
     public boolean urgent;
+    /** 是否已归档，归档后不在首页与四象限出现 */
+    public boolean archived;
 
     @Override
     public String toString() {

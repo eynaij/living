@@ -5,13 +5,14 @@ plugins {
 android {
     namespace = "com.shixu"
     compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "com.shixu"
         minSdk = 26
         targetSdk = 36
-        versionCode = 17
-        versionName = "1.17"
+        versionCode = 18
+        versionName = "1.18"
     }
 
     // 固定签名：工程内自带 keystore，后续所有版本都用它，避免签名冲突
