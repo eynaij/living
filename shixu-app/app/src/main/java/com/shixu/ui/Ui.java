@@ -11,6 +11,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -141,6 +142,21 @@ public final class Ui {
         view.setHintTextColor(Theme.HINT);
         view.setHint(hint);
         view.setSingleLine(true);
+        view.setPadding(dp(context, 12), 0, dp(context, 12), 0);
+        view.setBackground(shape(Theme.FIELD, Theme.R_INNER, context));
+        view.setMinHeight(dp(context, 46));
+        return view;
+    }
+
+    /** 联想输入框：补录时直接列出已创建的事件。 */
+    public static AutoCompleteTextView autocomplete(Context context, String hint) {
+        AutoCompleteTextView view = new AutoCompleteTextView(context);
+        view.setTextSize(Theme.ITEM);
+        view.setTextColor(Theme.INK);
+        view.setHintTextColor(Theme.HINT);
+        view.setHint(hint);
+        view.setSingleLine(true);
+        view.setThreshold(1);
         view.setPadding(dp(context, 12), 0, dp(context, 12), 0);
         view.setBackground(shape(Theme.FIELD, Theme.R_INNER, context));
         view.setMinHeight(dp(context, 46));

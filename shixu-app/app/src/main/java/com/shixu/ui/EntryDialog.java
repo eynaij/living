@@ -4,6 +4,7 @@ import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.DialogInterface;
+import android.widget.AutoCompleteTextView;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -12,6 +13,7 @@ import android.widget.TextView;
 
 import com.shixu.MainActivity;
 import com.shixu.data.Entry;
+import com.shixu.data.Event;
 import com.shixu.data.Goal;
 import com.shixu.data.Store;
 
@@ -30,13 +32,29 @@ public final class EntryDialog {
         int side = Ui.dp(activity, 20);
         form.setPadding(side, Ui.dp(activity, 4), side, 0);
 
-        final EditText title = Ui.input(activity, "事情名称");
+        final ArrayList<Event> events = store.events();
+        final ArrayList<String> eventNames = new ArrayList<>();
+        for (Event item : events) {
+            if (!eventNames.contains(item.name)) {
+                eventNames.add(item.name);
+            }
+        }
+        final AutoCompleteTextView title = Ui.autocomplete(activity,
+                "事件名称，可从已创建事件中选择");
+        title.setAdapter(Ui.dropdown(activity, eventNames));
         if (entry != null) {
             title.setText(entry.title);
         }
         form.addView(title, new LinearLayout.LayoutParams(-1, Ui.dp(activity, 46)));
+        title.setOnClickListener(view -> title.showDropDown());
+        title.setOnFocusChangeListener((view, hasFocus) -> {
+            if (hasFocus) {
+                title.showDropDown();
+            }
+        });
 
-        Ui.add(form, Ui.text(activity, "所属目标", Theme.CAPTION, Theme.MUTED), -1, -2, 0, 14, 0, 6);
+        Ui.add(form, Ui.text(activity, "所属大类（选中已有事件时自动带出）",
+                Theme.CAPTION, Theme.MUTED), -1, -2, 0, 14, 0, 6);
         final ArrayList<Goal> goals = store.goals();
         final ArrayList<String> names = new ArrayList<>();
         int selected = 0;
@@ -49,6 +67,20 @@ public final class EntryDialog {
         final Spinner spinner = Ui.spinner(activity, names);
         spinner.setSelection(selected);
         form.addView(spinner, new LinearLayout.LayoutParams(-1, Ui.dp(activity, 44)));
+
+        title.setOnItemClickListener((parent, view, position, id) -> {
+            String picked = (String) parent.getItemAtPosition(position);
+            for (Event item : events) {
+                if (!item.name.equals(picked)) {
+                    continue;
+                }
+                for (int i = 0; i < goals.size(); i++) {
+                    if (goals.get(i).id.equals(item.goalId)) {
+                        spinner.setSelection(i);
+                    }
+                }
+            }
+        });
 
         Ui.add(form, Ui.text(activity, "开始时间", Theme.CAPTION, Theme.MUTED), -1, -2, 0, 14, 0, 6);
         final long[] startAt = {entry == null ? System.currentTimeMillis() - 1800000L : entry.start};
