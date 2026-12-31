@@ -80,8 +80,16 @@ public final class RecordScreen {
         strip.setHorizontalScrollBarEnabled(false);
         LinearLayout chips = Ui.row(activity);
         chips.setPadding(0, 0, Ui.dp(activity, 4), 0);
-        chips.addView(filterChip(activity, "全部", Theme.INK, activity.recordFilter == null, false),
-                chipParams(activity, 0));
+        final boolean allActive = activity.recordFilter == null;
+        TextView allChip = filterChip(activity, "所有", Theme.INK, allActive, false);
+        allChip.setCompoundDrawablePadding(Ui.dp(activity, 6));
+        allChip.setCompoundDrawablesWithIntrinsicBounds(
+                houseDrawable(activity, allActive ? Color.WHITE : Theme.INK), null, null, null);
+        allChip.setOnClickListener(view -> {
+            activity.recordFilter = null;
+            activity.render();
+        });
+        chips.addView(allChip, chipParams(activity, 0));
         for (final Goal goal : goals) {
             boolean active = goal.id.equals(activity.recordFilter);
             TextView chip = filterChip(activity, goal.name, goal.color, active, true);
@@ -98,10 +106,6 @@ public final class RecordScreen {
         TextView newGoal = filterChip(activity, "＋ 大类", Theme.MUTED, false, false);
         newGoal.setOnClickListener(view -> GoalDialog.show(activity, null));
         chips.addView(newGoal, chipParams(activity, Ui.dp(activity, 8)));
-        chips.getChildAt(0).setOnClickListener(view -> {
-            activity.recordFilter = null;
-            activity.render();
-        });
         strip.addView(chips);
         Ui.add(page, strip, -1, -2, -Ui.dp(activity, 20), 14, -Ui.dp(activity, 20), 0);
 
@@ -190,6 +194,29 @@ public final class RecordScreen {
         }
         chip.setClickable(true);
         return chip;
+    }
+
+    private static android.graphics.drawable.Drawable houseDrawable(MainActivity activity, int color) {
+        int size = Ui.dp(activity, 13);
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(size, size,
+                android.graphics.Bitmap.Config.ARGB_8888);
+        bitmap.setDensity(activity.getResources().getDisplayMetrics().densityDpi);
+        android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
+        android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        paint.setColor(color);
+        paint.setStyle(android.graphics.Paint.Style.FILL);
+        android.graphics.Path path = new android.graphics.Path();
+        float w = size;
+        path.moveTo(w * 0.5f, 0f);
+        path.lineTo(w, w * 0.46f);
+        path.lineTo(w * 0.86f, w * 0.46f);
+        path.lineTo(w * 0.86f, w);
+        path.lineTo(w * 0.14f, w);
+        path.lineTo(w * 0.14f, w * 0.46f);
+        path.lineTo(0f, w * 0.46f);
+        path.close();
+        canvas.drawPath(path, paint);
+        return new android.graphics.drawable.BitmapDrawable(activity.getResources(), bitmap);
     }
 
     private static android.graphics.drawable.Drawable dotDrawable(MainActivity activity, int color) {
