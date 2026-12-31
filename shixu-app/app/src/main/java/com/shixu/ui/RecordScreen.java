@@ -79,7 +79,7 @@ public final class RecordScreen {
         HorizontalScrollView strip = new HorizontalScrollView(activity);
         strip.setHorizontalScrollBarEnabled(false);
         LinearLayout chips = Ui.row(activity);
-        chips.setPadding(0, 0, Ui.dp(activity, 4), 0);
+        chips.setPadding(Ui.dp(activity, 20), 0, Ui.dp(activity, 20), 0);
         final boolean allActive = activity.recordFilter == null;
         TextView allChip = filterChip(activity, "所有", Theme.INK, allActive, false);
         allChip.setCompoundDrawablePadding(Ui.dp(activity, 7));
@@ -107,7 +107,8 @@ public final class RecordScreen {
         newGoal.setOnClickListener(view -> GoalDialog.show(activity, null));
         chips.addView(newGoal, chipParams(activity, Ui.dp(activity, 8)));
         strip.addView(chips);
-        Ui.add(page, strip, -1, -2, -Ui.dp(activity, 20), 14, -Ui.dp(activity, 20), 0);
+        // 左右各 -20dp，让胶囊可以滑到屏幕边缘；这里传 dp 值，Ui.add 内部会换算
+        Ui.add(page, strip, -1, -2, -20, 14, -20, 0);
 
         /* 事件卡片 */
         ArrayList<Event> shown = new ArrayList<>();
