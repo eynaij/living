@@ -10,15 +10,24 @@ android {
         applicationId = "com.shixu"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.4"
+        versionCode = 5
+        versionName = "1.5"
+    }
+
+    // 固定签名：工程内自带 keystore，后续所有版本都用它，避免签名冲突
+    signingConfigs {
+        create("release") {
+            storeFile = file("keystore/shixu-release.jks")
+            storePassword = "shixu2026"
+            keyAlias = "shixu"
+            keyPassword = "shixu2026"
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // 使用调试证书签名，便于直接安装
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 
@@ -26,24 +35,4 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-}
-
-android {
-    testOptions {
-        unitTests.isIncludeAndroidResources = true
-    }
-}
-
-dependencies {
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("org.robolectric:robolectric:4.14.1")
-}
-
-tasks.withType<Test>().configureEach {
-    systemProperty("robolectric.dependency.repo.url", "https://maven.aliyun.com/repository/central")
-    systemProperty("robolectric.dependency.repo.id", "aliyun")
-    systemProperty("http.proxyHost", "127.0.0.1")
-    systemProperty("http.proxyPort", "18080")
-    systemProperty("https.proxyHost", "127.0.0.1")
-    systemProperty("https.proxyPort", "18080")
 }
