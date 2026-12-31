@@ -7,4 +7,9 @@ public final class Event {
     public String name;
     /** 所属大类（目标），仅用于统计，不在记录页展示 */
     public String goalId;
+
+    @Override
+    public String toString() {
+        return name == null ? "" : name;
+    }
 }

@@ -4,11 +4,11 @@ import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.DialogInterface;
+import android.graphics.Typeface;
 import android.widget.AutoCompleteTextView;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.shixu.MainActivity;
@@ -19,8 +19,9 @@ import com.shixu.data.Store;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 
-/** 手动补录 / 编辑时间记录的弹窗。 */
+/** 手动补录 / 编辑时间记录的弹窗：只选事件，不显示所属大类。 */
 public final class EntryDialog {
 
     private EntryDialog() {
@@ -33,17 +34,20 @@ public final class EntryDialog {
         form.setPadding(side, Ui.dp(activity, 4), side, 0);
 
         final ArrayList<Event> events = store.events();
-        final ArrayList<String> eventNames = new ArrayList<>();
-        for (Event item : events) {
-            if (!eventNames.contains(item.name)) {
-                eventNames.add(item.name);
-            }
+        final HashMap<String, Integer> colors = new HashMap<>();
+        for (Goal goal : store.goals()) {
+            colors.put(goal.id, goal.color);
         }
-        final AutoCompleteTextView title = Ui.autocomplete(activity,
-                "事件名称，可从已创建事件中选择");
-        title.setAdapter(Ui.dropdown(activity, eventNames));
+
+        final AutoCompleteTextView title = Ui.autocomplete(activity, "选择事件");
+        title.setAdapter(Ui.eventDropdown(activity, events, colors));
+        title.setTextColor(Theme.INK);
         if (entry != null) {
             title.setText(entry.title);
+            Integer color = colors.get(entry.goalId);
+            if (color != null) {
+                title.setTextColor(color);
+            }
         }
         form.addView(title, new LinearLayout.LayoutParams(-1, Ui.dp(activity, 46)));
         title.setOnClickListener(view -> title.showDropDown());
@@ -52,39 +56,17 @@ public final class EntryDialog {
                 title.showDropDown();
             }
         });
-
-        Ui.add(form, Ui.text(activity, "所属大类（选中已有事件时自动带出）",
-                Theme.CAPTION, Theme.MUTED), -1, -2, 0, 14, 0, 6);
-        final ArrayList<Goal> goals = store.goals();
-        final ArrayList<String> names = new ArrayList<>();
-        int selected = 0;
-        for (int i = 0; i < goals.size(); i++) {
-            names.add(goals.get(i).name);
-            if (entry != null && goals.get(i).id.equals(entry.goalId)) {
-                selected = i;
-            }
-        }
-        final Spinner spinner = Ui.spinner(activity, names);
-        spinner.setSelection(selected);
-        form.addView(spinner, new LinearLayout.LayoutParams(-1, Ui.dp(activity, 44)));
-
         title.setOnItemClickListener((parent, view, position, id) -> {
-            String picked = (String) parent.getItemAtPosition(position);
-            for (Event item : events) {
-                if (!item.name.equals(picked)) {
-                    continue;
-                }
-                for (int i = 0; i < goals.size(); i++) {
-                    if (goals.get(i).id.equals(item.goalId)) {
-                        spinner.setSelection(i);
-                    }
-                }
+            Event item = (Event) parent.getItemAtPosition(position);
+            if (item != null) {
+                Integer color = colors.get(item.goalId);
+                title.setTextColor(color == null ? Theme.INK : color);
             }
         });
 
-        Ui.add(form, Ui.text(activity, "开始时间", Theme.CAPTION, Theme.MUTED), -1, -2, 0, 14, 0, 6);
+        Ui.add(form, Ui.text(activity, "开始时间", Theme.CAPTION, Theme.MUTED), -1, -2, 0, 16, 0, 6);
         final long[] startAt = {entry == null ? System.currentTimeMillis() - 1800000L : entry.start};
-        final TextView timeField = Ui.field(activity, Ui.dateTime(startAt[0]));
+        final TextView timeField = Ui.field(activity, Ui.dateTimeCn(startAt[0]));
         timeField.setGravity(android.view.Gravity.CENTER_VERTICAL);
         timeField.setOnClickListener(view -> {
             final Calendar calendar = Calendar.getInstance();
@@ -99,24 +81,31 @@ public final class EntryDialog {
                     picked.set(Calendar.SECOND, 0);
                     picked.set(Calendar.MILLISECOND, 0);
                     startAt[0] = picked.getTimeInMillis();
-                    timeField.setText(Ui.dateTime(startAt[0]));
+                    timeField.setText(Ui.dateTimeCn(startAt[0]));
                 }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true).show();
             }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH),
                     calendar.get(Calendar.DAY_OF_MONTH)).show();
         });
         form.addView(timeField, new LinearLayout.LayoutParams(-1, Ui.dp(activity, 44)));
 
-        final EditText minutes = Ui.input(activity, "投入时长（分钟）");
+        Ui.add(form, Ui.text(activity, "持续时长", Theme.CAPTION, Theme.MUTED), -1, -2, 0, 16, 0, 6);
+        LinearLayout durationRow = Ui.row(activity);
+        final EditText minutes = Ui.input(activity, "30");
         minutes.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         minutes.setText(String.valueOf(entry == null ? 30L
                 : Math.max(1L, Math.round(entry.duration / 60000.0d))));
-        Ui.add(form, minutes, -1, 44, 0, 12, 0, 0);
+        durationRow.addView(minutes, new LinearLayout.LayoutParams(0, Ui.dp(activity, 44), 1.0f));
+        TextView unit = Ui.text(activity, "分钟", Theme.BODY, Theme.MUTED);
+        LinearLayout.LayoutParams unitParams = new LinearLayout.LayoutParams(-2, -2);
+        unitParams.leftMargin = Ui.dp(activity, 8);
+        durationRow.addView(unit, unitParams);
+        form.addView(durationRow, new LinearLayout.LayoutParams(-1, -2));
 
         final EditText note = Ui.textArea(activity, "备注：这段时间完成了什么？");
         if (entry != null) {
             note.setText(entry.note);
         }
-        Ui.add(form, note, -1, -2, 0, 12, 0, 4);
+        Ui.add(form, note, -1, -2, 0, 14, 0, 4);
 
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(form);
@@ -134,11 +123,22 @@ public final class EntryDialog {
         dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(view -> {
             String text = title.getText().toString().trim();
             if (text.isEmpty()) {
-                title.setError("请填写事情名称");
+                title.setError("请选择事件");
                 return;
             }
-            if (goals.isEmpty()) {
-                Ui.toast(activity, "请先创建目标");
+            Event matched = null;
+            for (Event item : events) {
+                if (item.name.equals(text)) {
+                    matched = item;
+                    break;
+                }
+            }
+            String goalId = matched == null ? null : matched.goalId;
+            if (goalId == null && entry != null && entry.title.equals(text)) {
+                goalId = entry.goalId;
+            }
+            if (goalId == null) {
+                title.setError("请从列表中选择已有事件");
                 return;
             }
             long value;
@@ -149,7 +149,7 @@ public final class EntryDialog {
                 return;
             }
             if (value <= 0 || value > 144000) {
-                minutes.setError("请输入有效的投入时长");
+                minutes.setError("请输入有效的持续时长");
                 return;
             }
             Entry result = new Entry();
@@ -157,14 +157,14 @@ public final class EntryDialog {
                 result.id = entry.id;
             }
             result.title = text;
-            result.goalId = goals.get(spinner.getSelectedItemPosition()).id;
+            result.goalId = goalId;
             result.start = startAt[0];
             result.duration = value * 60000L;
             result.note = note.getText().toString().trim();
             store.upsertEntry(result);
             dialog.dismiss();
             activity.render();
-            Ui.toast(activity, "时间记录已保存");
+            Ui.toast(activity, "已补录 " + text + " " + Ui.duration(result.duration));
         });
     }
 
@@ -181,4 +181,15 @@ public final class EntryDialog {
                 .show();
     }
 
+    static void confirmDiscard(final MainActivity activity, final Store store) {
+        new AlertDialog.Builder(activity)
+                .setTitle("放弃本次计时？")
+                .setMessage("本次经过的时间将不会保存。")
+                .setNegativeButton("继续记录", null)
+                .setPositiveButton("放弃", (dialog, which) -> {
+                    store.setSession(null);
+                    activity.render();
+                })
+                .show();
+    }
 }

@@ -19,9 +19,12 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.shixu.data.Event;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 
 /** 视图与格式化工具，所有界面共用的最小实现。 */
@@ -220,6 +223,30 @@ public final class Ui {
             }
         };
         return adapter;
+    }
+
+    /** 事件联想列表：每一项用其所属大类的颜色显示。 */
+    public static ArrayAdapter<Event> eventDropdown(Context context, List<Event> events,
+                                                    final Map<String, Integer> colors) {
+        final Context ctx = context;
+        ArrayAdapter<Event> adapter = new ArrayAdapter<Event>(context,
+                android.R.layout.simple_dropdown_item_1line, events) {
+            @Override
+            public View getView(int position, View convertView, ViewGroup parent) {
+                TextView view = (TextView) super.getView(position, convertView, parent);
+                Event item = getItem(position);
+                Integer color = item == null ? null : colors.get(item.goalId);
+                view.setTextSize(13.5f);
+                view.setTextColor(color == null ? Theme.INK : color);
+                view.setPadding(dp(ctx, 14), dp(ctx, 10), dp(ctx, 14), dp(ctx, 10));
+                return view;
+            }
+        };
+        return adapter;
+    }
+
+    public static String dateTimeCn(long millis) {
+        return new SimpleDateFormat("yyyy年M月d日 HH:mm", Locale.CHINA).format(new Date(millis));
     }
 
     public static ProgressBar progress(Context context, int color) {
