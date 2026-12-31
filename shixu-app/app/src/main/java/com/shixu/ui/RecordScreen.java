@@ -82,7 +82,7 @@ public final class RecordScreen {
         chips.setPadding(0, 0, Ui.dp(activity, 4), 0);
         final boolean allActive = activity.recordFilter == null;
         TextView allChip = filterChip(activity, "所有", Theme.INK, allActive, false);
-        allChip.setCompoundDrawablePadding(Ui.dp(activity, 6));
+        allChip.setCompoundDrawablePadding(Ui.dp(activity, 7));
         allChip.setCompoundDrawablesWithIntrinsicBounds(
                 houseDrawable(activity, allActive ? Color.WHITE : Theme.INK), null, null, null);
         allChip.setOnClickListener(view -> {
@@ -196,27 +196,61 @@ public final class RecordScreen {
         return chip;
     }
 
-    private static android.graphics.drawable.Drawable houseDrawable(MainActivity activity, int color) {
-        int size = Ui.dp(activity, 13);
-        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(size, size,
-                android.graphics.Bitmap.Config.ARGB_8888);
-        bitmap.setDensity(activity.getResources().getDisplayMetrics().densityDpi);
-        android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
-        android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(color);
-        paint.setStyle(android.graphics.Paint.Style.FILL);
-        android.graphics.Path path = new android.graphics.Path();
-        float w = size;
-        path.moveTo(w * 0.5f, 0f);
-        path.lineTo(w, w * 0.46f);
-        path.lineTo(w * 0.86f, w * 0.46f);
-        path.lineTo(w * 0.86f, w);
-        path.lineTo(w * 0.14f, w);
-        path.lineTo(w * 0.14f, w * 0.46f);
-        path.lineTo(0f, w * 0.46f);
-        path.close();
-        canvas.drawPath(path, paint);
-        return new android.graphics.drawable.BitmapDrawable(activity.getResources(), bitmap);
+    /** 小房子图标：直接按绘制尺寸画路径，避免位图缩放出问题。 */
+    private static android.graphics.drawable.Drawable houseDrawable(final MainActivity activity,
+                                                                   final int color) {
+        final int size = Ui.dp(activity, 14);
+        return new android.graphics.drawable.Drawable() {
+            private final android.graphics.Paint paint =
+                    new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            private final android.graphics.Path path = new android.graphics.Path();
+
+            @Override
+            public int getIntrinsicWidth() {
+                return size;
+            }
+
+            @Override
+            public int getIntrinsicHeight() {
+                return size;
+            }
+
+            @Override
+            public void draw(android.graphics.Canvas canvas) {
+                android.graphics.Rect bounds = getBounds();
+                float left = bounds.left;
+                float top = bounds.top;
+                float width = bounds.width();
+                float height = bounds.height();
+                paint.setColor(color);
+                paint.setStyle(android.graphics.Paint.Style.FILL);
+                path.reset();
+                path.moveTo(left + width * 0.5f, top);
+                path.lineTo(left + width, top + height * 0.46f);
+                path.lineTo(left + width * 0.84f, top + height * 0.46f);
+                path.lineTo(left + width * 0.84f, top + height);
+                path.lineTo(left + width * 0.16f, top + height);
+                path.lineTo(left + width * 0.16f, top + height * 0.46f);
+                path.lineTo(left, top + height * 0.46f);
+                path.close();
+                canvas.drawPath(path, paint);
+            }
+
+            @Override
+            public void setAlpha(int alpha) {
+                paint.setAlpha(alpha);
+            }
+
+            @Override
+            public void setColorFilter(android.graphics.ColorFilter filter) {
+                paint.setColorFilter(filter);
+            }
+
+            @Override
+            public int getOpacity() {
+                return android.graphics.PixelFormat.TRANSLUCENT;
+            }
+        };
     }
 
     private static android.graphics.drawable.Drawable dotDrawable(MainActivity activity, int color) {
