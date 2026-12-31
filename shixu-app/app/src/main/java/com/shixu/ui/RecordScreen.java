@@ -240,16 +240,12 @@ public final class RecordScreen {
             tile.setBackground(Ui.shape(running ? Ui.alpha(color, 0.10f) : Theme.SURFACE,
                     12f, activity));
 
-            // 同一大类共用一种颜色，只做区分，不显示类名
-            View dot = new View(activity);
-            dot.setBackground(Ui.shape(color, 20f, activity));
-            LinearLayout.LayoutParams dotParams = new LinearLayout.LayoutParams(
-                    Ui.dp(activity, 8), Ui.dp(activity, 8));
-            dotParams.bottomMargin = Ui.dp(activity, 6);
-            tile.addView(dot, dotParams);
-
-            TextView name = Ui.text(activity, event.name, 12.5f,
-                    running ? color : Theme.INK);
+            // 同一大类共用一种颜色，直接体现在事件名上
+            TextView name = Ui.text(activity, event.name, 12.5f, color);
+            if (running) {
+                name.setTypeface(android.graphics.Typeface.create("sans-serif",
+                        android.graphics.Typeface.BOLD));
+            }
             name.setGravity(Gravity.CENTER);
             name.setSingleLine(true);
             name.setEllipsize(TextUtils.TruncateAt.END);
