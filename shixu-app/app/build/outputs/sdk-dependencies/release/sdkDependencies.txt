@@ -11,6 +11,11 @@ repositories {
 }
 repositories {
   maven_repo {
+    url: "https://maven.aliyun.com/repository/central"
+  }
+}
+repositories {
+  maven_repo {
     url: "https://repo.maven.apache.org/maven2/"
   }
 }

@@ -3,6 +3,7 @@ package com.shixu.data;
 /** 正在进行（或已暂停）的一次计时。 */
 public final class Session {
 
+    public String eventId;
     public String title;
     public String goalId;
     public long startedAt;

@@ -14,7 +14,6 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.shixu.data.Session;
 import com.shixu.data.Store;
 import com.shixu.ui.GoalScreen;
 import com.shixu.ui.MindMapScreen;
@@ -38,8 +37,8 @@ public final class MainActivity extends Activity {
     /** 复盘页当前周期：0 日 / 1 周 / 2 月 / 3 年 */
     public int periodTab = 1;
     public LocalDate cursor = LocalDate.now();
-    /** 计时页的大号数字，由记录页注入 */
-    public TextView timerText;
+    /** 计时页注入的刷新回调，用于更新进行中的计时数字 */
+    public Runnable onTick;
 
     private FrameLayout content;
     private final ArrayList<TextView> tabLabels = new ArrayList<>();
@@ -47,11 +46,8 @@ public final class MainActivity extends Activity {
     private final Runnable ticker = new Runnable() {
         @Override
         public void run() {
-            if (timerText != null) {
-                Session session = store.session();
-                if (session != null) {
-                    timerText.setText(Ui.clock(session.elapsed(System.currentTimeMillis())));
-                }
+            if (onTick != null) {
+                onTick.run();
             }
             handler.postDelayed(this, 500L);
         }
@@ -112,7 +108,7 @@ public final class MainActivity extends Activity {
     }
 
     public void render() {
-        timerText = null;
+        onTick = null;
         content.removeAllViews();
         View view;
         switch (tab) {

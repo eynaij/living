@@ -1,0 +1,10 @@
+package com.shixu.data;
+
+/** 具体事件：记录页上看到的那一项，大类只在创建时设置。 */
+public final class Event {
+
+    public String id;
+    public String name;
+    /** 所属大类（目标），仅用于统计，不在记录页展示 */
+    public String goalId;
+}

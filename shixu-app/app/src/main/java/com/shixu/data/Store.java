@@ -11,6 +11,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -40,20 +41,44 @@ public final class Store {
             parsed = new JSONObject();
         }
         data = parsed;
-        if (data.has("goals")) {
+        if (!data.has("goals")) {
+            try {
+                data.put("goals", new JSONArray());
+                data.put("entries", new JSONArray());
+                data.put("reviews", new JSONObject());
+            } catch (JSONException ignored) {
+            }
+            saveGoal(seed("growth", "自我成长", "#6C5CE7", 420L, "阅读学习", "课程精进", "复盘思考"));
+            saveGoal(seed("career", "事业突破", "#2D9CDB", 2100L, "深度工作", "项目推进", "沟通协作"));
+            saveGoal(seed("health", "健康活力", "#20B486", 300L, "运动锻炼", "规律作息", "健康饮食"));
+            saveGoal(seed("relationship", "关系陪伴", "#F2994A", 420L, "家人陪伴", "朋友相聚", "亲密关系"));
+            saveGoal(seed("life", "生活美学", "#E56B6F", 180L, "整理居所", "兴趣创作", "放松娱乐"));
+        }
+        migrateSession();
+    }
+
+    /** 1.1 里只有一个进行中的计时，升级为多计时列表。 */
+    private void migrateSession() {
+        JSONObject legacy = data.optJSONObject("active");
+        if (legacy == null) {
             return;
         }
         try {
-            data.put("goals", new JSONArray());
-            data.put("entries", new JSONArray());
-            data.put("reviews", new JSONObject());
+            JSONArray array = new JSONArray();
+            JSONObject json = new JSONObject();
+            json.put("eventId", "");
+            json.put("title", legacy.optString("title"));
+            json.put("goalId", legacy.optString("goalId"));
+            json.put("startedAt", legacy.optLong("startedAt"));
+            json.put("accumulated", legacy.optLong("accumulated"));
+            json.put("resumedAt", legacy.optLong("resumedAt"));
+            json.put("running", legacy.optBoolean("running", true));
+            array.put(json);
+            data.put("sessions", array);
+            data.remove("active");
         } catch (JSONException ignored) {
         }
-        saveGoal(seed("growth", "自我成长", "#6C5CE7", 420L, "阅读学习", "课程精进", "复盘思考"));
-        saveGoal(seed("career", "事业突破", "#2D9CDB", 2100L, "深度工作", "项目推进", "沟通协作"));
-        saveGoal(seed("health", "健康活力", "#20B486", 300L, "运动锻炼", "规律作息", "健康饮食"));
-        saveGoal(seed("relationship", "关系陪伴", "#F2994A", 420L, "家人陪伴", "朋友相聚", "亲密关系"));
-        saveGoal(seed("life", "生活美学", "#E56B6F", 180L, "整理居所", "兴趣创作", "放松娱乐"));
+        save();
     }
 
     private static Goal seed(String id, String name, String color, long weeklyTarget, String... activities) {
@@ -73,38 +98,170 @@ public final class Store {
         return Math.max(0L, end - start);
     }
 
-    public synchronized Session session() {
-        JSONObject json = data.optJSONObject("active");
-        if (json == null) {
-            return null;
+    public synchronized ArrayList<Session> sessions() {
+        ArrayList<Session> list = new ArrayList<>();
+        JSONArray array = data.optJSONArray("sessions");
+        if (array == null) {
+            return list;
         }
-        Session session = new Session();
-        session.title = json.optString("title");
-        session.goalId = json.optString("goalId");
-        session.startedAt = json.optLong("startedAt");
-        session.accumulated = json.optLong("accumulated");
-        session.resumedAt = json.optLong("resumedAt");
-        session.running = json.optBoolean("running", true);
-        return session;
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject json = array.optJSONObject(i);
+            if (json == null) {
+                continue;
+            }
+            Session session = new Session();
+            session.eventId = json.optString("eventId");
+            session.title = json.optString("title");
+            session.goalId = json.optString("goalId");
+            session.startedAt = json.optLong("startedAt");
+            session.accumulated = json.optLong("accumulated");
+            session.resumedAt = json.optLong("resumedAt");
+            session.running = json.optBoolean("running", true);
+            list.add(session);
+        }
+        return list;
     }
 
-    public synchronized void setSession(Session session) {
+    public synchronized Session sessionFor(String eventId) {
+        for (Session session : sessions()) {
+            if (eventId != null && eventId.equals(session.eventId)) {
+                return session;
+            }
+        }
+        return null;
+    }
+
+    public synchronized void saveSessions(List<Session> sessions) {
         try {
-            if (session == null) {
-                data.remove("active");
-            } else {
+            JSONArray array = new JSONArray();
+            for (Session session : sessions) {
                 JSONObject json = new JSONObject();
+                json.put("eventId", session.eventId);
                 json.put("title", session.title);
                 json.put("goalId", session.goalId);
                 json.put("startedAt", session.startedAt);
                 json.put("accumulated", session.accumulated);
                 json.put("resumedAt", session.resumedAt);
                 json.put("running", session.running);
-                data.put("active", json);
+                array.put(json);
             }
+            data.put("sessions", array);
         } catch (JSONException ignored) {
         }
         save();
+    }
+
+    public synchronized void removeSession(String eventId) {
+        ArrayList<Session> kept = new ArrayList<>();
+        for (Session session : sessions()) {
+            if (!session.eventId.equals(eventId)) {
+                kept.add(session);
+            }
+        }
+        saveSessions(kept);
+    }
+
+    /** 记录页展示的具体事件，首次使用时从旧版预设事情迁移。 */
+    public synchronized ArrayList<Event> events() {
+        ArrayList<Event> list = new ArrayList<>();
+        JSONArray array = data.optJSONArray("events");
+        if (array == null) {
+            array = seedEvents();
+        }
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject json = array.optJSONObject(i);
+            if (json == null) {
+                continue;
+            }
+            Event event = new Event();
+            event.id = json.optString("id");
+            event.name = json.optString("name");
+            event.goalId = json.optString("goalId");
+            list.add(event);
+        }
+        return list;
+    }
+
+    private JSONArray seedEvents() {
+        JSONArray array = new JSONArray();
+        try {
+            for (Goal goal : goals()) {
+                for (String name : goal.activities) {
+                    JSONObject json = new JSONObject();
+                    json.put("id", UUID.randomUUID().toString());
+                    json.put("name", name);
+                    json.put("goalId", goal.id);
+                    array.put(json);
+                }
+            }
+            data.put("events", array);
+        } catch (JSONException ignored) {
+        }
+        save();
+        return array;
+    }
+
+    public synchronized ArrayList<Event> eventsFor(String goalId) {
+        ArrayList<Event> list = new ArrayList<>();
+        for (Event event : events()) {
+            if (goalId.equals(event.goalId)) {
+                list.add(event);
+            }
+        }
+        return list;
+    }
+
+    public synchronized Event event(String id) {
+        for (Event event : events()) {
+            if (event.id.equals(id)) {
+                return event;
+            }
+        }
+        return null;
+    }
+
+    public synchronized void saveEvent(Event event) {
+        try {
+            JSONArray array = data.optJSONArray("events");
+            if (array == null) {
+                array = new JSONArray();
+                data.put("events", array);
+            }
+            JSONObject json = new JSONObject();
+            json.put("id", event.id);
+            json.put("name", event.name);
+            json.put("goalId", event.goalId);
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject item = array.optJSONObject(i);
+                if (item != null && event.id.equals(item.optString("id"))) {
+                    array.put(i, json);
+                    save();
+                    return;
+                }
+            }
+            array.put(json);
+        } catch (JSONException ignored) {
+        }
+        save();
+    }
+
+    /** 删除事件，同时丢弃它正在进行的计时；历史记录保留。 */
+    public synchronized void deleteEvent(String id) {
+        try {
+            JSONArray array = data.optJSONArray("events");
+            if (array != null) {
+                JSONArray kept = new JSONArray();
+                for (int i = 0; i < array.length(); i++) {
+                    JSONObject item = array.optJSONObject(i);
+                    if (item == null || !id.equals(item.optString("id"))) {
+                        kept.put(item);
+                    }
+                }
+                data.put("events", kept);
+            }
+        } catch (JSONException ignored) {
+        }
+        removeSession(id);
     }
 
     /** 全部记录，按开始时间倒序。 */
@@ -245,9 +402,10 @@ public final class Store {
         if (hasEntries(id)) {
             return false;
         }
-        Session session = session();
-        if (session != null && id.equals(session.goalId)) {
-            return false;
+        for (Session session : sessions()) {
+            if (id.equals(session.goalId)) {
+                return false;
+            }
         }
         JSONArray array = data.optJSONArray("goals");
         if (array == null) {
@@ -316,11 +474,8 @@ public final class Store {
     /** 目标下每个预设事情的投入，按时长倒序。 */
     public synchronized ArrayList<ActivitySum> activities(String goalId, long from, long to) {
         LinkedHashMap<String, Long> map = new LinkedHashMap<>();
-        Goal goal = goal(goalId);
-        if (goal != null) {
-            for (String name : goal.activities) {
-                map.put(name, 0L);
-            }
+        for (Event event : eventsFor(goalId)) {
+            map.put(event.name, 0L);
         }
         for (Entry entry : entries()) {
             if (!goalId.equals(entry.goalId)) {

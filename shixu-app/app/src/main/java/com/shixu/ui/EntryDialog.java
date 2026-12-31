@@ -149,15 +149,4 @@ public final class EntryDialog {
                 .show();
     }
 
-    static void confirmDiscard(final MainActivity activity, final Store store) {
-        new AlertDialog.Builder(activity)
-                .setTitle("放弃本次计时？")
-                .setMessage("本次经过的时间将不会保存。")
-                .setNegativeButton("继续记录", null)
-                .setPositiveButton("放弃", (dialog, which) -> {
-                    store.setSession(null);
-                    activity.render();
-                })
-                .show();
-    }
 }

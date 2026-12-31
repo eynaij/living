@@ -1,0 +1,14 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.shixu" >
+4
+5    <uses-sdk
+5-->/workspace/shixu-app/app/build/intermediates/tmp/manifest/test/release/tempFile1ProcessTestManifest1229561942460048371.xml:5:5-74
+6        android:minSdkVersion="26"
+6-->/workspace/shixu-app/app/build/intermediates/tmp/manifest/test/release/tempFile1ProcessTestManifest1229561942460048371.xml:5:15-41
+7        android:targetSdkVersion="36" />
+7-->/workspace/shixu-app/app/build/intermediates/tmp/manifest/test/release/tempFile1ProcessTestManifest1229561942460048371.xml:5:42-71
+8
+9    <application />
+10
+11</manifest>
